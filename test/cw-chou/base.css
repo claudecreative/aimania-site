@@ -1,0 +1,53 @@
+:root{--cr:#FBF5EA;--cr2:#F4E9D6;--cm:#B98B5E;--cmd:#8A5F3A;--tea:#D9C2A5;--pk:#F2A7B4;--pk2:#FBE3E7;--ink:#4A3628;--sub:#8B7564}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--cr);font-size:16px;line-height:1.9;letter-spacing:.03em}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.mr{font-family:"Zen Maru Gothic",sans-serif;font-weight:700}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;position:relative}
+.ttl{text-align:center;margin-bottom:40px}
+.ttl .en{font-family:"Fredoka",sans-serif;font-weight:500;color:var(--cm);font-size:15px;letter-spacing:.14em;display:block}
+.ttl h2{font-family:"Zen Maru Gothic";font-weight:700;font-size:26px;line-height:1.5}
+.ttl svg.dr{width:34px;height:18px;display:block;margin:6px auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px "Zen Maru Gothic";padding:16px 30px;border-radius:999px;background:var(--cmd);color:#fff;box-shadow:0 4px 0 #6E4A2C}
+.btn.w{background:#fff;color:var(--cmd);box-shadow:0 4px 0 var(--tea)}
+.btn.pk{background:var(--pk);color:#fff;box-shadow:0 4px 0 #D9879A}
+header{position:sticky;top:0;z-index:20;background:rgba(251,245,234,.96);border-bottom:1px solid var(--cr2)}
+.hin{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 20px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;line-height:1.1}
+.logo .mk{width:40px;height:40px;border-radius:50%;background:var(--cm);display:grid;place-items:center}
+.logo .mk svg{width:28px;height:28px}
+.logo b{font-family:"Fredoka";font-weight:600;font-size:18px;color:var(--cmd);letter-spacing:.02em;display:block}
+.logo small{font-size:10px;color:var(--sub);letter-spacing:.12em}
+.hb{width:44px;height:44px;border-radius:50%;background:var(--cm);display:grid;place-items:center}
+.hb i{width:18px;height:2px;background:#fff;border-radius:2px;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
+header nav{display:none}
+footer{background:var(--cmd);color:#F4E9D6;text-align:center;padding:56px 20px 40px;font-size:14px;border-radius:40px 40px 0 0}
+footer .logo{justify-content:center;margin-bottom:20px}
+footer .logo b{color:#fff}footer .logo small{color:var(--tea)}footer .logo .mk{background:#fff}
+.fn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-bottom:24px;font-weight:500}
+.sns{display:flex;justify-content:center;gap:12px;margin-bottom:28px}
+.sns a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.sns svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8}
+.cp{font-size:12px;color:var(--tea)}
+.disc{font-size:12px;color:var(--tea);margin-top:12px}
+.card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(138,95,58,.10)}
+.card .ph{aspect-ratio:1;position:relative}
+.card .bd{padding:20px 22px 24px}
+.card .lb{display:inline-block;font:700 12px "Zen Maru Gothic";padding:2px 12px;border-radius:999px;background:var(--cr2);color:var(--cmd);margin-bottom:6px}
+.card .lb.p{background:var(--pk2);color:#C96A80}
+.card h3{font:700 19px "Zen Maru Gothic";line-height:1.5}
+.card p{font-size:14px;color:var(--sub);margin:6px 0 10px;line-height:1.8}
+.pr{font:600 22px "Fredoka";color:var(--cmd)}
+.pr small{font:500 13px "Zen Kaku Gothic New";margin-left:2px}
+.st{position:absolute;pointer-events:none}
+@media(min-width:900px){
+ section{padding:120px 0}
+ .ttl{margin-bottom:56px}.ttl h2{font-size:34px}
+ .hin{height:84px;padding:0 40px}
+ header nav{display:flex;gap:32px;align-items:center;font:700 15px "Zen Maru Gothic"}
+ header nav .btn{padding:10px 22px;font-size:14px}
+ .hb{display:none}
+ .logo .mk{width:48px;height:48px}.logo b{font-size:22px}
+}

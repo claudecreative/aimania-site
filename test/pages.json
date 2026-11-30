@@ -138,5 +138,20 @@
   "title": "磁気ネックレス LP（ssd,inc）",
   "path": "/test/necklace/",
   "date": "11/28"
+ },
+ {
+  "title": "ピラティススタジオLP サンプル",
+  "path": "/test/cw-pilates/",
+  "date": "12/1"
+ },
+ {
+  "title": "福岡地域ポータル サンプル",
+  "path": "/test/cw-fukuoka/",
+  "date": "12/1"
+ },
+ {
+  "title": "シュークリーム専門店 サンプル",
+  "path": "/test/cw-chou/",
+  "date": "12/1"
  }
 ]
