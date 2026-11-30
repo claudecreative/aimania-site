@@ -146,6 +146,46 @@ footer .logo{color:#fff}
  .fm{grid-template-columns:repeat(4,1fr)}
  footer .top{display:flex;justify-content:space-between;align-items:center}
 }
+
+.gi .ic img{width:78%;height:78%;object-fit:contain;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.gi:hover .ic img{transform:translateY(-6px) rotate(-6deg) scale(1.08)}
+.gi .ic{transition:background .3s}.gi:hover .ic{background:#fff;box-shadow:0 10px 24px rgba(31,95,209,.15)}
+.js [data-r]{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+.fv{overflow:hidden}
+.kb img{animation:kb 20s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.15) translate(-2%,-1%)}}
+.fp{position:absolute;width:64px;height:auto;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25));animation:bob 5s ease-in-out infinite}
+.f1{right:22%;top:5%;width:44px}.f2{right:5%;top:12%;width:46px;animation-delay:-1.2s}.f3{right:8%;bottom:12%;width:50px;animation-delay:-2.4s}.f4{left:6%;bottom:9%;width:58px;animation-delay:-3.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.fv .in{z-index:2}
+.fv h1,.fv .lab,.fv p,.sb,.kw{opacity:0;transform:translateY(18px);transition:.9s cubic-bezier(.2,.8,.2,1)}
+.ld .fv h1,.ld .fv .lab,.ld .fv p,.ld .sb,.ld .kw{opacity:1;transform:none}
+.ld .fv h1{transition-delay:.1s}.ld .fv p{transition-delay:.25s}.ld .sb{transition-delay:.4s}.ld .kw{transition-delay:.55s}
+.sb:focus-within{box-shadow:0 0 0 4px rgba(255,122,47,.45),0 12px 40px rgba(10,30,80,.25)}
+.tk{display:flex;align-items:center;background:var(--ink);color:#fff;font-size:13px;height:44px;overflow:hidden}
+.tk b{flex:none;background:var(--or);font:800 11px Outfit;letter-spacing:.14em;height:100%;display:grid;place-items:center;padding:0 14px}
+.tkw{overflow:hidden;flex:1}.tkm{display:flex;width:max-content;animation:tk 36s linear infinite}
+.tkm span{padding:0 28px;white-space:nowrap;position:relative}.tkm span::before{content:"";position:absolute;left:10px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--or);transform:translateY(-50%)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.rc img{transition:transform .8s}.rc:hover img{transform:scale(1.08)}
+.rc .pl::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:pu 2s infinite}
+@keyframes pu{from{transform:scale(.9);opacity:1}to{transform:scale(1.5);opacity:0}}
+.rc .pl{position:absolute}
+.sc{transition:transform .35s,box-shadow .35s}.sc:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(20,40,90,.14)}
+.sc .ph{overflow:hidden}.sc .ph img{transition:transform .8s}.sc:hover .ph img{transform:scale(1.06)}
+.fb img{transition:transform 1s}.fb:hover img{transform:scale(1.05)}
+.hi{display:inline-block;width:34px;height:34px;object-fit:contain;vertical-align:-8px;margin-right:6px}
+.bz1,.bz2{position:absolute;height:auto;filter:drop-shadow(0 12px 20px rgba(0,0,0,.25));animation:bob 6s ease-in-out infinite;z-index:1}
+.bz1{width:70px;right:24px;bottom:18px}.bz2{width:54px;right:96px;bottom:24px;animation-delay:-2s}
+.biz a{transition:transform .3s}.biz a:hover{transform:translateY(-3px)}
+header{transition:box-shadow .3s}.scd header{box-shadow:0 6px 20px rgba(20,40,90,.08)}
+@media(min-width:900px){
+ .fp{width:96px}.f1{left:8%;right:auto;top:22%;width:84px}.f2{right:9%;top:16%;width:72px}.f3{right:12%;bottom:16%;width:80px}.f4{left:10%;bottom:14%;width:92px}
+ .hi{width:44px;height:44px;vertical-align:-10px}
+ .tk{height:52px;font-size:14px}
+ .bz1{width:130px;right:auto;left:58%;bottom:-6px}.bz2{width:90px;right:auto;left:66%;bottom:30px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="hin">
  <a class="logo" href="#"><i></i><div>LOCAL GUIDE<span>FUKUOKA</span></div></a>
@@ -154,81 +194,83 @@ footer .logo{color:#fff}
 </div></header>
 
 <section class="fv">
- <div class="ph"><img src="img/hero.jpg" alt=""></div>
+ <div class="ph kb"><img src="img/hero.jpg" alt=""></div>
+ <img class="fp f1" src="img/ic9.png" alt=""><img class="fp f2" src="img/ic10.png" alt=""><img class="fp f3" src="img/ic11.png" alt=""><img class="fp f4" src="img/ic2.png" alt="">
  <div class="in">
   <span class="lab">FUKUOKA CITY GUIDE</span>
   <h1>今日の福岡、<br>どこ行こう？</h1>
   <p>まちの気になるお店、ここで見つかる。</p>
-  <form class="sb" onsubmit="return false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input placeholder="お店・ジャンル・エリアで探す"><button>検索</button></form>
+  <form class="sb" onsubmit="return false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" placeholder="お店・ジャンル・エリアで探す"><button>検索</button></form>
   <div class="kw"><a href="#">#ランチ</a><a href="#">#カフェ</a><a href="#">#屋台</a><a href="#">#テイクアウト</a><a href="#">#子連れOK</a></div>
  </div>
 </section>
 
+<div class="tk"><b>NEW</b><div class="tkw"><div class="tkm"><span>天神にコーヒースタンドがオープン</span><span>今泉にセレクトショップが新登場</span><span>大名にフィットネススタジオ</span><span>博多で寿司の新店</span><span>天神にコーヒースタンドがオープン</span><span>今泉にセレクトショップが新登場</span><span>大名にフィットネススタジオ</span><span>博多で寿司の新店</span></div></div></div>
 <section><div class="wrap">
- <div class="sh"><h2><small>GENRE</small>ジャンルから探す</h2></div>
+ <div class="sh" data-r><h2><small>GENRE</small>ジャンルから探す</h2></div>
  <div class="gr">
-  <a class="gi" href="#"><div class="ic"><svg viewBox="0 0 40 40"><path d="M10 6v12a4 4 0 008 0V6M14 6v28M28 34V6c-4 2-6 7-6 13h6"/></svg></div>グルメ</a>
-  <a class="gi" href="#"><div class="ic"><svg viewBox="0 0 40 40"><path d="M8 14h20v10a8 8 0 01-8 8h-4a8 8 0 01-8-8z"/><path d="M28 17h3a4 4 0 010 8h-3M14 6c-1 2 1 3 0 5M20 6c-1 2 1 3 0 5"/></svg></div>カフェ</a>
-  <a class="gi" href="#"><div class="ic"><svg viewBox="0 0 40 40"><circle cx="12" cy="28" r="5"/><circle cx="28" cy="28" r="5"/><path d="M15 24L30 6M25 24L10 6"/></svg></div>美容</a>
-  <a class="gi" href="#"><div class="ic"><svg viewBox="0 0 40 40"><path d="M8 14h24l-2 20H10z"/><path d="M14 14a6 6 0 0112 0"/></svg></div>ショップ</a>
-  <a class="gi" href="#"><div class="ic"><svg viewBox="0 0 40 40"><path d="M4 20h4M32 20h4M8 14v12M32 14v12M11 17v6M29 17v6M11 20h18"/></svg></div>ジム</a>
-  <a class="gi" href="#"><div class="ic"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="5"/><circle cx="13" cy="20" r="5"/><circle cx="27" cy="20" r="5"/><circle cx="20" cy="24" r="4"/><path d="M20 28v8"/></svg></div>フラワー</a>
-  <a class="gi" href="#"><div class="ic"><svg viewBox="0 0 40 40"><path d="M6 34h28M10 34V16l10-8 10 8v18M16 34v-9h8v9"/></svg></div>暮らし</a>
-  <a class="gi" href="#"><div class="ic"><svg viewBox="0 0 40 40"><path d="M6 12h28v6a4 4 0 010 8v6H6v-6a4 4 0 010-8z"/><path d="M24 12v20" stroke-dasharray="3 3"/></svg></div>レジャー</a>
+  <a class="gi" href="#" data-r><div class="ic"><img src="img/ic1.png" alt=""></div>グルメ</a>
+  <a class="gi" href="#" data-r><div class="ic"><img src="img/ic2.png" alt=""></div>カフェ</a>
+  <a class="gi" href="#" data-r><div class="ic"><img src="img/ic3.png" alt=""></div>美容</a>
+  <a class="gi" href="#" data-r><div class="ic"><img src="img/ic4.png" alt=""></div>ショップ</a>
+  <a class="gi" href="#" data-r><div class="ic"><img src="img/ic5.png" alt=""></div>ジム</a>
+  <a class="gi" href="#" data-r><div class="ic"><img src="img/ic6.png" alt=""></div>フラワー</a>
+  <a class="gi" href="#" data-r><div class="ic"><img src="img/ic7.png" alt=""></div>暮らし</a>
+  <a class="gi" href="#" data-r><div class="ic"><img src="img/ic8.png" alt=""></div>レジャー</a>
  </div>
 </div></section>
 
 <section class="area"><div class="wrap">
- <div class="sh"><h2><small>AREA</small>エリアから探す</h2><a class="more" href="#">すべてのエリア</a></div>
+ <div class="sh" data-r><h2><small>AREA</small><img class="hi" src="img/ic11.png" alt="">エリアから探す</h2><a class="more" href="#">すべてのエリア</a></div>
  <div class="ar">
   <a class="on" href="#"><small>TENJIN</small>天神</a><a href="#"><small>HAKATA</small>博多</a><a href="#"><small>DAIMYO</small>大名</a><a href="#"><small>YAKUIN</small>薬院</a><a href="#"><small>IMAIZUMI</small>今泉</a><a href="#"><small>NAKASU</small>中洲</a><a href="#"><small>OHORI</small>大濠</a><a href="#"><small>MOMOCHI</small>百道</a><a href="#" style="display:none"></a>
  </div>
 </div></section>
 
 <section><div class="wrap">
- <div class="sh"><h2><small>REELS</small>動画でみる福岡</h2><a class="more" href="#">もっと見る</a></div>
+ <div class="sh" data-r><h2><small>REELS</small>動画でみる福岡</h2><a class="more" href="#">もっと見る</a></div>
  <div class="rl">
-  <a class="rc" href="#"><img src="img/bakery.jpg" alt=""><i class="pl"></i><div class="cap"><span>ベーカリー</span><br>朝いちばんの焼きたて</div></a>
-  <a class="rc" href="#"><img src="img/yatai.jpg" alt=""><i class="pl"></i><div class="cap"><span>屋台</span><br>夜の川沿いをはしご</div></a>
-  <a class="rc" href="#"><img src="img/ramen.jpg" alt=""><i class="pl"></i><div class="cap"><span>ラーメン</span><br>カウンターで一杯</div></a>
-  <a class="rc" href="#"><img src="img/salon.jpg" alt=""><i class="pl"></i><div class="cap"><span>ヘアサロン</span><br>スタイリストの手しごと</div></a>
-  <a class="rc" href="#"><img src="img/florist.jpg" alt=""><i class="pl"></i><div class="cap"><span>花屋</span><br>季節の花を選ぶ時間</div></a>
+  <a class="rc" href="#" data-r><img src="img/bakery.jpg" alt=""><i class="pl"></i><div class="cap"><span>ベーカリー</span><br>朝いちばんの焼きたて</div></a>
+  <a class="rc" href="#" data-r><img src="img/yatai.jpg" alt=""><i class="pl"></i><div class="cap"><span>屋台</span><br>夜の川沿いをはしご</div></a>
+  <a class="rc" href="#" data-r><img src="img/ramen.jpg" alt=""><i class="pl"></i><div class="cap"><span>ラーメン</span><br>カウンターで一杯</div></a>
+  <a class="rc" href="#" data-r><img src="img/salon.jpg" alt=""><i class="pl"></i><div class="cap"><span>ヘアサロン</span><br>スタイリストの手しごと</div></a>
+  <a class="rc" href="#" data-r><img src="img/florist.jpg" alt=""><i class="pl"></i><div class="cap"><span>花屋</span><br>季節の花を選ぶ時間</div></a>
  </div>
 </div></section>
 
 <section style="padding-top:8px"><div class="wrap">
- <div class="sh"><h2><small>NEW OPEN</small>新着のお店</h2><a class="more" href="#">一覧を見る</a></div>
+ <div class="sh" data-r><h2><small>NEW OPEN</small><img class="hi" src="img/ic12.png" alt="">新着のお店</h2><a class="more" href="#">一覧を見る</a></div>
  <div class="sg">
-  <a class="sc" href="#"><div class="ph"><img src="img/coffee.jpg" alt=""><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">コーヒースタンド</span><span class="tg a">薬院</span></div><h3>コーヒースタンド</h3><p>通りに面した小さなスタンド。テイクアウトで一杯。</p></div></a>
-  <a class="sc" href="#"><div class="ph"><img src="img/sushi.jpg" alt=""><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">寿司</span><span class="tg a">博多</span></div><h3>寿司店</h3><p>木のぬくもりのある店内で、昼から握りを。</p></div></a>
-  <a class="sc" href="#"><div class="ph"><img src="img/select.jpg" alt=""><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">セレクトショップ</span><span class="tg a">今泉</span></div><h3>セレクトショップ</h3><p>器や雑貨を集めた、暮らしの道具のお店。</p></div></a>
-  <a class="sc" href="#"><div class="ph"><img src="img/fitness.jpg" alt=""><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">フィットネス</span><span class="tg a">大名</span></div><h3>フィットネススタジオ</h3><p>窓の大きなスタジオで、グループレッスン。</p></div></a>
-  <a class="sc" href="#"><div class="ph"><img src="img/bakery.jpg" alt="" style="object-position:50% 40%"><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">ベーカリー</span><span class="tg a">天神</span></div><h3>ベーカリーカフェ</h3><p>焼きたてのパンと、イートインスペース。</p></div></a>
-  <a class="sc" href="#"><div class="ph"><img src="img/salon.jpg" alt="" style="object-position:50% 40%"><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">ヘアサロン</span><span class="tg a">大濠</span></div><h3>ヘアサロン</h3><p>自然光の入る、落ち着いたプライベートサロン。</p></div></a>
+  <a class="sc" href="#" data-r><div class="ph"><img src="img/coffee.jpg" alt=""><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">コーヒースタンド</span><span class="tg a">薬院</span></div><h3>コーヒースタンド</h3><p>通りに面した小さなスタンド。テイクアウトで一杯。</p></div></a>
+  <a class="sc" href="#" data-r><div class="ph"><img src="img/sushi.jpg" alt=""><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">寿司</span><span class="tg a">博多</span></div><h3>寿司店</h3><p>木のぬくもりのある店内で、昼から握りを。</p></div></a>
+  <a class="sc" href="#" data-r><div class="ph"><img src="img/select.jpg" alt=""><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">セレクトショップ</span><span class="tg a">今泉</span></div><h3>セレクトショップ</h3><p>器や雑貨を集めた、暮らしの道具のお店。</p></div></a>
+  <a class="sc" href="#" data-r><div class="ph"><img src="img/fitness.jpg" alt=""><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">フィットネス</span><span class="tg a">大名</span></div><h3>フィットネススタジオ</h3><p>窓の大きなスタジオで、グループレッスン。</p></div></a>
+  <a class="sc" href="#" data-r><div class="ph"><img src="img/bakery.jpg" alt="" style="object-position:50% 40%"><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">ベーカリー</span><span class="tg a">天神</span></div><h3>ベーカリーカフェ</h3><p>焼きたてのパンと、イートインスペース。</p></div></a>
+  <a class="sc" href="#" data-r><div class="ph"><img src="img/salon.jpg" alt="" style="object-position:50% 40%"><span class="new">NEW</span></div><div class="bd"><div class="tags"><span class="tg">ヘアサロン</span><span class="tg a">大濠</span></div><h3>ヘアサロン</h3><p>自然光の入る、落ち着いたプライベートサロン。</p></div></a>
  </div>
 </div></section>
 
 <section class="feat"><div class="wrap">
- <div class="sh"><h2><small>FEATURE</small>特集記事</h2><a class="more" href="#">特集一覧</a></div>
+ <div class="sh" data-r><h2><small>FEATURE</small>特集記事</h2><a class="more" href="#">特集一覧</a></div>
  <div class="fg">
-  <a class="fb" href="#"><img src="img/yatai.jpg" alt="" style="object-position:50% 70%"><div class="t"><b>特集</b><h3>はじめての屋台めぐり。<br>夜の福岡を歩くガイド</h3></div></a>
-  <a class="fs" href="#"><div class="ph"><img src="img/coffee.jpg" alt=""></div><div><b>カフェ</b><h3>朝から開いている、まちのコーヒースタンド</h3></div></a>
-  <a class="fs" href="#"><div class="ph"><img src="img/select.jpg" alt=""></div><div><b>ショップ</b><h3>器と雑貨を探しに。今泉さんぽ</h3></div></a>
-  <a class="fs" href="#"><div class="ph"><img src="img/florist.jpg" alt=""></div><div><b>暮らし</b><h3>季節の花を部屋に。花屋の選び方</h3></div></a>
+  <a class="fb" href="#" data-r><img src="img/yatai.jpg" alt="" style="object-position:50% 70%"><div class="t"><b>特集</b><h3>はじめての屋台めぐり。<br>夜の福岡を歩くガイド</h3></div></a>
+  <a class="fs" href="#" data-r><div class="ph"><img src="img/coffee.jpg" alt=""></div><div><b>カフェ</b><h3>朝から開いている、まちのコーヒースタンド</h3></div></a>
+  <a class="fs" href="#" data-r><div class="ph"><img src="img/select.jpg" alt=""></div><div><b>ショップ</b><h3>器と雑貨を探しに。今泉さんぽ</h3></div></a>
+  <a class="fs" href="#" data-r><div class="ph"><img src="img/florist.jpg" alt=""></div><div><b>暮らし</b><h3>季節の花を部屋に。花屋の選び方</h3></div></a>
  </div>
 </div></section>
 
 <section><div class="wrap">
- <div class="sh"><h2><small>EVENT</small>今週のイベント</h2><a class="more" href="#">イベント一覧</a></div>
+ <div class="sh" data-r><h2><small>EVENT</small><img class="hi" src="img/ic8.png" alt="">今週のイベント</h2><a class="more" href="#">イベント一覧</a></div>
  <div class="ev">
-  <a class="ei" href="#"><div class="dt"><small>DEC</small><big>—</big></div><div><h3>マルシェイベント</h3><p>会場：— ／ 時間：—</p></div></a>
-  <a class="ei" href="#"><div class="dt"><small>DEC</small><big>—</big></div><div><h3>ワークショップ</h3><p>会場：— ／ 時間：—</p></div></a>
-  <a class="ei" href="#"><div class="dt"><small>DEC</small><big>—</big></div><div><h3>音楽ライブ</h3><p>会場：— ／ 時間：—</p></div></a>
+  <a class="ei" href="#" data-r><div class="dt"><small>DEC</small><big>—</big></div><div><h3>マルシェイベント</h3><p>会場：— ／ 時間：—</p></div></a>
+  <a class="ei" href="#" data-r><div class="dt"><small>DEC</small><big>—</big></div><div><h3>ワークショップ</h3><p>会場：— ／ 時間：—</p></div></a>
+  <a class="ei" href="#" data-r><div class="dt"><small>DEC</small><big>—</big></div><div><h3>音楽ライブ</h3><p>会場：— ／ 時間：—</p></div></a>
  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
- <div class="biz"><div><small>FOR BUSINESS</small><h2>あなたのお店を、<br>LOCAL GUIDEに<br class="sp">掲載しませんか？</h2><p>店舗の情報掲載・取材についてのご相談はこちらから。</p></div><a href="#">掲載のご相談</a></div>
+ <div class="biz"><div><small>FOR BUSINESS</small><h2>あなたのお店を、<br>LOCAL GUIDEに<br class="sp">掲載しませんか？</h2><p>店舗の情報掲載・取材についてのご相談はこちらから。</p></div><a href="#">掲載のご相談</a><img class="bz1" src="img/ic10.png" alt=""><img class="bz2" src="img/ic11.png" alt=""></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -243,4 +285,8 @@ footer .logo{color:#fff}
  <div class="op"><dl><dt>運営</dt><dd>—</dd><dt>所在地</dt><dd>—</dd></dl>© LOCAL GUIDE FUKUOKA
  <p class="disc">※掲載内容はご支給の情報に差し替えます</p></div>
 </div></footer>
+<script src="motion.js"></script>
+<script>(function(){var q=document.getElementById('q'),w=['天神 ランチ','大名 カフェ','博多 ラーメン','薬院 ヘアサロン','中洲 屋台'],i=0,j=0,del=false;
+function t(){var s=w[i];q.placeholder=s.slice(0,j)+(j<s.length||del?'｜':'');if(!del){j++;if(j>s.length){del=true;return setTimeout(t,1600)}}else{j--;if(j<0){del=false;j=0;i=(i+1)%w.length}}setTimeout(t,del?50:140)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.webdriver)setTimeout(t,1800)})();</script>
 </body></html>

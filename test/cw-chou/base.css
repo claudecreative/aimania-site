@@ -1,5 +1,6 @@
 :root{--cr:#FBF5EA;--cr2:#F4E9D6;--cm:#B98B5E;--cmd:#8A5F3A;--tea:#D9C2A5;--pk:#F2A7B4;--pk2:#FBE3E7;--ink:#4A3628;--sub:#8B7564}
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
 body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--cr);font-size:16px;line-height:1.9;letter-spacing:.03em}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}

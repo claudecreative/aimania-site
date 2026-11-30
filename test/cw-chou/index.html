@@ -3,6 +3,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chou à la crème｜佐世保のシュークリーム専門店</title>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css"><style>
+.fvv{position:relative}
+.mas{position:absolute;width:120px;height:auto!important;left:12px;bottom:-40px;z-index:3;animation:bnc 2.6s cubic-bezier(.5,0,.5,1) infinite;transform-origin:50% 100%}
+@keyframes bnc{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-18px) scale(.97,1.03)}55%{transform:translateY(0) scale(1.06,.94)}65%{transform:translateY(-4px)}}
+.fvv .st{position:absolute;z-index:2}
+.ani{opacity:0;transform:translateY(20px);transition:.9s cubic-bezier(.3,1.4,.5,1)}.ld .ani{opacity:1;transform:none}.ld .a2{transition-delay:.15s}.ld .a3{transition-delay:.3s}
+.pip{position:absolute;width:90px;left:4%;top:-30px;transform:rotate(-18deg)}
+.prod{position:relative}
+.cw{position:relative;width:max-content;margin:0 auto}
+.cil{position:absolute;width:86px;height:auto!important;object-fit:contain;right:-30px;bottom:6px;z-index:2;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.ci:hover .cil{transform:rotate(-10deg) scale(1.1)}
+.mmas{position:absolute;width:86px;height:auto!important;object-fit:contain;left:14px;bottom:10px;animation:bnc 3s infinite}
+.br .ph{transition:transform .6s}
+@media(min-width:900px){
+ .fvv{order:2;position:relative}.fvv .ph{order:initial}
+ .mas{width:190px;left:-70px;bottom:40px}
+ .pip{width:140px;left:5%;top:-50px}
+ .cil{width:110px;right:-40px}
+ .mmas{width:120px}
+}
 .fv{padding:0}
 .fv .ph{height:440px;border-radius:0 0 40px 40px;overflow:hidden}
 .fv .tx{padding:36px 20px 64px;position:relative}
@@ -45,37 +64,59 @@
  .cm{grid-template-columns:repeat(3,1fr);gap:48px}
  .ci .ph{width:260px;height:260px}
  .sg{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-}</style></head><body><header><div class="hin"><a class="logo" href="index.html"><span class="mk"><svg viewBox="0 0 28 28"><path d="M4 18c0-6 4-10 10-10s10 4 10 10z" fill="#fff"/><path d="M5 18h18v2a2 2 0 01-2 2H7a2 2 0 01-2-2z" fill="#F4E9D6"/><path d="M9 12c1-1 2-1 3 0M15 11c1-1 2-1 3 0" stroke="#B98B5E" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></span><span><b>Chou à la crème</b><small>シュー・ア・ラ・クレーム</small></span></a>
+}
+.st{height:auto!important;object-fit:contain}
+.tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.75) rotate(15deg);opacity:.6}}
+.dp{animation:dp 3.2s ease-in-out infinite}@keyframes dp{0%,100%{transform:translateY(0)}50%{transform:translateY(8px) rotate(-6deg)}}
+.stm{animation:stm 3s ease-in-out infinite}@keyframes stm{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-14px);opacity:0}}
+.wv{display:block;width:100%;height:40px}
+.js [data-r]{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.3,1.4,.5,1)}
+.js [data-r].in{opacity:1;transform:none}
+.card{transition:transform .4s cubic-bezier(.3,1.5,.5,1),box-shadow .4s}.card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 40px rgba(138,95,58,.18)}
+.card .ph{overflow:hidden}.card .ph img{transition:transform .8s}.card:hover .ph img{transform:scale(1.06)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 #6E4A2C}
+.peek{position:absolute;width:110px;height:auto!important;left:50%;top:-74px;transform:translateX(-50%);animation:pk 4s ease-in-out infinite}
+@keyframes pk{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) translateY(-6px) rotate(4deg)}}
+footer{position:relative;margin-top:90px}
+.rb{position:relative;z-index:2;background:var(--pk);color:#fff;overflow:hidden;padding:12px 0;transform:rotate(-2deg);margin:20px -20px;box-shadow:0 6px 0 #E792A2}
+.rb div{display:flex;width:max-content;animation:rb 30s linear infinite}
+.rb span{font:600 20px Fredoka;letter-spacing:.06em;padding-right:36px;white-space:nowrap}
+.rb span img{display:inline-block;width:26px;height:26px;vertical-align:-5px;margin-left:30px;object-fit:contain}
+@keyframes rb{to{transform:translateX(-50%)}}
+@media(min-width:900px){.wv{height:70px}.peek{width:140px;top:-96px}.rb span{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><header><div class="hin"><a class="logo" href="index.html"><span class="mk"><svg viewBox="0 0 28 28"><path d="M4 18c0-6 4-10 10-10s10 4 10 10z" fill="#fff"/><path d="M5 18h18v2a2 2 0 01-2 2H7a2 2 0 01-2-2z" fill="#F4E9D6"/><path d="M9 12c1-1 2-1 3 0M15 11c1-1 2-1 3 0" stroke="#B98B5E" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></span><span><b>Chou à la crème</b><small>シュー・ア・ラ・クレーム</small></span></a>
 <nav><a href="index.html">ホーム</a><a href="products.html">商品紹介</a><a href="#">こだわり</a><a href="#">店舗情報</a><a class="btn" href="#">アクセス</a></nav><div class="hb"><i></i></div></div></header>
-<section class="fv"><div class="ph"><img src="img/hero.jpg" alt="" style="object-position:58% 55%"></div>
-<div class="tx"><svg class="st" viewBox="0 0 30 30" style="width:34px;right:28px;top:20px"><path d="M15 3c1 7 4 10 12 12-8 2-11 5-12 12-1-7-4-10-12-12 8-2 11-5 12-12z" fill="#F2A7B4"/></svg><svg class="st" viewBox="0 0 24 32" style="width:24px;right:72px;top:56px"><path d="M12 3c4 8 9 12 9 18a9 9 0 01-18 0c0-6 5-10 9-18z" fill="#F4D99A" stroke="#B98B5E" stroke-width="1.5"/><path d="M8 21a4 4 0 003 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-<span class="sub">佐世保のシュークリーム専門店</span>
-<h1>ひとくちで、<br>しあわせが<br>あふれる。</h1>
-<div class="bt"><a class="btn" href="products.html">商品を見る</a><a class="btn w" href="#">お店へのアクセス</a></div></div></section>
+<section class="fv"><div class="fvv"><div class="ph"><img src="img/hero.jpg" alt="" style="object-position:58% 55%"></div><img class="mas" src="img/p1.png" alt=""><img class="st stm" src="img/p7.png" alt="" style="width:70px;left:46%;top:-6px"><img class="st tw" src="img/p4.png" alt="" style="width:60px;right:8%;bottom:14%"></div>
+<div class="tx"><img class="st tw" src="img/p4.png" alt="" style="width:34px;right:28px;top:20px"><img class="st dp" src="img/p3.png" alt="" style="width:24px;right:72px;top:56px">
+<span class="sub ani a1">佐世保のシュークリーム専門店</span>
+<h1 class="ani a2">ひとくちで、<br>しあわせが<br>あふれる。</h1>
+<div class="bt ani a3"><a class="btn" href="products.html">商品を見る</a><a class="btn w" href="#">お店へのアクセス</a></div></div></section>
 
-<section><div class="wrap br"><div class="ph"><img src="img/family.jpg" alt=""></div>
-<div style="position:relative"><svg class="st" viewBox="0 0 40 40" style="width:40px;right:0;top:-20px"><path d="M12 36c-4-5 4-8 0-14s4-8 0-14M22 36c-4-5 4-8 0-14s4-8 0-14M32 36c-4-5 4-8 0-14" stroke="#B98B5E" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="en">ABOUT US</span><h2>毎日のおやつにも、<br>大切な人への手みやげにも。</h2>
+<div class="rb" aria-hidden="true"><div><span>Chou à la crème<img src="img/p8.png" alt="">ひとくちで、しあわせ。<img src="img/p9.png" alt=""></span><span>Chou à la crème<img src="img/p8.png" alt="">ひとくちで、しあわせ。<img src="img/p9.png" alt=""></span><span>Chou à la crème<img src="img/p8.png" alt="">ひとくちで、しあわせ。<img src="img/p9.png" alt=""></span><span>Chou à la crème<img src="img/p8.png" alt="">ひとくちで、しあわせ。<img src="img/p9.png" alt=""></span><span>Chou à la crème<img src="img/p8.png" alt="">ひとくちで、しあわせ。<img src="img/p9.png" alt=""></span><span>Chou à la crème<img src="img/p8.png" alt="">ひとくちで、しあわせ。<img src="img/p9.png" alt=""></span></div></div>
+<section><div class="wrap br"><div class="ph" data-r><img src="img/family.jpg" alt=""></div>
+<div style="position:relative" data-r><img class="st dp" src="img/p8.png" alt="" style="position:absolute;width:56px;right:0;top:-24px"><span class="en">ABOUT US</span><h2>毎日のおやつにも、<br>大切な人への手みやげにも。</h2>
 <p>Chou à la crème（シュー・ア・ラ・クレーム）は、佐世保のシュークリーム専門店です。お店でひとつずつ皮を焼き、クリームを詰めて、できたてをお届けしています。</p>
 <p style="margin-top:14px">ショーケースを眺めながら、今日のひとつを選ぶ時間も楽しんでください。</p></div></div></section>
 
-<section class="prod"><div class="wrap"><div class="ttl"><span class="en">PRODUCTS</span><h2>商品のご紹介</h2><svg class="dr" viewBox="0 0 34 18"><path d="M2 12c4-8 8-8 10 0s6 8 10 0 8-8 10 0" stroke="#F2A7B4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
-<div class="pg"><a class="card" href="products.html"><div class="ph"><img src="img/plain.jpg" alt=""></div><div class="bd"><span class="lb ">定番</span><h3>プレーンシュー</h3><p>香ばしい皮に、なめらかなカスタードをたっぷり詰めました。</p><div class="pr">—<small>円（税込）</small></div></div></a>
-<a class="card" href="products.html"><div class="ph"><img src="img/strawberry.jpg" alt=""></div><div class="bd"><span class="lb p">季節限定</span><h3>いちごのシュー</h3><p>季節のいちごとクリームを合わせた、期間限定のシュークリーム。</p><div class="pr">—<small>円（税込）</small></div></div></a>
-<a class="card" href="products.html"><div class="ph"><img src="img/gift.jpg" alt=""></div><div class="bd"><span class="lb ">ギフト</span><h3>ギフトボックス</h3><p>大切な方への贈りものに。詰め合わせをご用意しています。</p><div class="pr">—<small>円（税込）</small></div></div></a></div>
+<section class="prod"><img class="st pip" src="img/p5.png" alt=""><img class="st tw" src="img/p4.png" alt="" style="width:54px;right:10%;top:56px"><div class="wrap"><div class="ttl"><span class="en">PRODUCTS</span><h2>商品のご紹介</h2><svg class="dr" viewBox="0 0 34 18"><path d="M2 12c4-8 8-8 10 0s6 8 10 0 8-8 10 0" stroke="#F2A7B4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+<div class="pg"><a data-r class="card" href="products.html"><div class="ph"><img src="img/plain.jpg" alt=""></div><div class="bd"><span class="lb ">定番</span><h3>プレーンシュー</h3><p>香ばしい皮に、なめらかなカスタードをたっぷり詰めました。</p><div class="pr">—<small>円（税込）</small></div></div></a>
+<a data-r class="card" href="products.html"><div class="ph"><img src="img/strawberry.jpg" alt=""></div><div class="bd"><span class="lb p">季節限定</span><h3>いちごのシュー</h3><p>季節のいちごとクリームを合わせた、期間限定のシュークリーム。</p><div class="pr">—<small>円（税込）</small></div></div></a>
+<a data-r class="card" href="products.html"><div class="ph"><img src="img/gift.jpg" alt=""></div><div class="bd"><span class="lb ">ギフト</span><h3>ギフトボックス</h3><p>大切な方への贈りものに。詰め合わせをご用意しています。</p><div class="pr">—<small>円（税込）</small></div></div></a></div>
 <div class="more"><a class="btn" href="products.html">商品をもっと見る</a></div></div></section>
 
 <section><div class="wrap"><div class="ttl"><span class="en">OUR COMMITMENT</span><h2>おいしさのこだわり</h2><svg class="dr" viewBox="0 0 34 18"><path d="M2 12c4-8 8-8 10 0s6 8 10 0 8-8 10 0" stroke="#F2A7B4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
 <div class="cm">
-<div class="ci"><div class="ph"><img src="img/shell.jpg" alt=""></div><div class="no">01</div><h3>皮</h3><p>表面はさっくり、中はふんわり。ひとつずつ店内で焼き上げています。</p></div>
-<div class="ci"><div class="ph"><img src="img/chef.jpg" alt=""></div><div class="no">02</div><h3>クリーム</h3><p>なめらかな口どけのクリームを、ご注文に合わせて詰めています。</p></div>
-<div class="ci"><div class="ph"><img src="img/hero.jpg" alt="" style="object-position:60% 60%"></div><div class="no">03</div><h3>素材</h3><p>—</p></div>
+<div class="ci" data-r><div class="cw"><div class="ph"><img src="img/shell.jpg" alt=""></div><img class="cil" src="img/p2.png" alt=""></div><div class="no">01</div><h3>皮</h3><p>表面はさっくり、中はふんわり。ひとつずつ店内で焼き上げています。</p></div>
+<div class="ci" data-r data-d="150"><div class="cw"><div class="ph"><img src="img/chef.jpg" alt=""></div><img class="cil" src="img/p5.png" alt=""></div><div class="no">02</div><h3>クリーム</h3><p>なめらかな口どけのクリームを、ご注文に合わせて詰めています。</p></div>
+<div class="ci" data-r data-d="300"><div class="cw"><div class="ph"><img src="img/hero.jpg" alt="" style="object-position:60% 60%"></div><img class="cil" src="img/p9.png" alt=""></div><div class="no">03</div><h3>素材</h3><p>—</p></div>
 </div></div></section>
 
 <section class="shop"><div class="wrap"><div class="ttl"><span class="en">SHOP INFO</span><h2>店舗情報</h2><svg class="dr" viewBox="0 0 34 18"><path d="M2 12c4-8 8-8 10 0s6 8 10 0 8-8 10 0" stroke="#F2A7B4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
 <div class="sg"><table class="tb"><tr><th>住所</th><td>—</td></tr><tr><th>営業時間</th><td>—</td></tr><tr><th>定休日</th><td>—</td></tr><tr><th>駐車場</th><td>—</td></tr><tr><th>電話番号</th><td>—</td></tr></table>
-<div class="map"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><path d="M-10 90L410 130M-10 220L410 190M120-10L150 310M290-10L260 310" stroke="#fff" stroke-width="14"/><path d="M-10 160C100 150 200 175 410 150" stroke="#E8D5BC" stroke-width="22" fill="none"/><rect x="170" y="140" width="60" height="40" rx="8" fill="#F2A7B4" opacity=".5"/></svg><span class="pin">Chou à la crème</span><span class="gm">地図は差し替え予定</span></div></div>
+<div class="map"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><path d="M-10 90L410 130M-10 220L410 190M120-10L150 310M290-10L260 310" stroke="#fff" stroke-width="14"/><path d="M-10 160C100 150 200 175 410 150" stroke="#E8D5BC" stroke-width="22" fill="none"/><rect x="170" y="140" width="60" height="40" rx="8" fill="#F2A7B4" opacity=".5"/></svg><span class="pin">Chou à la crème</span><img class="mmas" src="img/p1.png" alt=""><span class="gm">地図は差し替え予定</span></div></div>
 <div class="more"><a class="btn" href="#">お店へのアクセス</a></div></div></section>
-<footer><a class="logo" href="#"><span class="mk"><svg viewBox="0 0 28 28"><path d="M4 18c0-6 4-10 10-10s10 4 10 10z" fill="#B98B5E"/><path d="M5 18h18v2a2 2 0 01-2 2H7a2 2 0 01-2-2z" fill="#F4E9D6"/><path d="M9 12c1-1 2-1 3 0M15 11c1-1 2-1 3 0" stroke="#B98B5E" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></span><span><b>Chou à la crème</b><small>シュー・ア・ラ・クレーム</small></span></a>
+<footer><img class="peek" src="img/p1.png" alt=""><a class="logo" href="#"><span class="mk"><svg viewBox="0 0 28 28"><path d="M4 18c0-6 4-10 10-10s10 4 10 10z" fill="#B98B5E"/><path d="M5 18h18v2a2 2 0 01-2 2H7a2 2 0 01-2-2z" fill="#F4E9D6"/><path d="M9 12c1-1 2-1 3 0M15 11c1-1 2-1 3 0" stroke="#B98B5E" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></span><span><b>Chou à la crème</b><small>シュー・ア・ラ・クレーム</small></span></a>
 <nav class="fn"><a href="index.html">ホーム</a><a href="products.html">商品紹介</a><a href="#">こだわり</a><a href="#">店舗情報</a></nav>
 <div class="sns"><a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a><a href="#"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.4 3 10.5c0 3.7 3.2 6.8 7.6 7.4L9 21l5-3c4-1 7-4 7-7.5C21 6.4 17 3 12 3z"/></svg></a></div>
-<p class="cp">© Chou à la crème</p><p class="disc">※掲載内容はご支給の情報に差し替えます</p></footer></body></html>
+<p class="cp">© Chou à la crème</p><p class="disc">※掲載内容はご支給の情報に差し替えます</p></footer><script src="motion.js"></script></body></html>
