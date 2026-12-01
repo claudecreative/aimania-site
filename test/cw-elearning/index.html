@@ -283,6 +283,56 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 .nm{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--accent);margin-top:var(--s2)}
 @media(max-width:1023px){.fq{grid-template-columns:1fr}.fqs{position:relative;top:0}.nc{grid-template-columns:1fr}.nc a{min-height:0}.fvp{height:420px}}
 @media(max-width:767px){.fqs{padding:var(--s4) var(--s3)}.fqs h2{font-size:26px}.fqs .big{font-size:96px}.fqs .btn{width:100%}.fvp{height:300px}.fvp img{object-position:50% 40%}}
+
+/* ===== FV v4 graphical ===== */
+.fv4{position:relative;background:var(--main);color:#fff;overflow:hidden;padding:var(--s8) 0 0}
+.bgword{position:absolute;right:-24px;top:24px;font-size:180px;font-weight:900;line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.08);text-align:right;pointer-events:none}
+.fv4i{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:center;max-width:1360px;margin:0 auto;padding:0 var(--s5) var(--s10)}
+.fv4 .ey{color:#fff}.fv4 h1{font-size:clamp(40px,4.3vw,66px);line-height:1.38;color:#fff}
+.fv4 h1 .u{box-shadow:inset 0 -.24em 0 var(--accent)}
+.fv4 .fvs{color:rgba(255,255,255,.86);margin:var(--s3) 0 var(--s4)}
+.btn-w{background:#fff;color:var(--main)}.btn-w:hover{background:var(--g3)}
+.fv4 .kw span{color:rgba(255,255,255,.8)}.fv4 .kw a{background:rgba(255,255,255,.12);color:#fff}.fv4 .kw a:hover{background:#fff;color:var(--main)}
+.col{position:relative;height:640px}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.14)}
+.r1{width:560px;height:560px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.r2{width:400px;height:400px;left:50%;top:50%;transform:translate(-50%,-50%);border-style:dashed;border-color:rgba(242,180,143,.45);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.dot{position:absolute;border-radius:50%;background:var(--accent)}.d1{width:16px;height:16px;left:12%;top:20%}.d2{width:10px;height:10px;right:8%;bottom:18%;background:#fff}
+.ph{position:absolute;margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 48px rgba(0,0,0,.28);border:4px solid #fff}
+.ph>img{width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;background:#fff;color:var(--main);font-size:12px;font-weight:700;padding:4px 10px 4px 4px;border-radius:var(--r)}
+.ph figcaption img{width:28px;height:28px;object-fit:contain}
+.p1{width:240px;height:180px;left:2%;top:6%;transform:rotate(-4deg)}
+.p2{width:220px;height:165px;right:0;top:2%;transform:rotate(3deg)}
+.p3{width:230px;height:172px;left:0;bottom:8%;transform:rotate(3deg)}
+.p4{width:200px;height:150px;right:2%;bottom:4%;transform:rotate(-3deg)}
+.phone{position:absolute;left:50%;top:50%;width:250px;height:520px;transform:translate(-50%,-50%) rotate(-4deg);background:#14171B;border-radius:40px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 2px #3a3f46;z-index:3}
+.scr{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff}.scr img{width:100%;height:100%;object-fit:fill}
+.notch{position:absolute;left:50%;top:20px;width:72px;height:20px;border-radius:12px;background:#14171B;transform:translateX(-50%)}
+.ui{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;background:#fff;color:var(--g1);border-radius:var(--r);padding:12px 16px;box-shadow:0 16px 40px rgba(0,0,0,.25);animation:fl 6s ease-in-out infinite}
+.ui b{display:block;font-size:14px;color:var(--main);line-height:1.4}.ui small{display:block;font-size:11px;color:var(--g2);line-height:1.4}
+.u1{left:-4%;top:42%;animation-delay:-1s}.u1 .tk{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+.u2{right:-2%;top:36%;animation-delay:-3s}.pr{width:44px;height:44px;transform:rotate(-90deg)}.pr circle{fill:none;stroke:var(--g3);stroke-width:5}.pr .pv{stroke:var(--accent);stroke-dasharray:113;stroke-dashoffset:40;stroke-linecap:round}
+.u3{left:30%;bottom:-2%;animation-delay:-4.5s}.u3 img{width:44px;height:44px;object-fit:contain}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ph,.phone{animation:pin .9s cubic-bezier(.2,.8,.2,1) both}.p1{animation-delay:.1s}.p2{animation-delay:.2s}.p3{animation-delay:.3s}.p4{animation-delay:.4s}
+@keyframes pin{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.mq{background:var(--accent);overflow:hidden;position:relative}
+.mq div{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{display:flex;align-items:center;gap:12px;padding:16px 40px 16px 0;font-weight:700;font-size:18px;white-space:nowrap;color:#fff}
+.mq span img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:var(--r);padding:4px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.qbi{margin-top:var(--s5)}.qb{padding-bottom:0}
+@media(max-width:1279px){.col{transform:scale(.88);transform-origin:center}}
+@media(max-width:1023px){.fv4i{grid-template-columns:1fr;padding-bottom:var(--s6)}.col{order:-1;height:560px;transform:none;max-width:640px;width:100%;margin:0 auto}.bgword{font-size:120px}.qbi{margin-top:0}}
+@media(max-width:767px){.fv4{padding-top:var(--s3)}.fv4i{padding:0 var(--s2) var(--s5)}.fv4 h1{font-size:32px}.fv4 .fvb{flex-direction:column;gap:8px}.fv4 .fvb .btn{width:100%}
+ .col{height:420px}.r1{width:340px;height:340px}.r2{width:250px;height:250px}
+ .phone{width:170px;height:354px;border-radius:28px;padding:8px}.scr{border-radius:22px}.notch{width:52px;height:14px;top:14px}
+ .p1{width:140px;height:105px;left:0;top:2%}.p2{width:130px;height:98px;top:0}.p3{width:130px;height:98px;bottom:6%}.p4{width:120px;height:90px;bottom:2%}
+ .ph figcaption{font-size:10px;padding:2px 8px 2px 2px}.ph figcaption img{width:20px;height:20px}
+ .ui{padding:8px 10px;gap:8px}.ui b{font-size:12px}.ui small{font-size:10px}.u1{left:0;top:44%}.u1 .tk{width:30px;height:30px}.u2{right:0;top:30%}.pr{width:32px;height:32px}.u3{display:none}
+ .bgword{font-size:72px;top:8px}.mq span{font-size:15px;padding:12px 28px 12px 0}.mq span img{width:32px;height:32px}}
 </style></head><body>
 <header class="hd"><div class="hdi">
  <a class="logo" href="#" aria-label="資格講習オンライン トップ"><span class="lm"></span><span>資格講習オンライン<small>資格講習のeラーニング</small></span></a>
@@ -291,17 +341,30 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 </div></header>
 
 <main>
-<section class="fv" aria-label="メインビジュアル">
- <div class="fvt">
+<section class="fv4" aria-label="メインビジュアル">
+ <span class="bgword" aria-hidden="true">ONLINE<br>COURSE</span>
+ <div class="fv4i">
+ <div class="fv4t">
   <p class="ey">資格講習のeラーニング・申込み受付</p>
   <h1>必要な資格を、<br><span class="u">仕事を止めずに</span><br>取りにいく。</h1>
-  <p class="fvs">講習選びから申込み、受講、修了証の発行まで。スマートフォンひとつ、オンラインで完結します。日程と受講料も、講習ごとにすぐ確かめられます。</p>
-  <div class="fvb"><a class="btn btn-a" href="#courses"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>講習を探す</a><a class="btn btn-m" href="#">お申込みはこちら<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <p class="fvs">講習選びから申込み、受講、修了証の発行まで。スマートフォンひとつ、オンラインで完結します。</p>
+  <div class="fvb"><a class="btn btn-a" href="#courses"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>講習を探す</a><a class="btn btn-w" href="#">お申込みはこちら<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <form class="srch" role="search" onsubmit="return false"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" aria-label="資格名・キーワード" placeholder="資格名・キーワードで探す"><button type="submit">検索</button></form>
   <div class="kw"><span>よく探されている</span><a href="#">安全衛生</a><a href="#">電気・設備</a><a href="#">更新講習</a><a href="#">動画で受講</a></div>
  </div>
- <div class="fvp"><img src="img/phone.jpg" alt="スマートフォンに表示した講習の申込み画面" width="896" height="1200">
-  <div class="fvc"><b>申込みから修了まで、オンラインで</b><ol><li><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></i>申込み</li><li><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i>決済</li><li><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></i>受講</li><li><i><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></i>修了証</li></ol></div></div>
+ <div class="col" aria-hidden="true">
+  <span class="ring r1"></span><span class="ring r2"></span><span class="dot d1"></span><span class="dot d2"></span>
+  <figure class="ph p1"><img src="img/safety.jpg" alt=""><figcaption><img src="img/i_safety.png" alt="">安全衛生</figcaption></figure>
+  <figure class="ph p2"><img src="img/care.jpg" alt=""><figcaption><img src="img/i_care.png" alt="">介護・福祉</figcaption></figure>
+  <figure class="ph p3"><img src="img/elec.jpg" alt=""><figcaption><img src="img/i_elec.png" alt="">電気・設備</figcaption></figure>
+  <figure class="ph p4"><img src="img/train.jpg" alt=""></figure>
+  <div class="phone"><div class="scr"><img src="img/screen.png" alt=""></div><span class="notch"></span></div>
+  <div class="ui u1"><span class="tk"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg></span><span><b>お申込みが完了しました</b><small>マイページから受講を開始できます</small></span></div>
+  <div class="ui u2"><svg viewBox="0 0 44 44" class="pr"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18" class="pv"/></svg><span><small>受講の進み具合</small><b>マイページで確認</b></span></div>
+  <div class="ui u3"><img src="img/i_cert.png" alt=""><span><small>すべての課程を終えたら</small><b>修了証を発行</b></span></div>
+ </div>
+ </div>
+ <div class="mq" aria-hidden="true"><div><span><img src="img/i_safety.png" alt="">安全衛生</span><span><img src="img/i_elec.png" alt="">電気・設備</span><span><img src="img/i_build.png" alt="">建設・土木</span><span><img src="img/i_care.png" alt="">介護・福祉</span><span><img src="img/i_biz.png" alt="">ビジネス・法令</span><span><img src="img/i_renew.png" alt="">更新講習</span><span><img src="img/i_safety.png" alt="">安全衛生</span><span><img src="img/i_elec.png" alt="">電気・設備</span><span><img src="img/i_build.png" alt="">建設・土木</span><span><img src="img/i_care.png" alt="">介護・福祉</span><span><img src="img/i_biz.png" alt="">ビジネス・法令</span><span><img src="img/i_renew.png" alt="">更新講習</span></div></div>
 </section>
 <nav class="qb" aria-label="目的から探す"><div class="qbi">
  <a href="#courses"><span class="qi"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><span><b>講習一覧から探す</b><small>カテゴリ・形式で絞り込み</small></span><svg class="ic ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
