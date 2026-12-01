@@ -1,3 +1,462 @@
-<!DOCTYPE html><html lang="ja"><head>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
 <!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_cw-hanko_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_cw-hanko_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=87833990/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_cw-hanko_ok","1")}catch(e){}try{document.cookie="aim_cw-hanko_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>印章専門店 Shopify スマホ画面デザイン</title><style>body{margin:0;background:#D9D3C7;font-family:sans-serif}img{display:block;width:100%;height:auto;max-width:2000px;margin:0 auto}</style></head><body><img src="img/board.jpg" alt="印章専門店のスマホ画面4枚（ショップトップ・実印・3本セット・カート）"></body></html>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>印章専門店｜一生ものの印鑑を、やさしく選べるお店</title>
+<meta name="description" content="実印・銀行印・認印、3本セット。お名前を入れて仕上がりのイメージを確かめながら、はじめてでも迷わず選べる印章のお店です。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Yuji+Syuku&family=Zen+Antique&display=swap" rel="stylesheet">
+<style>
+:root{--kn:#F6F1E7;--kn2:#EEE6D6;--wh:#FFFDF8;--sumi:#26221D;--mu:#6F675C;--shu:#B23A2E;--shu2:#962F25;--shuL:#F5E1DA;--ln:rgba(38,34,29,.13);--gr:#5E6E58;
+--mc:'Shippori Mincho B1',serif;--gt:'Zen Kaku Gothic New',sans-serif;--soft:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--kn);color:var(--sumi);font-family:var(--gt);font-size:16px;line-height:1.85;letter-spacing:.03em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+.wrap{width:min(1160px,90vw);margin:0 auto}
+.mc{font-family:var(--mc);font-weight:700}
+h2.mc{font-size:clamp(26px,3vw,38px);line-height:1.5;letter-spacing:.1em}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--shu);letter-spacing:.14em;margin-bottom:12px}
+.kick::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--shu);transform:rotate(8deg)}
+.lead{color:var(--mu);margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:14px;font-weight:700;letter-spacing:.08em;transition:background .3s,transform .3s var(--soft),box-shadow .3s}
+.btn-s{background:var(--shu);color:#fff;box-shadow:0 10px 22px -12px rgba(178,58,46,.7)}.btn-s:hover{background:var(--shu2);transform:translateY(-2px)}
+.btn-o{background:var(--wh);border:1.5px solid var(--sumi)}.btn-o:hover{background:var(--sumi);color:#fff}
+.btn svg{width:18px;height:18px}
+.note{font-size:13px;color:var(--mu)}
+section{position:relative}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.hdi{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:46px;height:46px;flex:none}
+.logo b{font-family:var(--mc);font-weight:800;font-size:21px;letter-spacing:.16em}
+.nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+.nav a:not(.cart){position:relative}
+.nav a:not(.cart)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--shu);transform:scaleX(0);transition:transform .3s}
+.nav a:not(.cart):hover::after{transform:scaleX(1)}
+.cart{position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;background:var(--sumi);color:#fff;font-size:14px}
+.cart svg{width:20px;height:20px}
+.cart .ct{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--shu);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700;transform:scale(0);transition:transform .35s var(--soft)}
+.cart .ct.on{transform:scale(1)}
+.cart.bump{animation:bump .5s var(--soft)}
+@keyframes bump{40%{transform:scale(1.08)}}
+
+/* hero */
+.fv{padding:64px 0 90px;overflow:hidden}
+.fvg{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.fv h1{font-family:var(--mc);font-weight:800;font-size:clamp(30px,3.7vw,50px);line-height:1.45;letter-spacing:.08em}
+.fv h1 span{display:inline-block;white-space:nowrap;background:linear-gradient(transparent 68%,var(--shuL) 68%)}
+.fv .lead{font-size:17px;margin:22px 0 32px;max-width:28em;color:var(--sumi);opacity:.82}
+.fvb{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.chips span{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:var(--wh);border:1px solid var(--ln);padding:6px 14px;border-radius:999px}
+.chips svg{width:16px;height:16px;color:var(--shu)}
+.fvv{position:relative}
+.fvv .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/4.4}
+.fvv .ph img{width:100%;height:100%;object-fit:cover}
+.try{position:absolute;left:-56px;bottom:-34px;width:300px;background:var(--wh);border-radius:22px;padding:22px;box-shadow:0 26px 50px -24px rgba(38,34,29,.45)}
+.try p{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
+.try p small{font-weight:400;color:var(--mu)}
+.tryr{display:flex;gap:16px;align-items:center}
+.tryr input{flex:1;min-width:0;height:48px;border:1.5px solid var(--ln);border-radius:12px;padding:0 14px;background:var(--kn);font-size:17px}
+.tryr input:focus{border-color:var(--shu);outline:none}
+.stamp{width:88px;height:88px;flex:none}
+.stamp svg{width:100%;height:100%;animation:press .5s var(--soft)}
+@keyframes press{0%{transform:scale(1.15);opacity:.2}100%{transform:none;opacity:1}}
+
+/* uses */
+.use{padding:90px 0}
+.useh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.useg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.uc{background:var(--wh);border-radius:22px;padding:28px 24px 24px;border:1px solid var(--ln);transition:transform .35s var(--soft),box-shadow .35s;display:flex;flex-direction:column}
+.uc:hover{transform:translateY(-6px);box-shadow:0 20px 40px -24px rgba(38,34,29,.35)}
+.uc .ic{width:62px;height:62px;border-radius:18px;background:var(--shuL);display:grid;place-items:center;margin-bottom:18px}
+.uc .ic svg{width:32px;height:32px;color:var(--shu)}
+.uc h3{font-family:var(--mc);font-size:21px;letter-spacing:.1em}
+.uc p{font-size:14px;color:var(--mu);margin:6px 0 16px;flex:1}
+.uc .go{font-size:14px;font-weight:700;color:var(--shu);display:flex;align-items:center;gap:6px}
+.uc .go svg{width:16px;height:16px;transition:transform .3s}
+.uc:hover .go svg{transform:translateX(4px)}
+
+/* compare */
+.cmp{padding:20px 0 100px}
+.tbl{background:var(--wh);border-radius:24px;overflow:hidden;border:1px solid var(--ln)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--ln);vertical-align:top}
+thead th{background:var(--sumi);color:#fff;font-family:var(--mc);font-size:17px;letter-spacing:.1em}
+thead th:first-child{background:#3a342c;width:18%}
+tbody th{font-weight:700;background:var(--kn2);font-size:14px}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td .mini{display:flex;align-items:center;gap:10px}
+
+/* configurator */
+.cfg{padding:100px 0;background:var(--wh);border-radius:48px 48px 0 0}
+.cfgh{margin-bottom:44px}
+.cfgg{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start}
+.step{padding:30px 0;border-top:1px solid var(--ln)}
+.step:first-child{border-top:0;padding-top:0}
+.sth{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sth i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--sumi);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.sth h3{font-size:19px;font-weight:700;letter-spacing:.06em}
+.sth small{color:var(--mu);font-size:13px;margin-left:auto}
+.mats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mat{background:var(--kn);border:2px solid transparent;border-radius:18px;padding:16px 10px 14px;text-align:center;transition:border-color .25s,background .25s,transform .25s var(--soft)}
+.mat:hover{transform:translateY(-3px)}
+.mat[aria-pressed="true"]{border-color:var(--shu);background:#fff;box-shadow:0 10px 24px -16px rgba(178,58,46,.6)}
+.mat svg{width:46px;height:96px;margin:0 auto 8px}
+.mat b{display:block;font-size:15px}
+.mat small{display:block;font-size:12px;color:var(--mu);line-height:1.5}
+.matx{margin-top:14px;background:var(--kn);border-radius:14px;padding:14px 18px;font-size:14px;color:var(--mu);display:flex;gap:10px}
+.matx b{color:var(--sumi);white-space:nowrap}
+.sizes,.fonts{display:flex;gap:10px;flex-wrap:wrap}
+.sz,.fn{min-width:96px;height:52px;padding:0 18px;border-radius:14px;border:1.5px solid var(--ln);background:#fff;font-size:15px;transition:all .25s}
+.sz[aria-pressed="true"],.fn[aria-pressed="true"]{border-color:var(--shu);background:var(--shuL);color:var(--shu2);font-weight:700}
+.sz small{display:block;font-size:11px;line-height:1;color:var(--mu);font-weight:400}
+.nm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.nm label{font-size:13px;color:var(--mu)}
+.nm input{display:block;width:100%;height:54px;border:1.5px solid var(--ln);border-radius:14px;padding:0 16px;font-size:18px;background:var(--kn);margin-top:4px}
+.nm input:focus{outline:none;border-color:var(--shu);background:#fff}
+.fn{font-size:17px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1.5px solid var(--ln);border-radius:16px;cursor:pointer;transition:border-color .25s,background .25s}
+.opt:has(input:checked){border-color:var(--shu);background:var(--shuL)}
+.opt input{width:22px;height:22px;accent-color:var(--shu)}
+.opt span{flex:1}
+.opt small{display:block;color:var(--mu);font-size:13px}
+.opt em{font-style:normal;color:var(--mu);font-size:14px}
+.sum{position:sticky;top:100px;background:var(--kn);border-radius:28px;padding:28px}
+.sum .pv{background:#fff;border-radius:20px;padding:26px;display:grid;place-items:center;position:relative}
+.sum .pv .seal{width:200px;height:200px}
+.sum .pv .seal svg{width:100%;height:100%}
+.sum .pv .tag{position:absolute;left:14px;top:12px;font-size:12px;color:var(--mu)}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin:20px 0;padding-bottom:18px;border-bottom:1px dashed var(--ln)}
+.sum dt{color:var(--mu)}
+.sum dd{text-align:right;font-weight:500}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.tot b{font-size:26px;font-family:var(--mc)}
+.sum .btn{width:100%}
+.sum .note{margin-top:10px;text-align:center}
+.warn{color:var(--shu);font-size:13px;margin-top:8px;min-height:1.4em}
+
+/* set */
+.set{padding:100px 0;background:var(--wh)}
+.setg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0 30px}
+.sc{background:var(--kn);border-radius:24px;padding:26px;text-align:center}
+.sc .b{display:inline-block;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--sumi);color:#fff;margin-bottom:12px}
+.sc .seal{width:130px;height:130px;margin:0 auto 14px}
+.sc .seal svg{width:100%;height:100%}
+.sc h3{font-family:var(--mc);font-size:20px;letter-spacing:.1em}
+.sc p{font-size:13px;color:var(--mu);margin:4px 0 14px}
+.sc input{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--ln);background:#fff;padding:0 14px;font-size:17px;text-align:center}
+.sc input:focus{outline:none;border-color:var(--shu)}
+.setf{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--sumi);color:#fff;border-radius:22px;padding:22px 28px}
+.setf b{font-family:var(--mc);font-size:22px}
+.setf .note{color:rgba(255,255,255,.7)}
+
+/* story */
+.sto{padding:110px 0}
+.stog{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.stop{position:relative}
+.stop .a{border-radius:28px;overflow:hidden;aspect-ratio:4/3.2}
+.stop .a img,.stop .b img{width:100%;height:100%;object-fit:cover}
+.stop .b{position:absolute;right:-24px;bottom:-40px;width:44%;aspect-ratio:1;border-radius:24px;overflow:hidden;border:6px solid var(--kn)}
+.pts{list-style:none;margin-top:26px;display:grid;gap:14px}
+.pts li{display:flex;gap:14px;background:var(--wh);border-radius:16px;padding:16px 18px;border:1px solid var(--ln)}
+.pts svg{width:26px;height:26px;flex:none;color:var(--shu);margin-top:2px}
+.pts b{display:block}
+.pts span{font-size:14px;color:var(--mu)}
+
+/* flow */
+.flw{padding:100px 0;background:var(--kn2);border-radius:48px}
+.flg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;counter-reset:f}
+.fl{background:var(--wh);border-radius:22px;padding:28px 22px;position:relative}
+.fl::after{content:"";position:absolute;right:-14px;top:50%;width:10px;height:10px;border-top:2px solid var(--shu);border-right:2px solid var(--shu);transform:translateY(-50%) rotate(45deg)}
+.fl:last-child::after{display:none}
+.fl .n{font-family:var(--mc);font-size:15px;color:var(--shu);font-weight:800;letter-spacing:.1em}
+.fl .ic{width:56px;height:56px;border-radius:16px;background:var(--kn);display:grid;place-items:center;margin:12px 0 14px}
+.fl .ic svg{width:28px;height:28px}
+.fl h3{font-size:17px;font-weight:700}
+.fl p{font-size:14px;color:var(--mu);margin-top:6px}
+
+/* faq */
+.fq{padding:100px 0}
+.fqg{display:grid;grid-template-columns:4fr 8fr;gap:50px}
+details{background:var(--wh);border-radius:18px;margin-bottom:10px;border:1px solid var(--ln)}
+summary{list-style:none;cursor:pointer;padding:20px 56px 20px 22px;font-weight:700;position:relative;display:flex;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary b{color:var(--shu);font-family:var(--mc)}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--shu);transition:transform .3s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 22px 22px 48px;color:var(--mu);font-size:15px}
+
+/* cta + footer */
+.cta{padding:0 0 100px}
+.ctai{background:var(--shu);color:#fff;border-radius:36px;padding:60px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;position:relative;overflow:hidden}
+.ctai::after{content:"印";position:absolute;right:-30px;bottom:-110px;font-family:var(--mc);font-weight:800;font-size:340px;line-height:1;color:rgba(255,255,255,.07)}
+.ctai h2{font-size:clamp(24px,2.8vw,34px)}
+.ctai p{opacity:.9;margin-top:8px}
+.ctai .btn{background:#fff;color:var(--shu);position:relative;z-index:2}
+.ft{background:var(--sumi);color:#d9d2c6;padding:64px 0 34px;font-size:14px}
+.fti{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.ft .logo b{color:#fff}
+.ftn{display:grid;grid-template-columns:repeat(3,auto);gap:10px 40px}
+.ftb{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#a9a195}
+
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(38,34,29,.42);z-index:80;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.ov.on{opacity:1;visibility:visible}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--kn);z-index:90;transform:translateX(100%);transition:transform .5s var(--soft);display:flex;flex-direction:column}
+.dr.on{transform:none}
+.drh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--ln)}
+.drh h2{font-size:19px;font-weight:700}
+.x{width:40px;height:40px;border-radius:50%;background:var(--wh);display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.drb{flex:1;overflow:auto;padding:18px 24px}
+.emp{text-align:center;color:var(--mu);padding:60px 0}
+.emp svg{width:54px;height:54px;margin:0 auto 12px;opacity:.4}
+.it{display:grid;grid-template-columns:76px 1fr;gap:14px;background:var(--wh);border-radius:18px;padding:14px;margin-bottom:10px;animation:qin .4s var(--soft)}
+@keyframes qin{from{opacity:0;transform:translateX(20px)}}
+.it .seal svg{width:76px;height:76px}
+.it b{display:block}
+.it small{display:block;color:var(--mu);font-size:13px;line-height:1.6}
+.it .acts{display:flex;gap:14px;margin-top:8px;font-size:13px}
+.it .acts button{color:var(--shu);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.it .acts .rm{color:var(--mu)}
+.drf{padding:20px 24px;border-top:1px solid var(--ln);background:var(--wh)}
+.drf .tot b{font-size:22px}
+.drf .btn{width:100%}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--sumi);color:#fff;padding:14px 22px;border-radius:14px;z-index:95;font-size:14px;transition:transform .5s var(--soft);display:flex;gap:10px;align-items:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast svg{width:18px;height:18px;color:#8fd19e}
+
+.fix{display:none}
+.js [data-r]{opacity:0;transform:translateY(20px);transition:opacity .9s var(--soft),transform .9s var(--soft)}
+.js [data-r].in{opacity:1;transform:none}
+
+@media (max-width:980px){.nav a:not(.cart){display:none}.cfgg{grid-template-columns:1fr}.sum{position:relative;top:0}}
+@media (max-width:760px){
+ .hdi{height:64px}.logo svg{width:38px;height:38px}.logo b{font-size:17px}.cart{padding:0 14px}.cart .lb{display:none}
+ .fv{padding:34px 0 70px}.fvg{grid-template-columns:minmax(0,1fr);gap:34px}
+ .fv h1{font-size:26px;letter-spacing:.03em}
+ .sth small{display:none}
+ .fix .btn-o{padding:0 16px;background:var(--wh)}.fv .lead{font-size:16px}
+ .fvb .btn{flex:1;padding:0 14px}
+ .fvv .ph{aspect-ratio:4/3.4}
+ .try{position:relative;left:auto;bottom:auto;width:auto;margin:-48px 16px 0}
+ .use{padding:64px 0}.useh{flex-direction:column;align-items:flex-start;gap:6px}
+ .useg{grid-template-columns:1fr 1fr;gap:12px}.uc{padding:20px 16px}.uc .ic{width:50px;height:50px}.uc h3{font-size:18px}
+ .cmp{padding:0 0 70px}.tbl{overflow-x:auto}table{min-width:620px;font-size:14px}
+ .cfg{padding:64px 0;border-radius:32px 32px 0 0}
+ .mats{grid-template-columns:repeat(2,1fr)}
+ .nm{grid-template-columns:1fr 1fr}
+ .set{padding:64px 0}.setg{grid-template-columns:1fr}
+ .sto{padding:70px 0}.stog{grid-template-columns:1fr;gap:70px}.stop .b{right:-6px}
+ .flw{padding:64px 0;border-radius:32px}.flg{grid-template-columns:1fr}.fl::after{right:50%;top:auto;bottom:-14px;transform:translateX(50%) rotate(135deg)}
+ .fq{padding:70px 0}.fqg{grid-template-columns:1fr;gap:20px}
+ .ctai{grid-template-columns:1fr;padding:38px 26px;border-radius:28px}
+ .ft{padding-bottom:110px}.ftn{grid-template-columns:1fr 1fr}
+ .fix{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:40}
+ .fix .btn{flex:1;height:54px}
+ .fix .btn-o{flex:0 0 auto;padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap hdi">
+ <a class="logo" href="#" aria-label="印章専門店 トップへ"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="rg"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs><g filter="url(#rg)"><rect x="6" y="6" width="88" height="88" rx="20" fill="#B23A2E" transform="rotate(-4 50 50)"/><text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="62" fill="#FFFDF8" transform="rotate(-4 50 50)">印</text></g></svg><b>印章専門店</b></a>
+ <nav class="nav" aria-label="メインメニュー"><a href="#uses">用途から選ぶ</a><a href="#jitsuin">実印をつくる</a><a href="#set">3本セット</a><a href="#flow">ご注文の流れ</a><a href="#faq">よくある質問</a>
+ <a class="cart" href="#" id="cartBtn" aria-label="カートを見る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="lb">カート</span><span class="ct" id="ct">0</span></a></nav>
+</div></header>
+
+<main>
+<section class="fv"><div class="wrap fvg">
+ <div data-r>
+  <span class="kick">はじめての印鑑づくりに</span>
+  <h1><span>一生ものの印鑑を、</span><br><span>やさしく選べるお店。</span></h1>
+  <p class="lead">実印・銀行印・認印のちがいから、素材や書体の選び方まで。お名前を入れて仕上がりのイメージを確かめながら、ゆっくり選んでいただけます。</p>
+  <div class="fvb"><a class="btn btn-s" href="#jitsuin">実印をつくる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-o" href="#set">3本セットを見る</a></div>
+  <div class="chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>お名前でプレビュー</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>カートで文字を直せる</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>はじめての方へのご案内つき</span></div>
+ </div>
+ <div class="fvv" data-r>
+  <div class="ph"><img src="img/letter.jpg" alt="畳の上に置かれた、朱色の印が押された手紙"></div>
+  <div class="try"><p>お名前を入れてみる<small>※イメージ</small></p><div class="tryr"><input id="tryIn" value="山田" maxlength="4" aria-label="お名前（姓）"><div class="stamp" id="tryOut"></div></div></div>
+ </div>
+</div></section>
+
+<section class="use" id="uses"><div class="wrap">
+ <div class="useh" data-r><div><span class="kick">Step 1</span><h2 class="mc">用途から選ぶ</h2></div><p class="lead">どれを選べばいいか迷ったら、まずは使う場面から。</p></div>
+ <div class="useg">
+  <a class="uc" href="#jitsuin" data-r><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 27V13l10-7 10 7v14z"/><path d="M13 27v-8h6v8"/></svg></span><h3>実印</h3><p>住まいや車の契約など、大切な手続きに使う印鑑です。</p><span class="go">実印をつくる<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="uc" href="#set" data-r><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12l12-6 12 6z"/><path d="M7 13v10M13 13v10M19 13v10M25 13v10M4 26h24"/></svg></span><h3>銀行印</h3><p>口座の開設や、お金の手続きに使う印鑑です。</p><span class="go">セットで見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="uc" href="#set" data-r><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="5" width="20" height="22" rx="3"/><path d="M11 12h10M11 17h10M11 22h6"/></svg></span><h3>認印</h3><p>荷物の受け取りや書類の確認など、毎日使う印鑑です。</p><span class="go">セットで見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="uc" href="#set" data-r><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="12" width="22" height="15" rx="2"/><path d="M3 9h26v3H3zM16 9v18M16 9c-3-5-9-4-7 0M16 9c3-5 9-4 7 0"/></svg></span><h3>お祝い・ギフト</h3><p>就職や結婚など、人生の節目の贈りものに。</p><span class="go">セットで見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+ </div>
+</div></section>
+
+<section class="cmp"><div class="wrap">
+ <div data-r style="margin-bottom:28px"><span class="kick">違いがひと目でわかる</span><h2 class="mc">3つの印鑑のちがい</h2></div>
+ <div class="tbl" data-r><table>
+  <thead><tr><th></th><th>実印</th><th>銀行印</th><th>認印</th></tr></thead>
+  <tbody>
+   <tr><th>主な用途</th><td>役所に登録して、契約などに使う</td><td>金融機関に届け出て使う</td><td>日々の受け取りや確認に使う</td></tr>
+   <tr><th>彫る文字</th><td>フルネームが一般的</td><td>姓、または名</td><td>姓</td></tr>
+   <tr><th>おすすめサイズ</th><td>—</td><td>—</td><td>—</td></tr>
+   <tr><th>価格</th><td>—</td><td>—</td><td>—</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="cfg" id="jitsuin"><div class="wrap">
+ <div class="cfgh" data-r><span class="kick">Step 2</span><h2 class="mc">実印をつくる</h2><p class="lead">素材・サイズ・お名前・書体を選ぶと、右側にイメージが表示されます。</p></div>
+ <div class="cfgg">
+  <div>
+   <div class="step"><div class="sth"><i>1</i><h3>素材を選ぶ</h3><small>手ざわりや色で選べます</small></div>
+    <div class="mats" id="mats"></div>
+    <div class="matx" id="matx"></div></div>
+   <div class="step"><div class="sth"><i>2</i><h3>サイズを選ぶ</h3><small>迷ったら「中」がおすすめ</small></div>
+    <div class="sizes" id="sizes"><button class="sz" data-v="小" aria-pressed="false">小<small>— mm</small></button><button class="sz" data-v="中" aria-pressed="true">中<small>— mm</small></button><button class="sz" data-v="大" aria-pressed="false">大<small>— mm</small></button></div></div>
+   <div class="step"><div class="sth"><i>3</i><h3>お名前と書体</h3><small>※プレビューはイメージです</small></div>
+    <div class="nm"><label>姓<input id="sei" value="山田" maxlength="4"></label><label>名<input id="mei" value="花子" maxlength="4"></label></div>
+    <div class="fonts" id="fonts"><button class="fn" data-f="'Shippori Mincho B1',serif" data-w="800" data-v="楷書風" aria-pressed="true" style="font-family:'Shippori Mincho B1';font-weight:800">楷書風</button><button class="fn" data-f="'Yuji Syuku',serif" data-w="400" data-v="行書風" aria-pressed="false" style="font-family:'Yuji Syuku'">行書風</button><button class="fn" data-f="'Zen Antique',serif" data-w="400" data-v="古印風" aria-pressed="false" style="font-family:'Zen Antique'">古印風</button></div></div>
+   <div class="step"><div class="sth"><i>4</i><h3>いっしょに選ぶ</h3><small>あとからでも追加できます</small></div>
+    <div class="opts"><label class="opt"><input type="checkbox" id="oCase" checked><span>印鑑ケース<small>持ち歩きにも、保管にも</small></span><em>—</em></label><label class="opt"><input type="checkbox" id="oPad"><span>朱肉<small>ケースにセットして使えます</small></span><em>—</em></label></div></div>
+  </div>
+  <aside class="sum" aria-label="選んだ内容">
+   <div class="pv"><span class="tag">仕上がりイメージ</span><div class="seal" id="pv"></div></div>
+   <dl><dt>素材</dt><dd id="sMat">本柘</dd><dt>サイズ</dt><dd id="sSize">中</dd><dt>書体</dt><dd id="sFont">楷書風</dd><dt>お名前</dt><dd id="sName">山田 花子</dd><dt>オプション</dt><dd id="sOpt">ケース</dd></dl>
+   <div class="tot"><span>合計</span><b>—</b></div>
+   <button class="btn btn-s" id="addJ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/></svg><span id="addJt">カートに入れる</span></button>
+   <p class="warn" id="warnJ"></p>
+   <p class="note">カートに入れたあとも、文字は直せます。</p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="set" id="set"><div class="wrap">
+ <div data-r><span class="kick">まとめて安心</span><h2 class="mc">実印・銀行印・認印の3本セット</h2><p class="lead">新生活や、はじめての印鑑づくりに。3本それぞれにお名前を入れられます。</p></div>
+ <div class="setg">
+  <div class="sc" data-r><span class="b">実印</span><div class="seal" id="pv1"></div><h3>フルネーム</h3><p>大切な契約に</p><input id="s1" value="山田花子" maxlength="6" aria-label="実印に入れる文字"></div>
+  <div class="sc" data-r><span class="b">銀行印</span><div class="seal" id="pv2"></div><h3>姓 または 名</h3><p>お金の手続きに</p><input id="s2" value="山田" maxlength="4" aria-label="銀行印に入れる文字"></div>
+  <div class="sc" data-r><span class="b">認印</span><div class="seal" id="pv3"></div><h3>姓</h3><p>毎日のちょっとした場面に</p><input id="s3" value="山田" maxlength="4" aria-label="認印に入れる文字"></div>
+ </div>
+ <div class="setf" data-r><div><span class="note">3本セット（素材：本柘）</span><br><b>—</b></div><button class="btn btn-s" id="addS">3本セットをカートに入れる</button></div>
+</div></section>
+
+<section class="sto"><div class="wrap stog">
+ <div class="stop" data-r><div class="a"><img src="img/brush.jpg" alt="筆で文字を書く手元" loading="lazy"></div><div class="b"><img src="img/brush2.jpg" alt="書道の紙に印を押す手元" loading="lazy"></div></div>
+ <div data-r><span class="kick">わたしたちのこと</span><h2 class="mc">名前を、かたちに。<br>ひとつずつ、ていねいに。</h2><p class="lead">印鑑は、これから何十年も使う道具。だからこそ、選ぶ時間も気持ちよく過ごしていただきたいと考えています。わからないことは、どうぞ気軽にご相談ください。</p>
+  <ul class="pts">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span><b>文字のバランスを整えて仕上げます</b>お名前ごとに、読みやすく美しい配置に。</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><span><b>仕上がりのイメージを確認できます</b>確認方法や日数は「ご注文の流れ」をご覧ください。</span></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a7 7 0 0 1 7 7c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 7-7z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>お届けまで、ていねいに</b>配送方法・日数は —</span></li>
+  </ul></div>
+</div></section>
+
+<section class="flw" id="flow"><div class="wrap">
+ <div data-r><span class="kick">はじめての方へ</span><h2 class="mc">ご注文の流れ</h2></div>
+ <div class="flg">
+  <div class="fl" data-r><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#26221D" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><h3>印鑑を選ぶ</h3><p>用途や素材から、ぴったりの一本を。</p></div>
+  <div class="fl" data-r><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#26221D" stroke-width="1.6"><path d="M4 20h4l10-10-4-4L4 16z"/></svg></div><h3>文字を入れる</h3><p>お名前と書体を選んで、イメージを確認。</p></div>
+  <div class="fl" data-r><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#26221D" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 12l3 3 5-6"/></svg></div><h3>ご注文・確認</h3><p>カートで内容を見直して、ご注文。確認方法は —</p></div>
+  <div class="fl" data-r><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#26221D" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div><h3>お届け</h3><p>仕上がった印鑑をお届けします。日数は —</p></div>
+ </div>
+</div></section>
+
+<section class="fq" id="faq"><div class="wrap fqg">
+ <div data-r><span class="kick">FAQ</span><h2 class="mc">よくある質問</h2></div>
+ <div data-r>
+  <details open><summary><b>Q</b>実印と銀行印は、同じものでもいいですか？</summary><p>使い分けをおすすめしています。詳しくは「3つの印鑑のちがい」をご覧ください。</p></details>
+  <details><summary><b>Q</b>注文したあとに文字を変えられますか？</summary><p>カートに入れたあとは「文字を直す」から変更できます。ご注文確定後の対応は —</p></details>
+  <details><summary><b>Q</b>どのくらいで届きますか？</summary><p>—</p></details>
+  <details><summary><b>Q</b>旧字体や外字も彫れますか？</summary><p>—</p></details>
+  <details><summary><b>Q</b>贈りもの用の包装はできますか？</summary><p>—</p></details>
+ </div>
+</div></section>
+
+<section class="cta"><div class="wrap"><div class="ctai" data-r><div><h2 class="mc">まずは、お名前を入れてみませんか。</h2><p>仕上がりのイメージを見ながら、ゆっくり選べます。</p></div><a class="btn" href="#jitsuin">実印をつくる</a></div></div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+ <div class="fti"><a class="logo" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="20" fill="#B23A2E" transform="rotate(-4 50 50)"/><text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-family="Shippori Mincho B1,serif" font-weight="800" font-size="62" fill="#FFFDF8" transform="rotate(-4 50 50)">印</text></svg><b>印章専門店</b></a>
+ <nav class="ftn" aria-label="フッターメニュー"><a href="#uses">用途から選ぶ</a><a href="#jitsuin">実印をつくる</a><a href="#set">3本セット</a><a href="#flow">ご注文の流れ</a><a href="#faq">よくある質問</a><a href="#">特定商取引法に基づく表記</a></nav></div>
+ <div class="ftb"><span>© 印章専門店</span><span>※価格・内容はご支給の情報に差し替えます</span><span>Photos: Unsplash</span></div>
+</div></footer>
+
+<div class="fix"><a class="btn btn-s" href="#jitsuin">実印をつくる</a><button class="btn btn-o" id="cartBtn2" aria-label="カートを見る">カート <span id="ct2">0</span></button></div>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="カート" aria-hidden="true">
+ <div class="drh"><h2>カート</h2><button class="x" id="cls" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="drb" id="drb"></div>
+ <div class="drf"><div class="tot"><span>合計</span><b>—</b></div><a class="btn btn-s" href="#">ご注文手続きへ</a></div>
+</aside>
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg><span id="toastT">カートに入れました</span></div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var $=function(s){return document.querySelector(s)};
+/* reveal */
+var R=[].slice.call(document.querySelectorAll('[data-r]'));
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});R.forEach(function(e){io.observe(e)})}else R.forEach(function(e){e.classList.add('in')});
+/* seal svg */
+function seal(txt,font,w){txt=(txt||'').replace(/\s/g,'').slice(0,6)||'印';font=font||"'Shippori Mincho B1',serif";w=w||800;
+ var cols=txt.length<=3?[txt]:[txt.slice(0,Math.ceil(txt.length/2)),txt.slice(Math.ceil(txt.length/2))];
+ var n=Math.max.apply(null,cols.map(function(c){return c.length})),fs=cols.length>1?(n>2?26:34):(n>2?30:(n>1?40:58)),step=fs*1.02;
+ var xs=cols.length>1?[78,42]:[60];var o='<svg viewBox="0 0 120 120" role="img" aria-label="印影イメージ：'+txt+'"><circle cx="60" cy="60" r="55" fill="none" stroke="#B23A2E" stroke-width="4.5"/>';
+ cols.forEach(function(c,k){var y0=60-step*(c.length-1)/2;for(var i=0;i<c.length;i++){o+='<text x="'+xs[k]+'" y="'+(y0+i*step).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-family="'+font.replace(/"/g,"'")+'" font-weight="'+w+'" font-size="'+fs+'" fill="#B23A2E">'+c[i]+'</text>'}});
+ return o+'</svg>'}
+/* hero try */
+var ti=$('#tryIn'),to=$('#tryOut');function tr(){to.innerHTML=seal(ti.value)}ti.addEventListener('input',tr);tr();
+/* materials */
+var M=[['本柘','ほんつげ','#E6C995','#C9A56A','木のぬくもりがある、やさしい色合い。はじめての一本にも。'],['黒水牛','くろすいぎゅう','#3A3430','#1E1A17','つやのある黒で、落ち着いた印象。長く使いたい方に。'],['オランダ水牛','おらんだすいぎゅう','#F1EADB','#D9CCB2','白に近いやわらかな色。模様は一本ずつ異なります。'],['彩樺','さいか','#93533B','#6E3A28','木を重ねてつくった素材。深みのある赤茶色です。']];
+var S={mat:0,size:'中',font:"'Shippori Mincho B1',serif",fw:800,fname:'楷書風',edit:null};
+function stick(a,b,sel){return '<svg viewBox="0 0 46 96" aria-hidden="true"><defs><linearGradient id="g'+a.slice(1)+'" x1="0" x2="1"><stop offset="0" stop-color="'+b+'"/><stop offset=".45" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><path d="M6 14 Q6 8 12 6 L34 6 Q40 8 40 14 L40 88 Q40 92 36 92 L10 92 Q6 92 6 88 Z" fill="url(#g'+a.slice(1)+')"/><ellipse cx="23" cy="10" rx="17" ry="5" fill="'+a+'" opacity=".7"/><rect x="6" y="80" width="34" height="3" fill="'+b+'" opacity=".5"/></svg>'}
+$('#mats').innerHTML=M.map(function(m,i){return '<button class="mat" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+stick(m[2],m[3])+'<b>'+m[0]+'</b><small>'+m[1]+'</small><small>—</small></button>'}).join('');
+function matx(){var m=M[S.mat];$('#matx').innerHTML='<b>'+m[0]+'</b><span>'+m[4]+'</span>'}
+[].forEach.call(document.querySelectorAll('.mat'),function(b){b.onclick=function(){S.mat=+b.dataset.i;[].forEach.call(document.querySelectorAll('.mat'),function(x){x.setAttribute('aria-pressed',x===b)});upd()}});
+[].forEach.call(document.querySelectorAll('.sz'),function(b){b.onclick=function(){S.size=b.dataset.v;[].forEach.call(document.querySelectorAll('.sz'),function(x){x.setAttribute('aria-pressed',x===b)});upd()}});
+[].forEach.call(document.querySelectorAll('.fn'),function(b){b.onclick=function(){S.font=b.dataset.f;S.fw=b.dataset.w;S.fname=b.dataset.v;[].forEach.call(document.querySelectorAll('.fn'),function(x){x.setAttribute('aria-pressed',x===b)});upd()}});
+['#sei','#mei','#oCase','#oPad'].forEach(function(s){$(s).addEventListener('input',upd);$(s).addEventListener('change',upd)});
+function nm(){return ($('#sei').value.trim()+$('#mei').value.trim())}
+function opts(){var o=[];if($('#oCase').checked)o.push('ケース');if($('#oPad').checked)o.push('朱肉');return o.join('・')||'なし'}
+function upd(){matx();$('#pv').innerHTML=seal(nm(),S.font,S.fw);$('#sMat').textContent=M[S.mat][0];$('#sSize').textContent=S.size;$('#sFont').textContent=S.fname;$('#sName').textContent=($('#sei').value.trim()+' '+$('#mei').value.trim()).trim()||'—';$('#sOpt').textContent=opts();$('#warnJ').textContent=''}
+upd();
+/* set previews */
+['1','2','3'].forEach(function(k){var i=$('#s'+k),p=$('#pv'+k);function f(){p.innerHTML=seal(i.value)}i.addEventListener('input',f);f()});
+/* cart */
+var C=[],ids=0;
+function render(){var b=$('#drb');var n=C.length;$('#ct').textContent=n;$('#ct').classList.toggle('on',n>0);$('#ct2').textContent=n;
+ if(!n){b.innerHTML='<div class="emp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>カートはまだ空です。<br>お名前を入れて、印鑑を選んでみましょう。</div>';return}
+ b.innerHTML=C.map(function(c){return '<div class="it"><div class="seal">'+seal(c.text,c.font,c.fw)+'</div><div><b>'+c.title+'</b><small>'+c.desc+'</small><small>価格 —</small><div class="acts"><button data-e="'+c.id+'">文字を直す</button><button class="rm" data-d="'+c.id+'">削除</button></div></div></div>'}).join('');
+ [].forEach.call(b.querySelectorAll('[data-d]'),function(x){x.onclick=function(){C=C.filter(function(c){return c.id!=x.dataset.d});render()}});
+ [].forEach.call(b.querySelectorAll('[data-e]'),function(x){x.onclick=function(){var c=C.filter(function(c){return c.id==x.dataset.e})[0];close();
+  if(c.kind==='j'){S.edit=c.id;$('#sei').value=c.sei;$('#mei').value=c.mei;S.mat=c.mat;S.size=c.size;S.font=c.font;S.fw=c.fw;S.fname=c.fname;$('#oCase').checked=c.oc;$('#oPad').checked=c.op;
+   [].forEach.call(document.querySelectorAll('.mat'),function(m){m.setAttribute('aria-pressed',+m.dataset.i===c.mat)});[].forEach.call(document.querySelectorAll('.sz'),function(m){m.setAttribute('aria-pressed',m.dataset.v===c.size)});[].forEach.call(document.querySelectorAll('.fn'),function(m){m.setAttribute('aria-pressed',m.dataset.v===c.fname)});
+   upd();$('#addJt').textContent='この内容で更新する';location.hash='';document.getElementById('jitsuin').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('#sei').focus({preventScroll:true})},700)}
+  else{S.edit=c.id;$('#s1').value=c.t[0];$('#s2').value=c.t[1];$('#s3').value=c.t[2];['1','2','3'].forEach(function(k){$('#pv'+k).innerHTML=seal($('#s'+k).value)});$('#addS').textContent='この内容で更新する';document.getElementById('set').scrollIntoView({behavior:'smooth'})}}});
+}
+function toast(t){$('#toastT').textContent=t;$('#toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){$('#toast').classList.remove('on')},2200);var cb=$('#cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}
+$('#addJ').onclick=function(){if(!$('#sei').value.trim()){$('#warnJ').textContent='姓を入力してください';$('#sei').focus();return}
+ var c={kind:'j',sei:$('#sei').value.trim(),mei:$('#mei').value.trim(),mat:S.mat,size:S.size,font:S.font,fw:S.fw,fname:S.fname,oc:$('#oCase').checked,op:$('#oPad').checked};
+ c.text=c.sei+c.mei;c.title='実印（'+M[c.mat][0]+'）';c.desc='サイズ '+c.size+'／'+c.fname+'／「'+c.sei+' '+c.mei+'」／'+(opts());
+ if(S.edit){c.id=S.edit;C=C.map(function(x){return x.id==S.edit?c:x});S.edit=null;$('#addJt').textContent='カートに入れる';toast('内容を更新しました')}else{c.id=++ids;C.push(c);toast('カートに入れました')}render()};
+$('#addS').onclick=function(){var t=[$('#s1').value.trim(),$('#s2').value.trim(),$('#s3').value.trim()];if(t.some(function(x){return !x})){toast('3本すべてに文字を入れてください');return}
+ var c={kind:'s',t:t,text:t[0],font:"'Shippori Mincho B1',serif",fw:800,title:'3本セット（本柘）',desc:'実印「'+t[0]+'」／銀行印「'+t[1]+'」／認印「'+t[2]+'」'};
+ if(S.edit){c.id=S.edit;C=C.map(function(x){return x.id==S.edit?c:x});S.edit=null;$('#addS').textContent='3本セットをカートに入れる';toast('内容を更新しました')}else{c.id=++ids;C.push(c);toast('カートに入れました')}render()};
+function open(e){if(e)e.preventDefault();$('#dr').classList.add('on');$('#ov').classList.add('on');$('#dr').setAttribute('aria-hidden','false');$('#cls').focus()}
+function close(){$('#dr').classList.remove('on');$('#ov').classList.remove('on');$('#dr').setAttribute('aria-hidden','true')}
+$('#cartBtn').onclick=open;$('#cartBtn2').onclick=open;$('#cls').onclick=close;$('#ov').onclick=close;document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+render();
+})();
+</script>
+</body>
+</html>
