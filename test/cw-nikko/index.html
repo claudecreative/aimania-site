@@ -181,12 +181,103 @@ details[open] summary::after{transform:rotate(45deg)}
 .again{font:inherit;background:none;border:0;cursor:pointer;color:var(--sub);text-decoration:underline;text-underline-offset:4px;min-height:44px;letter-spacing:.1em}
 @media(max-width:1023px){.dg .wrap{grid-template-columns:1fr;gap:40px}}
 @media(max-width:767px){.dgb{padding:28px 20px;min-height:0}.qq h3{font-size:21px;margin-bottom:24px}.ch{grid-template-columns:1fr}.ch button{flex-direction:row;padding:16px;justify-content:flex-start}.ch button i{width:44px;height:44px;font-size:17px}.rsi{grid-template-columns:1fr;gap:20px}.rph{aspect-ratio:4/3}.rbt .btn{width:100%}}
+
+/* ===== v2 luxury / solemn ===== */
+:root{--kn:#F3EEE4;--gd:#A88B5A;--sumi:#141A16}
+body{letter-spacing:.08em}
+h2.mc{font-size:32px;letter-spacing:.2em;font-weight:400}
+.lab{color:var(--gd);font-family:"Cormorant Garamond";font-style:italic;font-size:17px;letter-spacing:.16em}
+.lab::before{background:var(--gd)}
+.btn-s{background:#9C4532}.btn-s:hover{background:#7E3626}
+.btn{letter-spacing:.2em}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--sumi);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#E9E2D2;animation:introOut 1.4s 3.4s cubic-bezier(.7,0,.3,1) forwards}
+#intro svg{position:absolute;width:150px;height:150px;top:calc(50% - 110px)}
+#intro circle{fill:none;stroke:var(--gd);stroke-width:.8;stroke-dasharray:340;stroke-dashoffset:340;animation:draw 2s .2s cubic-bezier(.6,0,.2,1) forwards}
+#intro .ik{font-family:"Shippori Mincho";font-size:46px;height:150px;display:grid;place-items:center;opacity:0;animation:inkIn 1.6s .7s forwards}
+#intro p{font-family:"Shippori Mincho";font-size:15px;letter-spacing:.5em;opacity:0;animation:inkIn 1.4s 1.6s forwards}
+@keyframes inkIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+/* FV */
+.fv{background:var(--sumi)}
+.fv::after{background:linear-gradient(180deg,rgba(14,20,16,.55) 0%,rgba(14,20,16,.05) 32%,rgba(14,20,16,.05) 55%,rgba(14,20,16,.7) 100%)}
+.fvv{animation:fvIn 3s 3.6s ease both}
+@keyframes fvIn{from{filter:brightness(.3) blur(6px);transform:scale(1.06)}to{filter:none;transform:none}}
+.cp{animation:none;font-size:40px;letter-spacing:.28em;top:13%}.cp span:nth-child(2){margin-top:3em}
+.cp i{font-style:normal;display:inline-block;opacity:0;filter:blur(10px);animation:inkIn 1.6s calc(var(--d) + 4s) forwards}
+.fvb{animation:fi 2s 6s both}
+.fvline{position:absolute;z-index:2;right:calc(12% - 36px);top:13%;width:1px;height:0;background:var(--gd);animation:lineIn 2s 5.4s ease forwards}
+@keyframes lineIn{to{height:46%}}
+.fog{position:absolute;left:0;right:0;pointer-events:none;z-index:1;background-repeat:repeat-x;background-size:2400px 100%}
+.fv .f1{bottom:-6%;height:70%;background-image:url(img/fog1.png);animation:fogx 90s linear infinite,fogIn 6s 3.4s ease both;opacity:.85}
+.fv .f2{bottom:10%;height:60%;background-image:url(img/fog2.png);animation:fogx2 140s linear infinite,fogIn2 6s 3.4s ease both;opacity:.6}
+@keyframes fogx{to{background-position-x:-2400px}}@keyframes fogx2{from{background-position-x:-2400px}to{background-position-x:0}}
+@keyframes fogIn{from{opacity:1;transform:translateY(-20%) scaleY(1.6)}to{opacity:.85;transform:none}}
+@keyframes fogIn2{from{opacity:1;transform:translateY(-30%) scaleY(1.8)}to{opacity:.6;transform:none}}
+.fvb,.cp,.scr,.fvline{z-index:3}
+.hd{z-index:30;animation:fi 1.6s 5.6s both}
+.bk{border-top:1px solid var(--gd)}
+/* reveal curtain */
+.js .rv{position:relative;overflow:hidden}
+.js .rv::after{content:"";position:absolute;inset:0;background:var(--kn);transform-origin:top;transition:transform 1.6s cubic-bezier(.77,0,.18,1)}
+.st .rv::after{background:var(--mo2)}
+.js [data-r].in .rv::after,.js .rv.in::after{transform:scaleY(0)}
+.js .rv img{transform:scale(1.15);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}.js [data-r].in .rv img{transform:scale(1)}
+img[data-px]{will-change:transform}
+/* stay fog band */
+.st{overflow:hidden}
+.st .f3{top:-10%;height:320px;background-image:url(img/fog2.png);opacity:.16;animation:fogx 120s linear infinite}
+.st .num{font-family:"Shippori Mincho";font-size:72px;color:rgba(168,139,90,.35)}
+.si h3{letter-spacing:.2em}
+/* cta */
+.cta .f1{bottom:0;height:60%;background-image:url(img/fog1.png);opacity:.5;animation:fogx 100s linear infinite}
+.cta .f2{bottom:20%;height:50%;background-image:url(img/fog2.png);opacity:.35;animation:fogx2 160s linear infinite}
+.cta .in{z-index:3}.cta::after{z-index:1;background:rgba(14,20,16,.55)}
+.cta h2{letter-spacing:.3em}
+.rc h3{letter-spacing:.2em}.rc .ph{position:relative}
+.rc .ph::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.0);z-index:2;transition:border-color .8s}.rc:hover .ph::before{border-color:rgba(255,255,255,.7)}
+.ft{background:var(--sumi)}
+.ft .logo .mk{border-color:var(--gd);color:var(--gd)}
+@media(max-width:767px){.cp{font-size:30px}.fvline{right:8px}#intro .ik{font-size:36px}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.cp i{opacity:1;filter:none}}
+
+.sl{overflow:hidden}.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide 24s linear infinite;backface-visibility:hidden;will-change:opacity,transform}
+.sl img:nth-child(1){animation-delay:0s}.sl img:nth-child(2){animation-delay:6s}.sl img:nth-child(3){animation-delay:12s}.sl img:nth-child(4){animation-delay:18s}
+@keyframes slide{0%{opacity:0;transform:scale(1)}6%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1.05)}100%{opacity:0;transform:scale(1.05)}}
+.sl img:nth-child(1){opacity:1}
+
+/* illustrations */
+.spot{position:absolute;height:auto!important;object-fit:contain;pointer-events:none;mix-blend-mode:multiply;animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.sp-tea{width:200px;left:-40px;top:-70px;z-index:3}
+.rmh{position:relative}.sp-lan{width:120px;right:46%;top:-60px;opacity:.9}
+.dgh{position:relative}.sp-mo{width:150px;right:0;top:-90px}
+.sp-st{position:relative;display:block;width:220px;margin-top:32px;opacity:.85}
+.sp-sta{position:relative;display:block;width:220px;margin:-40px 0 16px -10px}
+.si-il{display:block;width:150px;height:auto!important;object-fit:contain;margin-bottom:12px;filter:brightness(1.05);opacity:.95}
+.st .si-il{width:120px;height:120px!important;object-fit:contain;background:#EFE8DA;border-radius:50%;padding:14px;opacity:1;filter:none;box-shadow:0 0 0 6px rgba(239,232,218,.12)}
+.icd{position:absolute;width:110px;height:auto;top:calc(50% - 220px);opacity:0;filter:invert(1) brightness(1.6);mix-blend-mode:screen;animation:inkIn 2s .3s forwards}
+.ftill{width:170px;height:auto;display:block;margin-bottom:16px;filter:invert(1) grayscale(1) brightness(1.4);mix-blend-mode:screen;opacity:.35}
+.map.ill{padding:12px;position:relative}.map.ill>img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);border:1px solid var(--gd);padding:4px 14px;font-family:"Shippori Mincho";font-size:15px;letter-spacing:.14em;white-space:nowrap;box-shadow:0 8px 20px rgba(36,58,45,.12)}
+.pin i{width:8px;height:8px;border-radius:50%;background:var(--mo);position:relative}
+.p-in{background:var(--mo2);color:#fff;border-color:var(--mo2)}.p-in i{background:#E0A08E}
+.p-in i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid #E0A08E;animation:pulse 2s infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.mapnote{position:absolute;right:20px;bottom:16px;font-size:13px;color:#8F8A7F}
+.leaves{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.leaves i{position:absolute;top:-60px;width:34px;height:34px;background:url(img/il_momiji.png) center/contain no-repeat;transform:scale(var(--s));opacity:.75;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0) scale(var(--s));opacity:0}10%{opacity:.8}100%{transform:translate(-120px,2200px) rotate(540deg) scale(var(--s));opacity:0}}
+.st .wrap{position:relative;z-index:1}
+@media(max-width:767px){.sp-tea{width:120px;left:-10px;top:-50px}.sp-lan{width:80px;right:8px;top:-30px}.sp-mo{width:96px;top:-50px}.sp-st,.sp-sta{width:150px}.si-il{width:110px}.pin{font-size:12px;padding:2px 8px;gap:6px}}
 </style></head><body>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg><img class="icd" src="img/il_cedar.png" alt=""><span class="ik">朝</span><p>日光の朝を、ゆっくり迎える宿。</p></div>
 <header class="hd"><a class="logo" href="#"><span class="mk">朝</span><span><b>日光の小さな宿</b><small>a small inn in Nikko</small></span></a>
 <nav class="nav"><a href="#about">宿のこと</a><a href="#rooms">お部屋</a><a href="#stay">過ごし方</a><a href="#shindan">過ごし方診断</a><a href="#access">アクセス</a><a href="#faq">よくある質問</a><a class="btn" href="#reserve">空室を見る・予約する</a><button class="mn" aria-label="メニュー"><i></i></button></nav></header>
 <main>
-<section class="fv"><video class="fvv" src="img/hero.mp4" poster="img/hero.jpg" autoplay muted loop playsinline aria-label="朝霧が流れる杉並木の参道"></video>
- <h1 class="cp"><span>日光の朝を、</span><span>ゆっくり迎える宿。</span></h1>
+<section class="fv"><video class="fvv" src="img/film.mp4" poster="img/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="女性2人が日光をめぐる映像"></video>
+ <h1 class="cp"><span><i style="--d:0.60s">日</i><i style="--d:0.71s">光</i><i style="--d:0.82s">の</i><i style="--d:0.93s">朝</i><i style="--d:1.04s">を</i><i style="--d:1.15s">、</i></span><span><i style="--d:1.40s">ゆ</i><i style="--d:1.51s">っ</i><i style="--d:1.62s">く</i><i style="--d:1.73s">り</i><i style="--d:1.84s">迎</i><i style="--d:1.95s">え</i><i style="--d:2.06s">る</i><i style="--d:2.17s">宿</i><i style="--d:2.28s">。</i></span></h1>
+ <div class="fog f1" aria-hidden="true"></div><div class="fog f2" aria-hidden="true"></div><div class="fvline" aria-hidden="true"></div>
  <div class="fvb"><span class="en">Slow mornings in Nikko</span><p>杉並木の朝霧と、障子越しのやわらかな光。<br>旅の時間を、少しだけゆっくりに。</p><a class="btn btn-s" href="#reserve">空室を見る・予約する</a></div>
  <div class="scr"><span>SCROLL</span><i></i></div>
 </section>
@@ -197,30 +288,30 @@ details[open] summary::after{transform:rotate(45deg)}
   <div class="txb"><div class="lab">About</div>
   <p>部屋数をしぼった、小さな宿です。<br>朝は杉の香りと鳥の声で目を覚まし、<br>夜は本を一冊、湯上がりの静けさとともに。<br>友人とも、ひとりでも。<br>日光の旅のあいだ、肩の力を抜いて過ごせる場所でありたいと思っています。</p></div>
  </div>
- <div class="ph" data-r><div class="a1"><img src="img/room_wa.jpg" alt="障子越しに朝日が差し込む和室"></div><div class="a2"><img src="img/meal.jpg" alt="窓辺で味わう朝ごはん"></div></div>
+ <div class="ph" data-r><img class="spot sp-tea" src="img/il_tea.png" alt=""><div class="a1"><img data-px="0.06" src="img/room_wa.jpg" alt="障子越しに朝日が差し込む和室"></div><div class="a2"><img src="img/meal.jpg" alt="窓辺で味わう朝ごはん"></div></div>
 </div></section>
 
 <section class="rm" id="rooms"><div class="wrap">
- <div class="rmh" data-r><div><div class="lab">Rooms</div><h2 class="mc">お部屋</h2></div><p>光の入り方や眺めの違う、いくつかのお部屋をご用意しています。旅のスタイルに合わせてお選びください。</p></div>
+ <div class="rmh" data-r><img class="spot sp-lan" src="img/il_lantern.png" alt=""><div><div class="lab">Rooms</div><h2 class="mc">お部屋</h2></div><p>光の入り方や眺めの違う、いくつかのお部屋をご用意しています。旅のスタイルに合わせてお選びください。</p></div>
  <div class="rg">
-  <article class="rc" data-r><div class="ph"><img src="img/room_wa.jpg" alt="和室"></div><span class="no en">01</span><h3>和室</h3><p>障子越しの朝の光と、畳のやわらかさ。日光の朝をいちばん感じられるお部屋です。</p><div class="tg"><span>畳</span><span>森の眺め</span></div></article>
-  <article class="rc" data-r style="transition-delay:.15s"><div class="ph"><img src="img/room_yo.jpg" alt="洋室ツイン"></div><span class="no en">02</span><h3>洋室ツイン</h3><p>木のぬくもりに包まれた、ベッドのお部屋。大きな窓から山の景色を眺められます。</p><div class="tg"><span>ベッド</span><span>山の眺め</span></div></article>
-  <article class="rc" data-r style="transition-delay:.3s"><div class="ph"><img src="img/room_en.jpg" alt="縁側のある和室"></div><span class="no en">03</span><h3>縁側のある和室</h3><p>窓辺の椅子でお茶を一杯。友人とのおしゃべりが、つい長くなるお部屋です。</p><div class="tg"><span>縁側</span><span>ふたり旅に</span></div></article>
+  <article class="rc" data-r><div class="ph rv"><img src="img/room_wa.jpg" alt="和室"></div><span class="no en">01</span><h3>和室</h3><p>障子越しの朝の光と、畳のやわらかさ。日光の朝をいちばん感じられるお部屋です。</p><div class="tg"><span>畳</span><span>森の眺め</span></div></article>
+  <article class="rc" data-r style="transition-delay:.15s"><div class="ph rv"><img src="img/room_yo.jpg" alt="洋室ツイン"></div><span class="no en">02</span><h3>洋室ツイン</h3><p>木のぬくもりに包まれた、ベッドのお部屋。大きな窓から山の景色を眺められます。</p><div class="tg"><span>ベッド</span><span>山の眺め</span></div></article>
+  <article class="rc" data-r style="transition-delay:.3s"><div class="ph rv"><img src="img/room_en.jpg" alt="縁側のある和室"></div><span class="no en">03</span><h3>縁側のある和室</h3><p>窓辺の椅子でお茶を一杯。友人とのおしゃべりが、つい長くなるお部屋です。</p><div class="tg"><span>縁側</span><span>ふたり旅に</span></div></article>
  </div>
 </div></section>
 
-<section class="st" id="stay"><div class="wrap">
+<section class="st" id="stay"><div class="fog f3" aria-hidden="true"></div><div class="leaves" aria-hidden="true"><i style="left:8%;animation-delay:0s;animation-duration:16s;--s:0.9"></i><i style="left:22%;animation-delay:5s;animation-duration:19s;--s:0.6"></i><i style="left:38%;animation-delay:9s;animation-duration:17s;--s:0.8"></i><i style="left:55%;animation-delay:2s;animation-duration:21s;--s:0.5"></i><i style="left:70%;animation-delay:7s;animation-duration:18s;--s:0.7"></i><i style="left:86%;animation-delay:11s;animation-duration:20s;--s:0.6"></i><i style="left:94%;animation-delay:4s;animation-duration:23s;--s:0.45"></i></div><div class="wrap">
  <div data-r><div class="lab">Stay</div><h2 class="mc">日光での過ごし方</h2></div>
  <div class="stl">
-  <div class="si" data-r><div class="ph"><img src="img/bridge.jpg" alt="紅葉に囲まれた朱塗りの橋"></div><div><span class="num">01</span><h3>東照宮と神橋を、<br>朝のうちに歩く。</h3><p>人の少ない朝の参道は、空気まで澄んでいます。朱塗りの神橋から東照宮へ、杉並木の下をゆっくり散策してみてください。</p><span class="pl">東照宮・神橋</span></div></div>
-  <div class="si" data-r><div class="ph"><img src="img/yuba.jpg" alt="湯波の食べ歩き"></div><div><span class="num">02</span><h3>湯波をつまみながら、<br>門前町をぶらり。</h3><p>日光の名物、湯波（ゆば）。揚げたてや串に刺したものなど、食べ歩きにぴったりのひと品を探しながら、古い町並みを歩けます。</p><span class="pl">日光の門前町</span></div></div>
-  <div class="si" data-r><div class="ph"><img src="img/lake.jpg" alt="朝霧に包まれた湖と紅葉の森"></div><div><span class="num">03</span><h3>少し足をのばして、<br>奥日光の自然へ。</h3><p>湖や滝、季節ごとに色を変える森。宿から足をのばせば、日光のもうひとつの顔に出会えます。</p><span class="pl">奥日光</span></div></div>
+  <div class="si" data-r><div class="ph rv"><img data-px="0.08" src="img/bridge.jpg" alt="紅葉に囲まれた朱塗りの橋"></div><div><img class="si-il" src="img/il_bridge.png" alt=""><span class="num">01</span><h3>東照宮と神橋を、<br>朝のうちに歩く。</h3><p>人の少ない朝の参道は、空気まで澄んでいます。朱塗りの神橋から東照宮へ、杉並木の下をゆっくり散策してみてください。</p><span class="pl">東照宮・神橋</span></div></div>
+  <div class="si" data-r><div class="ph rv"><img data-px="0.08" src="img/yuba.jpg" alt="湯波の食べ歩き"></div><div><img class="si-il" src="img/il_yuba.png" alt=""><span class="num">02</span><h3>湯波をつまみながら、<br>門前町をぶらり。</h3><p>日光の名物、湯波（ゆば）。揚げたてや串に刺したものなど、食べ歩きにぴったりのひと品を探しながら、古い町並みを歩けます。</p><span class="pl">日光の門前町</span></div></div>
+  <div class="si" data-r><div class="ph rv"><img data-px="0.08" src="img/lake.jpg" alt="朝霧に包まれた湖と紅葉の森"></div><div><img class="si-il" src="img/il_mount.png" alt=""><span class="num">03</span><h3>少し足をのばして、<br>奥日光の自然へ。</h3><p>湖や滝、季節ごとに色を変える森。宿から足をのばせば、日光のもうひとつの顔に出会えます。</p><span class="pl">奥日光</span></div></div>
  </div>
 </div></section>
 
 
 <section class="dg" id="shindan"><div class="wrap">
- <div class="dgh" data-r><div class="lab">Find your stay</div><h2 class="mc">あなたにぴったりの<br>過ごし方診断</h2><p>3つの質問に答えると、おすすめのお部屋と日光での過ごし方をご提案します。</p></div>
+ <div class="dgh" data-r><img class="spot sp-mo" src="img/il_momiji.png" alt=""><div class="lab">Find your stay</div><h2 class="mc">あなたにぴったりの<br>過ごし方診断</h2><p>3つの質問に答えると、おすすめのお部屋と日光での過ごし方をご提案します。</p></div>
  <div class="dgb" data-r>
   <div class="prog"><span class="on"></span><span></span><span></span></div>
   <div class="qs">
@@ -233,25 +324,14 @@ details[open] summary::after{transform:rotate(45deg)}
 </div></section>
 
 <section id="access"><div class="wrap acg">
- <div data-r><div class="lab">Access</div><h2 class="mc">アクセス</h2>
+ <div data-r><img class="spot sp-sta" src="img/il_station.png" alt=""><div class="lab">Access</div><h2 class="mc">アクセス</h2>
   <ul class="route"><li><span class="ic">駅</span><span><b>日光駅</b><small>JR・東武線</small></span><em>START</em></li><li><span class="ic">橋</span><span><b>神橋</b><small>朱塗りの橋を目印に</small></span><em>徒歩 —分</em></li><li><span class="ic">宿</span><span><b>日光の小さな宿</b><small>杉並木の手前を左へ</small></span><em>徒歩 —分</em></li></ul></div>
- <div class="map" data-r aria-label="駅から宿までの道のりのイメージ図"><svg viewBox="0 0 640 440" role="img"><title>駅から宿までの道のりのイメージ図</title>
-  <rect width="640" height="440" fill="#F6F1E7"/>
-  <path d="M0 300 C120 280 200 330 320 300 S520 250 640 270" fill="none" stroke="#BFD4D8" stroke-width="26" stroke-linecap="round"/>
-  <path d="M0 300 C120 280 200 330 320 300 S520 250 640 270" fill="none" stroke="#DCE8EA" stroke-width="12" stroke-linecap="round"/>
-  
-  <g fill="#8FA88A" opacity=".9"><path d="M470 60l14 30h-28z"/><path d="M500 50l16 36h-32z"/><path d="M530 66l13 28h-26z"/><path d="M560 48l16 38h-32z"/><path d="M590 70l12 26h-24z"/><path d="M480 110l12 26h-24z"/><path d="M515 104l14 30h-28z"/><path d="M550 112l12 26h-24z"/><path d="M585 100l15 32h-30z"/><path d="M40 70l12 26h-24z"/><path d="M70 60l14 30h-28z"/><path d="M100 76l11 24h-22z"/></g>
-  <path d="M110 380 L110 300 Q110 250 170 240 L300 222 Q350 215 360 270 L372 300 Q384 330 430 320 L500 300 Q540 290 545 230 L548 170" fill="none" stroke="#2F4A3A" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-  <g transform="translate(110 380)"><rect x="-46" y="-22" width="92" height="44" rx="4" fill="#2F4A3A"/><text y="7" text-anchor="middle" font-family="Shippori Mincho" font-size="18" fill="#fff" letter-spacing="3">日光駅</text></g>
-  <g transform="translate(366 290)"><path d="M-40 6 Q0 -26 40 6" fill="none" stroke="#B0503A" stroke-width="7" stroke-linecap="round"/><path d="M-30 6v14M30 6v14M0 -6v26" stroke="#B0503A" stroke-width="4"/><text y="48" text-anchor="middle" font-family="Shippori Mincho" font-size="16" fill="#2B2A27" letter-spacing="3">神橋</text></g>
-  <g transform="translate(548 150)"><path d="M0 22 C-26 -4 -22 -38 0 -38 C22 -38 26 -4 0 22z" fill="#B0503A"/><circle cy="-18" r="8" fill="#fff"/><rect x="-62" y="30" width="124" height="36" rx="18" fill="#fff" stroke="#B0503A"/><text y="54" text-anchor="middle" font-family="Shippori Mincho" font-size="15" fill="#B0503A" letter-spacing="2">日光の小さな宿</text></g>
-  <g transform="translate(230 140)" fill="#2F4A3A"><path d="M-16 18h32M-12 18V2h24v16M-18 2h36l-6-10h-24z" stroke="#2F4A3A" stroke-width="2" fill="none"/><text y="44" text-anchor="middle" font-family="Shippori Mincho" font-size="14" fill="#6B665D" letter-spacing="2">東照宮方面</text></g>
-  <text x="600" y="420" text-anchor="end" font-family="Cormorant Garamond" font-style="italic" font-size="14" fill="#8F8A7F">map image / not to scale</text>
- </svg></div>
+ <div class="map ill" data-r aria-label="駅から宿までの道のりのイメージ図"><img src="img/map.jpg" alt="日光駅から神橋を渡って宿までの道のりを描いたイラストマップ">
+<span class="pin p-st" style="left:15%;top:80%"><i></i>日光駅</span><span class="pin p-br" style="left:51%;top:52%"><i></i>神橋</span><span class="pin p-in" style="left:88%;top:9%"><i></i>日光の小さな宿</span><span class="mapnote en">illustrated map / not to scale</span></div>
 </div></section>
 
 <section class="fq" id="faq"><div class="wrap fqg">
- <div data-r><div class="lab">FAQ</div><h2 class="mc">よくある質問</h2></div>
+ <div data-r><div class="lab">FAQ</div><h2 class="mc">よくある質問</h2><img class="spot sp-st" src="img/il_steam.png" alt=""></div>
  <div data-r>
   <details open><summary><span class="q">Q.</span>チェックイン・チェックアウトの時間は？</summary><dl class="an"><dt>チェックイン</dt><dd>—</dd><dt>チェックアウト</dt><dd>—</dd></dl></details>
   <details><summary><span class="q">Q.</span>駐車場はありますか？</summary><dl class="an"><dt>駐車場</dt><dd>—</dd></dl></details>
@@ -260,13 +340,13 @@ details[open] summary::after{transform:rotate(45deg)}
  </div>
 </div></section>
 
-<section class="cta" id="reserve"><img src="img/shrine.jpg" alt="杉木立の中の石灯籠">
+<section class="cta" id="reserve"><img src="img/shrine.jpg" alt="杉木立の中の石灯籠" data-px="0.12"><div class="fog f1" aria-hidden="true"></div><div class="fog f2" aria-hidden="true"></div>
  <div class="in" data-r><span class="en">Reservation</span><h2>日光の朝を、<br>ゆっくり迎えに。</h2><p>空室の確認とご予約は、こちらから承ります。</p>
  <div class="bts"><a class="btn btn-s" href="#">空室を見る・予約する</a><a class="btn btn-l" href="#">お問い合わせ</a></div></div>
 </section>
 </main>
 <footer class="ft"><div class="wrap">
- <div class="fti"><div><a class="logo" href="#"><span class="mk">朝</span><span><b>日光の小さな宿</b><small>a small inn in Nikko</small></span></a>
+ <div class="fti"><div><img class="ftill" src="img/il_inn.png" alt=""><a class="logo" href="#"><span class="mk">朝</span><span><b>日光の小さな宿</b><small>a small inn in Nikko</small></span></a>
   <dl><dt>宿名</dt><dd>—</dd><dt>住所</dt><dd>—</dd><dt>電話番号</dt><dd>—</dd></dl></div>
   <nav class="ftn"><a href="#about">宿のこと</a><a href="#rooms">お部屋</a><a href="#stay">過ごし方</a><a href="#access">アクセス</a><a href="#faq">よくある質問</a><a href="#reserve">ご予約</a><a href="#">お問い合わせ</a><a href="#">プライバシーポリシー</a></nav></div>
  <div class="ftb"><span>© 日光の小さな宿</span><span>※掲載内容はご支給の情報に差し替えます</span></div>
@@ -279,4 +359,6 @@ var W={slow:['朝はゆっくり起きて、窓辺で朝の光を楽しんでか
 function show(i){qs.forEach(function(q,k){q.classList.toggle('on',k===i)});pr.forEach(function(p,k){p.classList.toggle('on',k<=Math.min(i,2))})}
 document.querySelectorAll('.ch button').forEach(function(b){b.addEventListener('click',function(){var i=+b.closest('.qq').dataset.q;A[i]=b.dataset.v;if(i<2){show(i+1)}else{var k=A[2]==='bed'?'yo':(A[0]==='solo'?'wa':'en');var r=R[k],w=W[A[1]];document.getElementById('rimg').src='img/'+r[0]+'.jpg';document.getElementById('rttl').textContent=r[1];document.getElementById('rtx').textContent=r[2]+w[0];document.getElementById('rtg').innerHTML='<span>'+r[3]+'</span><span>'+w[1]+'</span>';show(3)}})});
 document.querySelector('.again').addEventListener('click',function(){A=[];show(0)});})();</script>
+<script>(function(){var px=[].slice.call(document.querySelectorAll('img[data-px]'));if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var tk=false;function up(){var h=innerHeight;px.forEach(function(i){var r=i.parentNode.getBoundingClientRect();var c=(r.top+r.height/2-h/2);var v=Math.max(-36,Math.min(36,c*-parseFloat(i.dataset.px)));i.style.transform='translateY('+v+'px) scale(1.12)'});tk=false}addEventListener('scroll',function(){if(!tk){requestAnimationFrame(up);tk=true}},{passive:true});up();
+var rv=[].slice.call(document.querySelectorAll('.rv'));var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});rv.forEach(function(e){io.observe(e)})})();</script>
 </body></html>
