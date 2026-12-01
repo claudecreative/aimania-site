@@ -7,14 +7,14 @@
 <style>
 /* ===== Design tokens ===== */
 :root{
- --main:#1C3F5E;      /* メイン：深い藍 */
+ --main:#0B6E7F;      /* メイン：深い藍 */
  --accent:#C2531A;    /* アクセント：柿色（申込み・主要ボタン） */
  --g1:#1F2328;        /* グレー1：本文 */
  --g2:#59616E;        /* グレー2：補足 */
- --g3:#EEF1F4;        /* グレー3：面・罫線 */
+ --g3:#EAF4F5;        /* グレー3：面・罫線 */
  --white:#FFFFFF;
  --r:8px;             /* 角丸は1種類 */
- --sh:0 8px 24px rgba(28,63,94,.10); /* 影は1種類 */
+ --sh:0 8px 24px rgba(11,110,127,.10); /* 影は1種類 */
  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;--s10:80px;--s15:120px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -36,7 +36,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:56px;padding:0 var(--s4);border-radius:var(--r);font-weight:700;font-size:16px;transition:background-color .2s,box-shadow .2s,transform .2s;white-space:nowrap}
 .btn-a{background:var(--accent);color:var(--white)}.btn-a:hover{background:#A84614}
 .btn-m{background:var(--white);color:var(--main);box-shadow:inset 0 0 0 2px var(--main)}.btn-m:hover{background:var(--g3)}
-.btn-mf{background:var(--main);color:var(--white)}.btn-mf:hover{background:#153149}
+.btn-mf{background:var(--main);color:var(--white)}.btn-mf:hover{background:#085A68}
 /* ===== Header ===== */
 .hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);transition:box-shadow .3s}
 .scd .hd{box-shadow:var(--sh)}
@@ -68,7 +68,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 .srch>.ic{margin:0 12px 0 var(--s1);color:var(--g2)}
 .srch input{flex:1;min-width:0;height:100%;border:0;font:inherit;font-size:16px;color:var(--g1);background:transparent}
 .srch input::placeholder{color:var(--g2)}
-.srch input:focus{outline:none}.srch:focus-within{box-shadow:var(--sh),0 0 0 3px rgba(28,63,94,.25)}
+.srch input:focus{outline:none}.srch:focus-within{box-shadow:var(--sh),0 0 0 3px rgba(11,110,127,.25)}
 .srch button{height:48px;padding:0 var(--s3);border-radius:var(--r);background:var(--main);color:var(--white);font-weight:700;font-size:15px}
 .kw{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2);align-items:center}
 .kw span{font-size:13px;color:var(--g2);margin-right:var(--s1)}
@@ -86,7 +86,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 .qb{background:var(--main);color:var(--white)}
 .qbi{display:grid;grid-template-columns:repeat(3,1fr);max-width:1200px;margin:0 auto}
 .qbi a{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s5);min-height:88px;border-left:1px solid rgba(255,255,255,.14);transition:background-color .2s}
-.qbi a:first-child{border-left:0}.qbi a:hover{background:#153149}
+.qbi a:first-child{border-left:0}.qbi a:hover{background:#085A68}
 .qbi .qi{width:48px;height:48px;border-radius:var(--r);background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
 .qbi b{display:block;font-size:16px}.qbi small{font-size:13px;opacity:.86}
 .qbi .ar{margin-left:auto;opacity:.86}
@@ -242,11 +242,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 .th::before,.th::after{display:none}
 .thc{background:var(--main);color:#fff}
 #flow{background:var(--main);color:#fff}
-#flow .sh h2,#flow .sh .en{color:#fff}#flow .sh .en{color:#F2B48F}#flow .sh p{color:rgba(255,255,255,.8)}
+#flow .sh h2,#flow .sh .en{color:#fff}#flow .sh .en{color:#FFD2B8}#flow .sh p{color:rgba(255,255,255,.8)}
 #flow .fs{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-#flow .fs .no{color:#F2B48F}#flow .fs h3{color:#fff}#flow .fs p{color:rgba(255,255,255,.8)}
+#flow .fs .no{color:#FFD2B8}#flow .fs h3{color:#fff}#flow .fs p{color:rgba(255,255,255,.8)}
 #flow .fs .fi{width:96px;height:96px;background:#fff;border-radius:var(--r)}#flow .fs .fi img{width:76px;height:76px;object-fit:contain}
-#flow .fs:not(:last-child)::after{border-color:#F2B48F;top:96px}
+#flow .fs:not(:last-child)::after{border-color:#FFD2B8;top:96px}
 #flow .flc{background:#fff;color:var(--g1)}#flow .flc b{color:var(--main)}#flow .flc p{color:var(--g2);opacity:1}
 .rs{grid-template-columns:1fr;gap:var(--s8)}
 .ri{display:grid;grid-template-columns:7fr 5fr;gap:0;align-items:center;padding:0;border:0;background:none}
@@ -258,7 +258,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 .rt h3{font-size:26px;color:var(--main);margin-bottom:var(--s2)}.rt p{color:var(--g2)}
 .cta{position:relative;overflow:hidden;padding:var(--s15) 0}
 .ctab{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.cta::before{content:"";position:absolute;inset:0;background:rgba(28,63,94,.88);z-index:1}
+.cta::before{content:"";position:absolute;inset:0;background:rgba(11,110,127,.88);z-index:1}
 .cta .ctai{position:relative;z-index:2}.cta h2{font-size:40px}
 @media(max-width:1023px){.fv{grid-template-columns:1fr;min-height:0}.fvp{clip-path:none}.fv::after{display:none}.qbi{margin-top:0;border-radius:0}.ri,.ri.rv{grid-template-columns:1fr}.ri.rv .rp{order:0}.rt,.ri.rv .rt{margin:calc(var(--s6) * -1) var(--s3) 0}}
 @media(max-width:767px){.fv h1{font-size:32px}.fvt{padding-bottom:var(--s5)}.cc{padding:0}.cb{padding:var(--s1) 12px var(--s2);flex-direction:column;align-items:flex-start;gap:var(--s1)}.c3{width:56px;height:56px;margin-top:-32px}.cp{aspect-ratio:4/3}
@@ -270,7 +270,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 .fq{grid-template-columns:5fr 7fr;gap:var(--s5);align-items:start}
 .fqs{position:sticky;top:104px;background:var(--main);color:#fff;border-radius:var(--r);padding:var(--s6) var(--s5);overflow:hidden}
 .fqs .big{position:absolute;right:-8px;top:-20px;font-size:140px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);letter-spacing:-.04em}
-.fqs .en{display:block;font-size:13px;font-weight:700;color:#F2B48F;letter-spacing:.12em;margin-bottom:8px}
+.fqs .en{display:block;font-size:13px;font-weight:700;color:#FFD2B8;letter-spacing:.12em;margin-bottom:8px}
 .fqs h2{font-size:36px;color:#fff}.fqs p{color:rgba(255,255,255,.86);margin:var(--s2) 0 var(--s4)}
 .fqs .btn{position:relative;display:flex;width:100%}.fqs .more{display:flex;justify-content:center}
 .nc{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
@@ -333,6 +333,35 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
  .ph figcaption{font-size:10px;padding:2px 8px 2px 2px}.ph figcaption img{width:20px;height:20px}
  .ui{padding:8px 10px;gap:8px}.ui b{font-size:12px}.ui small{font-size:10px}.u1{left:0;top:44%}.u1 .tk{width:30px;height:30px}.u2{right:0;top:30%}.pr{width:32px;height:32px}.u3{display:none}
  .bgword{font-size:72px;top:8px}.mq span{font-size:15px;padding:12px 28px 12px 0}.mq span img{width:32px;height:32px}}
+
+/* ===== v5 fresh FV background ===== */
+.fv4{background:#F4FAFA;color:var(--g1)}
+.fv4 .ey{color:var(--main)}.fv4 h1{color:#0A3F49}.fv4 h1 .u{box-shadow:inset 0 -.24em 0 rgba(194,83,26,.85)}
+.fv4 .fvs{color:var(--g2)}
+.fv4 .btn-w{box-shadow:inset 0 0 0 2px var(--main);color:var(--main)}
+.fv4 .kw span{color:var(--g2)}.fv4 .kw a{background:#fff;color:var(--main);box-shadow:inset 0 0 0 1px #D3E7EA}.fv4 .kw a:hover{background:var(--main);color:#fff}
+.fv4 .srch{box-shadow:0 8px 24px rgba(11,110,127,.12)}
+/* left: fine grid + big rings */
+.fv4::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(11,110,127,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(11,110,127,.06) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 60%)}
+/* right: teal diagonal panel */
+.fv4 .pan{position:absolute;right:0;top:0;bottom:0;width:54%;background:var(--main);clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);overflow:hidden}
+.fv4 .pan::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.5px);background-size:22px 22px}
+.fv4 .pan::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,transparent 0 46px,rgba(255,255,255,.05) 46px 92px)}
+.fv4 .pan i{position:absolute;border-radius:50%}
+.fv4 .pan .c1{width:520px;height:520px;right:-140px;top:-160px;background:#13889B}
+.fv4 .pan .c2{width:300px;height:300px;left:22%;bottom:-120px;background:#0E7A8C}
+.fv4 .pan .c3{width:120px;height:120px;right:14%;bottom:12%;border:14px solid var(--accent);background:none}
+.deco{position:absolute;pointer-events:none}
+.deco.plus{width:22px;height:22px;background:linear-gradient(var(--accent),var(--accent)) center/100% 4px no-repeat,linear-gradient(var(--accent),var(--accent)) center/4px 100% no-repeat}
+.deco.p1{left:44%;top:14%}.deco.p2{left:5%;bottom:22%;opacity:.6;transform:scale(.7)}
+.deco.ln{left:-60px;top:58%;width:260px;height:260px;border-radius:50%;border:2px dashed rgba(11,110,127,.22)}
+.deco.dots{left:36%;bottom:12%;width:96px;height:64px;background-image:radial-gradient(rgba(11,110,127,.35) 2px,transparent 2px);background-size:16px 16px}
+.bgword{-webkit-text-stroke:1.5px rgba(255,255,255,.14);z-index:0}
+.fv4i,.mq{position:relative;z-index:1}
+.ring{border-color:rgba(255,255,255,.22)}.r2{border-color:rgba(255,210,184,.6)}
+.d2{background:#FFD2B8}
+@media(max-width:1023px){.fv4 .pan{width:100%;bottom:auto;height:600px;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}.fv4::before{-webkit-mask-image:none;mask-image:none;top:560px}.deco.p1,.deco.dots{display:none}}
+@media(max-width:767px){.fv4 .pan{height:460px}.fv4::before{top:420px}.fv4 .pan .c1{width:300px;height:300px;right:-100px;top:-100px}.fv4 .pan .c3{width:72px;height:72px;border-width:10px}}
 </style></head><body>
 <header class="hd"><div class="hdi">
  <a class="logo" href="#" aria-label="資格講習オンライン トップ"><span class="lm"></span><span>資格講習オンライン<small>資格講習のeラーニング</small></span></a>
@@ -342,6 +371,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.45}
 
 <main>
 <section class="fv4" aria-label="メインビジュアル">
+ <div class="pan" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><span class="deco plus p1"></span><span class="deco plus p2"></span><span class="deco ln"></span><span class="deco dots"></span>
  <span class="bgword" aria-hidden="true">ONLINE<br>COURSE</span>
  <div class="fv4i">
  <div class="fv4t">
