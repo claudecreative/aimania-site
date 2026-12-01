@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ja"><head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_cw-elearning_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_cw-elearning_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=a1fae70d/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_cw-elearning_ok","1")}catch(e){}try{document.cookie="aim_cw-elearning_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>デザインの決まり｜資格講習オンライン TOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:"Noto Sans JP";color:#1F2328;line-height:1.8;letter-spacing:.02em;background:#EEF1F4;padding:48px 16px}
+.w{max-width:960px;margin:0 auto;background:#fff;border-radius:8px;padding:48px;box-shadow:0 8px 24px rgba(28,63,94,.10)}
+h1{font-size:28px;color:#1C3F5E;letter-spacing:-.02em}h2{font-size:20px;color:#1C3F5E;margin:40px 0 16px;letter-spacing:-.02em;padding-left:12px;border-left:4px solid #C2531A}
+p.l{color:#59616E;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #EEF1F4;vertical-align:top}th{width:200px;color:#59616E;font-weight:700}
+.sw{display:inline-block;width:20px;height:20px;border-radius:4px;vertical-align:-4px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}code{font-family:ui-monospace,monospace;background:#EEF1F4;padding:1px 6px;border-radius:4px;font-size:13px}
+a{color:#1C3F5E}@media(max-width:600px){.w{padding:24px}th{width:120px}}</style></head><body><div class="w">
+<h1>デザインの決まり（実装用）</h1><p class="l">資格講習オンライン TOPページ。CSSの <code>:root</code> 変数と対応しています。<a href="./">TOPページを見る</a></p>
+<h2>カラー</h2><table>
+<tr><th>メイン</th><td><span class="sw" style="background:#1C3F5E"></span><code>--main #1C3F5E</code>　見出し・ヘッダーのカート・カードのボタン・CTA帯</td></tr>
+<tr><th>アクセント</th><td><span class="sw" style="background:#C2531A"></span><code>--accent #C2531A</code>　「講習を探す」「お申込み」など主要ボタン、英字ラベル（白地で4.62:1）。hover <code>#A84614</code></td></tr>
+<tr><th>グレー1（本文）</th><td><span class="sw" style="background:#1F2328"></span><code>--g1 #1F2328</code>　本文・フッター背景</td></tr>
+<tr><th>グレー2（補足）</th><td><span class="sw" style="background:#59616E"></span><code>--g2 #59616E</code>　補足文・ラベル（白地 6.25:1／グレー面 5.51:1）</td></tr>
+<tr><th>グレー3（面・罫線）</th><td><span class="sw" style="background:#EEF1F4"></span><code>--g3 #EEF1F4</code>　セクション背景・罫線・アイコン下地</td></tr>
+<tr><th>補助（バッジのみ）</th><td>オンライン形式バッジ：文字 <code>#9E4113</code>／面 <code>#FBEDE5</code>（アクセントの濃淡、5.70:1）</td></tr></table>
+<h2>書体</h2><table>
+<tr><th>見出し</th><td>Noto Sans JP 700（ロゴ・価格のみ900）／letter-spacing <code>-0.02em</code>／行間1.45</td></tr>
+<tr><th>本文</th><td>Noto Sans JP 400／16px（SP 15px）／行間 <code>1.8</code>／letter-spacing <code>0.02em</code></td></tr>
+<tr><th>サイズ</th><td>FV見出し 56px（SP 30px）／セクション見出し 36px（SP 26px）／カード講習名 17px／価格 30px・900／補足 13〜14px</td></tr></table>
+<h2>余白・形</h2><table>
+<tr><th>余白</th><td>8の倍数のみ：8 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 120px</td></tr>
+<tr><th>セクション上下</th><td>PC 120px／SP 72px</td></tr>
+<tr><th>コンテンツ幅</th><td>最大1200px（左右40px、SP 16px）</td></tr>
+<tr><th>角丸</th><td>8px の1種類のみ（<code>--r</code>）</td></tr>
+<tr><th>影</th><td>1種類のみ <code>0 8px 24px rgba(28,63,94,.10)</code>（<code>--sh</code>）</td></tr></table>
+<h2>部品</h2><table>
+<tr><th>ボタン</th><td>高さ56px（カード内48px）。主要=アクセント塗り、副=メインの2px線。SPは全幅</td></tr>
+<tr><th>商品カード</th><td>MakeShop商品一覧モジュール想定の同一テンプレート：サムネイル（4:3）→形式バッジ→講習名（2行分確保）→受講期間・次回開講→受講料（税込）→「詳しく見る」</td></tr>
+<tr><th>タップ領域</th><td>リンク・ボタンはすべて44px以上。SPは画面下に「講習を探す／カート／お申込み」固定バー</td></tr>
+<tr><th>ブレイクポイント</th><td>1279px（商品カード2列）／1023px（ナビ折りたたみ・FV縦積み）／767px（SPレイアウト・カード横スクロール）</td></tr>
+<tr><th>アクセシビリティ</th><td>本文・ボタンのコントラストはすべて4.5:1以上。フォーカス表示あり。視差効果を減らす設定ではアニメーション停止</td></tr></table>
+<p class="l" style="margin-top:32px">※掲載内容はご支給の情報に差し替えます</p></div></body></html>
