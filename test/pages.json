@@ -165,11 +165,6 @@
   "date": "12/1"
  },
  {
-  "title": "LUMINA SKIN LP",
-  "path": "/test/cw-lumina/",
-  "date": "12/2"
- },
- {
   "title": "日光の小さな宿 TOP",
   "path": "/test/cw-nikko/",
   "date": "12/2"
@@ -182,6 +177,11 @@
  {
   "title": "HAIR & EYE shinsaibashi",
   "path": "/test/cw-salon/",
+  "date": "12/2"
+ },
+ {
+  "title": "LUMINA SKIN LP",
+  "path": "/test/cw-lumina/",
   "date": "12/2"
  }
 ]
