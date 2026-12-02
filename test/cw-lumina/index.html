@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_cw-lumina_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_cw-lumina_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=8dfee1ac/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_cw-lumina_ok","1")}catch(e){}try{document.cookie="aim_cw-lumina_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>LUMINA SKIN｜うるおいが、肌の明日をつくる。</title>
+<meta content="LUMINA SKIN の美容液・化粧水・クリーム。うるおいを肌にとどめる、毎日のスキンケア。" name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Noto+Sans+JP:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--iv:#F7F3EE;--iv2:#EFE8E0;--gr:#D9CFC4;--ro:#C9A6A0;--ro2:#B98F88;--sm:#1E1C1A;--mu:#7A716A;--gd:#B8A07A;--ln:rgba(30,28,26,.14);
+--mc:'Shippori Mincho',serif;--en:'Cormorant Garamond',serif;--gt:'Noto Sans JP',sans-serif;--ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--iv);color:var(--sm);font-family:var(--gt);font-weight:400;font-size:15px;line-height:2;letter-spacing:.06em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--ro2);outline-offset:4px}
+h1,h2,h3,p,li,dd,dt,summary,.fqi button,.ofs span{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.en{font-family:var(--en);font-weight:300;letter-spacing:.08em}
+.it{font-style:italic}
+.mc{font-family:var(--mc);font-weight:500}
+.wrap{width:min(1240px,88vw);margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:16px;font-family:var(--en);font-size:15px;letter-spacing:.32em;color:var(--mu);margin-bottom:22px}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--gd)}
+.h2{font-family:var(--mc);font-weight:500;font-size:clamp(26px,2.9vw,40px);line-height:1.7;letter-spacing:.12em}
+.note{font-size:11px;color:var(--mu);letter-spacing:.06em}
+
+/* grain + progress + cursor */
+.grain{position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(5%,5%)}100%{transform:translate(0,0)}}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:150;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--ro);transform-origin:left;transform:scaleX(0)}
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sm);z-index:180;pointer-events:none;mix-blend-mode:difference;background:#fff;transition:width .45s var(--out),height .45s var(--out),margin .45s var(--out);display:none}
+.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px}
+.cur span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:#000;opacity:0;transition:opacity .3s}
+.cur.big span{opacity:1}
+@media (hover:hover) and (pointer:fine){.cur{display:block}}
+
+/* loader */
+.ld{position:fixed;inset:0;z-index:300;background:var(--sm);color:var(--iv);display:grid;place-items:center;clip-path:inset(0 0 0 0)}
+.ld.out{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease)}
+.ld .w{font-family:var(--en);font-weight:300;font-size:clamp(44px,8vw,110px);letter-spacing:.3em;padding-left:.3em;display:flex;overflow:hidden}
+.ld .w span{display:inline-block;transform:translateY(110%);animation:ldIn 1.2s var(--out) forwards}
+.ld .bar{position:absolute;left:50%;bottom:16vh;width:140px;height:1px;background:rgba(247,243,238,.2);transform:translateX(-50%);overflow:hidden}
+.ld .bar i{position:absolute;inset:0;background:var(--gd);transform:scaleX(0);transform-origin:left;animation:ldBar 1.6s var(--ease) .3s forwards}
+.ld small{position:absolute;bottom:calc(16vh + 16px);left:50%;transform:translateX(-50%);font-family:var(--en);font-style:italic;letter-spacing:.3em;font-size:13px;opacity:0;animation:fadeIn 1s ease .8s forwards}
+.ld.out .w{transform:translateY(-40px);opacity:0;transition:transform 1.2s var(--ease),opacity .8s}
+@keyframes ldIn{to{transform:none}}
+@keyframes ldBar{to{transform:scaleX(1)}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;justify-content:space-between;align-items:center;padding:26px 4vw;transition:padding .6s var(--out),background .6s,color .6s}
+.hd.sc{padding:14px 4vw;background:rgba(247,243,238,.86);backdrop-filter:blur(12px)}
+.hd .lg{font-family:var(--en);font-size:22px;letter-spacing:.34em;font-weight:400}
+.hd .lg small{font-size:11px;letter-spacing:.4em;margin-left:6px;color:var(--mu)}
+.hd nav{display:flex;gap:34px;align-items:center;font-family:var(--en);font-size:15px;letter-spacing:.2em}
+.hd nav a.l{position:relative;overflow:hidden;display:inline-block;height:1.6em;line-height:1.6}
+.hd nav a.l span{display:block;transition:transform .6s var(--out)}
+.hd nav a.l span::after{content:attr(data-t);display:block;font-style:italic}
+.hd nav a.l:hover span{transform:translateY(-50%)}
+.hd nav .cta{height:44px;padding:0 26px;border-radius:999px;background:var(--sm);color:var(--iv);display:inline-flex;align-items:center;font-family:var(--gt);font-size:13px;letter-spacing:.14em}
+
+/* buttons */
+.btn{white-space:nowrap;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:16px;height:64px;padding:0 42px;border-radius:999px;font-size:14px;letter-spacing:.16em;overflow:hidden;isolation:isolate;transition:color .6s var(--out)}
+.btn-r{background:var(--ro);color:#fff}
+.btn-r::before{content:"";position:absolute;inset:0;background:var(--sm);border-radius:inherit;transform:translateY(101%);transition:transform .7s var(--out);z-index:-1}
+.btn-r:hover::before{transform:none}
+.btn-o{border:1px solid var(--sm)}
+.btn-o::before{content:"";position:absolute;inset:0;background:var(--sm);transform:translateY(101%);transition:transform .7s var(--out);z-index:-1}
+.btn-o:hover{color:var(--iv)}.btn-o:hover::before{transform:none}
+.btn .arr{width:26px;height:1px;background:currentColor;position:relative;transition:width .5s var(--out)}
+.btn .arr::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arr{width:38px}
+
+/* reveal utils */
+.js .ln{display:block;overflow:hidden}
+.js .ln>span{display:block;transform:translateY(110%);transition:transform 1.4s var(--out)}
+.js .in .ln>span,.js .ln.in>span{transform:none}
+.js [data-f]{opacity:0;transform:translateY(40px);transition:opacity 1.4s var(--out),transform 1.4s var(--out)}
+.js [data-f].in{opacity:1;transform:none}
+.cl{overflow:hidden;position:relative}
+.cl img{width:100%;height:100%;object-fit:cover}
+.js .cl.l{clip-path:inset(0 100% 0 0)}.js .cl.r{clip-path:inset(0 0 0 100%)}
+.js .cl.l,.js .cl.r{transition:clip-path 1.8s var(--ease)}
+.js .cl.in{clip-path:inset(0 0 0 0)}
+.js .cl img{transform:scale(1.25);transition:transform 2.4s var(--out)}
+.js .cl.in img{transform:scale(1)}
+.par{will-change:transform}
+
+/* FV */
+.fv{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--gr)}
+.fv .bg{position:absolute;inset:0;clip-path:inset(12% 30% 12% 30%);transition:clip-path 2s var(--ease)}
+.ready .fv .bg{clip-path:inset(0 0 0 0)}
+.fv .bg img{width:100%;height:100%;object-fit:cover;object-position:28% 50%;transform:scale(1.2);transition:transform 2.6s var(--out)}
+.ready .fv .bg img{transform:scale(1.04);animation:kb 22s linear 2.6s forwards}
+@keyframes kb{to{transform:scale(1.16)}}
+.fv .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,243,238,0) 30%,rgba(247,243,238,.5) 62%,rgba(247,243,238,.75))}
+.fvc{position:absolute;right:8vw;top:50%;transform:translateY(-58%);z-index:3;width:min(520px,40vw)}
+.fvc .kick{font-family:var(--en);font-style:italic;font-size:20px;letter-spacing:.12em;color:var(--ro2);margin-bottom:22px}
+.fvc h1{font-family:var(--mc);font-weight:500;font-size:clamp(32px,3.6vw,54px);line-height:1.6;letter-spacing:.14em}
+.fvc p{margin-top:26px;color:#3d3833;font-size:15px}
+.fvc .fb{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.js .fvc .ln>span{transition-duration:1.5s}
+.ready .fvc .ln>span{transform:none}
+.ready .fvc .ln:nth-child(2)>span{transition-delay:.14s}.ready .fvc .ln:nth-child(3)>span{transition-delay:.28s}.ready .fvc .ln:nth-child(4)>span{transition-delay:.42s}.ready .fvc .ln:nth-child(5)>span{transition-delay:.56s}
+.fvc>*{transition-delay:1s}
+.big{position:absolute;left:0;right:0;bottom:-.18em;z-index:2;font-family:var(--en);font-weight:300;font-size:16.5vw;line-height:1;letter-spacing:.02em;white-space:nowrap;text-align:center;color:rgba(247,243,238,.42);pointer-events:none}
+.big span{display:inline-block;transform:translateY(100%);transition:transform 1.8s var(--out)}
+.ready .big span{transform:none}
+.big span:nth-child(n){transition-delay:calc(var(--i)*.05s + .6s)}
+.new{position:absolute;right:4vw;bottom:5vh;z-index:4;width:132px;height:132px;opacity:0;transform:scale(.6);transition:opacity 1s 1.4s,transform 1.4s var(--out) 1.4s}
+.ready .new{opacity:1;transform:none}
+.new svg{width:100%;height:100%;animation:spin 16s linear infinite}
+.new b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--en);font-weight:400;font-style:italic;font-size:24px;letter-spacing:.06em;color:var(--sm)}
+.new::before{content:"";position:absolute;inset:30px;border-radius:50%;background:var(--iv)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scr{position:absolute;left:4vw;bottom:5vh;z-index:4;display:flex;align-items:center;gap:14px;font-family:var(--en);font-size:12px;letter-spacing:.3em;color:var(--sm)}
+.scr i{width:60px;height:1px;background:rgba(30,28,26,.25);position:relative;overflow:hidden}
+.scr i::after{content:"";position:absolute;inset:0;background:var(--sm);animation:scrl 2.4s var(--ease) infinite}
+@keyframes scrl{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* marquee */
+.mq{padding:26px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow:hidden;background:var(--iv)}
+.mqt{display:flex;width:max-content;font-family:var(--en);font-weight:300;font-size:clamp(34px,5vw,76px);line-height:1.1;letter-spacing:.06em;will-change:transform}
+.mqt span{padding-right:.6em;white-space:nowrap}
+.mqt em{font-style:italic;color:var(--ro2)}
+
+/* concern */
+.cn{padding:170px 0 150px}
+.cnh{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end;margin-bottom:80px}
+.cnh p{color:var(--mu)}
+.cng{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cc{position:relative;background:#fff;border-radius:6px;padding:46px 36px 40px;min-height:380px;display:flex;flex-direction:column;overflow:hidden;transition:transform .9s var(--out),box-shadow .9s var(--out)}
+.js .cc{opacity:0;transform:translateY(90px)}
+.js .cc.in{opacity:1;transform:none;transition:opacity 1.2s var(--out),transform 1.4s var(--out)}
+.cc:nth-child(2){transition-delay:.15s!important}.cc:nth-child(3){transition-delay:.3s!important}
+.cc:hover{box-shadow:0 30px 60px -30px rgba(120,90,80,.35)}
+.cc .no{font-family:var(--en);font-style:italic;font-size:64px;line-height:1;color:var(--gr);font-weight:300}
+.cc .ic{width:62px;height:62px;margin:26px 0 22px}
+.cc .ic svg{width:100%;height:100%;fill:none;stroke:var(--ro2);stroke-width:1}
+.cc h3{font-family:var(--mc);font-weight:500;font-size:22px;letter-spacing:.14em}
+.cc .en{font-size:15px;color:var(--mu);font-style:italic}
+.cc p{font-size:14px;color:#4a443e;margin-top:14px}
+.cc::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ro);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--out)}
+.cc:hover::after{transform:none}
+.cnf{margin-top:90px;text-align:center;font-family:var(--mc);font-size:clamp(20px,2vw,26px);letter-spacing:.2em;line-height:2}
+.cnf em{font-style:normal;background:linear-gradient(transparent 70%,rgba(201,166,160,.35) 70%)}
+
+/* point */
+.pt{padding:40px 0 170px}
+.ptg{display:grid;grid-template-columns:1.1fr 1fr;gap:7vw;align-items:center}
+.ptg.rv{grid-template-columns:1fr 1.1fr}
+.ptg.rv .pti{order:2}
+.pti{position:relative}
+.pti .a{aspect-ratio:4/5;border-radius:2px}
+.pti .b{position:absolute;width:42%;aspect-ratio:3/4;right:-7%;bottom:-12%;border:10px solid var(--iv)}
+.ptg.rv .pti .b{right:auto;left:-7%}
+.ptn{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
+.ptn b{font-family:var(--en);font-weight:300;font-size:110px;line-height:.8;color:var(--ro);font-style:italic}
+.ptn span{font-family:var(--en);letter-spacing:.32em;font-size:14px;color:var(--mu)}
+.ptt p{margin-top:28px;color:#4a443e}
+.ptt .note{margin-top:20px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);margin-top:40px;border:1px solid var(--ln)}
+.kv div{background:var(--iv);padding:20px 12px;text-align:center}
+.kv b{display:block;font-family:var(--en);font-size:26px;font-weight:300;font-style:italic;color:var(--ro2)}
+.kv span{font-size:12px;color:var(--mu)}
+
+/* ingredients pinned */
+.ig{position:relative;height:420vh;background:var(--sm);color:var(--iv)}
+.igs{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.igs .hdx{position:absolute;left:6vw;top:13vh}
+.igs .hdx .eyebrow{color:rgba(247,243,238,.6)}
+.igs .hdx .h2{font-size:clamp(22px,2.2vw,30px)}
+.igv{position:relative;height:72vh;display:grid;place-items:center}
+.igv .ring{position:absolute;width:min(60vh,40vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(184,160,122,.35)}
+.igv .ring2{width:min(44vh,30vw);border-style:dashed;border-color:rgba(247,243,238,.14);animation:spin 60s linear infinite}
+.plant{position:absolute;width:min(46vh,32vw);aspect-ratio:1;opacity:0;transform:scale(.92) rotate(-6deg);transition:opacity 1s var(--out),transform 1.6s var(--out)}
+.plant.on{opacity:1;transform:none}
+.plant svg{width:100%;height:100%;fill:none;stroke:var(--gd);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.plant path,.plant circle,.plant ellipse{stroke-dasharray:var(--l,900);stroke-dashoffset:var(--l,900);transition:stroke-dashoffset 2.4s var(--out)}
+.plant.on path,.plant.on circle,.plant.on ellipse{stroke-dashoffset:0}
+.plant .fl{fill:rgba(201,166,160,.16)}
+.igt{position:relative;height:60vh;padding-right:8vw}
+.igi{position:absolute;left:0;right:8vw;top:50%;transform:translateY(-50%)}
+.igi .num{font-family:var(--en);font-size:15px;letter-spacing:.3em;color:var(--gd)}
+.igi h3{font-family:var(--mc);font-weight:500;font-size:clamp(28px,3vw,44px);letter-spacing:.14em;line-height:1.5;margin:10px 0 4px}
+.igi .en{display:block;font-size:20px;font-style:italic;color:rgba(247,243,238,.6)}
+.igi p{margin-top:24px;color:rgba(247,243,238,.82);max-width:30em}
+.igi .tg{display:inline-block;margin-top:22px;padding:6px 18px;border:1px solid rgba(201,166,160,.6);border-radius:999px;font-size:13px;color:var(--ro)}
+.igi .ln>span{transform:translateY(110%);transition:transform 1.1s var(--out)}
+.igi.on .ln>span{transform:none}
+.igi.out .ln>span{transform:translateY(-110%);transition:transform .7s var(--ease)}
+.igi{opacity:0;transition:opacity .4s .5s}.igi.on{opacity:1;transition:opacity .2s}.igi.out{opacity:0;transition:opacity .4s .25s}
+.igi .ln:nth-child(2)>span{transition-delay:.06s}.igi .ln:nth-child(3)>span{transition-delay:.12s}.igi .ln:nth-child(4)>span{transition-delay:.18s}.igi .ln:nth-child(5)>span{transition-delay:.24s}
+.igp{position:absolute;left:6vw;right:6vw;bottom:8vh;display:flex;gap:10px}
+.igp i{flex:1;height:1px;background:rgba(247,243,238,.18);position:relative}
+.igp i b{position:absolute;inset:0;background:var(--gd);transform:scaleX(0);transform-origin:left}
+.igp span{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:rgba(247,243,238,.5);position:absolute;top:10px;left:0}
+
+/* texture */
+.tx{padding:170px 0 120px}
+
+/* morning night */
+.mn{padding:150px 0 170px}
+.mnh{text-align:center;margin-bottom:70px}
+.mnh .eyebrow{justify-content:center}.mnh .eyebrow::after{content:"";width:42px;height:1px;background:var(--gd)}
+.mng{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:6px;overflow:hidden}
+.side{position:relative;padding:70px 6vw 70px 5vw;min-height:620px;overflow:hidden}
+.side.m{background:#fff}
+.side.n{background:var(--sm);color:var(--iv)}
+.js .side.m{clip-path:inset(0 0 0 100%)}.js .side.n{clip-path:inset(0 100% 0 0)}
+.js .side{transition:clip-path 1.8s var(--ease)}
+.js .mng.in .side{clip-path:inset(0)}
+.side .orb{position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(201,166,160,.5),rgba(201,166,160,0) 70%);animation:breathe 6s ease-in-out infinite}
+.side.n .orb{background:radial-gradient(circle,rgba(184,160,122,.4),rgba(184,160,122,0) 70%)}
+@keyframes breathe{50%{transform:scale(1.15)}}
+.side .t{font-family:var(--en);font-weight:300;font-size:clamp(48px,5.4vw,82px);line-height:1;letter-spacing:.08em}
+.side .t i{font-style:italic;font-size:.5em;margin-left:14px;color:var(--ro2)}
+.side.n .t i{color:var(--gd)}
+.side .ld2{margin:14px 0 40px;color:var(--mu)}
+.side.n .ld2{color:rgba(247,243,238,.6)}
+.steps{list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:62px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--ln)}
+.side.n .steps li{border-color:rgba(247,243,238,.14)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-family:var(--en);font-style:italic;font-size:36px;line-height:1;color:var(--ro2)}
+.side.n .steps li::before{color:var(--gd)}
+.steps b{display:block;font-family:var(--mc);font-weight:500;font-size:18px;letter-spacing:.12em}
+.steps span{font-size:13px;opacity:.75}
+.js .steps li{opacity:0;transform:translateX(20px);transition:opacity 1s var(--out),transform 1.2s var(--out)}
+.js .mng.in .steps li{opacity:1;transform:none}
+.js .mng.in .steps li:nth-child(1){transition-delay:1s}.js .mng.in .steps li:nth-child(2){transition-delay:1.15s}.js .mng.in .steps li:nth-child(3){transition-delay:1.3s}
+
+/* banner cta */
+.bn{position:relative;height:78vh;min-height:520px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff}
+.bn .bgp{position:absolute;inset:-12% 0}
+.bn .bgp img{width:100%;height:100%;object-fit:cover}
+.bn::after{content:"";position:absolute;inset:0;background:rgba(30,28,26,.32)}
+.bn .c{position:relative;z-index:2}
+.bn .en{font-size:20px;font-style:italic;letter-spacing:.2em}
+.bn h2{font-family:var(--mc);font-weight:500;font-size:clamp(26px,3.2vw,44px);letter-spacing:.18em;line-height:1.7;margin:14px 0 36px}
+
+/* lineup */
+.lu{padding:170px 0 150px}
+.luh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:70px}
+.lug{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pc .ph{aspect-ratio:4/5;border-radius:4px;background:var(--iv2)}
+.pc .ph img{transition:transform 1.4s var(--out)!important}
+.pc:hover .ph img{transform:scale(1.07)!important}
+.pc .ph .tag{position:absolute;left:16px;top:16px;z-index:2;font-family:var(--en);font-size:12px;letter-spacing:.24em;background:rgba(247,243,238,.9);padding:4px 12px;border-radius:999px}
+.pc .ser{font-family:var(--en);font-size:13px;letter-spacing:.26em;color:var(--mu);margin-top:24px}
+.pc h3{font-family:var(--mc);font-weight:500;font-size:22px;letter-spacing:.14em;margin:2px 0 2px}
+.pc .vol{font-size:12px;color:var(--mu)}
+.pc p.d{font-size:13px;color:#4a443e;margin:12px 0 18px;min-height:3.8em}
+.pc .pr{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:13px;padding:14px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.pc .pr dd{text-align:right;font-family:var(--en);font-size:20px;line-height:1.3}
+.pc .pr dt{color:var(--mu)}
+.pc .more{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-family:var(--en);font-size:15px;letter-spacing:.2em}
+.pc .more i{width:38px;height:38px;border-radius:50%;border:1px solid var(--sm);display:grid;place-items:center;transition:background .5s,color .5s}
+.pc .more i svg{width:14px;height:14px}
+.pc:hover .more i{background:var(--sm);color:var(--iv)}
+.js .pc{opacity:0;transform:translateY(60px);transition:opacity 1.2s var(--out),transform 1.4s var(--out)}
+.js .pc.in{opacity:1;transform:none}
+.pc:nth-child(2){transition-delay:.12s}.pc:nth-child(3){transition-delay:.24s}
+
+/* faq */
+.fq{padding:140px 0;background:var(--iv2)}
+.fqg{display:grid;grid-template-columns:4fr 7fr;gap:6vw}
+.fqi{border-top:1px solid var(--ln)}
+.fqi:last-child{border-bottom:1px solid var(--ln)}
+.fqi button{width:100%;display:grid;grid-template-columns:44px 1fr 24px;gap:12px;align-items:center;text-align:left;padding:28px 0;font-family:var(--mc);font-size:17px;letter-spacing:.1em}
+.fqi button .q{font-family:var(--en);font-style:italic;font-size:24px;color:var(--ro2)}
+.fqi .pm{width:16px;height:16px;position:relative}
+.fqi .pm::before,.fqi .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--sm);transition:transform .6s var(--out)}
+.fqi .pm::after{transform:rotate(90deg)}
+.fqi.op .pm::after{transform:rotate(0)}
+.fqa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--out)}
+.fqi.op .fqa{grid-template-rows:1fr}
+.fqa>div{overflow:hidden}
+.fqa p{padding:0 40px 28px 56px;color:#4a443e;font-size:14px}
+
+/* last cta */
+.lc{padding:170px 0;text-align:center;position:relative;overflow:hidden}
+.lc .halo{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(201,166,160,.28),rgba(201,166,160,0) 62%);pointer-events:none}
+.lc .en{font-size:22px;font-style:italic;color:var(--ro2)}
+.lc h2{font-family:var(--mc);font-weight:500;font-size:clamp(28px,3.4vw,46px);letter-spacing:.18em;line-height:1.7;margin:16px 0 20px;position:relative}
+.lc p{color:var(--mu);position:relative}
+.lc .btn{height:68px;font-size:15px}
+
+.of{display:grid;grid-template-columns:1fr 1.1fr;gap:0;margin-top:60px;background:#fff;border-radius:6px;overflow:hidden;text-align:left;position:relative;box-shadow:0 40px 80px -50px rgba(120,90,80,.45)}
+.ofi{min-height:100%}
+.ofb{padding:54px 56px}
+.ofk{font-family:var(--en);font-style:italic;font-size:20px;color:var(--ro2)}
+.ofb h3{font-family:var(--mc);font-weight:500;font-size:26px;letter-spacing:.14em;margin:6px 0 24px}
+.ofp{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.ofp dt{font-size:13px;color:var(--mu)}
+.ofp dd{text-align:right;font-family:var(--en);font-size:24px}
+.ofp dd small{font-family:var(--gt);font-size:11px;color:var(--mu);margin-left:4px}
+.ofp .hl{color:var(--sm)}
+.ofp dd.hl{font-size:44px;line-height:1;color:var(--ro2)}
+.ofp dd em{display:inline-block;font-style:normal;font-family:var(--gt);font-size:12px;background:var(--ro);color:#fff;padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.ofs{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 30px}
+.ofs li{background:var(--iv);border-radius:4px;padding:14px 12px;text-align:center}
+.ofs b{display:block;font-size:12px;color:var(--mu);font-weight:400}
+.ofs span{font-size:14px}
+.ofb .btn{width:100%}
+.ofb .note{margin-top:16px}
+@media (max-width:900px){.of{grid-template-columns:1fr;margin-top:40px}.ofi{aspect-ratio:4/3}.ofb{padding:34px 24px}.ofs{grid-template-columns:1fr}.ofs li{display:flex;justify-content:space-between;text-align:left}}
+/* footer */
+.ft{background:var(--sm);color:var(--iv);padding:110px 0 40px;overflow:hidden}
+.fti{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.ft nav{display:grid;grid-template-columns:repeat(2,auto);gap:10px 60px;font-family:var(--en);font-size:16px;letter-spacing:.18em}
+.ft nav a{opacity:.75;transition:opacity .3s}.ft nav a:hover{opacity:1}
+.ft .tag{font-family:var(--mc);font-size:15px;letter-spacing:.2em;opacity:.85}
+.flogo{font-family:var(--en);font-weight:300;font-size:15.2vw;line-height:.9;letter-spacing:.03em;white-space:nowrap;margin:90px 0 0;text-align:center;color:var(--iv)}
+.flogo span{display:inline-block}
+.js .flogo span{transform:translateY(60%);opacity:0;transition:transform 1.6s var(--out),opacity 1.2s}
+.js .flogo.in span{transform:none;opacity:1}
+.flogo span:nth-child(n){transition-delay:calc(var(--i)*.05s)}
+.ftb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;letter-spacing:.12em;opacity:.55;margin-top:40px}
+.fix{display:none}
+
+@media (max-width:900px){
+ body{font-size:15px}
+ .hd{padding:18px 5vw}.hd.sc{padding:12px 5vw}.hd nav a.l{display:none}.hd nav .cta{height:38px;padding:0 18px;font-size:12px}
+ .fv{height:100svh;min-height:600px}
+ .fv .bg img{object-position:24% 50%}
+ .fv .bg::after{background:linear-gradient(180deg,rgba(247,243,238,0) 30%,rgba(247,243,238,.55) 58%,rgba(247,243,238,.86))}
+ .fvc{left:7vw;right:7vw;width:auto;top:auto;bottom:21vh;transform:none}
+ .fvc .kick{font-size:16px;margin-bottom:12px}
+ .fvc h1{font-size:27px;letter-spacing:.1em}
+ .fvc p{display:none}.fvc .fb{display:none}
+ .big{font-size:21vw;bottom:-.14em}
+ .new{width:92px;height:92px;right:5vw;top:13vh;bottom:auto}.new::before{inset:21px}.new b{font-size:17px}
+ .scr{display:none}
+ .cn{padding:110px 0 100px}.cnh{grid-template-columns:1fr;gap:24px;margin-bottom:44px}
+ .cng{grid-template-columns:1fr;gap:16px}.cc{min-height:0;padding:34px 28px}
+ .cc .no{position:absolute;right:24px;top:24px;font-size:48px}.cc .ic{margin:0 0 16px;width:52px;height:52px}
+ .cnf{margin-top:60px;font-size:18px;letter-spacing:.12em}
+ .pt{padding:20px 0 110px}
+ .ptg,.ptg.rv{grid-template-columns:1fr;gap:80px}.ptg.rv .pti{order:0}
+ .pti .b{right:-3%;bottom:-10%}.ptg.rv .pti .b{left:-3%}
+ .ptn b{font-size:78px}
+ .ig{height:440vh}
+ .igs{grid-template-columns:1fr;grid-template-rows:auto 40svh 1fr;align-items:start}
+ .igs .hdx{position:relative;left:auto;top:auto;padding:12vh 7vw 0}
+ .igv{height:40svh}.igv .ring{width:34svh}.igv .ring2{width:25svh}.plant{width:28svh}
+ .igt{height:auto;padding:0 7vw}
+ .igi{position:absolute;left:7vw;right:7vw;top:0;transform:none}
+ .igi h3{font-size:26px}.igi p{margin-top:12px;font-size:14px}.igi .tg{margin-top:12px}
+ .igp{bottom:5svh}
+ .tx{padding:110px 0 80px}
+ .mn{padding:100px 0 110px}.mnh{margin-bottom:44px}
+ .mng{grid-template-columns:1fr}.side{padding:50px 7vw;min-height:0}
+ .bn{height:70svh}
+ .lu{padding:110px 0 100px}.luh{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:44px}
+ .lug{grid-template-columns:1fr;gap:60px}
+ .fq{padding:100px 0}.fqg{grid-template-columns:1fr;gap:30px}
+ .fqi button{font-size:15px;grid-template-columns:34px 1fr 20px;padding:22px 0}.fqa p{padding:0 10px 24px 46px}
+ .lc{padding:110px 0 120px}
+ .ft{padding:80px 0 110px}.ft nav{grid-template-columns:1fr 1fr;gap:8px 30px}
+ .flogo{font-size:15vw;margin-top:60px}
+ .fix{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:95;transform:translateY(160%);transition:transform .8s var(--out)}
+ .fix.on{transform:none}
+ .fix .btn,.ofb .btn{padding:0 22px}.fix .btn{width:100%;height:58px;box-shadow:0 18px 30px -14px rgba(120,80,70,.6)}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .ld{display:none}.grain{display:none}
+ .js .ln>span,.js [data-f],.js .cc,.js .pc,.js .steps li{transform:none!important;opacity:1!important}
+ .js .cl,.js .side{clip-path:none!important}.js .cl img{transform:none!important}
+ .fv .bg{clip-path:none}.big span{transform:none}.new{opacity:1;transform:none}
+ .plant{opacity:0}.plant.on{opacity:1}.plant path,.plant circle,.plant ellipse{stroke-dashoffset:0}
+ .js .flogo span{transform:none;opacity:1}
+}
+</style>
+</head>
+<body class="lock">
+<div aria-hidden="true" class="ld" id="ld"><div class="w"><span style="animation-delay:.05s">L</span><span style="animation-delay:.12s">U</span><span style="animation-delay:.19s">M</span><span style="animation-delay:.26s">I</span><span style="animation-delay:.33s">N</span><span style="animation-delay:.4s">A</span></div><small>skin care</small><div class="bar"><i></i></div></div>
+<div aria-hidden="true" class="grain"></div>
+<div aria-hidden="true" class="prog"><i id="pg"></i></div>
+<div aria-hidden="true" class="cur" id="cur"><span>VIEW</span></div>
+<header class="hd" id="hd">
+<a aria-label="LUMINA SKIN トップへ" class="lg" href="#">LUMINA<small>SKIN</small></a>
+<nav aria-label="メインメニュー"><a class="l" href="#concern"><span data-t="Concern">Concern</span></a><a class="l" href="#ingredient"><span data-t="Ingredient">Ingredient</span></a><a class="l" href="#howto"><span data-t="How to use">How to use</span></a><a class="l" href="#lineup"><span data-t="Line up">Line up</span></a><a class="cta" data-cur="" href="#first">はじめての<wbr>方へ</a></nav>
+</header>
+<main>
+<section aria-label="メインビジュアル" class="fv">
+<div class="bg"><img alt="金色のスポイトがついた白い美容液ボトル" src="img/hero.jpg"/></div>
+<div class="fvc">
+<p class="kick">New Serum — LUMINA SKIN</p>
+<h1><span class="ln"><span>うる<wbr>おいが、</span></span><span class="ln"><span>肌の明日を</span></span><span class="ln"><span>つくる。</span></span></h1>
+<p><span class="ln"><span>朝も<wbr>夜も、<wbr>ひと手間の<wbr>うる<wbr>おいを。</span></span><span class="ln"><span>肌に<wbr>やさしくなじむ、<wbr>毎日の<wbr>美容液です。</span></span></p>
+<div class="fb"><a class="btn btn-r" data-cur="" href="#first">はじめての<wbr>方は<wbr>こちら<span class="arr"></span></a></div>
+</div>
+<div aria-hidden="true" class="big"><span style="--i:0">L</span><span style="--i:1">U</span><span style="--i:2">M</span><span style="--i:3">I</span><span style="--i:4">N</span><span style="--i:5">A</span><span style="--i:6"> </span><span style="--i:7">S</span><span style="--i:8">K</span><span style="--i:9">I</span><span style="--i:10">N</span></div>
+<div aria-label="新発売" class="new"><svg aria-hidden="true" viewBox="0 0 132 132"><defs><path d="M66 66 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" id="cp"></path></defs><text fill="#1E1C1A" font-family="Cormorant Garamond" font-size="12.5" letter-spacing="3.2"><textPath href="#cp" textLength="320" lengthAdjust="spacing">NEW SERUM · LUMINA SKIN · SKINCARE ·</textPath></text></svg><b>New</b></div>
+<div aria-hidden="true" class="scr">SCROLL<i></i></div>
+</section>
+<div aria-hidden="true" class="mq"><div class="mqt" id="mqt"><span>HYDRATE — <em>Radiance</em> — FIRMNESS —</span><span>HYDRATE — <em>Radiance</em> — FIRMNESS —</span><span>HYDRATE — <em>Radiance</em> — FIRMNESS —</span><span>HYDRATE — <em>Radiance</em> — FIRMNESS —</span></div></div>
+<section class="cn" id="concern">
+<div class="wrap">
+<div class="cnh"><div><p class="eyebrow">Concern</p><h2 class="h2"><span class="ln" data-f2=""><span>こんな<wbr>肌の<wbr>悩み、</span></span><span class="ln" data-f2=""><span>ありませんか。</span></span></h2></div><p data-f="">季節や<wbr>環境、<wbr>毎日の<wbr>生活で、<wbr>肌の<wbr>調子は<wbr>ゆらぎがち。<wbr>LUMINA SKIN は、<wbr>毎日の<wbr>うる<wbr>おいケアから<wbr>肌に<wbr>向き合います。</p></div>
+<div class="cng">
+<article class="cc"><span class="no">01</span><span class="ic"><svg viewBox="0 0 64 64"><path d="M32 6 C22 20 14 30 14 40 a18 18 0 0 0 36 0 C50 30 42 20 32 6Z"></path><path d="M24 42 a8 8 0 0 0 8 8"></path></svg></span><h3>乾燥</h3><span class="en">Dryness</span><p>洗顔の<wbr>あと、<wbr>肌が<wbr>つっぱる。<wbr>夕方に<wbr>なると、<wbr>かさつきが<wbr>気に<wbr>なる。</p></article>
+<article class="cc"><span class="no">02</span><span class="ic"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="12"></circle><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"></path></svg></span><h3>くすみ</h3><span class="en">Dullness</span><p>なんとなく<wbr>顔色が<wbr>冴えない。<wbr>メイクの<wbr>ノリが<wbr>いまひとつ。</p></article>
+<article class="cc"><span class="no">03</span><span class="ic"><svg viewBox="0 0 64 64"><path d="M10 44 C20 44 22 20 32 20 S44 44 54 44"></path><path d="M10 52h44"></path></svg></span><h3>ハリ不足</h3><span class="en">Firmness</span><p>肌に<wbr>ふっくら感が<wbr>ほしい。<wbr>年齢とともに、<wbr>手ざわりが<wbr>変わってきた。</p></article>
+</div>
+<p class="cnf" data-f="">答えは、<wbr>毎日の<em>「うる<wbr>おい」</em>に<wbr>あります。</p>
+</div>
+</section>
+<section class="pt" id="point">
+<div class="wrap ptg">
+<div class="pti"><div class="cl l a"><img alt="葉の影が落ちる台の上に置かれた美容液ボトル" class="par" data-sp=".06" loading="lazy" src="img/leaf.jpg"/></div><div class="cl r b"><img alt="スポイトから落ちる美容液のしずく" loading="lazy" src="img/pip.jpg"/></div></div>
+<div class="ptt"><div class="ptn"><b>01</b><span>POINT</span></div><h2 class="h2"><span class="ln"><span>角層の<wbr>すみずみまで、</span></span><span class="ln"><span>うる<wbr>おいを<wbr>届ける。</span></span></h2><p data-f="">みずみずしい<wbr>美容液が、<wbr>肌に<wbr>なじむように<wbr>ひろがります。<wbr>肌の<wbr>角層まで<wbr>うる<wbr>おいを<wbr>届けて、<wbr>乾燥を<wbr>防ぎ、<wbr>なめらかな<wbr>肌へ<wbr>整えます。</p>
+<div class="kv" data-f=""><div><b>Moist</b><span>うるおい</span></div><div><b>Smooth</b><span>なめらかさ</span></div><div><b>Gentle</b><span>やさしさ</span></div></div>
+<p class="note" data-f="">※角層まで<wbr>　※画像は<wbr>イメージです</p></div>
+</div>
+</section>
+<section aria-label="成分" class="ig" id="ingredient">
+<div class="igs" id="igs">
+<div class="hdx"><p class="eyebrow">Ingredient</p><h2 class="h2">植物の<wbr>ちからを、<wbr>ひとしずくに。</h2></div>
+<div class="igv">
+<span class="ring"></span><span class="ring ring2"></span>
+<div class="plant on" data-k="0"><svg viewBox="0 0 200 200"><circle class="fl" cx="100" cy="78" r="30"></circle><path d="M100 78 c-8 -4 -10 6 -2 8 c10 2 14 -10 4 -16 c-14 -8 -26 8 -16 20 c12 14 34 4 32 -14 c-2 -20 -30 -28 -44 -10"></path><path d="M100 108 C100 130 98 150 96 186"></path><path d="M98 140 C80 128 66 132 58 146 C76 150 88 148 98 140Z"></path><path d="M98 158 C116 146 132 150 140 164 C122 168 108 166 98 158Z"></path><path d="M78 140 L68 146M118 156 L130 160"></path></svg></div>
+<div class="plant" data-k="1"><svg viewBox="0 0 200 200"><path d="M100 186 C96 140 92 90 100 30 C108 90 104 140 100 186Z"></path><path d="M98 186 C80 150 62 112 40 74 C70 100 90 140 100 186"></path><path d="M102 186 C120 150 138 112 160 74 C130 100 110 140 100 186"></path><path d="M96 186 C78 170 58 158 28 150 C60 150 84 164 100 186"></path><path d="M104 186 C122 170 142 158 172 150 C140 150 116 164 100 186"></path><path d="M60 100 l-6 -2M70 116 l-6 -1M140 100 l6 -2M130 116 l6 -1M100 60v-6"></path></svg></div>
+<div class="plant" data-k="2"><svg viewBox="0 0 200 200"><circle class="fl" cx="100" cy="76" r="12"></circle><ellipse cx="100" cy="44" rx="8" ry="20"></ellipse><ellipse cx="100" cy="108" rx="8" ry="20"></ellipse><ellipse cx="68" cy="76" rx="20" ry="8"></ellipse><ellipse cx="132" cy="76" rx="20" ry="8"></ellipse><ellipse cx="78" cy="54" rx="8" ry="20" transform="rotate(-45 78 54)"></ellipse><ellipse cx="122" cy="54" rx="8" ry="20" transform="rotate(45 122 54)"></ellipse><ellipse cx="78" cy="98" rx="8" ry="20" transform="rotate(45 78 98)"></ellipse><ellipse cx="122" cy="98" rx="8" ry="20" transform="rotate(-45 122 98)"></ellipse><path d="M100 128 C102 150 98 168 100 188"></path><path d="M100 160 C84 150 74 154 70 166M100 172 C114 164 124 168 128 178"></path></svg></div>
+<div class="plant" data-k="3"><svg viewBox="0 0 200 200"><path d="M100 188 C100 160 98 140 100 120"></path><path d="M100 150 C80 136 60 120 52 96"></path><path d="M100 140 C120 124 140 108 150 84"></path><path d="M100 120 C100 100 100 80 100 64"></path><circle class="fl" cx="52" cy="82" r="22"></circle><circle cx="52" cy="82" r="22"></circle><path d="M52 82 L52 104M52 82 L38 70M52 82 L66 70"></path><circle class="fl" cx="152" cy="70" r="22"></circle><circle cx="152" cy="70" r="22"></circle><path d="M152 70 L150 92M152 70 L138 58M152 70 L166 58"></path><circle class="fl" cx="100" cy="42" r="22"></circle><circle cx="100" cy="42" r="22"></circle><path d="M100 42 L100 64M100 42 L86 30M100 42 L114 30"></path></svg></div>
+</div>
+<div class="igt">
+<div class="igi on" data-k="0"><span class="ln"><span class="num">01 / 04</span></span><h3><span class="ln"><span>ダマスクバラ花水</span></span></h3><span class="ln"><span class="en">Damask Rose Flower Water</span></span><p><span class="ln"><span>バラの<wbr>花から<wbr>生まれた、<wbr>やさしい<wbr>香りの<wbr>花水。</span></span><span class="ln"><span>肌に<wbr>うる<wbr>おいを<wbr>与えます。</span></span></p><span class="ln"><span class="tg">うる<wbr>おいを<wbr>与える</span></span></div>
+<div class="igi" data-k="1"><span class="ln"><span class="num">02 / 04</span></span><h3><span class="ln"><span>アロエベラ葉エキス</span></span></h3><span class="ln"><span class="en">Aloe Barbadensis Leaf Extract</span></span><p><span class="ln"><span>みずみずしい<wbr>アロエの<wbr>葉から。</span></span><span class="ln"><span>乾燥を<wbr>防ぎ、<wbr>肌を<wbr>すこやかに<wbr>保ちます。</span></span></p><span class="ln"><span class="tg">肌を<wbr>すこやかに<wbr>保つ</span></span></div>
+<div class="igi" data-k="2"><span class="ln"><span class="num">03 / 04</span></span><h3><span class="ln"><span>カミツレ花エキス</span></span></h3><span class="ln"><span class="en">Chamomilla Recutita Flower Extract</span></span><p><span class="ln"><span>古くから<wbr>親しまれてきた、<wbr>カモミールの<wbr>花から。</span></span><span class="ln"><span>肌の<wbr>キメを<wbr>整えます。</span></span></p><span class="ln"><span class="tg">キメを<wbr>整える</span></span></div>
+<div class="igi" data-k="3"><span class="ln"><span class="num">04 / 04</span></span><h3><span class="ln"><span>ツボクサエキス</span></span></h3><span class="ln"><span class="en">Centella Asiatica Extract</span></span><p><span class="ln"><span>丸い<wbr>葉が<wbr>特徴の<wbr>ハーブ、<wbr>ツボクサから。</span></span><span class="ln"><span>肌に<wbr>ハリを<wbr>与え、<wbr>ふっくらとした<wbr>印象に。</span></span></p><span class="ln"><span class="tg">肌に<wbr>ハリを<wbr>与える</span></span></div>
+</div>
+<div aria-hidden="true" class="igp"><i><b></b><span>ROSE</span></i><i><b></b><span>ALOE</span></i><i><b></b><span>CHAMOMILE</span></i><i><b></b><span>CENTELLA</span></i></div>
+</div>
+</section>
+<section class="pt tx" id="texture">
+<div class="wrap ptg rv">
+<div class="pti"><div class="cl r a"><img alt="手の甲にスポイトで美容液をのせる手元" class="par" data-sp=".06" loading="lazy" src="img/hand.jpg"/></div><div class="cl l b"><img alt="ガラスの上に広がる透明な美容液とクリーム" loading="lazy" src="img/tex.jpg"/></div></div>
+<div class="ptt"><div class="ptn"><b>02</b><span>POINT</span></div><h2 class="h2"><span class="ln"><span>とろみの<wbr>ある<wbr>テクスチャー。</span></span><span class="ln"><span>なのに、<wbr>べた<wbr>つかない。</span></span></h2><p data-f="">手の<wbr>ひらで<wbr>少し<wbr>あた<wbr>ためてから、<wbr>顔全体に<wbr>やさしくなじませて。<wbr>とろりと<wbr>した<wbr>美容液が<wbr>肌に<wbr>すっと<wbr>なじみ、<wbr>しっとりと<wbr>した<wbr>手ざわりに<wbr>整えます。</p><p class="note" data-f="">※画像は<wbr>イメージです</p></div>
+</div>
+</section>
+<section class="mn" id="howto">
+<div class="wrap">
+<div class="mnh"><p class="eyebrow">How to use</p><h2 class="h2"><span class="ln"><span>朝と<wbr>夜の、<wbr>うる<wbr>おい習慣。</span></span></h2></div>
+<div class="mng" id="mng">
+<div class="side m"><span class="orb"></span><p class="t">Morning<i>朝</i></p><p class="ld2">軽やかに<wbr>整えて、<wbr>メイク前の<wbr>肌に。</p>
+<ol class="steps"><li><span><b>化粧水</b><span>洗顔の<wbr>あと、<wbr>手の<wbr>ひらで<wbr>顔全体に<wbr>なじませます。</span></span></li><li><span><b>美容液</b><span>適量を<wbr>手に<wbr>取り、<wbr>顔の<wbr>内側から<wbr>外側へやさしく<wbr>広げます。</span></span></li><li><span><b>クリーム</b><span>少量を<wbr>薄くのばし、<wbr>うる<wbr>おいを<wbr>守ります。</span></span></li></ol></div>
+<div class="side n"><span class="orb"></span><p class="t">Night<i>夜</i></p><p class="ld2">一日の<wbr>終わりに、<wbr>ゆっくりと<wbr>うる<wbr>おいを。</p>
+<ol class="steps"><li><span><b>化粧水</b><span>二度に<wbr>分けて<wbr>重ね、<wbr>肌を<wbr>うる<wbr>おいで<wbr>満たします。</span></span></li><li><span><b>美容液</b><span>乾燥が<wbr>気に<wbr>なる<wbr>ところには、<wbr>重ねづけを。</span></span></li><li><span><b>クリーム</b><span>手の<wbr>ひらで<wbr>包みこむようになじませ、<wbr>眠りに<wbr>つきます。</span></span></li></ol></div>
+</div>
+</div>
+</section>
+<section aria-label="ご案内" class="bn">
+<div class="bgp"><img alt="ガラス皿に広がる美容液のテクスチャー" class="par" data-sp=".12" loading="lazy" src="img/tex2.jpg"/></div>
+<div class="c" data-f=""><p class="en">For your first LUMINA</p><h2>まずは、<wbr>美容液から<br/>はじめてみませんか。</h2><a class="btn btn-r" data-cur="" href="#first">はじめての<wbr>方は<wbr>こちら<span class="arr"></span></a></div>
+</section>
+<section class="lu" id="lineup">
+<div class="wrap">
+<div class="luh"><div><p class="eyebrow">Line up</p><h2 class="h2"><span class="ln"><span>ラインナップ</span></span></h2></div><p data-f="" style="color:var(--mu)">美容液を<wbr>中心に、<wbr>化粧水と<wbr>クリームで<wbr>毎日の<wbr>うる<wbr>おいを。</p></div>
+<div class="lug">
+<a class="pc" data-cur="VIEW" href="#first"><div class="cl ph l"><span class="tag">NEW</span><img alt="LUMINA SKIN 美容液" loading="lazy" src="img/hero.jpg" style="object-position:28% 50%"/></div><p class="ser">LUMINA SKIN</p><h3>美容液</h3><span class="vol">Serum　—mL</span><p class="d">とろみの<wbr>ある<wbr>美容液。<wbr>肌に<wbr>なじんで、<wbr>うる<wbr>おいを<wbr>与えます。</p><dl class="pr"><dt>通常価格</dt><dd>¥—</dd><dt>定期お届け</dt><dd>¥—</dd></dl><span class="more">DETAIL<i><svg fill="none" stroke="currentColor" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></i></span></a>
+<a class="pc" data-cur="VIEW" href="#first"><div class="cl ph l"><img alt="LUMINA SKIN 化粧水" loading="lazy" src="img/lotion.jpg"/></div><p class="ser">LUMINA SKIN</p><h3>化粧水</h3><span class="vol">Lotion　—mL</span><p class="d">みずみずしい<wbr>化粧水。<wbr>洗顔後の<wbr>肌を、<wbr>すば<wbr>やくうる<wbr>おいで<wbr>満たします。</p><dl class="pr"><dt>通常価格</dt><dd>¥—</dd><dt>定期お届け</dt><dd>¥—</dd></dl><span class="more">DETAIL<i><svg fill="none" stroke="currentColor" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></i></span></a>
+<a class="pc" data-cur="VIEW" href="#first"><div class="cl ph l"><img alt="LUMINA SKIN クリーム" loading="lazy" src="img/jar.jpg"/></div><p class="ser">LUMINA SKIN</p><h3>クリーム</h3><span class="vol">Cream　—g</span><p class="d">やわらかな<wbr>クリーム。<wbr>うる<wbr>おいを<wbr>閉じこめ、<wbr>乾燥から<wbr>肌を<wbr>守ります。</p><dl class="pr"><dt>通常価格</dt><dd>¥—</dd><dt>定期お届け</dt><dd>¥—</dd></dl><span class="more">DETAIL<i><svg fill="none" stroke="currentColor" viewBox="0 0 16 16"><path d="M2 8h12M9 3l5 5-5 5"></path></svg></i></span></a>
+</div>
+</div>
+</section>
+<section class="fq" id="faq">
+<div class="wrap fqg">
+<div><p class="eyebrow">Q &amp; A</p><h2 class="h2"><span class="ln"><span>よく<wbr>ある<wbr>質問</span></span></h2></div>
+<div>
+<div class="fqi"><button aria-expanded="false"><span class="q">Q.</span>美容液は、<wbr>化粧水の<wbr>あとに<wbr>使いますか？<span class="pm"></span></button><div class="fqa"><div><p>はい。<wbr>化粧水で<wbr>肌を<wbr>整えた<wbr>あとに<wbr>お使いください。<wbr>その<wbr>あとに<wbr>クリームを<wbr>重ねると、<wbr>うる<wbr>おいを<wbr>守りやすくなります。</p></div></div></div>
+<div class="fqi"><button aria-expanded="false"><span class="q">Q.</span>1回の<wbr>使用量は<wbr>どの<wbr>くらいですか？<span class="pm"></span></button><div class="fqa"><div><p>使用量の<wbr>目安は<wbr>「—」です。<wbr>季節や<wbr>肌の<wbr>状態に<wbr>あわせて<wbr>調整してください。</p></div></div></div>
+<div class="fqi"><button aria-expanded="false"><span class="q">Q.</span>敏感肌でも<wbr>使えますか？<span class="pm"></span></button><div class="fqa"><div><p>すべての<wbr>方に<wbr>肌トラブルが<wbr>起きないわけではありません。<wbr>はじめての<wbr>方は、<wbr>腕の<wbr>内側などで<wbr>試してから<wbr>お使いください。<wbr>肌に<wbr>合わない<wbr>ときは、<wbr>使用を<wbr>中止してください。</p></div></div></div>
+<div class="fqi"><button aria-expanded="false"><span class="q">Q.</span>定期お届けは、<wbr>いつでも<wbr>止められますか？<span class="pm"></span></button><div class="fqa"><div><p>お届けの<wbr>間<wbr>隔や<wbr>変更・休止の<wbr>方法は<wbr>「—」です。<wbr>詳しくは<wbr>ご購入ページで<wbr>ご確認ください。</p></div></div></div>
+</div>
+</div>
+</section>
+<section class="lc" id="first">
+<span aria-hidden="true" class="halo"></span>
+<div class="wrap"><div data-f=""><p class="en">For the first time</p><h2>はじめての<wbr>方へ</h2><p>LUMINA SKIN の<wbr>美容液を、<wbr>まずは<wbr>お試しサイズから。</p></div>
+<div class="of" data-f="">
+<div class="ofi cl l"><img alt="LUMINA SKIN 美容液" loading="lazy" src="img/hero.jpg" style="object-position:30% 50%"/></div>
+<div class="ofb">
+<p class="ofk">Trial Offer</p>
+<h3>美容液 お試しサイズ</h3>
+<dl class="ofp"><dt>通常価格</dt><dd>¥—<small>（税込）</small></dd><dt class="hl">はじめての<wbr>方</dt><dd class="hl">¥—<small>（税込）</small><em>—%OFF</em></dd></dl>
+<ol class="ofs"><li><b>1回目</b><span>お試し<wbr>サイズ ¥—</span></li><li><b>2回目以降</b><span>通常サイズを<wbr> —%OFF</span></li><li><b>継続特典</b><span>—</span></li></ol>
+<a class="btn btn-r" data-cur="" href="#">はじめての<wbr>方は<wbr>こちら<span class="arr"></span></a>
+<p class="note">※お届けの<wbr>間隔・解約の<wbr>条件は<wbr>「—」です　※価格・内容量・成分は、<wbr>ご支給の<wbr>情報に<wbr>差し替えます</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="ft">
+<div class="wrap">
+<div class="fti"><p class="tag">うる<wbr>おいが、<wbr>肌の<wbr>明日を<wbr>つくる。</p><nav aria-label="フッターメニュー"><a href="#concern">Concern</a><a href="#ingredient">Ingredient</a><a href="#howto">How to use</a><a href="#lineup">Line up</a><a href="#faq">Q &amp; A</a><a href="#first">First time</a></nav></div>
+</div>
+<p aria-label="LUMINA SKIN" class="flogo" id="flogo"><span style="--i:0">L</span><span style="--i:1">U</span><span style="--i:2">M</span><span style="--i:3">I</span><span style="--i:4">N</span><span style="--i:5">A</span><span style="--i:6"> </span><span style="--i:7">S</span><span style="--i:8">K</span><span style="--i:9">I</span><span style="--i:10">N</span></p>
+<div class="wrap ftb"><span>© LUMINA SKIN</span><span>※サンプル用の<wbr>架空<wbr>ブランドです　Photos: Unsplash</span></div>
+</footer>
+<div class="fix" id="fix"><a class="btn btn-r" href="#first">はじめての<wbr>方は<wbr>こちら<span class="arr"></span></a></div>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+/* loader */
+function start(){var ld=$('#ld');ld.classList.add('out');document.body.classList.remove('lock');setTimeout(function(){document.body.classList.add('ready')},250);setTimeout(function(){ld.style.display='none'},1500)}
+if(RM){$('#ld').style.display='none';document.body.classList.remove('lock');document.body.classList.add('ready')}
+else{var t0=Date.now();function go(){setTimeout(start,Math.max(0,2100-(Date.now()-t0)))}if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(start,4500)}
+/* reveal */
+var tg=$$('[data-f],.cl,.cc,.pc,.mng,.flogo,.h2:not(.igs .h2),.cnh .h2');
+if(!('IntersectionObserver'in window)||RM){tg.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -14% 0px'});tg.forEach(function(e){io.observe(e)})}
+/* scroll loop */
+var pg=$('#pg'),hd=$('#hd'),fix=$('#fix'),mq=$('#mqt'),pars=$$('.par'),big=$('.big'),fvimg=$('.fv .bg'),ig=$('#ingredient'),igi=$$('.igi'),pl=$$('.plant'),bars=$$('.igp b'),cur=-1;
+var mx=0,last=scrollY,vel=0,mqx=0;
+function plantLen(){$$('.plant path,.plant circle,.plant ellipse').forEach(function(p){try{p.style.setProperty('--l',Math.ceil(p.getTotalLength()+2))}catch(e){}})}
+plantLen();
+function setIg(k){if(k===cur)return;var prev=cur;cur=k;igi.forEach(function(e,i){e.classList.remove('out');if(i===k){e.classList.add('on')}else if(i===prev){e.classList.remove('on');e.classList.add('out')}else e.classList.remove('on')});pl.forEach(function(e,i){e.classList.toggle('on',i===k)})}
+setIg(0);
+function loop(){var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ pg.style.transform='scaleX('+(h>0?y/h:0)+')';
+ hd.classList.toggle('sc',y>60);fix.classList.toggle('on',y>innerHeight*.7);
+ vel+=((y-last)-vel)*.12;last=y;
+ if(!RM){mqx-=0.6+Math.min(Math.abs(vel)*.35,14);var w=mq.scrollWidth/2;if(-mqx>w)mqx+=w;mq.style.transform='translateX('+mqx+'px) skewX('+Math.max(-8,Math.min(8,-vel*.25))+'deg)';
+  if(y<innerHeight){big.style.transform='translateY('+(y*.25)+'px)';fvimg.style.transform='translateY('+(y*.18)+'px)'}
+  pars.forEach(function(p){var r=p.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=(r.top+r.height/2-innerHeight/2);p.style.translate='0 '+(-c*(+p.dataset.sp))+'px'});}
+ var r=ig.getBoundingClientRect(),len=ig.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/len));
+ var k=Math.min(3,Math.floor(p*4*0.999));setIg(k);
+ bars.forEach(function(b,i){b.style.transform='scaleX('+Math.min(1,Math.max(0,p*4-i))+')'});
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+/* cursor */
+var c=$('#cur');if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){var cx=0,cy=0,tx=0,ty=0;addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY});(function m(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;c.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(m)})();
+ $$('[data-cur]').forEach(function(a){a.addEventListener('mouseenter',function(){c.classList.add('big');c.querySelector('span').textContent=a.dataset.cur&&a.dataset.cur.length?a.dataset.cur:'GO'});a.addEventListener('mouseleave',function(){c.classList.remove('big')})})}
+/* magnetic buttons */
+if(!RM&&matchMedia('(hover:hover)').matches){$$('.btn').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''});b.style.transition='transform .6s cubic-bezier(.16,1,.3,1),color .6s'})}
+/* faq */
+$$('.fqi button').forEach(function(b){b.addEventListener('click',function(){var it=b.parentNode,op=!it.classList.contains('op');it.classList.toggle('op',op);b.setAttribute('aria-expanded',op)})});
+})();
+</script>
+</body>
+</html>
