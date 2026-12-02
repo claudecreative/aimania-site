@@ -58,7 +58,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none}
 .steps{display:flex;gap:6px;list-style:none}
 .steps{pointer-events:none}
 body[data-screen="attract"] .steps{visibility:hidden}
-.steps li{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;color:#56648a;font-weight:700;font-size:clamp(14px,1vw,17px);white-space:nowrap;transition:all .4s}
+.steps li{display:flex;align-items:center;gap:10px;padding:12px 26px;border-radius:999px;color:#56648a;font-weight:900;font-size:clamp(17px,1.35vw,26px);white-space:nowrap;transition:all .4s}
 .steps li i{font-family:var(--f-mono);font-style:normal;font-size:.85em}
 .steps li.is-done{color:var(--ink2)}
 .steps li.is-done i::before{content:"✓ ";color:var(--c-fab)}
@@ -70,7 +70,9 @@ body[data-screen="attract"] .steps{visibility:hidden}
 
 /* リング */
 body{--rs:min(86vh,52vw);--rx:calc(97vw - var(--rs));--ry:calc(var(--hud-h) + (100vh - var(--hud-h) - 30px - var(--rs)) / 2)}
-body[data-screen="pos"]{--rs:min(80vh,50vw);--rx:3vw}
+body[data-screen="pos"]{--rs:min(88vh,52vw);--rx:2.5vw}
+body[data-screen="pos"] .node{width:14.5%}
+body[data-screen="pos"] .node .nl{font-size:clamp(14px,2.1vh,26px)}
 body[data-screen="phase"]{--rs:min(108vh,62vw);--rx:calc(29vw - var(--rs) / 2);--ry:calc(var(--hud-h) + (100vh - var(--hud-h)) / 2 - var(--rs) / 2)}
 body[data-screen="phase"] #ringSvg .outer,body[data-screen="phase"] #ringSvg .comet,body[data-screen="phase"] .node,body[data-screen="phase"] .gate{opacity:.06;filter:grayscale(1);pointer-events:none}
 #ringSvg .outer{transition:opacity .6s,filter .6s}
@@ -168,8 +170,10 @@ body[data-screen="pos"] .dragcue.on{opacity:1}
 .screen.is-active .pe{pointer-events:auto}
 .lbl{font-family:var(--f-mono);font-weight:700;letter-spacing:.16em;font-size:clamp(12px,.9vw,16px);color:var(--blue);display:flex;align-items:center;gap:12px}
 .lbl::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
-.h2{font-weight:900;font-size:clamp(28px,3.1vw,58px);line-height:1.25;letter-spacing:.02em;text-wrap:balance}
-.hint{display:flex;align-items:center;gap:12px;color:var(--ink2);font-weight:700;font-size:clamp(13px,1.1vw,19px)}
+.h2{font-weight:900;font-size:clamp(32px,3.5vw,66px);line-height:1.25;letter-spacing:.02em;text-wrap:balance}
+.hint{display:flex;align-items:center;gap:14px;color:var(--navy);font-weight:900;font-size:clamp(18px,1.5vw,28px)}
+.pos-panel .hint{padding:14px 28px;border-radius:999px;background:#fff;box-shadow:var(--sh)}
+.pos-panel .hint svg{width:clamp(30px,2.4vw,44px)}
 .hint svg{width:clamp(24px,2vw,34px);height:auto;color:var(--navy);animation:press 1.3s ease-in-out infinite;transform-origin:46% 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:clamp(64px,8vh,86px);padding:0 clamp(28px,2.6vw,52px);border-radius:999px;background:var(--navy);color:#fff;font-weight:900;font-size:clamp(17px,1.45vw,27px);letter-spacing:.04em;box-shadow:0 12px 30px rgba(28,52,135,.32);transition:transform .2s,opacity .3s}
 .btn svg{width:26px}
@@ -343,12 +347,12 @@ body[data-screen="pos"] .dragcue.on{opacity:1}
 .guide .gw b{font-weight:900;font-size:clamp(20px,1.6vw,30px);line-height:1.3}
 .guide .gw b small{display:block;font-size:.6em;opacity:.85}
 .big{display:flex;align-items:center;gap:clamp(16px,1.6vw,28px);padding:clamp(14px,1.4vw,22px);border-radius:20px;background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff}
-.big .pct{font-family:var(--f-mono);font-weight:700;font-size:clamp(56px,5.4vw,104px);line-height:1;font-variant-numeric:tabular-nums}
+.big .pct{font-family:var(--f-mono);font-weight:700;font-size:clamp(48px,4.2vw,80px);line-height:1;font-variant-numeric:tabular-nums}
 .big .pct small{font-size:.45em}
 .big p{font-weight:900;font-size:clamp(17px,1.3vw,24px);line-height:1.45}
 .big p small{display:block;font-weight:700;font-size:.75em;opacity:.85}
 .bar{grid-template-columns:auto minmax(0,1fr) auto!important}
-.bar .th{grid-row:span 2;width:clamp(44px,3.4vw,60px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 5px #cfd8ea}
+.bar .th{grid-row:span 2;width:clamp(42px,3.1vw,58px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 5px #cfd8ea}
 .bar.me .th{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--blue)}
 .bar .tr{grid-column:2/-1!important}
 .bar .rk{position:absolute}
@@ -361,15 +365,19 @@ body[data-screen="pos"] .dragcue.on{opacity:1}
 .sol.mini .wallmap{margin-top:auto}
 .tally{height:100%;display:flex;flex-direction:column;gap:clamp(10px,1.4vh,16px);padding:clamp(20px,1.8vw,32px);background:#fff;border-radius:28px;box-shadow:var(--sh)}
 .tally-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.tally-h h3{font-weight:900;font-size:clamp(22px,1.8vw,34px);line-height:1.25}
+.tally-h h3{font-weight:900;font-size:clamp(24px,1.9vw,36px);line-height:1.25}
 .tally-h p{font-weight:700;color:var(--ink2);font-size:clamp(14px,1vw,18px)}
 .tally-h p b{font-family:var(--f-mono);font-size:1.8em;color:var(--navy);margin:0 4px}
-.bars{list-style:none;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px);flex:1;justify-content:center}
+.bars{list-style:none;display:flex;flex-direction:column;gap:clamp(6px,1vh,12px);flex:1;min-height:0;justify-content:space-evenly}
+.bar{gap:2px 14px!important}
+.tally{overflow:hidden;padding:clamp(16px,1.4vw,26px)!important;gap:clamp(8px,1.1vh,14px)!important}
+.big{padding:clamp(10px,1vw,16px) clamp(16px,1.4vw,24px)!important}
+.big p{font-size:clamp(16px,1.15vw,22px)!important}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
-.bar .t{font-weight:700;font-size:clamp(14px,1vw,18px);line-height:1.35;color:var(--ink2)}
-.bar .n{font-family:var(--f-mono);font-weight:700;font-size:clamp(16px,1.2vw,22px);color:var(--ink2);text-align:right}
+.bar .t{font-weight:900;font-size:clamp(17px,1.2vw,23px);line-height:1.3;color:var(--ink2)}
+.bar .n{font-family:var(--f-mono);font-weight:700;font-size:clamp(22px,1.6vw,30px);color:var(--ink2);text-align:right;line-height:1}
 .bar .n small{font-size:.65em;margin-left:2px}
-.bar .tr{grid-column:1/-1;height:clamp(14px,1.6vh,20px);border-radius:999px;background:#eef2f9;overflow:hidden}
+.bar .tr{grid-column:1/-1;height:clamp(14px,1.7vh,20px);border-radius:999px;background:#eef2f9;overflow:hidden}
 .bar .tr b{display:block;height:100%;width:0;border-radius:999px;background:#9fb3da;transition:width 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.3s + var(--i) * .08s)}
 .bar.me .t{color:var(--ink);font-weight:900}
 .bar.me .t::before{content:"あなた";display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:var(--blue);color:#fff;font-size:.78em;vertical-align:.1em}
@@ -383,8 +391,8 @@ body[data-screen="pos"] .dragcue.on{opacity:1}
 .itile{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--sh);text-align:left;animation:inUp .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.05s + var(--i) * .06s);transition:transform .25s,box-shadow .25s,opacity .3s}
 .itile:active{transform:scale(.97)}
 .itile img{flex:1;min-height:0;width:100%;object-fit:cover}
-.itile b{display:block;padding:clamp(12px,1.4vh,18px) clamp(16px,1.3vw,22px);font-weight:900;font-size:clamp(20px,1.6vw,30px);line-height:1.3}
-.itile i{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--navy);font-style:normal;font-family:var(--f-mono);font-weight:700;font-size:18px}
+.itile b{display:block;padding:clamp(14px,1.6vh,20px) clamp(18px,1.4vw,24px);font-weight:900;font-size:clamp(24px,2vw,38px);line-height:1.3}
+.itile i{position:absolute;top:14px;left:14px;width:52px;height:52px;font-size:24px!important;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--navy);font-style:normal;font-family:var(--f-mono);font-weight:700;font-size:18px}
 .igrid.done .itile:not(.pick){opacity:.25;transform:scale(.96)}
 .itile.pick{box-shadow:0 0 0 6px var(--blue),0 20px 44px rgba(28,52,135,.35);transform:scale(1.03)}
 .itile.pick::after{content:"✓";position:absolute;top:12px;right:12px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:900;font-size:28px;animation:stampin .45s cubic-bezier(.3,1.6,.5,1)}
@@ -667,7 +675,7 @@ const TALLY = (() => {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
   return {
     get: load,
-    add(seen, yes) { load(); mem.total++; seen.forEach((id) => { mem.seen[id] = (mem.seen[id] || 0) + 1; }); yes.forEach((id) => { mem.yes[id] = (mem.yes[id] || 0) + 1; }); save(); },
+    add(seen, yes, stg) { load(); mem.total++; if (stg) { mem.st = mem.st || {}; const m = mem.st[stg] = mem.st[stg] || { n: 0, y: {} }; m.n++; yes.forEach((id) => { m.y[id] = (m.y[id] || 0) + 1; }); } seen.forEach((id) => { mem.seen[id] = (mem.seen[id] || 0) + 1; }); yes.forEach((id) => { mem.yes[id] = (mem.yes[id] || 0) + 1; }); save(); },
     reset() { mem = { total: 0, seen: {}, yes: {} }; save(); }
   };
 })();
@@ -1012,24 +1020,20 @@ function wallMap(pos) {
 function countUp(el, to, ms) { const t0 = performance.now(); (function f(now) { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); })(t0); }
 function showResult(first) {
   const st = STAGES[R.sel], s = SOLS[state.cur], n = state.yes.length;
-  if (first && !state.tallied) { TALLY.add(state.seen, state.yes); state.tallied = true; }
+  if (first && !state.tallied) { TALLY.add(state.seen, state.yes, STAGES[R.sel].id); state.tallied = true; }
   $("#rTitle").innerHTML = `この展示へ、<span class="nw">お進みください</span>`;
   $("#rIssues").innerHTML = `<div class="tiles">${state.seen.map((id, i) => { const y = state.yes.includes(id); return `<div class="tile ${y ? "y" : "n"}" style="--i:${i}"><img src="${IMG["g_" + id] || ""}" alt=""><span class="stp">${esc(SHORT[st.id])}のお困りごと</span><b>${esc(CARDS[id].sh)}</b></div>`; }).join("")}</div>`;
   const sol = $("#sol"); sol.className = "guide"; sol.style.setProperty("--col", s.col);
   sol.innerHTML = `<img src="${IMG[s.img] || ""}" alt=""><span class="gtag">${esc(s.tag)}</span><h3>${esc(s.name)}</h3><p class="gl">${esc(s.lead)}</p><div class="gw">${wallMap(s.wpos)}<b>壁面の${esc(s.wall)}へ<small>担当者がご説明します</small></b></div>`;
   sol.style.animation = "none"; void sol.offsetWidth; sol.style.animation = "";
-  // 集計
-  const T = TALLY.get(), tot = Math.max(1, T.total), ids = Object.keys(CARDS).filter((id) => (T.yes[id] || 0) > 0 || state.yes.includes(id));
-  ids.sort((a, b) => (T.yes[b] || 0) - (T.yes[a] || 0));
-  let top = ids.slice(0, 5); state.yes.forEach((id) => { if (!top.includes(id)) top[top.length - 1] = id; });
-  top = [...new Set(top)].sort((a, b) => (T.yes[b] || 0) - (T.yes[a] || 0));
-  const max = Math.max(1, ...top.map((id) => T.yes[id] || 0));
-  const mine = state.yes[0];
-  const pct = mine ? Math.round((T.yes[mine] || 0) / tot * 100) : 0;
-  $("#tally").innerHTML = `<div class="tally-h"><div><p class="lbl">Survey</p><h3>来場者のお困りごとランキング</h3></div><p>回答<b id="tTot">0</b>名</p></div>`
-    + (mine ? `<div class="big"><span class="pct"><span id="tPct">0</span><small>%</small></span><p>「${esc(CARDS[mine].sh)}」<br>を選んだ来場者<small>あなただけではありません</small></p></div>` : "")
-    + (top.length ? `<ol class="bars">${top.map((id, i) => `<li class="bar${state.yes.includes(id) ? " me" : ""}" style="--i:${i}"><img class="th" src="${IMG["g_" + id] || ""}" alt=""><span class="t">${esc(CARDS[id].sh)}</span><span class="n"><span class="cu" data-to="${T.yes[id] || 0}">0</span><small>票</small></span><span class="tr"><b data-w="${((T.yes[id] || 0) / max * 100).toFixed(1)}"></b></span></li>`).join("")}</ol>` : `<p class="bars" style="justify-content:center;font-weight:700;color:var(--ink2)">まだ回答はありません</p>`);
-  countUp($("#tTot"), T.total, 900); if (mine) countUp($("#tPct"), pct, 1400);
+  // 集計：同じ業界の来場者が選んだお困りごと（6択）
+  const T = TALLY.get(), M = (T.st && T.st[st.id]) || { n: 0, y: {} }, N = Math.max(1, M.n), mine = state.yes[0];
+  const top = PICK[st.id].slice().sort((a, b) => (M.y[b] || 0) - (M.y[a] || 0));
+  const pc = (id) => Math.round((M.y[id] || 0) / N * 100), pct = mine ? pc(mine) : 0;
+  $("#tally").innerHTML = `<div class="tally-h"><div><p class="lbl">Survey</p><h3>${esc(SHORT[st.id])}の来場者が選んだお困りごと</h3></div><p>回答<b id="tTot">0</b>名</p></div>`
+    + (mine ? `<div class="big"><span class="pct"><span id="tPct">0</span><small>%</small></span><p>あなたと同じ<br>「${esc(CARDS[mine].sh)}」<small>あなただけではありません</small></p></div>` : "")
+    + `<ol class="bars">${top.map((id, i) => `<li class="bar${id === mine ? " me" : ""}" style="--i:${i}"><img class="th" src="${IMG["g_" + id] || ""}" alt=""><span class="t">${esc(CARDS[id].sh)}</span><span class="n"><span class="cu" data-to="${pc(id)}">0</span><small>%</small></span><span class="tr"><b data-w="${Math.max(pc(id), 1.5)}"></b></span></li>`).join("")}</ol>`;
+  countUp($("#tTot"), M.n, 900); if (mine) countUp($("#tPct"), pct, 1400);
   $$("#tally .cu").forEach((el) => countUp(el, +el.dataset.to, 1200));
   requestAnimationFrame(() => requestAnimationFrame(() => $$("#tally .tr b").forEach((b) => { b.style.width = b.dataset.w + "%"; })));
   $("#also").innerHTML = ''; if (false) $("#also").innerHTML = `<p class="lbl">解決策を切り替える</p><div>${[state.result[0], ...state.result.slice(1, 3)].filter((v, i, a) => a.indexOf(v) === i).map((id) => `<button type="button" data-sol="${id}" class="${id === state.cur ? "on" : ""}" style="--col:${SOLS[id].col}">${esc(SOLS[id].tag)}</button>`).join("")}</div>`;
