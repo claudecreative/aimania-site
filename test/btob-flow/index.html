@@ -379,6 +379,145 @@ body{color:#111}
   .ft{overflow:hidden}
 }
 @media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(24px,7.6vw,32px)}.viz{max-width:420px;margin:20px auto 0}.sh h2{font-size:clamp(24px,7vw,30px)}}
+
+/* ===== photo-led v3 ===== */
+.hx2{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 0}
+.hx2::before,.hx2::after{display:none}
+.hbg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.12);animation:kb 14s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.15) 100%),linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0) 40%)}
+.hx2 .mega{position:absolute;right:4vw;top:120px;width:auto;margin:0;text-align:right;font-size:clamp(48px,7vw,116px);z-index:1;opacity:.95}
+.hx2 .mega .r:nth-child(2){padding-left:0}
+.hx2 .wrap{display:block;z-index:2;padding-bottom:70px}
+.hook{max-width:720px}
+.hook h1{font-size:clamp(32px,3.7vw,58px)!important;line-height:1.3!important}
+.qs{list-style:none;margin:28px 0 36px;display:grid;gap:10px}
+.qs li{display:flex;align-items:center;gap:16px;font-size:clamp(15px,1.25vw,18px);font-weight:500;color:rgba(255,255,255,.9);padding:12px 18px;border-left:3px solid var(--blue);background:linear-gradient(90deg,rgba(47,107,255,.16),rgba(47,107,255,0));opacity:0;transform:translateX(-20px);animation:qin .9s var(--ease) forwards}
+.qs li:nth-child(1){animation-delay:.6s}.qs li:nth-child(2){animation-delay:.8s}.qs li:nth-child(3){animation-delay:1s}
+.qs b{font-family:var(--en);font-weight:800;font-size:13px;color:#8FB0FF;letter-spacing:.1em}
+@keyframes qin{to{opacity:1;transform:none}}
+.hx2 .btns{opacity:1;animation:none;margin-top:0}
+.hx2 .kw{margin-top:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);position:relative;z-index:2}
+.concept{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:#000}
+.cbg{position:absolute;inset:-10% 0;z-index:0}
+.cbg img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.cbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 60%,rgba(0,0,0,.2))}
+.concept .wrap{padding:120px 0}
+.concept .eyebrow{color:#8FB0FF}
+.concept .big{font-weight:900;font-size:clamp(36px,5vw,80px);line-height:1.22;letter-spacing:-.01em;margin:20px 0 26px}
+.concept .big em{font-style:normal;color:#fff;background:linear-gradient(transparent 78%,var(--blue) 78%)}
+.concept .sub{max-width:560px;color:rgba(255,255,255,.75);font-size:16px}
+.sv{grid-template-columns:minmax(0,1fr);padding:0;gap:0;align-content:start}
+.sv>div:last-child{padding:26px 30px 30px}
+.sv .ph{aspect-ratio:16/9;overflow:hidden;position:relative;background:#000}
+.sv .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .6s;opacity:.92}
+.sv:hover .ph img{transform:scale(1.06);opacity:1}
+.sv .idx{z-index:2;color:#fff;-webkit-text-stroke:0;opacity:.9;font-size:40px;top:14px;right:20px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.booth{background:#000;color:#fff}
+.bk{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.booth .eyebrow{color:#8FB0FF}
+.booth h2{font-weight:900;font-size:clamp(28px,2.9vw,44px);line-height:1.4;margin:16px 0 18px}
+.booth p{color:rgba(255,255,255,.7)}
+.bl{list-style:none;margin:24px 0 32px;display:grid;gap:10px}
+.bl li{display:flex;gap:12px;align-items:center;font-weight:500}
+.bl li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(47,107,255,.25)}
+.frame{position:relative;border-radius:var(--r);overflow:hidden;background:#111;box-shadow:0 40px 80px -40px rgba(47,107,255,.5),0 0 0 1px rgba(255,255,255,.1)}
+.bar3{height:36px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#15151C;font-family:var(--en);font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.5)}
+.bar3 i{width:9px;height:9px;border-radius:50%;background:#33343F}
+.bar3 span{margin-left:10px}
+.frame iframe{display:block;width:100%;aspect-ratio:16/10;border:0;background:#fff}
+.cover{position:absolute;left:0;right:0;top:36px;bottom:0;display:grid;place-items:center;transition:opacity .6s}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.45)}
+.cover .b{position:relative;z-index:1;height:58px;padding:0 30px}
+.cover.off{opacity:0;pointer-events:none}
+.note3{margin-top:22px;font-size:12px;color:rgba(255,255,255,.45)}
+.cta{isolation:isolate}
+.ctabg{position:absolute;inset:0;z-index:-1}
+.ctabg img{width:100%;height:100%;object-fit:cover;opacity:.32}
+.ctabg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 20%,rgba(0,0,0,.4))}
+@media (max-width:900px){
+  .hx2{padding:96px 0 0;min-height:100svh}
+  .hx2 .mega{position:relative;right:auto;top:auto;text-align:left;width:calc(100% - 40px);margin:0 auto 20px;font-size:14vw}
+  .hbg::after{background:linear-gradient(0deg,rgba(0,0,0,.92) 35%,rgba(0,0,0,.35))}
+  .hx2 .wrap{padding-bottom:40px}
+  .hook h1{font-size:clamp(24px,7.2vw,30px)!important}
+  .hook h1 .l>span{white-space:normal}
+  .qs li{font-size:14px;padding:10px 14px}
+  .concept{min-height:0}
+  .concept .wrap{padding:90px 0}
+  .concept .big{font-size:clamp(30px,9vw,40px)}
+  .sv{grid-template-columns:minmax(0,1fr);padding:0}
+  .sv>div:last-child{padding:20px 20px 24px}
+  .bk{grid-template-columns:minmax(0,1fr);gap:34px}
+  .frame iframe{aspect-ratio:3/4}
+}
+
+.pstrip{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:21/8;margin-bottom:90px;background:#000}
+.pstrip img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:grayscale(.35) contrast(1.05);transform:scale(1.08);transition:transform 2s var(--ease)}
+.pstrip.in img{transform:scale(1)}
+.pstrip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.15) 70%)}
+.pstrip figcaption{position:absolute;left:56px;bottom:46px;z-index:1;color:#fff;font-weight:900;font-size:clamp(24px,2.8vw,42px);line-height:1.35}
+.pstrip figcaption span{display:block}
+.pstrip figcaption span:last-child{color:#8FB0FF}
+@media (max-width:900px){.pstrip{aspect-ratio:4/3;margin-bottom:56px}.pstrip figcaption{left:20px;bottom:22px;font-size:22px}}
+
+.hook{max-width:100%}
+.hook h1{font-size:clamp(40px,5vw,80px)!important;line-height:1.15!important;letter-spacing:-.01em}
+.hook h1 em{color:#fff}
+.hook h1 em::after{height:.1em}
+.qs.bub{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:36px 0 30px;max-width:1080px}
+.qs.bub li{position:relative;display:block;background:rgba(255,255,255,.95);color:#111;border-left:0;border-radius:var(--r);padding:22px 24px 22px;font-weight:700;font-size:clamp(14px,1.15vw,17px);line-height:1.6;box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+.qs.bub li::after{content:"";position:absolute;left:30px;bottom:-11px;width:22px;height:22px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.qs.bub li:nth-child(2){transform:translateY(-20px);margin-top:18px}
+.qs.bub b{display:block;color:var(--blue);font-size:12px;margin-bottom:6px}
+.qs.bub li:nth-child(2){animation-name:qin2}
+@keyframes qin2{to{opacity:1;transform:translateY(-14px)}}
+.solve{font-size:clamp(18px,1.6vw,24px);font-weight:700;margin:8px 0 26px;color:#fff}
+.solve strong{color:#fff;background:var(--blue);padding:2px 10px;border-radius:6px;margin-left:4px}
+.stg .c{position:relative;overflow:hidden;width:120px;height:120px;border-width:3px}
+.stg .c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .6s}
+.stg .c span{position:relative;z-index:1;font-family:var(--en);font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.ov .rail{top:55px}.ov .dot{top:47px}
+@media (max-width:900px){
+  .hook h1{font-size:clamp(34px,10vw,44px)!important}
+  .qs.bub{grid-template-columns:minmax(0,1fr);gap:16px}
+  .qs.bub li:nth-child(2){transform:none;margin-top:0;margin-left:24px}
+  @keyframes qin2{to{opacity:1;transform:none}}
+  .stg{grid-template-columns:110px minmax(0,1fr)}
+  .stg .c{width:100px;height:100px}
+  .ov .rail{left:48px;top:50px}.ov .dot{left:40px;top:42px}
+}
+
+/* motion v4 */
+.hs{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.6s var(--ease)}
+.hs.on{clip-path:inset(0);z-index:1}.hs.prev{clip-path:inset(0);z-index:0}
+.hs img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 7s linear}
+.hs.on img{transform:scale(1.02)}
+.hbg::after{z-index:2}
+.hbg img{animation:none}
+.hctl{position:absolute;right:4vw;bottom:96px;z-index:3;display:flex;align-items:center;gap:14px;font-family:var(--en);font-weight:700;font-size:13px;color:rgba(255,255,255,.8);letter-spacing:.1em}
+.hctl i{width:120px;height:2px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.hctl b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.hctl b.run{animation:hp 5.5s linear forwards}
+@keyframes hp{to{transform:scaleX(1)}}
+.hook .eyebrow{font-family:var(--jp);letter-spacing:.08em;font-size:14px;font-weight:700}
+.solve strong{margin:0 4px}
+.gal{background:#000;padding:0 0 4px;overflow:hidden}
+.gtr{display:flex;gap:4px;width:max-content;animation:gl 60s linear infinite}
+.gal:hover .gtr{animation-play-state:paused}
+.gal figure{position:relative;width:clamp(260px,26vw,420px);aspect-ratio:4/3;overflow:hidden;margin:0}
+.gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.8);transition:filter .6s,transform 1.2s var(--ease)}
+.gal figure:hover img{filter:none;transform:scale(1.06)}
+.gal figcaption{position:absolute;left:16px;bottom:12px;font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.18em;color:#fff}
+@keyframes gl{to{transform:translateX(-50%)}}
+.pc,.sv,.st{transition:transform .6s var(--ease),box-shadow .6s,opacity 1s var(--ease)}
+.cards3 .pc.rv{transform:translateY(40px) rotate(-1.5deg)}
+.cards3 .pc.rv.in{transform:none}
+.sv.rv{transform:translateY(50px) scale(.97)}
+.sv.rv.in{transform:none}
+.concept .big .ln{display:block;overflow:hidden}
+@media (max-width:900px){.hctl{right:20px;bottom:auto;top:80px}.hctl i{width:70px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -397,56 +536,60 @@ body{color:#111}
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero hx2">
+  <div class="hbg" id="hbg">
+    <div class="hs on"><img src="img/expo_b.jpg" alt="来場者でにぎわう展示会場" fetchpriority="high"></div>
+    <div class="hs"><img src="img/s1.jpg" alt="照明が映える展示会ブース"></div>
+    <div class="hs"><img src="img/hall.jpg" alt="光の線が奥へ伸びる展示会場"></div>
+  </div>
+  <div class="hctl" aria-hidden="true"><span id="hn">01</span><i><b id="hp"></b></i><span>03</span></div>
   <div class="mega" aria-hidden="true"><span class="r"><span><span class="bar"></span>From Booth</span></span><span class="r"><span>To <i>Deal.</i></span></span></div>
   <div class="wrap">
-    <div>
-      <span class="eyebrow">BtoB MARKETING PARTNER</span>
-      <h1><span class="l"><span>展示会から<wbr>商談まで、</span></span><span class="l"><span><em>一本の線</em>でつなぐ。</span></span></h1>
-      <p class="lead">展示会、<wbr>広告と<wbr>企画、<wbr>MA、<wbr>インサイドセールス。<wbr>ばらばらに<wbr>なりがちな<wbr>BtoBの<wbr>集客を、<wbr>ひとつの<wbr>流れと<wbr>して<wbr>設計し、<wbr>商談に<wbr>つながるまで<wbr>伴走します。</p>
+    <div class="hook">
+      <span class="eyebrow">展示会の成果にコミットする、BtoBマーケティング・コンサルティング</span>
+      <h1><span class="l"><span>こんな課題、</span></span><span class="l"><span><em>ありませんか？</em></span></span></h1>
+      <ul class="qs bub">
+        <li><b>01</b>展示会で名刺は集まるのに、<br>商談につながらない。</li>
+        <li><b>02</b>広告を出しても、<br>問い合わせが増えない。</li>
+        <li><b>03</b>集めた見込み客を、<br>追いかける人手が足りない。</li>
+      </ul>
+      <p class="solve">その課題、<strong>展示会の成果にコミットして</strong>まとめて解決します。</p>
       <div class="btns">
         <a href="#contact" class="b pri">無料で相談する<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a href="#contact" class="b ghost">資料をダウンロード<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
       </div>
-      <div class="tags"><span>展示会</span><span>広告×企画</span><span>MA</span><span>インサイドセールス</span></div>
-    </div>
-    <div class="viz" id="viz">
-      <svg viewBox="0 0 560 560" aria-label="4つのサービスがつながる図">
-        <defs>
-          <radialGradient id="sb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8FB0FF"/><stop offset=".55" stop-color="#2F6BFF"/><stop offset="1" stop-color="#1840B8"/></radialGradient>
-          <radialGradient id="sn" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#C9D3EA"/><stop offset="1" stop-color="#7D8AA8"/></radialGradient>
-          <radialGradient id="so" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFC09F"/><stop offset=".55" stop-color="#FF7A3D"/><stop offset="1" stop-color="#D9541A"/></radialGradient>
-          <radialGradient id="sw" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#2A2E3D"/><stop offset="1" stop-color="#0B0C12"/></radialGradient>
-          <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2F6BFF" flood-opacity=".35"/></filter>
-          <linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#FF7A3D"/></linearGradient>
-        </defs>
-        <g opacity=".9"><ellipse class="gnd" cx="290" cy="330" rx="270" ry="120"/><ellipse class="gnd" cx="290" cy="330" rx="200" ry="88"/><ellipse class="gnd" cx="290" cy="330" rx="130" ry="56"/></g><ellipse cx="114" cy="198" rx="30" ry="7" fill="#2F6BFF" opacity=".12"/><ellipse cx="224" cy="324" rx="34" ry="8" fill="#2F6BFF" opacity=".12"/><ellipse cx="374" cy="392" rx="40" ry="9" fill="#2F6BFF" opacity=".14"/><ellipse cx="464" cy="488" rx="44" ry="10" fill="#2F6BFF" opacity=".16"/><ellipse cx="280" cy="300" rx="250" ry="210" fill="none" stroke="#DCE6FF" stroke-width="1.5" opacity=".0"/>
-        <ellipse cx="280" cy="300" rx="180" ry="150" fill="none" stroke="rgba(143,176,255,.25)" stroke-width="1"/>
-        <path id="vp" d="M110 150 C 200 120, 250 210, 220 270 S 300 400, 370 330 S 430 200, 460 420" fill="none" stroke="url(#pl)" stroke-width="12" stroke-linecap="round" opacity=".95"/>
-        <path d="M110 150 C 200 120, 250 210, 220 270 S 300 400, 370 330 S 430 200, 460 420" fill="none" stroke="#fff" stroke-width="2" class="dash" opacity=".9"/>
-        <g class="node"><circle cx="110" cy="150" r="40" fill="url(#sw)" filter="url(#sh)"/><circle cx="110" cy="150" r="22" fill="url(#sb)"/><text x="110" y="222" text-anchor="middle" class="lbl">展示会</text><text x="110" y="92" text-anchor="middle" class="lbl2">01 EXHIBITION</text></g>
-        <g class="node"><circle cx="220" cy="270" r="46" fill="url(#sw)" filter="url(#sh)"/><circle cx="220" cy="270" r="26" fill="url(#sb)"/><text x="130" y="292" text-anchor="end" class="lbl">広告×企画</text><text x="130" y="272" text-anchor="end" class="lbl2">02 AD &amp; PLAN</text></g>
-        <g class="node"><circle cx="370" cy="330" r="52" fill="url(#sw)" filter="url(#sh)"/><circle cx="370" cy="330" r="30" fill="url(#sn)"/><text x="370" y="244" text-anchor="middle" class="lbl">MA</text><text x="370" y="262" text-anchor="middle" class="lbl2">03 AUTOMATION</text></g>
-        <g class="node"><circle cx="460" cy="420" r="58" fill="url(#sw)" filter="url(#sh)"/><circle cx="460" cy="420" r="34" fill="url(#so)"/><circle cx="460" cy="420" r="34" fill="none" stroke="#FF7A3D" stroke-width="2" class="pulse"/><text x="460" y="512" text-anchor="middle" class="lbl">インサイドセールス</text><text x="460" y="530" text-anchor="middle" class="lbl2">04 INSIDE SALES</text></g>
-        <circle r="7" fill="#fff" stroke="#2F6BFF" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#vp"/></animateMotion></circle>
-      </svg>
     </div>
   </div>
   <div class="kw" aria-hidden="true"><div class="tr"><span>EXHIBITION</span><span>AD &amp; PLANNING</span><span>MARKETING AUTOMATION</span><span>INSIDE SALES</span><span>EXHIBITION</span><span>AD &amp; PLANNING</span><span>MARKETING AUTOMATION</span><span>INSIDE SALES</span><span>EXHIBITION</span><span>AD &amp; PLANNING</span><span>MARKETING AUTOMATION</span><span>INSIDE SALES</span><span>EXHIBITION</span><span>AD &amp; PLANNING</span><span>MARKETING AUTOMATION</span><span>INSIDE SALES</span></div></div>
 </section>
 
+
+
 <section class="sec gray" id="problem">
   <span class="node-mark" style="top:-11px"></span>
   <div class="wrap">
-    <div class="sh c rv"><span class="ghost" aria-hidden="true">Problem</span><span class="eyebrow"><b>01</b>PROBLEM</span><h2>BtoBの<wbr>集客、<br class="sp">こんな<wbr>ところで<wbr>止まっていませんか。</h2></div>
+    <figure class="pstrip rv"><img src="img/hall.jpg" alt="会期が終わった、静かな展示会場" loading="lazy"><figcaption><span>名刺は集まる。</span><span>でも、その先が続かない。</span></figcaption></figure>
+    <div class="sh c rv"><span class="ghost" aria-hidden="true">Problem</span><span class="eyebrow"><b>01</b>PROBLEM</span><h2>なぜ、商談まで<br class="sp">届かないのか。</h2></div>
     <div class="cards3">
-      <article class="pc rv"><span class="no">01</span><div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="20" height="14" rx="2.5"/><path d="M8 12h7M8 16h5"/><circle cx="20" cy="14" r="2"/></svg></div><h3>展示会で<wbr>名刺は<wbr>集まるのに、<br class="pcn">その後が<wbr>続かない</h3><p>会期が<wbr>終わると<wbr>手が<wbr>回らず、<wbr>せっかくの<wbr>接点が<wbr>商談まで<wbr>進まないまま<wbr>埋もれてしまう。</p></article>
-      <article class="pc rv d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h20"/><path d="M7 18v-4M12 18V9M17 18v-6M22 18V6"/><path d="M19 4l3 2-2 3" opacity=".0"/></svg></div><h3>広告や<wbr>企画の<wbr>成果が、<br class="pcn">商談に<wbr>つながったか<wbr>見えない</h3><p>クリックや<wbr>資料請求の<wbr>数は<wbr>追えても、<wbr>売上に<wbr>どう<wbr>効いたのかを<wbr>説明できない。</p></article>
-      <article class="pc rv d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4"/><path d="M14 4v3M14 21v3M4 14h3M21 14h3M7 7l2 2M19 19l2 2M7 21l2-2M19 9l2-2"/></svg></div><h3>MAを<wbr>入れた<wbr>ものの、<br class="pcn">使いこなせる<wbr>人が<wbr>いない</h3><p>シナリオも<wbr>メールも<wbr>手つかずで、<wbr>ツールの<wbr>費用だけが<wbr>かかり続けている。</p></article>
+      <article class="pc rv"><span class="no">01</span><div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="20" height="14" rx="2.5"/><path d="M8 12h7M8 16h5"/><circle cx="20" cy="14" r="2"/></svg></div><h3>会期後のフォローを、<br class="pcn">誰がやるか決まっていない</h3><p>展示会の担当は会期で手を離し、営業は次の商談で手一杯。名刺は誰にも追われないまま残ります。</p></article>
+      <article class="pc rv d1"><span class="no">02</span><div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h20"/><path d="M7 18v-4M12 18V9M17 18v-6M22 18V6"/><path d="M19 4l3 2-2 3" opacity=".0"/></svg></div><h3>広告と営業で、<br class="pcn">見ている数字が違う</h3><p>広告はクリック数、営業は受注数。途中がつながっていないので、どこを直せばいいか分かりません。</p></article>
+      <article class="pc rv d2"><span class="no">03</span><div class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="4"/><path d="M14 4v3M14 21v3M4 14h3M21 14h3M7 7l2 2M19 19l2 2M7 21l2-2M19 9l2-2"/></svg></div><h3>MAのシナリオを、<br class="pcn">考える人がいない</h3><p>ツールはあっても、誰に・いつ・何を送るかを決める人がいなければ、見込み客は温まりません。</p></article>
     </div>
     <div class="broken rv" aria-hidden="true"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path class="seg" d="M60 35 H300"/><path class="seg" d="M360 35 H600"/><path class="seg" d="M660 35 H900"/><path class="seg" d="M960 35 H1140"/><path class="x" d="M322 27l16 16M338 27l-16 16"/><path class="x" d="M622 27l16 16M638 27l-16 16"/><path class="x" d="M922 27l16 16M938 27l-16 16"/></svg></div>
     <p class="answer rv">原因は、<wbr>施策ごとに<b>線が<wbr>切れている</b>こと。</p>
   </div>
+</section>
+
+<section class="concept" id="concept">
+  <div class="cbg"><img src="img/city.jpg" alt="夜の都市を流れる光の線" loading="lazy"></div>
+  <div class="wrap">
+    <span class="eyebrow">OUR ANSWER</span>
+    <p class="big rv">展示会から商談まで、<br><em>一本の線</em>でつなぐ。</p>
+    <p class="sub rv d1">展示会、広告と企画、MA、インサイドセールス。ばらばらになりがちなBtoBの集客を、ひとつの流れとして設計し、商談につながるまで伴走します。</p>
+  </div>
+</section>
+<section class="gal" aria-label="現場の写真">
+  <div class="gtr" id="gtr"><figure><img src="img/s1.jpg" alt="" loading="lazy"><figcaption>EXHIBITION</figcaption></figure><figure><img src="img/s2.jpg" alt="" loading="lazy"><figcaption>AD &amp; PLANNING</figcaption></figure><figure><img src="img/hall.jpg" alt="" loading="lazy"><figcaption>VENUE</figcaption></figure><figure><img src="img/s3.jpg" alt="" loading="lazy"><figcaption>MARKETING AUTOMATION</figcaption></figure><figure><img src="img/city.jpg" alt="" loading="lazy"><figcaption>REACH</figcaption></figure><figure><img src="img/s4.jpg" alt="" loading="lazy"><figcaption>INSIDE SALES</figcaption></figure><figure><img src="img/road.jpg" alt="" loading="lazy"><figcaption>PIPELINE</figcaption></figure><figure><img src="img/s1.jpg" alt="" loading="lazy"><figcaption>EXHIBITION</figcaption></figure><figure><img src="img/s2.jpg" alt="" loading="lazy"><figcaption>AD &amp; PLANNING</figcaption></figure><figure><img src="img/hall.jpg" alt="" loading="lazy"><figcaption>VENUE</figcaption></figure><figure><img src="img/s3.jpg" alt="" loading="lazy"><figcaption>MARKETING AUTOMATION</figcaption></figure><figure><img src="img/city.jpg" alt="" loading="lazy"><figcaption>REACH</figcaption></figure><figure><img src="img/s4.jpg" alt="" loading="lazy"><figcaption>INSIDE SALES</figcaption></figure><figure><img src="img/road.jpg" alt="" loading="lazy"><figcaption>PIPELINE</figcaption></figure></div>
 </section>
 
 <section class="sec" id="overview">
@@ -456,10 +599,10 @@ body{color:#111}
     <div class="ov rv" id="ov">
       <div class="track">
         <div class="rail"><i></i></div><span class="dot"></span>
-        <div class="stg"><div class="c">01</div><div><h3>展示会</h3><p>ブースと<wbr>当日の<wbr>動線を<wbr>設計し、<wbr>確度の<wbr>高い<wbr>接点を<wbr>つくる。</p><span class="ph">出会う</span></div></div>
-        <div class="stg"><div class="c">02</div><div><h3>広告×企画</h3><p>広告と<wbr>コンテンツで、<wbr>関心を<wbr>持った<wbr>人を<wbr>もう<wbr>一度<wbr>呼び込む。</p><span class="ph">興味を持つ</span></div></div>
-        <div class="stg"><div class="c">03</div><div><h3>MA</h3><p>行動に<wbr>合わせて<wbr>情報を<wbr>届け、<wbr>検討の<wbr>熱を<wbr>見える<wbr>化する。</p><span class="ph">比べて<wbr>検討する</span></div></div>
-        <div class="stg"><div class="c">04</div><div><h3>インサイドセールス</h3><p>熱が<wbr>高まった<wbr>タイミングで<wbr>声を<wbr>かけ、<wbr>商談に<wbr>つなぐ。</p><span class="ph">商談へ</span></div></div>
+        <div class="stg"><div class="c"><img src="img/s1.jpg" alt="" loading="lazy"><span>01</span></div><div><h3>展示会</h3><p>ブースと<wbr>当日の<wbr>動線を<wbr>設計し、<wbr>確度の<wbr>高い<wbr>接点を<wbr>つくる。</p><span class="ph">出会う</span></div></div>
+        <div class="stg"><div class="c"><img src="img/s2.jpg" alt="" loading="lazy"><span>02</span></div><div><h3>広告×企画</h3><p>広告と<wbr>コンテンツで、<wbr>関心を<wbr>持った<wbr>人を<wbr>もう<wbr>一度<wbr>呼び込む。</p><span class="ph">興味を持つ</span></div></div>
+        <div class="stg"><div class="c"><img src="img/s3.jpg" alt="" loading="lazy"><span>03</span></div><div><h3>MA</h3><p>行動に<wbr>合わせて<wbr>情報を<wbr>届け、<wbr>検討の<wbr>熱を<wbr>見える<wbr>化する。</p><span class="ph">比べて<wbr>検討する</span></div></div>
+        <div class="stg"><div class="c"><img src="img/s4.jpg" alt="" loading="lazy"><span>04</span></div><div><h3>インサイドセールス</h3><p>熱が<wbr>高まった<wbr>タイミングで<wbr>声を<wbr>かけ、<wbr>商談に<wbr>つなぐ。</p><span class="ph">商談へ</span></div></div>
       </div>
       <div class="funnel"><div></div><div></div><div></div><div></div></div>
       <div class="cap"><span>接点の数</span><span>商談への<wbr>近さ →</span></div>
@@ -472,13 +615,15 @@ body{color:#111}
   <div class="wrap">
     <div class="sh rv"><span class="ghost" aria-hidden="true">Service</span><span class="eyebrow"><b>03</b>SERVICE</span><h2>4つの<wbr>サービス</h2><p>どこからでも<wbr>始められます。<wbr>必要な<wbr>ところだけの<wbr>ご依頼も<wbr>可能です。</p></div>
     <div class="cards4">
-      <a href="#contact" class="sv rv"><span class="idx" aria-hidden="true">01</span><div class="il"><svg viewBox="0 0 84 84" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="34" width="60" height="34" rx="4" stroke="#16213E" stroke-width="2.4"/><path d="M12 34l8-14h44l8 14" stroke="#16213E" stroke-width="2.4"/><rect x="30" y="44" width="24" height="24" rx="2" fill="#2F6BFF"/><circle cx="62" cy="20" r="6" fill="#FF7A3D"/></svg></div><div><span class="en">01 EXHIBITION</span><h3>展示会</h3><p>出展の<wbr>企画から<wbr>ブース、<wbr>当日の<wbr>運営、<wbr>会期後の<wbr>フォローまで。</p><span class="more">詳しく見る<i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></i></span></div></a>
-      <a href="#contact" class="sv rv d1"><span class="idx" aria-hidden="true">02</span><div class="il"><svg viewBox="0 0 84 84" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="16" width="60" height="44" rx="5" stroke="#16213E" stroke-width="2.4"/><path d="M22 48l10-12 8 8 12-16 10 12" stroke="#2F6BFF" stroke-width="3"/><path d="M30 70h24" stroke="#16213E" stroke-width="2.4"/><circle cx="62" cy="28" r="5" fill="#FF7A3D"/></svg></div><div><span class="en">02 AD &amp; PLANNING</span><h3>広告×企画</h3><p>Web広告と<wbr>ホワイトペーパーや<wbr>セミナーを<wbr>組み合わせて、<wbr>関心を<wbr>育てる。</p><span class="more">詳しく見る<i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></i></span></div></a>
-      <a href="#contact" class="sv rv"><span class="idx" aria-hidden="true">03</span><div class="il"><svg viewBox="0 0 84 84" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="24" r="8" stroke="#16213E" stroke-width="2.4"/><circle cx="62" cy="24" r="8" stroke="#16213E" stroke-width="2.4"/><circle cx="42" cy="62" r="10" fill="#2F6BFF"/><path d="M28 30l9 23M56 30l-9 23" stroke="#16213E" stroke-width="2.4"/><path d="M30 24h24" stroke="#FF7A3D" stroke-width="2.4" stroke-dasharray="3 5"/></svg></div><div><span class="en">03 MARKETING AUTOMATION</span><h3>MA</h3><p>シナリオ設計から<wbr>配信、<wbr>スコアの<wbr>見直しまで、<wbr>運用ごと<wbr>引き受ける。</p><span class="more">詳しく見る<i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></i></span></div></a>
-      <a href="#contact" class="sv rv d1"><span class="idx" aria-hidden="true">04</span><div class="il"><svg viewBox="0 0 84 84" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18h14l4 12-7 5a28 28 0 0 0 14 14l5-7 12 4v14a6 6 0 0 1-6 6C38 66 18 46 18 24a6 6 0 0 1 6-6z" stroke="#16213E" stroke-width="2.4"/><path d="M52 16a16 16 0 0 1 16 16M52 26a6 6 0 0 1 6 6" stroke="#FF7A3D" stroke-width="2.4"/><circle cx="30" cy="58" r="4" fill="#2F6BFF"/></svg></div><div><span class="en">04 INSIDE SALES</span><h3>インサイドセールス</h3><p>電話と<wbr>メールで<wbr>温度を<wbr>確かめ、<wbr>営業が<wbr>すぐ<wbr>動ける<wbr>商談を<wbr>渡す。</p><span class="more">詳しく見る<i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></i></span></div></a>
+      <a href="#contact" class="sv rv"><span class="idx" aria-hidden="true">01</span><div class="ph"><img src="img/s1.jpg" alt="" loading="lazy"></div><div><span class="en">01 EXHIBITION</span><h3>展示会</h3><p>出展の<wbr>企画から<wbr>ブース、<wbr>当日の<wbr>運営、<wbr>会期後の<wbr>フォローまで。</p><span class="more">詳しく見る<i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></i></span></div></a>
+      <a href="#contact" class="sv rv d1"><span class="idx" aria-hidden="true">02</span><div class="ph"><img src="img/s2.jpg" alt="" loading="lazy"></div><div><span class="en">02 AD &amp; PLANNING</span><h3>広告×企画</h3><p>Web広告と<wbr>ホワイトペーパーや<wbr>セミナーを<wbr>組み合わせて、<wbr>関心を<wbr>育てる。</p><span class="more">詳しく見る<i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></i></span></div></a>
+      <a href="#contact" class="sv rv"><span class="idx" aria-hidden="true">03</span><div class="ph"><img src="img/s3.jpg" alt="" loading="lazy"></div><div><span class="en">03 MARKETING AUTOMATION</span><h3>MA</h3><p>シナリオ設計から<wbr>配信、<wbr>スコアの<wbr>見直しまで、<wbr>運用ごと<wbr>引き受ける。</p><span class="more">詳しく見る<i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></i></span></div></a>
+      <a href="#contact" class="sv rv d1"><span class="idx" aria-hidden="true">04</span><div class="ph"><img src="img/s4.jpg" alt="" loading="lazy"></div><div><span class="en">04 INSIDE SALES</span><h3>インサイドセールス</h3><p>電話と<wbr>メールで<wbr>温度を<wbr>確かめ、<wbr>営業が<wbr>すぐ<wbr>動ける<wbr>商談を<wbr>渡す。</p><span class="more">詳しく見る<i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2 6h8M7 3l3 3-3 3"/></svg></i></span></div></a>
     </div>
   </div>
 </section>
+
+
 
 <section class="sec" id="process">
   <span class="node-mark" style="top:-11px"></span>
@@ -496,7 +641,7 @@ body{color:#111}
 
 <section class="sec" id="contact" style="padding-top:20px">
   <div class="wrap">
-    <div class="cta rv"><span class="end" aria-hidden="true"></span>
+    <div class="cta rv"><span class="end" aria-hidden="true"></span><div class="ctabg"><img src="img/hall.jpg" alt="" loading="lazy"></div>
       <div><span class="eyebrow">CONTACT</span><h2>まずは、<wbr>いまの<wbr>集客の<wbr>流れを<br class="pcn">一緒に<wbr>整理しませんか。</h2><p>ご相談は<wbr>無料です。<wbr>サービスの<wbr>資料も<wbr>すぐに<wbr>お送りします。</p></div>
       <div class="btns">
         <a href="#" class="b pri">無料で相談する<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -531,11 +676,11 @@ function build(){
   svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   $('#lg').setAttribute('y2',H);
   const abs=el=>{const r=el.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};
-  const v=abs($('#viz')),secs=['#problem','#overview','#service','#process','#contact'].map(s=>abs($(s)));
+  const v=abs($('.hook')),secs=['#problem','#overview','#service','#process','#contact'].map(s=>abs($(s)));
   marks=$$('.node-mark');
   let pts=[];
   const m=sp?12:Math.max(26,(W-1200)/4);
-  pts.push(sp?[W-m,v.y+v.h*.5]:[v.x+v.w*.82,v.y+v.h*.75]);
+  pts.push([W-m,v.y+v.h]);
   secs.forEach((s,i)=>{const x=i%2?m:W-m;const last=i===secs.length-1;
     pts.push([x,s.y+(sp?40:90)]);
     if(!last)pts.push([x,s.y+s.h-(sp?40:90)]);
@@ -561,6 +706,15 @@ function upd(){
 addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
 addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(build,150)});
 addEventListener('load',build);document.fonts&&document.fonts.ready.then(build);
+
+const cimg=document.querySelector('.cbg img');addEventListener('scroll',()=>{const r=cimg.parentElement.parentElement.getBoundingClientRect();cimg.style.transform=`translateY(${(r.top/innerHeight)*-60}px)`},{passive:true});
+
+// hero slides
+(()=>{const s=[...document.querySelectorAll('.hs')],hp=document.getElementById('hp'),hn=document.getElementById('hn');let i=0;
+const run=()=>{hp.classList.remove('run');void hp.offsetWidth;hp.classList.add('run')};run();
+setInterval(()=>{s.forEach(x=>x.classList.remove('prev'));s[i].classList.add('prev');s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on');hn.textContent='0'+(i+1);run()},5500)})();
+// pstrip parallax
+(()=>{const im=document.querySelector('.pstrip img');if(!im)return;addEventListener('scroll',()=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;im.style.objectPosition=`50% ${50+(r.top/innerHeight-.5)*30}%`},{passive:true})})();
 </script>
 </body>
 </html>
