@@ -74,6 +74,12 @@ nav.top a:hover{background:var(--panel)}nav.top .logo{font-size:18px;margin-righ
 .conn div{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:14px}.conn b{display:block;font-size:15px}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-top:4px}
 .tag.ok{border-color:var(--good);color:var(--good)}
+.mh{font-size:18px;margin:28px 0 6px;font-weight:900}
+.pbar{position:relative;height:22px;background:var(--grid);border-radius:0 6px 6px 0;margin:62px 0 10px}
+.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:0 6px 6px 0}.pbar .pp{background:color-mix(in srgb,var(--c1) 30%,transparent)}.pbar .pu{background:var(--c1)}
+.pm{position:absolute;top:-6px;bottom:-6px;border-left:2px solid var(--ink)}.pm em{position:absolute;bottom:100%;left:0;transform:translateX(-50%);font-style:normal;font-size:12px;line-height:1.3;text-align:center;white-space:nowrap;padding-bottom:4px;color:var(--mute)}.pm em b{color:var(--ink)}
+.vd{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}.vd.ok{border-color:var(--good);color:var(--good)}.vd.ok2{color:var(--ink)}.vd.ng{border-color:var(--bad);color:var(--bad)}
+#meta .k i{white-space:normal}#meta .drop{cursor:pointer}#mCre td:nth-child(2),#mCre th:nth-child(2){text-align:left}#meta .drop input{font-size:14px;max-width:100%;margin:6px auto 0}
 html{scroll-padding-top:64px}
 @media(max-width:900px){.conn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.drops{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -83,7 +89,7 @@ html{scroll-padding-top:64px}
 </head>
 <body>
 <div class="gate" id="gate"><form id="gateForm"><div class="logo">GRANI</div><b>販売ダッシュボード（テスト）</b><p class="note" style="margin:0">画面イメージ確認用です。パスワードを入力してください。</p><input type="password" id="pw" placeholder="パスワード" autocomplete="off" aria-label="パスワード"><button class="p" type="submit">開く</button><span class="note" id="gateMsg" role="status"></span></form></div>
-<nav class="top" aria-label="セクション"><div class="in"><span class="logo">GRANI</span><a href="#overview">概要</a><a href="#trend">推移</a><a href="#channels">チャネル・流入元</a><a href="#ads">広告</a><a href="#import">データ取込</a></div></nav>
+<nav class="top" aria-label="セクション"><div class="in"><span class="logo">GRANI</span><a href="#overview">概要</a><a href="#trend">推移</a><a href="#channels">チャネル・流入元</a><a href="#ads">広告</a><a href="#meta">Meta成果報酬</a><a href="#import">データ取込</a></div></nav>
 <header class="band" id="overview">
   <h1 id="headline">GRANI 販売チャネル アクセス解析</h1>
   <p class="sub">公式サイト・楽天・Amazon・Qoo10 のCSVを入れると、アクセス・転換率・売上・流入元を1画面で比べられます。</p>
@@ -141,6 +147,55 @@ html{scroll-padding-top:64px}
   <h2>データの連携状況</h2>
   <p class="note">今はCSV取込で動きます。API連携（自動取得）は本番版で追加予定です。</p>
   <div class="conn" id="conn"></div>
+</section>
+
+<section class="band" id="meta">
+  <h2>Meta広告 成果報酬（インスタ広告 → 公式サイト）</h2>
+  <p class="sub">広告経由の新規購入だけを数えます。セット商品は中身の本数で数えます（2本セット＝2本）。</p>
+  <div id="mSample" class="banner" hidden>サンプルデータを表示中です（数字は仮）。下の「Meta広告のCSV取込」から実データを入れると置き換わります。</div>
+
+  <h3 class="mh">今月の進捗 <span class="note" id="mMonth"></span></h3>
+  <div class="prog" id="mProg"></div>
+  <div class="kpis" id="mPace"></div>
+
+  <h3 class="mh">報酬の計算</h3>
+  <div class="scroll"><table class="stack" id="mReward"></table></div>
+  <p class="note">段階式：450本までは1本350円、451本目からは1本400円（交渉中の案）。最低保証などの条件は覚書の内容に合わせて変更します。</p>
+
+  <h3 class="mh">広告の数字（今月）</h3>
+  <div class="kpis mk" id="mKpis"></div>
+
+  <div class="two" style="margin-top:22px">
+    <div><h3 class="mh" style="margin-top:0">日別の販売本数</h3><p class="note" style="margin:0">点線は最低ライン（450本）を達成するのに必要な1日の本数</p>
+      <div class="fig" style="min-height:260px"><svg id="mUnits" role="img" aria-label="日別の販売本数"></svg><div class="tip" id="mTip1"></div></div></div>
+    <div><h3 class="mh" style="margin-top:0">日別の1本あたり広告費</h3><p class="note" style="margin:0">点線は目標の1,000円</p>
+      <div class="fig" style="min-height:260px"><svg id="mCpu" role="img" aria-label="日別の1本あたり広告費"></svg><div class="tip" id="mTip2"></div></div></div>
+  </div>
+
+  <h3 class="mh">クリエイティブ（動画）別の成績</h3>
+  <div class="scroll"><table class="stack" id="mCre"></table></div>
+  <p class="note">判定の目安：1本あたり800円以下かつ5本以上＝増額／1,200円以下＝継続／消化5,000円以上で1,500円超または0本＝停止／それ以外＝判定中。</p>
+
+  <h3 class="mh" id="mImport">Meta広告のCSV取込</h3>
+  <div class="drops" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <label class="drop" data-mk="meta"><h3>Meta広告マネージャ</h3><span class="note">広告ごと・日ごとの書き出しCSV<br>（日・広告名・消化金額・インプレッション・リンクのクリック）</span><input type="file" accept=".csv,text/csv" data-mk="meta" multiple></label>
+    <label class="drop" data-mk="orders"><h3>公式サイトの注文</h3><span class="note">注文CSV（注文日・数量・商品名・utm_source / utm_content・クーポン・新規/リピート）</span><input type="file" accept=".csv,text/csv" data-mk="orders" multiple></label>
+  </div>
+  <div class="bar">
+    <label class="note" style="display:flex;gap:8px;align-items:center">広告専用クーポン <input id="mCoupon" style="min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;width:10em"></label>
+    <button id="mLoadSample">サンプルを表示</button>
+    <button id="mClear">Metaのデータを消す</button>
+    <span class="note" id="mMsg" role="status"></span>
+  </div>
+  <details>
+    <summary>広告経由の新規購入の判定ルール</summary>
+    <ul>
+      <li>注文の utm_source が instagram / ig / facebook / fb / meta、かつ utm_medium が paid / cpc / ads / paid_social のもの。または広告専用クーポンが使われた注文。</li>
+      <li>「新規/リピート」の列があれば新規だけを数えます。列がなければ全件を新規として扱います。</li>
+      <li>商品名に「2本」「3本」などがあれば、数量にその本数をかけます（2本セット×1＝2本）。</li>
+      <li>utm_content に広告名（例：V01_BA）を入れておくと、動画ごとの本数が出ます。</li>
+    </ul>
+  </details>
 </section>
 
 <section class="band" id="import">
@@ -475,5 +530,186 @@ $('from').value=ui.from||'';$('to').value=ui.to||'';
 render();
 }
 </script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=v=>Math.round(v).toLocaleString('ja-JP');
+const Y=v=>isFinite(v)?'¥'+Math.round(v).toLocaleString('ja-JP'):'—';
+const P=v=>isFinite(v)?(v*100).toFixed(2)+'%':'—';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RANK=[{n:'最低ライン',u:450},{n:'目標',u:572},{n:'上振れ',u:700}];
+const TARGET_CPU=1000;
+const reward=(u,tier)=>tier?Math.min(u,450)*350+Math.max(0,u-450)*400:u*350;
+
+let M=store.get('grani-meta-v1')||null;
+let coupon=store.get('grani-meta-coupon')||'GRANIIG';
+const save=()=>{store.set('grani-meta-v1',M);store.set('grani-meta-coupon',coupon)};
+
+/* ---------- sample ---------- */
+function sample(){
+  let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const ads=[['V01_BA','ビフォーアフター'],['V02_HEAT','ドライヤーの熱でケア'],['V03_VOICE','口コミ'],['V04_COST','1日44円'],['V05_SALON','美容室'],['V06_24H','24時間これ1本']];
+  const q=[1.25,.95,1.05,.7,.55,.8];
+  const meta=[],orders=[];const days=18;
+  for(let i=1;i<=days;i++){
+    const d=`2026-12-${String(i).padStart(2,'0')}`;const ramp=Math.min(1,.45+i*.04);
+    ads.forEach(([id],k)=>{const sp=Math.round(15000/ads.length*(.7+r()*.6));const imp=Math.round(sp*(38+r()*12));const cl=Math.round(imp*(.009+r()*.006)*q[k]);
+      meta.push({d,ad:id,spend:sp,imp,clicks:cl});
+      const ex=cl*.0017*q[k]*ramp*(.6+r()*.8);const o=Math.floor(ex)+(r()<ex%1?1:0);
+      for(let j=0;j<o;j++){const set=r()<.3+i*.012;orders.push({d,ad:id,qty:1,per:set?2:1})}});
+  }
+  M={sample:true,meta,orders,names:Object.fromEntries(ads)};
+}
+
+/* ---------- CSV ---------- */
+function parseCSV(t){t=t.replace(/^﻿/,'');const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+async function readText(file){const b=await file.arrayBuffer();const u=new TextDecoder('utf-8').decode(b);
+  if(u.includes('�')){try{return new TextDecoder('shift_jis').decode(b)}catch(e){}}return u}
+const num=s=>{const v=parseFloat(String(s??'').replace(/[￥¥円,，\s%]/g,''));return isFinite(v)?v:0};
+const date=s=>{const m=String(s||'').match(/(\d{4})[\/\-年.](\d{1,2})[\/\-月.](\d{1,2})/);return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:''};
+const col=(h,re,not)=>h.findIndex(x=>re.test(x)&&!(not&&not.test(x)));
+function importMeta(tab){
+  const h=tab[0].map(x=>x.trim());const iD=col(h,/^日$|日付|レポート開始日|^day|date|reporting starts/i),iA=col(h,/広告の名前|広告名|^ad name/i),
+    iS=col(h,/消化金額|amount spent|費用|spend/i),iI=col(h,/インプレッション|impressions/i,/単価|cpm|率/i),iC=col(h,/リンクのクリック|link clicks|クリック(?!率|単価)/i,/率|単価|ctr|cpc/i);
+  if(iD<0||iS<0)return 'Meta広告のCSVに「日」と「消化金額」の列が見つかりません';
+  const rows=tab.slice(1).map(r=>({d:date(r[iD]),ad:(iA>=0?r[iA]:'(広告名なし)').trim(),spend:num(r[iS]),imp:iI>=0?num(r[iI]):0,clicks:iC>=0?num(r[iC]):0})).filter(r=>r.d);
+  if(!M||M.sample)M={sample:false,meta:[],orders:[],names:{}};
+  const keys=new Set(rows.map(r=>r.d+'|'+r.ad));M.meta=M.meta.filter(r=>!keys.has(r.d+'|'+r.ad)).concat(rows);
+  return `Meta広告：${rows.length}行を取り込みました`;
+}
+function importOrders(tab){
+  const h=tab[0].map(x=>x.trim());
+  const iD=col(h,/注文日|購入日|order date|created|日付/i),iQ=col(h,/数量|個数|quantity|qty/i),iN=col(h,/商品名|product|item name|line ?item/i),
+    iS=col(h,/utm_source|参照元|source/i),iMd=col(h,/utm_medium|medium/i),iCt=col(h,/utm_content|content/i),iCp=col(h,/クーポン|coupon|discount code|割引コード/i),
+    iNew=col(h,/新規|リピート|顧客区分|customer type|first order|初回/i);
+  if(iD<0)return '注文CSVに「注文日」の列が見つかりません';
+  const cp=coupon.trim().toLowerCase();let all=0,hit=0;const rows=[];
+  for(const r of tab.slice(1)){const d=date(r[iD]);if(!d)continue;all++;
+    const src=(iS>=0?r[iS]:'').toLowerCase(),md=(iMd>=0?r[iMd]:'').toLowerCase();
+    const byUtm=/(^|\b)(instagram|ig|facebook|fb|meta)\b/.test(src)&&(iMd<0||/paid|cpc|ads|paid_social|social_paid/.test(md));
+    const byCp=cp&&iCp>=0&&String(r[iCp]).toLowerCase().includes(cp);
+    const isNew=iNew<0||/新規|new|初回|true|^1$|はい/i.test(String(r[iNew]).trim());
+    if(!(byUtm||byCp)||!isNew)continue;hit++;
+    const nm=iN>=0?r[iN]:'';const m=String(nm).match(/(\d+)\s*本/);const per=m&&/セット|set|本組|本入/i.test(nm)?+m[1]:(m&&+m[1]>1?+m[1]:1);
+    rows.push({d,ad:(iCt>=0?r[iCt]:'').trim()||'(広告名なし)',qty:Math.max(1,num(iQ>=0?r[iQ]:1)||1),per});}
+  if(!M||M.sample)M={sample:false,meta:[],orders:[],names:{}};
+  const ds=new Set(rows.map(r=>r.d));M.orders=M.orders.filter(r=>!ds.has(r.d)).concat(rows);
+  return `注文：${all}件のうち、広告経由の新規 ${hit}件を取り込みました`;
+}
+
+/* ---------- aggregate ---------- */
+function agg(){
+  const all=[...M.meta.map(r=>r.d),...M.orders.map(r=>r.d)].sort();if(!all.length)return null;
+  const last=all.at(-1),mon=last.slice(0,7);const [yy,mm]=mon.split('-').map(Number);const dim=new Date(Date.UTC(yy,mm,0)).getUTCDate();
+  const meta=M.meta.filter(r=>r.d.startsWith(mon)),ord=M.orders.filter(r=>r.d.startsWith(mon));
+  const elapsed=+last.slice(8);
+  const days=[];for(let i=1;i<=elapsed;i++){const d=`${mon}-${String(i).padStart(2,'0')}`;
+    const sp=meta.filter(r=>r.d==d).reduce((s,r)=>s+r.spend,0);const os=ord.filter(r=>r.d==d);
+    days.push({d,spend:sp,orders:os.reduce((s,r)=>s+r.qty,0),units:os.reduce((s,r)=>s+r.qty*r.per,0)})}
+  const T=k=>meta.reduce((s,r)=>s+r[k],0);
+  const tot={spend:T('spend'),imp:T('imp'),clicks:T('clicks'),orders:ord.reduce((s,r)=>s+r.qty,0),units:ord.reduce((s,r)=>s+r.qty*r.per,0),
+    setOrders:ord.filter(r=>r.per>1).reduce((s,r)=>s+r.qty,0)};
+  const ads=[...new Set([...meta.map(r=>r.ad),...ord.map(r=>r.ad)])].map(ad=>{const m=meta.filter(r=>r.ad==ad),o=ord.filter(r=>r.ad==ad);
+    const x={ad,spend:m.reduce((s,r)=>s+r.spend,0),imp:m.reduce((s,r)=>s+r.imp,0),clicks:m.reduce((s,r)=>s+r.clicks,0),orders:o.reduce((s,r)=>s+r.qty,0),units:o.reduce((s,r)=>s+r.qty*r.per,0)};
+    x.cpu=x.units?x.spend/x.units:Infinity;return x}).sort((a,b)=>b.spend-a.spend);
+  return{mon,dim,elapsed,days,tot,ads}
+}
+function verdict(x){
+  if(x.units>=5&&x.cpu<=800)return['増額','ok'];
+  if(x.units>0&&x.cpu<=1200)return['継続','ok2'];
+  if(x.spend>=5000&&(x.units==0||x.cpu>1500))return['停止','ng'];
+  return['判定中','']}
+
+/* ---------- render ---------- */
+function render(){
+  $('mSample').hidden=!(M&&M.sample);$('mCoupon').value=coupon;
+  const A=M&&agg();
+  if(!A){for(const id of['mProg','mPace','mKpis'])$(id).innerHTML='<div class="empty">データがありません。CSVを取り込むか「サンプルを表示」を押してください。</div>';
+    for(const id of['mReward','mCre'])$(id).innerHTML='';for(const id of['mUnits','mCpu'])$(id).innerHTML='';return}
+  const t=A.tot,u=t.units,proj=A.elapsed?u/A.elapsed*A.dim:0,cpu=u?t.spend/u:NaN;
+  $('mMonth').textContent=`${A.mon.replace('-','年')}月（${A.elapsed}/${A.dim}日経過）`;
+  // progress bar
+  const max=Math.max(760,proj*1.05,u*1.05),pc=v=>Math.min(100,v/max*100);
+  $('mProg').innerHTML=`<div class="pbar" aria-label="販売本数 ${N(u)}本、着地予測 ${N(proj)}本">
+    <i class="pp" style="width:${pc(proj)}%"></i><i class="pu" style="width:${pc(u)}%"></i>
+    ${RANK.map((r,k)=>`<span class="pm" style="left:${pc(r.u)}%;${k%2?'top:-30px':''}"><em>${r.n} <b class="num">${r.u}本</b></em></span>`).join('')}</div>
+    <div class="legend"><span class="chip"><span class="dot" style="background:var(--c1)"></span>販売済み <b class="num">${N(u)}本</b></span><span class="chip"><span class="dot" style="background:color-mix(in srgb,var(--c1) 30%,transparent)"></span>今のペースでの着地予測 <b class="num">${N(proj)}本</b></span></div>`;
+  const rank=[...RANK].reverse().find(r=>proj>=r.u);const left=Math.max(0,A.dim-A.elapsed);
+  const need=r=>left?Math.max(0,(r.u-u)/left):0;
+  $('mPace').innerHTML=[
+    ['販売本数（広告経由・新規）',N(u)+'本',`1日平均 ${(u/Math.max(1,A.elapsed)).toFixed(1)}本`],
+    ['着地予測',N(proj)+'本',rank?`<span class="up">${rank.n}に届くペース</span>`:`<span class="dn">最低ラインに届かないペース</span>`],
+    ...RANK.map(r=>[`${r.n}（${r.u}本）まで`,u>=r.u?'達成':'あと'+N(r.u-u)+'本',u>=r.u?'<span class="up">達成済み</span>':`残り${left}日で1日 ${need(r).toFixed(1)}本`])
+  ].map(([a,b,c])=>`<div class="k"><span>${a}</span><b class="num">${b}</b><i>${c}</i></div>`).join('');
+  // reward
+  $('mReward').innerHTML=`<thead><tr><th>本数</th><th>段階式</th><th>350円固定</th><th>差</th></tr></thead><tbody>`+
+    [['今月の実績',u],['着地予測',Math.round(proj)],...RANK.map(r=>[r.n,r.u])].map(([n,v])=>`<tr><td>${n}<span class="note">（${N(v)}本）</span></td><td class="num">${Y(reward(v,1))}</td><td class="num">${Y(reward(v,0))}</td><td class="num">${v>450?'+'+Y(reward(v,1)-reward(v,0)):'—'}</td></tr>`).join('')+'</tbody>';
+  // kpis
+  const ok=cpu<=TARGET_CPU;
+  $('mKpis').innerHTML=[
+    ['広告費',Y(t.spend),`1日平均 ${Y(t.spend/Math.max(1,A.elapsed))}`],
+    ['注文件数',N(t.orders)+'件',`1件あたり広告費 ${Y(t.orders?t.spend/t.orders:NaN)}`],
+    ['1本あたり広告費',Y(cpu),isFinite(cpu)?(ok?`<span class="up">✓ 目標1,000円以下</span>`:`<span class="dn">▲ 目標1,000円を超過</span>`):'—'],
+    ['セット比率',P(t.orders?t.setOrders/t.orders:NaN),`1件あたり ${(t.orders?u/t.orders:0).toFixed(2)}本`],
+    ['クリック率 / 購入率',P(t.imp?t.clicks/t.imp:NaN),`購入率 ${P(t.clicks?t.orders/t.clicks:NaN)}`]
+  ].map(([a,b,c])=>`<div class="k"><span>${a}</span><b class="num">${b}</b><i>${c}</i></div>`).join('');
+  // creatives
+  const nm=M.names||{};
+  $('mCre').innerHTML=`<thead><tr><th>動画ID</th><th>切り口</th><th>消化額</th><th>クリック率</th><th>注文</th><th>本数</th><th>1本あたり広告費</th><th>判定</th></tr></thead><tbody>`+
+    A.ads.map(x=>{const[v,c]=verdict(x);return`<tr><td class="num">${esc(x.ad)}</td><td>${esc(nm[x.ad]||(x.ad.split(/[_-]/).slice(1).join(' ')||'—'))}</td><td class="num">${Y(x.spend)}</td><td class="num">${P(x.imp?x.clicks/x.imp:NaN)}</td><td class="num">${N(x.orders)}</td><td class="num">${N(x.units)}</td><td class="num">${isFinite(x.cpu)?Y(x.cpu):'—'}</td><td><span class="vd ${c}">${v}</span></td></tr>`}).join('')+'</tbody>';
+  // charts
+  const dailyNeed=450/A.dim;
+  chart('mUnits','mTip1',A.days,'units',{ref:dailyNeed,refLab:`1日${dailyNeed.toFixed(1)}本`,bar:true,f:v=>N(v)+'本',ax:v=>N(v)});
+  chart('mCpu','mTip2',A.days.map(d=>({...d,cpu:d.units?d.spend/d.units:null})),'cpu',{ref:TARGET_CPU,refLab:'目標 ¥1,000',f:v=>Y(v),ax:v=>v>=1000?(v/1000).toFixed(v%1000?1:0)+'千':N(v)});
+}
+const ros={};
+function chart(id,tipId,data,key,o){
+  const s=$(id),tip=$(tipId);
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight,small=W<420,L=small?40:52,R=small?10:16,T=14,B=26;
+    const vals=data.map(d=>d[key]).filter(v=>v!=null&&isFinite(v));const mx=Math.max(o.ref*1.25,...vals,1);
+    const p=10**Math.floor(Math.log10(mx/4)),n=mx/4/p,step=(n<=1?1:n<=2?2:n<=5?5:10)*p,top=Math.ceil(mx/step)*step;
+    const n0=data.length,bw=(W-L-R)/Math.max(1,n0),X=i=>L+bw*(i+.5),Yv=v=>T+(H-T-B)*(1-v/top);
+    let g='';for(let v=0;v<=top+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${Yv(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(o.ax(v))}</text>`;
+    const every=Math.max(1,Math.ceil(n0/(small?4:7)));data.forEach((d,i)=>{if(i%every==0)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${+d.d.slice(5,7)}/${+d.d.slice(8)}</text>`});
+    if(o.bar){const w=Math.max(2,Math.min(22,bw-2));data.forEach((d,i)=>{const v=d[key]||0;if(!v)return;const y=Yv(v),h=Yv(0)-y,r=Math.min(4,w/2,h);
+      g+=`<path d="M${X(i)-w/2} ${Yv(0)}V${y+r}Q${X(i)-w/2} ${y} ${X(i)-w/2+r} ${y}H${X(i)+w/2-r}Q${X(i)+w/2} ${y} ${X(i)+w/2} ${y+r}V${Yv(0)}Z" fill="var(--c1)"/>`})}
+    else{let path='',pen=false;data.forEach((d,i)=>{const v=d[key];if(v==null||!isFinite(v)){pen=false;return}path+=(pen?'L':'M')+X(i).toFixed(1)+' '+Yv(v).toFixed(1);pen=true});
+      g+=`<path d="${path}" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round"/>`;
+      data.forEach((d,i)=>{const v=d[key];if(v!=null&&isFinite(v))g+=`<circle cx="${X(i)}" cy="${Yv(v)}" r="${small?3:4}" fill="var(--c2)" stroke="var(--bg)" stroke-width="2"/>`})}
+    g+=`<line x1="${L}" x2="${W-R}" y1="${Yv(o.ref)}" y2="${Yv(o.ref)}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${L+6}" y="${Yv(o.ref)-6}" text-anchor="start" font-size="12" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(o.refLab)}</text>`;
+    g+=`<line class="cr" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
+    s.innerHTML=g;
+    s.onpointermove=e=>{const rc=s.getBoundingClientRect(),i=Math.max(0,Math.min(n0-1,Math.floor((e.clientX-rc.left-L)/bw)));const d=data[i],v=d[key];
+      const cr=s.querySelector('.cr');cr.setAttribute('x1',X(i));cr.setAttribute('x2',X(i));cr.setAttribute('visibility','visible');
+      tip.innerHTML=`<b>${d.d.replaceAll('-','/')}</b><br>本数：<span class="num">${N(d.units)}本</span><br>広告費：<span class="num">${Y(d.spend)}</span><br>1本あたり：<span class="num">${d.units?Y(d.spend/d.units):'—'}</span>`;
+      tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw-4,Math.max(4,X(i)+12))+'px';tip.style.top='8px'};
+    s.onpointerleave=()=>{tip.style.display='none';s.querySelector('.cr')?.setAttribute('visibility','hidden')}};
+  ros[id]?.disconnect();ros[id]=new ResizeObserver(draw);ros[id].observe(s);draw();
+}
+
+/* ---------- events ---------- */
+const say=t=>{$('mMsg').textContent=t};
+document.addEventListener('change',async e=>{const t=e.target;
+  if(t.type=='file'&&t.dataset.mk){const msgs=[];for(const f of t.files){const tab=parseCSV(await readText(f));if(tab.length<2){msgs.push(f.name+'：中身が空です');continue}
+      msgs.push(t.dataset.mk=='meta'?importMeta(tab):importOrders(tab))}t.value='';save();render();say(msgs.join(' ／ '))}
+  else if(t.id=='mCoupon'){coupon=t.value;save();say('クーポン名を保存しました。注文CSVを取り込み直すと反映されます')}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.id=='mLoadSample'){sample();save();render();say('サンプルを表示しました')}
+  else if(t.id=='mClear'){if(t.dataset.sure){M=null;delete t.dataset.sure;t.textContent='Metaのデータを消す';save();render();say('消しました')}else{t.dataset.sure=1;t.textContent='もう一度押すと消えます'}}});
+const mz=document.querySelector('#meta .drops');
+mz.addEventListener('dragover',e=>{const d=e.target.closest('.drop');if(d){e.preventDefault();d.classList.add('on')}});
+mz.addEventListener('dragleave',e=>{const d=e.target.closest('.drop');if(d)d.classList.remove('on')});
+mz.addEventListener('drop',async e=>{const d=e.target.closest('.drop');if(!d)return;e.preventDefault();d.classList.remove('on');const msgs=[];
+  for(const f of e.dataTransfer.files){const tab=parseCSV(await readText(f));msgs.push(d.dataset.mk=='meta'?importMeta(tab):importOrders(tab))}save();render();say(msgs.join(' ／ '))});
+
+if(!M||(!M.meta.length&&!M.orders.length))sample();
+render();
+}
+</script>
+
 </body>
 </html>
