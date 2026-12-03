@@ -579,5 +579,6 @@ function show(n){qs.forEach(function(q,k){q.classList.toggle('on',k===n)});pr.fo
 document.querySelectorAll('.ch button').forEach(function(b){b.addEventListener('click',function(){var n=+b.closest('.qq').dataset.q;A[n]=b.dataset.v;if(n<2){show(n+1)}else{var k=A[2];if(A[0]==='group'&&k!=='view')k='wide';var r=R[k],w=W[A[1]];document.getElementById('rimg').src='img/'+r[0]+'.jpg';document.getElementById('rttl').textContent=r[1];document.getElementById('rtx').textContent=r[2]+w[0];document.getElementById('rtg').innerHTML='<span>'+r[3]+'</span><span>'+w[1]+'</span>';show(3)}})});
 document.querySelector('.again').addEventListener('click',function(){A=[];show(0)});})();
 </script>
+<script src="/test/mogubo-visit.js" defer></script>
 </body>
 </html>
