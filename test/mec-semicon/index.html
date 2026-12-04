@@ -124,7 +124,8 @@ body.ph-picked[data-screen="phase"] #ringSvg .knob{opacity:1}
 .node .nl{position:absolute;left:50%;top:104%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:clamp(12px,1.75vh,22px);color:var(--ink);background:#fff;box-shadow:0 2px 8px rgba(21,33,74,.12);padding:3px 12px;border-radius:999px;transition:all .35s}
 .node.sel .ph{box-shadow:0 0 0 5px var(--teal),0 0 0 11px rgba(42,160,194,.22),0 14px 34px rgba(21,33,74,.35);transform:scale(1.1)}
 .node.sel .nl{background:var(--navy);color:#fff}
-body[data-screen="check"] .hubcta{display:none}
+body[data-screen="check"] .hubcta,body[data-screen="attract"] .hubcta{display:none}
+body[data-screen="attract"] .node{cursor:pointer}
 body[data-screen="check"] .node .nl{font-size:11px;padding:1px 8px}
 body[data-screen="check"] .node .no{font-size:10px}
 body[data-screen="check"] .node:not(.sel) img{filter:grayscale(.6);opacity:.7}
@@ -345,6 +346,30 @@ body[data-screen="pos"] .dragcue.on{opacity:1}
 #stg h3.ind{font-size:clamp(34px,3.1vw,60px);line-height:1.15}
 .seg{display:inline-block;white-space:nowrap}
 .hubov b{white-space:nowrap}
+
+/* ===== シンプル化（12/4）===== */
+#s-pos .pos-panel>.lbl,.chk-head .lbl,.r-top .lbl,.tally-h .lbl{display:none}
+.itile i{display:none!important}
+.itile b{font-size:clamp(22px,1.85vw,36px);padding:clamp(12px,1.5vh,18px) clamp(18px,1.4vw,24px)}
+#s-pos .hint{background:none;box-shadow:none;padding:0;color:var(--ink2)}
+.mypick{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:clamp(14px,1.8vh,20px) clamp(18px,1.5vw,26px);border-radius:20px;background:#fff;box-shadow:var(--sh)}
+.mypick span{font-weight:900;font-size:clamp(15px,1.05vw,19px);color:var(--ink2)}
+.mypick b{font-weight:900;font-size:clamp(26px,2.2vw,42px);line-height:1.2;color:var(--navy)}
+.guide.multi,.guide.staffonly{background:#fff;color:var(--ink);justify-content:flex-start;gap:clamp(12px,1.6vh,18px)}
+.guide.multi::before,.guide.staffonly::before,.guide.multi>img,.guide.staffonly>img{display:none}
+.guide.multi .gtag,.guide.staffonly .gtag{background:none;box-shadow:none;padding:0;color:var(--ink2);font-size:clamp(16px,1.15vw,21px)}
+.guide.multi .glist{gap:clamp(10px,1.3vh,14px)}
+.guide.multi .glist li{background:#f3f6fb;padding:clamp(14px,1.8vh,20px) clamp(18px,1.4vw,24px);grid-template-columns:auto 1fr;row-gap:2px}
+.guide.multi .glist li i{grid-row:1/3;height:100%;min-height:56px;width:10px}
+.guide.multi .glist li b{font-size:clamp(28px,2.4vw,46px);color:var(--ink)}
+.guide.multi .glist li span{font-size:clamp(16px,1.15vw,21px)}
+.guide.multi .gw{margin-top:auto;background:var(--navy);color:#fff}
+.guide.staffonly{justify-content:center;align-items:flex-start}
+.guide.staffonly h3{color:var(--navy);text-shadow:none;font-size:clamp(40px,3.4vw,66px);line-height:1.25}
+.guide.staffonly .gico{width:clamp(70px,5.5vw,104px);height:auto;color:var(--blue)}
+#tally .bar .t{font-size:clamp(18px,1.3vw,24px)!important}
+#tally .bar .n{font-size:clamp(22px,1.5vw,28px)!important}
+.tally-h h3{font-size:clamp(22px,1.7vw,32px)}
 .guide .glist{list-style:none;display:flex;flex-direction:column;gap:8px;margin:2px 0 0}
 .guide .glist li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.94);color:var(--ink);animation:inUp .5s cubic-bezier(.2,.8,.2,1) calc(.45s + var(--i)*.12s) backwards}
 .guide .glist li i{width:14px;height:40px;border-radius:5px;background:var(--col)}
@@ -553,8 +578,9 @@ body[data-screen="check"] .ring-wrap{opacity:0;pointer-events:none;transform:sca
 <main id="stage">
   <section class="screen is-active" id="s-attract" aria-label="トップ">
     <h1 class="hero" id="hero" aria-label="生産現場の課題を、次の競争力へ。"><span class="hl ja"><span>生産現場の課題を、</span><span>次の競争力へ。</span></span><span class="hl en off" aria-hidden="true"><span>Shop-floor issues,</span><span>your next edge.</span></span></h1>
-    <p class="what"><b>2タップだけ。</b><span class="nw">貴社に合った展示へ、</span><span class="nw">ご案内いたします。</span></p>
+    <p class="what"><b>貴社の業界の写真を、タップ。</b><span class="nw">貴社に合った展示へ、</span><span class="nw">ご案内いたします。</span></p>
     <div class="spot pe" id="qbox"><p class="spot-st" id="spotSt"><i id="spotNo">1</i><span><span id="spotName">原料</span>の現場では</span></p><p class="spot-q" id="qText"></p><p class="spot-a" id="spotA"><i id="spotTag"></i><span id="spotKey"></span></p></div>
+    <div class="cta-row pe"><button class="btn ghost" id="indOther2" type="button">その他の業界</button></div>
     <div class="cta-row pe" style="display:none"><button class="btn cta" id="startBtn" type="button">タッチしてはじめる<svg viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M0 12h44M34 2l10 10-10 10"/></svg></button></div>
   </section>
 
@@ -712,15 +738,47 @@ const PHASES = [
   { t: "保守",             s: "改良・改善",         d: "稼働中の設備を、改良・改善したい",                   w: { dx: 2, plant: 1, fab: 1 } }
 ];
 const IDLE = 90;
-/* 来場者アンケート集計（この端末に保存）。log：1回答ごとの記録（日時・業界・お悩み）→ 管理画面からCSV保存 */
+/* 来場者アンケート集計
+   ・claude.ai で開いたとき：回答を共有データ（db の responses）に保存 → 全端末の回答が1か所に集まり、集計・グラフも全端末分になる
+   ・それ以外（オフライン端末など）：この端末に保存し、つながったときに未送信分を送る
+   ・どちらの場合も、この端末にも控え（log）を残す → 管理画面からCSV保存 */
 const TALLY = (() => {
-  const KEY = "nf-tally-v2"; let mem = { total: 0, st: {}, log: [] };
-  const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && v.st) mem = v; } catch (e) {} return mem; };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+  const KEY = "nf-tally-v2", PEND = "nf-pending-v1", DEV = "nf-device-id";
+  let mem = { total: 0, st: {}, log: [] }, db = null, rows = null, live = false;
+  const ls = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const dev = (() => { let d = ls.get(DEV, ""); if (!d) { d = "k" + Math.random().toString(36).slice(2, 8); ls.set(DEV, d); } return d; })();
+  const load = () => { const v = ls.get(KEY, null); if (v && v.st) mem = v; return mem; };
+  const save = () => ls.set(KEY, mem);
+  const okRow = (r) => r && typeof r.ind === "string" && typeof r.issue === "string" && IND[r.ind] && ISSUES[r.issue];
+  const fromRows = () => { const m = { total: 0, st: {}, log: [] }; rows.filter(okRow).forEach((r) => { m.total++; const a = m.st[r.ind] = m.st[r.ind] || { n: 0, y: {} }; a.n++; a.y[r.issue] = (a.y[r.issue] || 0) + 1; m.log.push([r.ts, r.ind, r.issue, r.dev || ""]); }); m.log.sort((a, b) => String(a[0]).localeCompare(String(b[0]))); return m; };
+  let flushing = false;
+  async function flush() {
+    if (!db || flushing) return; flushing = true;
+    try { let q = ls.get(PEND, []); while (q.length) { const r = q[0]; try { await db.collection("responses").doc(r.id).set({ ts: r.ts, ind: r.ind, issue: r.issue, dev: r.dev }); } catch (e) { if (e && e.code === "unavailable") { await sleep(800 + Math.random() * 800); try { await db.collection("responses").doc(r.id).set({ ts: r.ts, ind: r.ind, issue: r.issue, dev: r.dev }); } catch (e2) { break; } } else break; } q = ls.get(PEND, []).filter((x) => x.id !== r.id); ls.set(PEND, q); } }
+    finally { flushing = false; }
+  }
+  // claude.ai の画面内なら共有データにつなぐ（つながらなければ端末内だけで動く）
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("db").then((d) => {
+      if (!d) return; db = d;
+      db.collection("responses").onSnapshot((snap) => { rows = snap.docs.map((x) => x.data()); if (!snap.metadata.fromCache) live = true; }, () => { live = false; });
+      flush(); setInterval(flush, 20000);
+    }).catch(() => {});
+  }
   return {
-    get: load,
-    add(ind, issue) { load(); mem.total++; const m = mem.st[ind] = mem.st[ind] || { n: 0, y: {} }; m.n++; m.y[issue] = (m.y[issue] || 0) + 1; mem.log.push([new Date().toISOString(), ind, issue]); save(); },
-    reset() { mem = { total: 0, st: {}, log: [] }; save(); }
+    get() { return rows && live ? fromRows() : load(); },
+    shared: () => !!(db && live),
+    device: dev,
+    add(ind, issue) {
+      load(); const ts = new Date().toISOString(), id = ts.replace(/[^0-9]/g, "").slice(0, 17) + "-" + dev + "-" + Math.random().toString(36).slice(2, 6);
+      mem.total++; const m = mem.st[ind] = mem.st[ind] || { n: 0, y: {} }; m.n++; m.y[issue] = (m.y[issue] || 0) + 1; mem.log.push([ts, ind, issue, dev]); save();
+      const q = ls.get(PEND, []); q.push({ id, ts, ind, issue, dev }); ls.set(PEND, q); flush();
+      if (rows) rows = rows.concat([{ ts, ind, issue, dev }]);
+    },
+    async reset() {
+      mem = { total: 0, st: {}, log: [] }; save(); ls.set(PEND, []);
+      if (db) { try { const snap = await db.collection("responses").get(); for (const x of snap.docs) await db.collection("responses").doc(x.id).delete(); } catch (e) {} }
+    }
   };
 })();
 const state = { screen: "attract", yes: [], seen: [], deck: [], ci: 0, phase: -1, result: null, cur: null, run: 0, changedAt: 0, last: Date.now(), ticket: 0 };
@@ -978,6 +1036,13 @@ function start() {
   $("#dragcue").classList.add("on"); VOICE.say(["intro"], 300);
 }
 $("#startBtn").addEventListener("click", start);
+// TOPで写真（業界）を直接タップ → そのままSTEP2へ（-1：その他の業界）
+function pickDirect(i) {
+  if (state.screen !== "attract" || state.picking) return; state.picking = true;
+  SFX.select(); R.auto = false;
+  if (i >= 0) { R.sel = i; snapTo(i); nodes.forEach((n, k) => n.classList.toggle("sel", k === i)); }
+  const run = state.run; setTimeout(() => { state.picking = false; if (state.screen === "attract" && state.run === run) startCheck(i >= 0 ? undefined : "other"); }, i >= 0 ? 600 : 250);
+}
 
 /* STEP1 */
 function paintStage() {
@@ -1068,19 +1133,19 @@ function showResult(first) {
   const ind = state.ind, mine = state.yes[0], sols = state.result || [], staffOnly = !sols.length;
   if (first && !state.tallied) { TALLY.add(ind, mine); state.tallied = true; }
   $("#rTitle").innerHTML = staffOnly ? `最寄りの説明員に<span class="nw">ご相談ください</span>` : `この展示へ、<span class="nw">お進みください</span>`;
-  $("#rIssues").innerHTML = `<div class="tiles"><div class="tile y" style="--i:0">${ISSUES[mine].img ? `<img src="${IMG[ISSUES[mine].img] || ""}" alt="">` : `<span class="ph0">…</span>`}<span class="stp">${esc(IND[ind])}の課題</span><b>${esc(ISSUES[mine].sh)}</b></div></div>`;
+  $("#rIssues").innerHTML = `<p class="mypick"><span>${esc(IND[ind])}／あなたの課題</span><b>${esc(ISSUES[mine].sh)}</b></p>`;
   const sol = $("#sol"); sol.className = "guide" + (staffOnly ? " staffonly" : " multi");
   if (staffOnly) {
     sol.style.setProperty("--col", "var(--navy)");
-    sol.innerHTML = `<img src="${IMG[ISSUES[mine].img] || IMG.g_other || ""}" alt=""><span class="gtag">結果</span><h3><span class="nw">最寄りの説明員に</span><span class="nw">ご相談ください</span></h3>`;
+    sol.innerHTML = `<img src="${IMG[ISSUES[mine].img] || IMG.g_other || ""}" alt=""><svg class="gico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="20" r="9"/><path d="M8 52c0-9 7-16 16-16s16 7 16 16"/><path d="M40 14h16v12H46l-6 5z"/></svg><h3><span class="nw">最寄りの説明員に</span><br><span class="nw">ご相談ください</span></h3>`;
   } else {
     const s0 = SOLS[sols[0]]; sol.style.setProperty("--col", s0.col);
-    sol.innerHTML = `<img src="${IMG[s0.img] || ""}" alt=""><span class="gtag">おすすめの展示 ${sols.length}つ</span><ul class="glist">${sols.map((k, i) => `<li style="--col:${SOLS[k].col};--i:${i}"><i></i><b>${esc(SOL_LAB[k])}</b><span>壁面の${esc(SOLS[k].wall)}</span></li>`).join("")}</ul><div class="gw">${wallMap(sols)}<b>光っているパネルへ<small>担当者がご説明します</small></b></div>`;
+    sol.innerHTML = `<img src="${IMG[s0.img] || ""}" alt=""><span class="gtag">おすすめの展示</span><ul class="glist">${sols.map((k, i) => `<li style="--col:${SOLS[k].col};--i:${i}"><i></i><b>${esc(SOL_LAB[k])}</b><span>壁面の${esc(SOLS[k].wall)}</span></li>`).join("")}</ul><div class="gw">${wallMap(sols)}<b>光っているパネルへ<small>担当者がご説明します</small></b></div>`;
   }
   sol.style.animation = "none"; void sol.offsetWidth; sol.style.animation = "";
   // 集計：同じ業界の来場者が選んだお悩み
   const T = TALLY.get(), M = (T.st && T.st[ind]) || { n: 0, y: {} }, N = Math.max(1, M.n);
-  let top = ISSUE_IDS.slice().sort((a, b) => (M.y[b] || 0) - (M.y[a] || 0) || ISSUE_IDS.indexOf(a) - ISSUE_IDS.indexOf(b)).slice(0, 6); if (mine && !top.includes(mine)) top[5] = mine;
+  let top = ISSUE_IDS.slice().sort((a, b) => (M.y[b] || 0) - (M.y[a] || 0) || ISSUE_IDS.indexOf(a) - ISSUE_IDS.indexOf(b)).slice(0, 5); if (mine && !top.includes(mine)) top[4] = mine;
   const pc = (id) => Math.round((M.y[id] || 0) / N * 100), pct = mine ? pc(mine) : 0;
   $("#tally").innerHTML = `<div class="tally-h"><div><p class="lbl">Survey</p><h3>${esc(IND[ind])}の来場者の課題（困り事）</h3></div><p>回答<b id="tTot">0</b>名</p></div>`
     + (mine ? `<div class="big"><span class="pct"><span id="tPct">0</span><small>%</small></span><p>あなたと同じ<br>「${esc(ISSUES[mine].sh)}」<small>あなただけではありません</small></p></div>` : "")
@@ -1111,9 +1176,7 @@ function bump() { const d = new Date(), k = `nf-${d.getFullYear()}-${d.getMonth(
 let lastPtr = -1e9;
 (function demo(now) {
   const g = $("#fguide"), btn = $(".hubcta"), cyc = (now / 1000) % 7;
-  if (state.screen === "attract" && now - lastPtr > 3000 && cyc > 1 && cyc < 4.2) {
-    const r = btn.getBoundingClientRect(); g.style.left = (r.right - 22) + "px"; g.style.top = (r.top + r.height * .62) + "px"; g.classList.add("on");
-  } else if (state.screen === "pos" && now - lastPtr > 2500 && cyc > 1 && cyc < 4.2) {
+  if ((state.screen === "attract" && now - lastPtr > 3000 || state.screen === "pos" && now - lastPtr > 2500) && cyc > 1 && cyc < 4.2) {
     const w = wrap.getBoundingClientRect(), k = (cyc - 1) / 3.2, a = rad(30 + k * 70), x = w.left + w.width / 2 + Math.sin(a) * w.width * .43, y = w.top + w.height / 2 - Math.cos(a) * w.height * .43;
     g.style.left = x + "px"; g.style.top = y + "px"; g.classList.add("on");
   } else if (state.screen === "phase" && PH.idx < 0 && now - lastPtr > 2500) {
@@ -1136,22 +1199,25 @@ addEventListener("pointerdown", (e) => {
   const rbb = document.querySelector(".r-back b"); if (rbb && state.screen === "result") { rbb.style.animation = "none"; void rbb.offsetWidth; rbb.style.animation = ""; }
   const r = document.createElement("i"); r.className = "tapring"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; r.addEventListener("animationend", () => r.remove()); document.body.appendChild(r);
   if (!e.target.closest("#sndBtn")) SFX.tap();
-  if (state.screen === "attract" && !e.target.closest(".hud")) setTimeout(start, 250);
+  if (state.screen === "attract" && !e.target.closest(".hud")) {
+    const nd = e.target.closest(".node");
+    if (nd) pickDirect(+nd.dataset.i); else if (e.target.closest("#indOther2")) pickDirect(-1); else setTimeout(start, 250);
+  }
 }, { passive: true });
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 /* MEC用 集計画面：ロゴを素早く5回タップ → 業界×お悩みの集計表・CSV保存・リセット */
 function openAdmin() {
   const T = TALLY.get(), d = document.createElement("div"); d.className = "admin";
   const cell = (ind, id) => (T.st[ind] && T.st[ind].y[id]) || 0, rowSum = (id) => IND_IDS.reduce((a, k) => a + cell(k, id), 0);
-  d.innerHTML = `<div class="admin-in"><div class="admin-h"><h3>来場者アンケート集計<small>この端末の回答 ${T.total}件</small></h3><button type="button" data-a="close">閉じる</button></div>
+  d.innerHTML = `<div class="admin-in"><div class="admin-h"><h3>来場者アンケート集計<small>${TALLY.shared() ? "全端末の回答（共有データ）" : "この端末の回答"} ${T.total}件</small></h3><button type="button" data-a="close">閉じる</button></div>
   <div class="admin-t"><table><thead><tr><th>課題（困り事） ＼ 業界</th>${IND_IDS.map((k) => `<th>${esc(IND[k])}</th>`).join("")}<th>合計</th></tr></thead><tbody>${ISSUE_IDS.map((id) => `<tr><th>${esc(ISSUES[id].sh)}</th>${IND_IDS.map((k) => `<td>${cell(k, id) || ""}</td>`).join("")}<td><b>${rowSum(id)}</b></td></tr>`).join("")}<tr class="sum"><th>合計</th>${IND_IDS.map((k) => `<td><b>${(T.st[k] && T.st[k].n) || 0}</b></td>`).join("")}<td><b>${T.total}</b></td></tr></tbody></table></div>
-  <div class="admin-f"><button type="button" data-a="csv">CSVを保存</button><button type="button" data-a="reset" class="warn">集計をリセット</button><p>CSVには、1回答ごとの日時・業界・課題（困り事）と、集計表が入ります。</p></div></div>`;
+  <div class="admin-f"><button type="button" data-a="csv">CSVを保存</button><button type="button" data-a="reset" class="warn">集計をリセット</button><p>CSVには、1回答ごとの日時・業界・課題（困り事）・端末と、集計表が入ります。${TALLY.shared() ? "リセットすると全端末の回答が消えます。" : ""}</p></div></div>`;
   d.addEventListener("click", (e) => {
     const a = e.target.closest("[data-a]"); if (!a) return; const k = a.dataset.a;
     if (k === "close") d.remove();
     if (k === "csv") {
-      const q = (v) => `"${String(v).replace(/"/g, '""')}"`, lines = [["日時", "業界選択", "課題（困り事）"].map(q).join(",")];
-      (T.log || []).forEach(([ts, ind, id]) => lines.push([new Date(ts).toLocaleString("ja-JP"), IND[ind] || ind, (ISSUES[id] || {}).sh || id].map(q).join(",")));
+      const q = (v) => `"${String(v).replace(/"/g, '""')}"`, lines = [["日時", "業界選択", "課題（困り事）", "端末"].map(q).join(",")];
+      (T.log || []).forEach(([ts, ind, id, dv]) => lines.push([new Date(ts).toLocaleString("ja-JP"), IND[ind] || ind, (ISSUES[id] || {}).sh || id, dv || ""].map(q).join(",")));
       lines.push("", ["課題（困り事）＼業界", ...IND_IDS.map((x) => IND[x]), "合計"].map(q).join(","));
       ISSUE_IDS.forEach((id) => lines.push([ISSUES[id].sh, ...IND_IDS.map((x) => cell(x, id)), rowSum(id)].map(q).join(",")));
       const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv" }), dt = new Date(), p2 = (v) => String(v).padStart(2, "0");
@@ -1161,7 +1227,7 @@ function openAdmin() {
       if (window.claude && typeof window.claude.use === "function") { a.disabled = true; window.claude.use("downloads").then((dl) => dl ? dl.save({ filename: fname, data: blob }).catch(() => {}) : plain()).finally(() => { a.disabled = false; }); }
       else plain();
     }
-    if (k === "reset") { if (a.dataset.sure) { TALLY.reset(); d.remove(); openAdmin(); } else { a.dataset.sure = "1"; a.textContent = "もう一度押すとリセット"; } }
+    if (k === "reset") { if (a.dataset.sure) { a.disabled = true; a.textContent = "リセット中…"; TALLY.reset().then(() => { d.remove(); openAdmin(); }); } else { a.dataset.sure = "1"; a.textContent = "もう一度押すとリセット"; } }
   });
   document.body.appendChild(d);
 }
