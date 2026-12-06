@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ドライヤーの熱を、味方に。｜GRANI シルキーモイストヘアミルク</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141316;--pink:#FF2D8F;--lime:#E8FF2E;--yel:#F2B705;--bg:#FBFAF7;--mut:#6b6870}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--ink);background:#e9e7e3;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;background:var(--bg);overflow:hidden;padding-bottom:84px}
+img{display:block;width:100%}
+.en{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.18em;font-size:11px;color:var(--pink)}
+h2{font-size:26px;font-weight:900;line-height:1.4;margin:6px 0 14px}
+.sec{padding:52px 24px}
+.note{font-size:10.5px;color:var(--mut);line-height:1.6}
+.cta{display:block;text-align:center;background:var(--pink);color:#fff;text-decoration:none;font-weight:900;font-size:18px;border-radius:999px;padding:17px 10px;box-shadow:0 10px 24px rgba(255,45,143,.32)}
+.cta small{display:block;font-size:11px;font-weight:500;opacity:.9}
+/* hero */
+.hero{position:relative;background:var(--yel)}
+.hero img{height:560px;object-fit:cover;object-position:62% 30%}
+.hero .cp{position:absolute;left:22px;right:22px;bottom:26px;color:#fff}
+.hero .cp:before{content:"";position:absolute;inset:-200px -22px -26px;background:linear-gradient(180deg,rgba(20,19,22,0),rgba(20,19,22,.55) 40%,rgba(20,19,22,.88));z-index:-1}
+.hero h1{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero h1{font-size:38px;font-weight:900;line-height:1.28;letter-spacing:-.01em}
+.hero p{font-size:14px;font-weight:700;margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;margin-bottom:12px}
+.badge b{color:var(--pink);font-size:15px}
+.price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:18px 0 12px}
+.price b{font-family:Montserrat;font-size:34px}
+.price span{font-size:12px;color:var(--mut)}
+/* pain */
+.pain{background:var(--ink);color:#fff}
+.pain li{list-style:none;background:#221f26;border-radius:12px;padding:14px 16px;margin:10px 0;font-weight:700;font-size:15px;display:flex;gap:12px;align-items:center}
+.pain li i{font-style:normal;color:var(--lime);font-family:Montserrat;font-size:13px}
+/* heat */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 8px}
+.ba div{position:relative}
+.ba span{position:absolute;left:8px;top:8px;background:rgba(20,19,22,.8);color:#fff;font-size:10px;font-family:Montserrat;letter-spacing:.12em;padding:2px 8px;border-radius:99px}
+.w{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.w div{background:#fff;border-radius:12px;padding:14px;border:1px solid #eee}
+.w b{display:block;font-size:13px;color:var(--pink)}
+/* 24h */
+.h24{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.h24 div{background:var(--ink);border-radius:10px;overflow:hidden;color:#fff}
+.h24 img{height:150px;object-fit:cover}
+.h24 p{padding:7px 8px;font-size:12px;font-weight:700;line-height:1.4}
+.h24 p em{font-style:normal;font-family:Montserrat;font-size:9px;color:var(--lime);letter-spacing:.14em;display:block}
+.ribbon{background:var(--lime);border-radius:10px;padding:10px 14px;font-weight:900;font-size:14px;margin-top:12px}
+/* voice */
+.voice{background:#FFF1F7}
+.score{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 16px}
+.score b{font-family:Montserrat;font-size:40px;line-height:1}
+.stars{color:var(--pink);letter-spacing:2px}
+.rv{background:#fff;border-radius:14px;padding:14px 16px;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.rv p{font-size:14px;font-weight:500}
+.rv span{font-size:11px;color:var(--mut)}
+/* how */
+.step{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
+.step i{font-style:normal;flex:0 0 38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);font-family:Montserrat;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:16px}
+.amt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.amt div{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center;font-size:13px}
+/* offer */
+.offer{background:var(--ink);color:#fff;text-align:center}
+.offer .card{background:#fff;color:var(--ink);border-radius:18px;padding:20px;margin-top:16px}
+.spec{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;text-align:left}
+.spec td{padding:7px 4px;border-bottom:1px solid #eee}
+.spec td:first-child{color:var(--mut);width:34%}
+/* faq */
+details{background:#fff;border-radius:12px;padding:14px 16px;margin:8px 0;border:1px solid #eee}
+summary{font-weight:700;cursor:pointer;list-style:none}
+summary::before{content:"Q. ";color:var(--pink);font-family:Montserrat}
+details p{font-size:14px;margin-top:8px;color:#333}
+/* sticky */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.bar .in{width:100%;max-width:480px;background:rgba(251,250,247,.96);backdrop-filter:blur(8px);border-top:1px solid #eee;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;pointer-events:auto;transform:translateY(110%);transition:transform .3s}
+.bar.on .in{transform:none}
+.bar .p{font-family:Montserrat;font-weight:800;font-size:18px;white-space:nowrap}
+.bar .p small{display:block;font-family:'Noto Sans JP';font-size:10px;color:var(--mut);font-weight:500}
+.bar .cta{flex:1;padding:13px;font-size:16px}
+footer{padding:28px 24px 10px;font-size:11px;color:var(--mut);text-align:center}
+footer a{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1. 悩み（つかみ） -->
+<section class="hero">
+<img src="img/h1093.jpg" alt="広がる髪の女性" style="object-position:50% 20%">
+<div class="cp">
+<div class="en" style="color:var(--lime)">WINTER HAIR</div>
+<h1>乾燥する冬、<br>髪、広がって<br>ない？</h1>
+</div>
+</section>
+<section class="sec pain" style="padding-top:34px">
+<p style="font-size:16px;font-weight:700;margin-bottom:6px">朝きれいにしても、昼にはパサパサ。</p>
+<ul>
+<li><i>01</i>乾燥する季節、髪が広がってまとまらない</li>
+<li><i>02</i>オイルを使うと、手も髪もベタつく</li>
+<li><i>03</i>夜・朝・日中で、ヘアケアが何本もある</li>
+</ul>
+</section>
+
+<!-- 2. 原因 -->
+<section class="sec" style="background:#fff">
+<div class="en">WHY</div>
+<h2>毎日のドライヤー。<br>その熱、もったいない。</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
+<div style="background:#f3f1ee;border-radius:14px;padding:16px;text-align:center"><div style="font-family:Montserrat;font-size:30px;font-weight:800">365<small style="font-size:13px">日</small></div><div style="font-size:12px;color:var(--mut)">髪に当てているドライヤーの熱</div></div>
+<div style="background:#f3f1ee;border-radius:14px;padding:16px;text-align:center"><div style="font-family:Montserrat;font-size:30px;font-weight:800">冬</div><div style="font-size:12px;color:var(--mut)">空気が乾いて、髪の潤いが逃げやすい季節</div></div>
+</div>
+<p style="font-size:15px;margin-top:16px">熱は、髪を傷めるもの。だから「なるべく当てない」が常識でした。<br><b>でも、毎日どうしても当てるなら——</b></p>
+</section>
+
+<!-- 3. 発想の転換：熱を味方に -->
+<section class="hero" style="background:var(--yel)">
+<img src="img/dryer2.jpg" alt="ドライヤーで髪を乾かす女性" style="object-position:62% 30%">
+<div class="cp">
+<div class="en" style="color:var(--lime)">HEAT COUTURE</div>
+<h1>その熱を、<br>ケアに変える。</h1>
+<p>熱に反応するW成分配合※のヘアミルク。</p>
+</div>
+</section>
+<div class="sec" style="padding-top:22px;padding-bottom:10px">
+<div class="badge" style="background:#FFF1F7">@cosme 平均 <b>5.7</b> / 7（187件）</div>
+<p style="font-size:15px">毎日のドライヤーの熱を、ケアのきっかけに。熱に反応する2つの成分が、乾かすたびに髪を整えます。</p>
+<p class="note" style="margin-top:8px">※ トステア®とγ-ドコサラクトン。浸透は毛髪の内部まで。@cosme評価は2026年11月21日時点。</p>
+</div>
+
+<!-- HEAT -->
+<section class="sec">
+<div class="en">BEFORE / AFTER</div>
+<h2>熱で傷む髪から、<br>熱で美しくなる髪へ。</h2>
+<div class="ba"><div><img src="img/ba-before.jpg" alt="使用前のイメージ"><span>BEFORE</span></div><div><img src="img/ba-after.jpg" alt="使用後のイメージ"><span>AFTER</span></div></div>
+<p class="note">写真はイメージです（生成画像）。仕上がりには個人差があります。</p>
+<div class="w">
+<div><b>A トステア®</b>髪の内部にはたらきかけ、うねりや広がりをおさえる</div>
+<div><b>B γ-ドコサラクトン</b>表面をなめらかに整え、ツヤを与える</div>
+</div>
+</section>
+
+<!-- 24H -->
+<section class="sec" style="background:#fff">
+<div class="en">24 HOURS</div>
+<h2>夜も、朝も、日中も。<br>これ1本。</h2>
+<div class="h24">
+<div><img src="img/2581.jpg" alt="夜のケア"><p><em>NIGHT</em>乾かす前に</p></div>
+<div><img src="img/1614.jpg" alt="朝のスタイリング" style="object-position:50% 25%"><p><em>MORNING</em>仕上げに</p></div>
+<div><img src="img/1035.jpg" alt="日中の保護"><p><em>DAYTIME</em>毛先に</p></div>
+</div>
+<div class="ribbon">手がベタつかないから、お出かけ先でも。</div>
+<a class="cta js-buy" style="margin-top:22px" href="https://grani-beauty.com/view/item/000000000001">公式ストアで購入する<small>¥3,960（税込）・200ml</small></a>
+</section>
+
+<!-- VOICE -->
+<section class="sec voice">
+<div class="en">VOICE</div>
+<h2>使った人の声</h2>
+<div class="score"><b>5.7</b><div><div class="stars">★★★★★</div><div style="font-size:12px;color:var(--mut)">@cosme 平均評価 / 7（187件）<br>2026年11月21日時点</div></div></div>
+<div class="rv"><div class="stars">★★★★★</div><p>乾かしたあとの収まりがよく、雨の日もなめらかなまま。</p><span>30代</span></div>
+<div class="rv"><div class="stars">★★★★★</div><p>ベタつかず、重くないミルク。ドライヤー前に使うと、毛先までしっとり。</p><span>40代</span></div>
+<div class="rv"><div class="stars">★★★★★</div><p>たっぷり入っていて、オイルだけでは足りないロングヘアにちょうどいい。</p><span>30代</span></div>
+<div class="rv"><div class="stars">★★★★★</div><p>甘すぎない、フレッシュで落ち着いた香りが好み。</p><span>30代</span></div>
+<p class="note" style="margin-top:10px">@cosmeに投稿されたクチコミを要約して掲載しています。個人の感想であり、使用感には個人差があります。「モニター」の投稿を含みます。</p>
+</section>
+
+<!-- HOW -->
+<section class="sec">
+<div class="en">HOW TO USE</div>
+<h2>つけて、乾かすだけ。</h2>
+<div class="step"><i>1</i><div><b>なじませる</b>タオルドライした髪の中間〜毛先に</div></div>
+<div class="step"><i>2</i><div><b>熱をあてる</b>いつも通りドライヤーで乾かす</div></div>
+<div class="step"><i>3</i><div><b>まとまる</b>乾かすほどしっとり。翌朝まで</div></div>
+<div class="amt"><div><b>ミディアム</b><br>パール1〜2粒分</div><div><b>ロング</b><br>500円玉大1個分</div></div>
+<img src="img/milk.jpg" alt="ミルクのテクスチャー" style="border-radius:14px;margin-top:16px">
+</section>
+
+<!-- OFFER -->
+<section class="sec offer" id="buy">
+<div class="en" style="color:var(--lime)">HAIR MILK</div>
+<h2 style="color:#fff">毎日のドライヤーを、<br>ヘアケアの時間に。</h2>
+<div class="card">
+<img src="img/2999.jpg" alt="GRANI シルキーモイストヘアミルク" style="width:62%;margin:0 auto">
+<div style="font-weight:900;font-size:17px;margin-top:6px">GRANI シルキーモイストヘアミルク</div>
+<table class="spec">
+<tr><td>容量</td><td>200ml</td></tr>
+<tr><td>注目成分</td><td>トステア® × γ-ドコサラクトン</td></tr>
+<tr><td>香り</td><td>ピュアリネン（控えめで香水と重ならない）</td></tr>
+<tr><td>使う時間</td><td>夜・朝・日中</td></tr>
+</table>
+<div class="price" style="margin:6px 0 12px"><b>¥3,960</b><span>税込</span></div>
+<a class="cta js-buy" href="https://grani-beauty.com/view/item/000000000001">公式ストアで購入する<small>そのままカートへ進めます</small></a>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+<div class="en">FAQ</div>
+<h2>よくある質問</h2>
+<details><summary>ベタつきませんか？</summary><p>軽いミルクなので、手も髪もベタつきにくい使用感です。つけすぎた場合は量を減らしてください。</p></details>
+<details><summary>香りは強いですか？</summary><p>ほのかに香るピュアリネンです。香水とぶつかりにくい控えめな香りです。</p></details>
+<details><summary>アイロンを使う日も使えますか？</summary><p>使えます。乾いた髪に少量をなじませてから、ドライヤーやアイロンで仕上げてください。</p></details>
+<details><summary>どこで買うのがお得ですか？</summary><p>公式ストアでは会員特典などをご用意しています。最新の内容は公式ストアでご確認ください。</p></details>
+</section>
+
+<div class="sec" style="padding-top:0">
+<a class="cta js-buy" href="https://grani-beauty.com/view/item/000000000001">公式ストアで購入する<small>¥3,960（税込）</small></a>
+</div>
+
+<footer>
+<a href="https://grani-beauty.com/" class="js-buy">GRANI 公式ストア</a>　｜　株式会社メイクイット（MAKEit INC.）<br>
+〒107-0062 東京都港区南青山2-7-7 MAビル2F<br>
+特定商取引法に基づく表記・プライバシーポリシーは公式ストアをご覧ください。<br>© 2026 MAKEit INC.
+</footer>
+</div>
+
+<div class="bar" id="bar"><div class="in"><div class="p">¥3,960<small>税込・200ml</small></div><a class="cta js-buy" href="https://grani-beauty.com/view/item/000000000001">公式ストアで購入</a></div></div>
+
+<script>
+// 広告のパラメータ（utm_*／fbclid）を購入リンクへ引き継ぐ。なければLP用の既定値を付ける
+(function(){
+  var q=new URLSearchParams(location.search), keep=new URLSearchParams();
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){ if(q.get(k)) keep.set(k,q.get(k)); });
+  if(!keep.get('utm_source')){ keep.set('utm_source','lp'); keep.set('utm_medium','referral'); keep.set('utm_campaign','grani_lp'); }
+  document.querySelectorAll('a.js-buy').forEach(function(a){
+    try{ var u=new URL(a.href); keep.forEach(function(v,k){ u.searchParams.set(k,v); }); a.href=u.toString(); }catch(e){}
+  });
+  var bar=document.getElementById('bar');
+  addEventListener('scroll',function(){ bar.classList.toggle('on', scrollY>700); },{passive:true});
+})();
+</script>
+</body>
+</html>
