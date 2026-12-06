@@ -1070,6 +1070,27 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
 .odone .ok{width:64px;height:64px;border-radius:50%;background:var(--grad);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .odone .h3{font-weight:900;font-size:19px;margin-bottom:8px}
 .odone p{font-size:14px;color:var(--sub)}
+/* final beat effects */
+.st-fx{position:absolute;inset:0;opacity:var(--w,0);pointer-events:none;overflow:hidden}
+.fx-word{position:absolute;left:0;top:56%;white-space:nowrap;font-weight:900;font-size:clamp(70px,18vw,200px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.45)}
+.fx-word span{display:inline-block;animation:fxmq 26s linear infinite}
+.fx-word.w2{top:72%;font-size:clamp(40px,10vw,110px);-webkit-text-stroke:1px rgba(255,255,255,.3)}
+.fx-word.w2 span{animation-duration:34s;animation-direction:reverse}
+@keyframes fxmq{to{transform:translateX(-100%)}}
+.fx-glow{position:absolute;right:-12%;bottom:6svh;width:90vw;max-width:620px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,240,170,.75) 0%,rgba(255,180,90,.35) 35%,rgba(255,120,80,0) 70%);animation:fxpulse 3.2s ease-in-out infinite}
+@keyframes fxpulse{50%{transform:scale(1.12);opacity:.75}}
+.fx-waves{position:absolute;right:4%;bottom:18svh;width:42%;height:62svh}
+.fx-waves path{fill:none;stroke:rgba(255,255,255,.7);stroke-width:3;stroke-linecap:round;stroke-dasharray:40 26;animation:fxwave 2.4s linear infinite}
+.fx-waves path:nth-child(2){animation-delay:-.8s;stroke-width:4}
+.fx-waves path:nth-child(3){animation-delay:-1.6s}
+@keyframes fxwave{to{stroke-dashoffset:-132}}
+.fx-emb i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#fff6c8;box-shadow:0 0 12px 3px rgba(255,220,120,.8);animation:fxrise linear infinite;opacity:0}
+@keyframes fxrise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-105svh) translateX(30px) scale(1.1);opacity:0}}
+.st-tube{animation:tubefl 4.2s ease-in-out infinite}
+@keyframes tubefl{50%{translate:0 -14px;rotate:-3deg}}
+.beat.last .lt em{display:inline-block;animation:emglow 2.6s ease-in-out infinite}
+@keyframes emglow{50%{text-shadow:0 0 28px rgba(255,255,170,.9)}}
+@media (prefers-reduced-motion:reduce){.st-fx *,.st-tube,.beat.last .lt em{animation:none!important}}
 
 </style>
 <script>window.__EN2={"GIFT": "GIFT", "同じ髪質の人の、": "Voices and routines", "声と使い方。": "by hair type.", "細い髪": "Fine hair", "くせ毛・広がる髪": "Wavy / frizzy", "ダメージ毛": "Damaged hair", "軽く、しなやかに。": "Light and supple.", "うねりを、熱で整える。": "Smooth the waves with heat.", "夜にしっかり、朝に重ねる。": "Generous at night, layered in the morning.", "使う量": "Amount", "つける場所": "Where", "タイミング": "When", "コツ": "Tip", "あなたの髪に、": "The right heat care", "ちょうどいい熱ケアを。": "for your hair.", "5つの質問、30秒。髪質に合った使う量とコツがわかります。": "Five questions, 30 seconds. Find your amount and routine.", "診断は使い方の目安です。効果を保証するものではありません。": "The diagnosis is a guide only and does not guarantee results.", "あなたに合う使い方を診断": "Find your routine", "毎日の": "Make your", "ドライヤーを、": "daily blow-dry", "贈りものに。": "a gift.", "熱を味方にする、ヘアミルク。": "A hair milk that turns heat into care.", "気をつかわせない価格で、ちゃんと嬉しい。": "Easy to give, truly appreciated.", "ギフトで購入する": "Buy as a gift", "カードを選ぶ": "Choose a card", "ヘアミルクが、": "Why hair milk", "贈りものに": "makes a", "ちょうどいい理由。": "perfect gift.", "毎日、手に取る。": "Used every day.", "香りが控えめ。": "A quiet scent.", "¥3,960の、ちょうどよさ。": "Just right at ¥3,960.", "誰に、贈る？": "Who is it for?", "友達・同僚へ": "Friends & coworkers", "母へ": "Mom", "パートナーへ": "Partner", "自分へ": "Yourself", "相手の髪質に合うか、診断で確かめる": "Check their hair type", "ひとことを、": "Add a", "添えて。": "message.", "ギフトラッピング": "Gift wrapping", "メッセージカード": "Message card", "クリスマスに間に合う": "Arrives by Christmas", "今年は、": "This year,", "熱を贈ろう。": "give the gift of heat.", "使用者の声を見る": "See reviews"};</script>
@@ -1093,6 +1114,13 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
     </div>
     <div class="st-shade"></div>
     <div class="st-warm"></div>
+    <div class="st-fx" aria-hidden="true">
+      <div class="fx-word"><span>ヒートクチュール　ヒートクチュール　ヒートクチュール　</span><span>ヒートクチュール　ヒートクチュール　ヒートクチュール　</span></div>
+      <div class="fx-word w2"><span>熱を、ケアに。　熱を、ケアに。　熱を、ケアに。　</span><span>熱を、ケアに。　熱を、ケアに。　熱を、ケアに。　</span></div>
+      <i class="fx-glow"></i>
+      <svg class="fx-waves" viewBox="0 0 300 600" preserveAspectRatio="none"><path d="M60 600 C20 520 100 470 60 390 S100 260 60 180 S100 60 60 0"/><path d="M150 600 C110 520 190 470 150 390 S190 260 150 180 S190 60 150 0"/><path d="M240 600 C200 520 280 470 240 390 S280 260 240 180 S280 60 240 0"/></svg>
+      <div class="fx-emb" id="fxemb"></div>
+    </div>
     <img class="st-tube" src="p/tube.png" alt="">
     <div class="st-beats">
       <div class="beat on" data-a="0" data-b=".2"><p class="bk">冬の髪</p><p class="bx big"><span>乾燥する冬、</span></p><br><p class="bx big"><span>髪、広がってない？</span></p></div>
@@ -1165,7 +1193,7 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
       <p class="lead rv d1">熱に反応するW成分を配合した、洗い流さないヘアミルク。</p>
       <dl class="spec rv d1"><div><dt>容量</dt><dd>200ml</dd></div><div><dt>注目成分</dt><dd>トステア® × γ-ドコサラクトン</dd></div><div><dt>香り</dt><dd>ピュアリネン</dd></div><div><dt>使う時間</dt><dd>夜・朝・日中</dd></div><div><dt>評価</dt><dd><a href="#buy" class="spec-r" data-r="spec">@cosme 平均5.7 / 7（187件）</a></dd></div></dl>
       <p class="price rv d1"><b>¥3,960</b><span class="tx">税込・200ml</span></p>
-      <p class="btns rv d2"><a class="btn pkb" href="https://grani-beauty.com/view/item/000000000001">購入する</a></p>
+      
       
     </div>
   </div></section><section class="pad ord" id="order"><div class="w">
@@ -1216,7 +1244,7 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
   <details class="rv"><summary>使う量は？</summary><p>ミディアムはパール1〜2粒分、ロングは500円玉大1個分が目安です。少量から始めて、足りなければ足してください。</p></details>
   <details class="rv"><summary>香りは強いですか？</summary><p>ほのかに香るピュアリネンです。香水とぶつかりにくい控えめな香りです。</p></details>
   <details class="rv"><summary>アイロンを使う日も使えますか？</summary><p>使えます。乾いた髪に少量をなじませてから、ドライヤーやアイロンで仕上げてください。</p></details>
-  <p class="btns rv"><a class="btn pkb" href="#buy">購入する</a></p>
+  <p class="btns rv"><a class="btn pkb" href="#order">注文フォームに戻る</a></p>
 </div></section>
 <div hidden><section class="pin intro" id="pin-intro" style="height:220vh">
     <div class="stk">
@@ -1766,6 +1794,7 @@ var cv=document.getElementById("gfSnow");if(cv){var cx=cv.getContext("2d"),P=[],
 })();
 (function(){var o=document.getElementById("order"),bar=document.getElementById("lpbar");if(!o||!bar)return;
 addEventListener("scroll",function(){var r=o.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>0)bar.classList.remove("on");},{passive:true});})();
+(function(){var e=document.getElementById("fxemb");if(!e)return;for(var i=0;i<22;i++){var d=document.createElement("i");d.style.left=(30+Math.random()*68)+"%";var s=3+Math.random()*6;d.style.width=d.style.height=s+"px";d.style.animationDuration=(4+Math.random()*5)+"s";d.style.animationDelay=(-Math.random()*8)+"s";e.appendChild(d);}})();
 </script>
 </body>
 </html>
