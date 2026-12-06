@@ -1119,6 +1119,34 @@ main .k:not(.matou)::after{content:none!important}
 .oq .bdg{position:absolute;left:14px;top:-11px;font-style:normal;background:var(--grad);color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px}
 .oq em .u{display:inline;font-family:var(--jp);font-size:11px;font-weight:500;color:var(--sub);margin-left:3px}
 .oq{margin-top:14px!important}
+/* legal sheets */
+.lg{position:fixed;inset:0;z-index:200;display:none}
+.lg.on{display:block}
+.lg-bg{position:absolute;inset:0;background:rgba(23,22,26,.55);backdrop-filter:blur(6px);animation:lgf .3s ease}
+.lg-sh{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(860px,100%);max-height:88svh;overflow:auto;background:var(--paper,#F7F6F8);border-radius:28px 28px 0 0;padding:44px clamp(22px,5vw,64px) 60px;animation:lgu .45s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
+@keyframes lgf{from{opacity:0}}@keyframes lgu{from{transform:translate(-50%,40px);opacity:0}}
+.lg-x{position:sticky;top:0;float:right;margin:-20px -8px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.lg-p{display:none}.lg-p.on{display:block}
+.lg-k{font-family:var(--jp);font-weight:800;font-size:12px;letter-spacing:.3em;color:var(--pink);display:flex;align-items:center;gap:12px}
+.lg-k::before{content:"";width:28px;height:2px;background:var(--pink)}
+.lg-h{font-weight:900;font-size:clamp(26px,4.4vw,40px);line-height:1.3;margin:10px 0 26px}
+.lg-dl{display:grid;grid-template-columns:minmax(120px,30%) 1fr;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 12px 36px rgba(23,22,26,.06)}
+.lg-dl dt,.lg-dl dd{padding:16px 18px;border-bottom:1px solid #eee;font-size:14px;line-height:1.8}
+.lg-dl dt{font-weight:800;color:var(--sub);background:#FBFAF9}
+.lg-dl dd{font-weight:500}
+.lg-dl dt:last-of-type,.lg-dl dd:last-of-type{border-bottom:0}
+@media (max-width:600px){.lg-dl{grid-template-columns:1fr}.lg-dl dt{border-bottom:0;padding-bottom:4px;background:none;font-size:12px;color:var(--pink)}.lg-dl dd{padding-top:0}}
+.lg-tx{background:#fff;border-radius:20px;padding:24px 22px;font-size:14px;line-height:1.95;box-shadow:0 12px 36px rgba(23,22,26,.06)}
+.lg-tx h3{font-weight:900;font-size:17px;margin:26px 0 8px;padding-left:12px;border-left:4px solid var(--pink)}
+.lg-tx ul{padding-left:1.2em;margin:8px 0}.lg-tx li{margin:6px 0}.lg-tx ul ul{list-style:circle;color:var(--sub)}
+/* footer */
+.lpft{background:var(--ink);color:#fff;padding:56px clamp(22px,6vw,96px) calc(110px + env(safe-area-inset-bottom))}
+.lpft .lgo{font-family:var(--en);font-weight:900;font-size:30px;letter-spacing:.04em;color:#fff;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lpft nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.lpft nav button{border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:inherit;font-size:13px;font-weight:700;padding:10px 16px;border-radius:99px;cursor:pointer;transition:.2s}
+.lpft nav button:hover{background:#fff;color:var(--ink)}
+.lpft address{font-style:normal;font-size:12px;color:#9a98a0;line-height:1.9}
+.lpft .cp{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;color:#77757c}
 
 </style>
 <script>window.__EN2={"GIFT": "GIFT", "同じ髪質の人の、": "Voices and routines", "声と使い方。": "by hair type.", "細い髪": "Fine hair", "くせ毛・広がる髪": "Wavy / frizzy", "ダメージ毛": "Damaged hair", "軽く、しなやかに。": "Light and supple.", "うねりを、熱で整える。": "Smooth the waves with heat.", "夜にしっかり、朝に重ねる。": "Generous at night, layered in the morning.", "使う量": "Amount", "つける場所": "Where", "タイミング": "When", "コツ": "Tip", "あなたの髪に、": "The right heat care", "ちょうどいい熱ケアを。": "for your hair.", "5つの質問、30秒。髪質に合った使う量とコツがわかります。": "Five questions, 30 seconds. Find your amount and routine.", "診断は使い方の目安です。効果を保証するものではありません。": "The diagnosis is a guide only and does not guarantee results.", "あなたに合う使い方を診断": "Find your routine", "毎日の": "Make your", "ドライヤーを、": "daily blow-dry", "贈りものに。": "a gift.", "熱を味方にする、ヘアミルク。": "A hair milk that turns heat into care.", "気をつかわせない価格で、ちゃんと嬉しい。": "Easy to give, truly appreciated.", "ギフトで購入する": "Buy as a gift", "カードを選ぶ": "Choose a card", "ヘアミルクが、": "Why hair milk", "贈りものに": "makes a", "ちょうどいい理由。": "perfect gift.", "毎日、手に取る。": "Used every day.", "香りが控えめ。": "A quiet scent.", "¥3,960の、ちょうどよさ。": "Just right at ¥3,960.", "誰に、贈る？": "Who is it for?", "友達・同僚へ": "Friends & coworkers", "母へ": "Mom", "パートナーへ": "Partner", "自分へ": "Yourself", "相手の髪質に合うか、診断で確かめる": "Check their hair type", "ひとことを、": "Add a", "添えて。": "message.", "ギフトラッピング": "Gift wrapping", "メッセージカード": "Message card", "クリスマスに間に合う": "Arrives by Christmas", "今年は、": "This year,", "熱を贈ろう。": "give the gift of heat.", "使用者の声を見る": "See reviews"};</script>
@@ -1129,7 +1157,7 @@ main .k:not(.matou)::after{content:none!important}
 <div class="ld" id="ld" aria-hidden="true"><span style="color:var(--pink)">GRANI</span><i></i></div>
 <div class="rail l" aria-hidden="true">GRANI ― ヒートクチュール</div><div class="rail r" aria-hidden="true">シルキーモイスト ヘアミルク 200ml</div>
 <div class="prog" id="prog" aria-hidden="true"></div>
-<header id="hd"><div class="w"><a class="logo" href="#top">GRANI</a><nav aria-label="メニュー"><button type="button" class="lang" id="lang" aria-label="Switch language" hidden><span data-l="ja">JP</span><i>/</i><span data-l="en">EN</span></button><a href="#order" class="buy">ご注文</a></nav></div></header>
+<header id="hd"><div class="w"><a class="logo" href="https://grani-beauty.com/" target="_blank" rel="noopener">GRANI</a><nav aria-label="メニュー"><button type="button" class="lang" id="lang" aria-label="Switch language" hidden><span data-l="ja">JP</span><i>/</i><span data-l="en">EN</span></button><a href="#order" class="buy">ご注文</a></nav></div></header>
 
 <!-- ============ TOP ============ -->
 <main data-view="top"><section class="pin" id="pin-story" style="height:460vh">
@@ -1276,7 +1304,7 @@ main .k:not(.matou)::after{content:none!important}
     <fieldset class="opn" data-s="4">
       <legend>ご注文内容の確認</legend>
       <dl class="osum" id="osum"></dl>
-      <label class="oag"><input type="checkbox" id="oag"> <span><a href="https://grani-beauty.com/view/contract" target="_blank" rel="noopener">特定商取引法に基づく表記</a>・<a href="https://grani-beauty.com/view/policy" target="_blank" rel="noopener">プライバシーポリシー</a>を確認しました</span></label>
+      <label class="oag"><input type="checkbox" id="oag"> <span><a href="#" data-legal="contract">特定商取引法に基づく表記</a>・<a href="#" data-legal="policy">プライバシーポリシー</a>を確認しました</span></label>
       <div class="obr"><button type="button" class="obtn ghost" data-prev>戻る</button><button type="submit" class="obtn go">注文を確定する（テスト）</button></div>
     </fieldset>
     <div class="opn odone" data-s="5">
@@ -1554,7 +1582,88 @@ main .k:not(.matou)::after{content:none!important}
 
 
 
-<footer><div class="w fw"><p class="fl">GRANI</p><div class="fc fs"><a href="https://grani-beauty.com/view/contract">特定商取引法に基づく表記</a><a href="https://grani-beauty.com/view/policy">プライバシーポリシー</a><a href="https://grani-beauty.com/view/company">会社概要</a></div><address class="fa">株式会社メイクイット（MAKEit INC.）　〒107-0062 東京都港区南青山2-7-7 MAビル2F</address><p class="fb"><span>© 2026 MAKEit INC.</span><span>一部の写真は生成画像です</span></p></div></footer>
+<footer class="lpft"><a class="lgo" href="https://grani-beauty.com/" target="_blank" rel="noopener">GRANI</a><nav aria-label="規約"><button type="button" data-legal="contract">特定商取引法に基づく表記</button><button type="button" data-legal="policy">プライバシーポリシー</button><button type="button" data-legal="company">会社概要</button></nav><address>株式会社メイクイット（MAKEit INC.）<br>〒107-0062 東京都港区南青山2-7-7 MAビル2F　TEL 03-6721-0015</address><p class="cp"><span>© 2026 MAKEit INC.</span><span>一部の写真は生成画像です</span></p></footer><div class="lg" id="lg" aria-hidden="true">
+ <div class="lg-bg" data-close></div>
+ <div class="lg-sh" role="dialog" aria-modal="true" aria-labelledby="lg-t">
+  <button class="lg-x" type="button" data-close aria-label="閉じる">×</button>
+  <section class="lg-p" data-p="company">
+   <p class="lg-k">会社概要</p><h2 class="lg-h" id="lg-t">会社概要</h2>
+   <dl class="lg-dl">
+    <dt>会社名</dt><dd>株式会社メイクイット（MAKEit INC.）</dd>
+    <dt>本社所在地</dt><dd>〒107-0062 東京都港区南青山2-7-7 MAビル2F</dd>
+    <dt>電話番号</dt><dd>03-6721-0015</dd>
+    <dt>代表者</dt><dd>寺田 智美</dd>
+    <dt>資本金</dt><dd>1,000万円</dd>
+    <dt>事業概要</dt><dd>スキンケア、メイクアップなどの化粧品を製造、販売する会社です。化粧品以外にも、さまざまな商品事業を展開し、世界の人々に幸せな生活、新しい生活を提案していきます。</dd>
+    <dt>取引銀行</dt><dd>三井住友銀行 渋谷駅前支店</dd>
+    <dt>事業者登録番号</dt><dd>5011001123164</dd>
+   </dl>
+  </section>
+  <section class="lg-p" data-p="contract">
+   <p class="lg-k">特定商取引法に基づく表記</p><h2 class="lg-h">特定商取引法に基づく表記</h2>
+   <dl class="lg-dl">
+    <dt>販売業者</dt><dd>株式会社メイクイット</dd>
+    <dt>販売責任者</dt><dd>寺田 智美</dd>
+    <dt>所在地</dt><dd>東京都港区南青山2-7-7 MAビル2階</dd>
+    <dt>連絡先</dt><dd>電話番号：03-6721-0015<br>メールアドレス：partner@makeit-inc.co.jp</dd>
+    <dt>商品代金以外の必要料金</dt><dd>銀行振込の場合の振込手数料<br>代金引換の場合の代引き手数料</dd>
+    <dt>申し込み有効期限</dt><dd>原則、受注確認（自動送信メールの発信）後、5日間とします。</dd>
+    <dt>販売数量</dt><dd>特に指定はございません（商品によって設定あり）</dd>
+    <dt>引き渡し時期</dt><dd>ご注文受付後、7日以内にお届けいたします。</dd>
+    <dt>お支払い方法</dt><dd>銀行振込・代金引換</dd>
+    <dt>お支払いについて</dt><dd><b>銀行振込</b>：ご注文日より5日以内に当店指定の口座へお振込みください。5日を超えた場合は一旦キャンセル扱いとし、再度ご注文いただきますようお願いします。<br><b>代金引換</b>：商品のお届け時に、ゆうパックまたはヤマト運輸の配達員に代金をお支払いください。</dd>
+    <dt>不良品</dt><dd>商品到着後、速やかにご連絡ください。商品に欠陥がある場合を除き、返品には応じかねますのでご了承ください。</dd>
+    <dt>返品について</dt><dd>商品の返品・交換は、初期不良の場合以外は応じられません。</dd>
+    <dt>返品送料</dt><dd>初期不良、発送商品の間違いの場合、当店着払いにて対応いたします。</dd>
+   </dl>
+  </section>
+  <section class="lg-p" data-p="policy">
+   <p class="lg-k">プライバシーポリシー</p><h2 class="lg-h">プライバシーポリシー</h2>
+   <div class="lg-tx">
+    <p>「GRANI」では利用者の皆様が安心してご利用いただけるよう、最低限の個人情報をご提供いただいております。ご提供いただいた個人情報の保護について最大限の注意を払っています。「GRANI」の個人情報保護についての考え方は以下の通りです。</p>
+    <ul>
+     <li>弊社では会員様により登録された個人及び団体や法人の情報については、「GRANI」において最先端の機能やサービスを開発・提供するためにのみ利用し、会員個人情報の保護に細心の注意を払うものとします。</li>
+     <li>このプライバシーポリシーの適用範囲は、「GRANI」で提供されるサービスのみであります（範囲は下記、第1項に規定）。</li>
+     <li>本規約に明記された場合を除き、目的以外の利用は致しません（目的は下記、第2項に規定）。</li>
+     <li>本規約に明記された場合を除き、第三者への開示は致しません（管理は下記、第2項に規定）。</li>
+     <li>その他本規約に規定された方法での適切な管理を定期的に行います。</li>
+     <li>「GRANI」は利用者の許可なくして、プライバシーポリシーの変更をすることができます。「GRANI」が個人情報取得内容の変更・利用方法の変更・開示内容の変更等をした際には、利用者がその内容を知ることができるよう、弊社ホームページのお知らせに公開し、このプライバシーポリシーに反映することにより通知致します。</li>
+    </ul>
+    <h3>1. 適用される範囲</h3>
+    <ul>
+     <li>「GRANI」のプライバシーポリシーについての考え方は、会員が「GRANI」のサービスを利用される場合に適用されます。</li>
+     <li>会員が「GRANI」のサービスを利用される際に収集される個人情報は、「GRANI」の個人情報保護についての考え方に従って管理されます。</li>
+     <li>「GRANI」の個人情報保護の考え方は、「GRANI」が直接提供されるサービスのみであり、リンク等でつながった他の組織・会社等のサービスは適用範囲外となります。</li>
+     <li>「GRANI」のサービスのご利用は、利用者の責任において行われるものとします。</li>
+     <li>弊社のホームページ及び当ホームページにリンクが設定されている他のホームページから取得された各種情報の利用によって生じたあらゆる損害に関して、「GRANI」は一切の責任を負いません。</li>
+    </ul>
+    <h3>2. 個人情報の収集と利用</h3>
+    <p>「GRANI」では会員の皆様に最先端の機能やサービスを開発・提供するために、会員について幾つかの個人情報が必要となります。</p>
+    <ul>
+     <li>ショップのID・パスワードは利用者ご自身の責任において管理をお願い致します。パスワードは定期的に変更し、他人が類推しやすいような名前や生年月日、電話番号などは避けることをお勧め致します。また、知人・友人などであっても開示・貸与・譲渡しないで下さい。お問合せのメールや弊社のホームページ上のQ&amp;Aにはパスワードを書き込まないようお願い致します。</li>
+     <li>収集された個人情報は「GRANI」のサービスを提供するために必要な限度においてのみ利用し、次の場合を除き、いかなる第三者にも提供致しません。
+      <ul>
+       <li>会員の同意がある場合</li>
+       <li>会員から個人情報の利用に関する同意を求めるための電子メールを送付する場合</li>
+       <li>あらかじめ弊社と機密保持契約を締結している企業（例えば、業務委託先）等に必要な限度において開示する場合</li>
+       <li>会員に対し、弊社、または、弊社の業務提携先等の広告宣伝のための電子メール、ダイレクトメールを送付する場合</li>
+       <li>「GRANI」における会員の行為が、「GRANI」方針・告知、「GRANI」の利用規約等に違反している場合に、他の会員、第三者または弊社の権利、財産を保護するために必要と認められる場合</li>
+       <li>裁判所、行政機関の命令等、その他法律の定めに従って個人情報の開示を求められた場合、または犯罪の捜査、第三者に対する権利侵害の排除若しくはその予防、その他これに準ずる必要性ある場合</li>
+      </ul></li>
+     <li>会員は、弊社に対し、個人情報を上に定める方法で利用することにつきあらかじめ同意するものとし、異議を述べないものとします。</li>
+     <li>また、「GRANI」では次の様な場合、弊社のビジネスパートナーと会員の個人情報を共有する事があります。
+      <ul>
+       <li>会員向け特別サービスなど、事業的な理由がある場合。この場合、情報を提供する前に会員の同意を求め、同意無しでは提供致しません。</li>
+       <li>統計資料作成、市場調査、データ分析などを行う場合。この場合、特定個人を判別することができない様に加工された情報だけを提供致します。</li>
+      </ul></li>
+    </ul>
+    <h3>3. 問い合わせ先</h3>
+    <p>ここに示した個人情報についての考え方についてご不明な点などございましたら、株式会社メイクイット（03-6721-0015／partner@makeit-inc.co.jp）までお問い合わせください。</p>
+   </div>
+  </section>
+ </div>
+</div>
+
 
 <script>
 (function(){
@@ -1842,6 +1951,11 @@ var cv=document.getElementById("gfSnow");if(cv){var cx=cv.getContext("2d"),P=[],
 })();
 (function(){var o=document.getElementById("order"),bar=document.getElementById("lpbar");if(!o||!bar)return;
 addEventListener("scroll",function(){var r=o.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>0)bar.classList.remove("on");},{passive:true});})();
+(function(){var lg=document.getElementById("lg");if(!lg)return;var ps=[].slice.call(lg.querySelectorAll(".lg-p")),sh=lg.querySelector(".lg-sh");
+function open(k){ps.forEach(function(p){p.classList.toggle("on",p.dataset.p===k);});lg.classList.add("on");lg.setAttribute("aria-hidden","false");sh.scrollTop=0;document.documentElement.style.overflow="hidden";}
+function close(){lg.classList.remove("on");lg.setAttribute("aria-hidden","true");document.documentElement.style.overflow="";}
+document.addEventListener("click",function(e){var o=e.target.closest("[data-legal]");if(o){e.preventDefault();open(o.dataset.legal);return;}if(e.target.closest("[data-close]"))close();});
+addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();
 </script>
 </body>
 </html>
