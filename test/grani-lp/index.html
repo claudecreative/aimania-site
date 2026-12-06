@@ -994,22 +994,30 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
 @keyframes lnbMq{to{transform:translateX(-50%)}}
 @media (max-width:760px){.lnb-in{flex-direction:column;align-items:flex-start}.lnb-b{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.lnb-bg{animation:none}}
-.hwu-ic{position:absolute;top:clamp(18px,2vw,28px);right:clamp(18px,2vw,28px);width:clamp(40px,3.6vw,54px);height:clamp(40px,3.6vw,54px);opacity:.9;animation:hwuF 6s ease-in-out infinite}.hwu-sc article:nth-child(2) .hwu-ic{animation-delay:-2s}.hwu-sc article:nth-child(3) .hwu-ic{animation-delay:-4s}.hwu-ic svg{width:100%;height:100%;display:block;overflow:visible}.hwu-ic .a{stroke:#ff2d8f;stroke-width:1.5}.hwu-ic .b{stroke:var(--yel);stroke-width:1.5}.hwu-ic .c{fill:var(--yel);stroke:none}.hwu-ic .d{stroke:rgba(255,255,255,.35);stroke-width:1.2}@keyframes hwuF{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@media (prefers-reduced-motion:reduce){.hwu-ic{animation:none}}/* ===== LP story (benchmark: immersive world + centered poetic lines) ===== */
-.story{background:#0b1530;color:#fff}
-.st-cold{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,#24375f 0%,#0b1530 60%,#060b1c 100%)}
-.st-ph{position:absolute;inset:0;opacity:calc(.42 - var(--sp2,0) * .1)}
-.st-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(calc(1 - var(--w,0))) blur(calc((1 - var(--w,0)) * 1px));transform:scale(calc(1.12 - var(--sp2,0) * .12))}
-.st-warm{position:absolute;inset:0;background:var(--grad);opacity:calc(var(--w,0) * .92);mix-blend-mode:normal}
-#stc{position:absolute;inset:0;width:100%;height:100%}
-.st-beats{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px}
-.beat{position:absolute;left:0;right:0;padding:0 24px;opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s}
-.beat.on{opacity:1;transform:none;filter:none}
-.beat .be{font-family:var(--en);font-weight:800;font-size:11px;letter-spacing:.42em;opacity:.7;margin-bottom:18px}
-.beat .bt{font-weight:900;font-size:clamp(30px,6.4vw,64px);line-height:1.45;letter-spacing:.02em;text-shadow:0 6px 30px rgba(0,0,0,.25)}
-.beat.last .bt em{font-style:normal;background:#fff;color:var(--pink);padding:0 .15em}
-.st-dots{position:absolute;left:50%;bottom:7svh;transform:translateX(-50%);display:flex;gap:8px}
-.st-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:.4s}
-.st-dots i.on{background:#fff;width:22px;border-radius:6px}
+.hwu-ic{position:absolute;top:clamp(18px,2vw,28px);right:clamp(18px,2vw,28px);width:clamp(40px,3.6vw,54px);height:clamp(40px,3.6vw,54px);opacity:.9;animation:hwuF 6s ease-in-out infinite}.hwu-sc article:nth-child(2) .hwu-ic{animation-delay:-2s}.hwu-sc article:nth-child(3) .hwu-ic{animation-delay:-4s}.hwu-ic svg{width:100%;height:100%;display:block;overflow:visible}.hwu-ic .a{stroke:#ff2d8f;stroke-width:1.5}.hwu-ic .b{stroke:var(--yel);stroke-width:1.5}.hwu-ic .c{fill:var(--yel);stroke:none}.hwu-ic .d{stroke:rgba(255,255,255,.35);stroke-width:1.2}@keyframes hwuF{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@media (prefers-reduced-motion:reduce){.hwu-ic{animation:none}}/* ===== LP story ===== */
+.story{background:var(--ink);color:#fff}
+.st-ph{position:absolute;inset:0}
+.st-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity 1s ease,transform 6s cubic-bezier(.2,.7,.2,1)}
+.st-ph img.on{opacity:1;transform:scale(1)}
+.st-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,22,26,0) 40%,rgba(23,22,26,.55) 100%)}
+.st-warm{position:absolute;inset:0;background:var(--grad);opacity:var(--w,0);transition:opacity .2s}
+.st-tube{position:absolute;right:-6%;bottom:12svh;width:48%;max-width:300px;opacity:var(--w,0);transform:translateY(calc((1 - var(--w,0)) * 60px)) rotate(-12deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));pointer-events:none}
+.st-beats{position:absolute;inset:0}
+.beat{position:absolute;left:clamp(20px,6vw,96px);right:20px;bottom:15svh;opacity:0;transition:opacity .5s ease}
+.beat.on{opacity:1}
+.beat .bk{font-family:var(--en);font-weight:800;font-size:11px;letter-spacing:.32em;color:var(--yel);margin-bottom:14px}
+.beat .bx{margin:0 0 6px}
+.beat .bx span{animation:none;clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.beat.on .bx span{clip-path:inset(0 0 0 0)}
+.beat.on .bx:nth-of-type(3) span{transition-delay:.18s}
+.beat .bx.big span{font-size:clamp(26px,6.6vw,56px)}
+.beat.last{bottom:auto;top:24%}
+.beat.last .lt{font-weight:900;font-size:clamp(40px,10vw,96px);line-height:1.18;letter-spacing:-.01em;transform:translateY(20px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.beat.last.on .lt{transform:none}
+.beat.last .lt em{font-style:normal;color:var(--yel)}
+.st-dots{position:absolute;left:clamp(20px,6vw,96px);bottom:7svh;display:flex;gap:8px}
+.st-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:.4s}
+.st-dots i.on{background:var(--yel);width:24px;border-radius:6px}
 .st-sc{position:absolute;right:22px;bottom:7svh;font-family:var(--en);font-weight:800;font-size:9px;letter-spacing:.32em;writing-mode:vertical-rl;opacity:calc(1 - var(--sp2,0) * 6)}
 .st-sc::after{content:"";display:block;width:1px;height:40px;background:#fff;margin:8px auto 0;animation:stsd 1.8s infinite}
 @keyframes stsd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -1040,20 +1048,25 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
 <header id="hd"><div class="w"><a class="logo" href="#top">GRANI</a><nav aria-label="メニュー"><button type="button" class="lang" id="lang" aria-label="Switch language" hidden><span data-l="ja">JP</span><i>/</i><span data-l="en">EN</span></button><a href="#buy" class="buy">購入する</a></nav></div></header>
 
 <!-- ============ TOP ============ -->
-<main data-view="top"><section class="pin" id="pin-story" style="height:520vh">
+<main data-view="top"><section class="pin" id="pin-story" style="height:460vh">
   <div class="stk story">
-    <div class="st-cold"></div>
-    <div class="st-ph"><img src="p/h1093.jpg" alt=""></div>
-    <div class="st-warm"></div>
-    <canvas id="stc" aria-hidden="true"></canvas>
-    <div class="st-beats">
-      <div class="beat" data-a="0" data-b=".2"><p class="be">WINTER</p><p class="bt">乾燥する、冬。</p></div>
-      <div class="beat" data-a=".2" data-b=".4"><p class="be">FRIZZ</p><p class="bt">朝まとめた髪が、<br>昼には広がっている。</p></div>
-      <div class="beat" data-a=".4" data-b=".6"><p class="be">STICKY</p><p class="bt">オイルはベタつき、<br>ケアは増えていく。</p></div>
-      <div class="beat" data-a=".6" data-b=".78"><p class="be">EVERY DAY</p><p class="bt">それでも毎日、<br>ドライヤーは当てる。</p></div>
-      <div class="beat last" data-a=".78" data-b="1.01"><p class="be">WHAT IF</p><p class="bt">もし、その熱が<br><em>ケアになる</em>としたら。</p></div>
+    <div class="st-ph">
+      <img class="on" src="p/h1093.jpg" alt="" style="object-position:50% 20%">
+      <img src="p/h1316.jpg" alt="" style="object-position:50% 25%">
+      <img src="p/2697.jpg" alt="" style="object-position:50% 25%">
+      <img src="p/dryer.jpg" alt="" style="object-position:60% 35%">
     </div>
-    <div class="st-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="st-shade"></div>
+    <div class="st-warm"></div>
+    <img class="st-tube" src="p/tube.png" alt="">
+    <div class="st-beats">
+      <div class="beat on" data-a="0" data-b=".2"><p class="bk">WINTER HAIR</p><p class="bx big"><span>乾燥する冬、</span></p><br><p class="bx big"><span>髪、広がってない？</span></p></div>
+      <div class="beat" data-a=".2" data-b=".4"><p class="bk">01 ／ FRIZZ</p><p class="bx big"><span>朝まとめた髪が、</span></p><br><p class="bx big"><span>昼には広がっている。</span></p></div>
+      <div class="beat" data-a=".4" data-b=".6"><p class="bk">02 ／ STICKY</p><p class="bx big"><span>オイルはベタつき、</span></p><br><p class="bx big"><span>ケアは増えていく。</span></p></div>
+      <div class="beat" data-a=".6" data-b=".78"><p class="bk">03 ／ EVERY DAY</p><p class="bx big"><span>それでも毎日、</span></p><br><p class="bx big"><span>ドライヤーは当てる。</span></p></div>
+      <div class="beat last" data-a=".78" data-b="1.01"><p class="bk" style="color:#fff">WHAT IF</p><p class="lt">もし、その熱が<br><em>ケアになる</em><br>としたら。</p></div>
+    </div>
+    <div class="st-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <p class="st-sc" aria-hidden="true">SCROLL</p>
   </div>
 </section>
@@ -1085,17 +1098,6 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
     <div class="tick" aria-hidden="true"><p><span>VOICE</span><b>毛先までしっとり</b><span>VOICE</span><b>雨の日もなめらか</b><span>VOICE</span><b>ベタつかない</b><span>VOICE</span><b>甘すぎない香り</b><span>VOICE</span><b>熱が、ケアになる</b><span>VOICE</span><b>ロングヘアにもたっぷり</b><span>HEAT COUTURE</span><b data-r="tick">@cosme 平均5.7 / 7</b><span>VOICE</span><b>毛先までしっとり</b><span>VOICE</span><b>雨の日もなめらか</b><span>VOICE</span><b>ベタつかない</b><span>VOICE</span><b>甘すぎない香り</b><span>VOICE</span><b>熱が、ケアになる</b><span>VOICE</span><b>ロングヘアにもたっぷり</b><span>HEAT COUTURE</span><b data-r="tick">@cosme 平均5.7 / 7</b></p></div>
     <a class="seal" href="#buy" data-r="seal" aria-label="@cosme 平均評価5.7 / 7、クチコミ187件"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true"><path id="sealc" fill="none" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/><text fill="#fff" font-size="8.6" font-weight="800" letter-spacing="1.6" font-family="Montserrat, Arial, sans-serif"><textPath xlink:href="#sealc" href="#sealc" textLength="240" lengthAdjust="spacing">@COSME · <tspan data-r="c-cnt">187</tspan> REVIEWS · AVERAGE ·</textPath></text></svg><b data-r="c-avg">5.7</b><small>/ 7</small></a>
     <p class="hx-nt">※ トステア®とγ-ドコサラクトン。浸透は毛髪の内部まで。</p>
-  </section><section class="pin intro" id="pin-intro" style="height:220vh">
-    <div class="stk">
-      <div class="stack" aria-hidden="true"><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p></div>
-      <figure class="intro-ph iv" aria-hidden="true"><video src="p/wind.mp4" poster="p/wind.jpg" autoplay muted loop playsinline preload="auto"></video></figure>
-      <div class="w intro-co">
-        <p class="bx tag"><span>熱を、まとう。</span></p>
-        <p class="bx big2"><span>熱で傷む髪から、</span></p>
-        <p class="bx big2"><span>熱で美しくなる髪へ。</span></p>
-        <p class="intro-l">毎日のドライヤーの熱を、ケアのきっかけに。熱に反応する2つの成分が、乾かすたびに髪を仕立てる。それが、ヒートクチュール。</p>
-      </div>
-    </div>
   </section><section class="pin" id="pin-ba" style="height:320vh">
     <div class="stk bas2">
       <div class="bg2"><img class="b0" src="p/ba-before.jpg" alt=""><img class="b1" src="p/ba-after.jpg" alt=""></div>
@@ -1110,17 +1112,6 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
       </div>
       <p class="ba-nt">写真はイメージです（生成画像）。仕上がりには個人差があります。</p>
     </div>
-  </section><section class="pin" id="pin-hz" style="height:380vh">
-    <div class="stk hz">
-      <div class="hz-head"><div><p class="k">4 STRENGTHS</p><p class="h2">GRANIの、4つの強み。</p></div><p class="hz-c"><b id="hz-n">01</b> / 04</p></div>
-      <div class="hz-track" id="hz-track">
-        <a class="hz-card" href="#buy"><img src="p/1093.jpg" alt=""><div><p class="n">01</p><h3>熱が味方</h3><p>ドライヤーの熱で、成分が浸透※。</p></div></a>
-        <a class="hz-card" href="#buy"><img src="p/3042.jpg" alt=""><div><p class="n">02</p><h3>W成分</h3><p>熱に反応する、2つの成分。</p></div></a>
-        <a class="hz-card" href="#buy"><img src="p/1035.jpg" alt=""><div><p class="n">03</p><h3>24時間、保湿・補正</h3><p>夜も、朝も、日中も。</p></div></a>
-        <a class="hz-card" href="#buy"><img src="p/0921.jpg" alt="" style="object-position:40% 50%"><div><p class="n">04</p><h3>静電気から守る</h3><p>潤いをキープして、1日中。</p></div></a>
-      </div>
-      <p class="hz-note">※ 毛髪の内部まで</p>
-    </div>
   </section><section class="rvw" id="rvw">
     <div class="rvw-in w">
       <p class="rvw-k">VOICE ／ @cosme</p>
@@ -1131,13 +1122,7 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
     </div>
     <div class="rvw-mq" aria-hidden="true"><div class="rvw-tr"><figure><blockquote>熱を味方にする、という考え方が新鮮。多めになじませると、しっとりまとまる。</blockquote><figcaption>40代・乾燥肌</figcaption></figure><figure><blockquote>ベタつかず、重くないミルク。ドライヤー前に使うと、毛先までしっとり。</blockquote><figcaption>40代・普通肌</figcaption></figure><figure><blockquote>たっぷり入っていて、オイルだけでは足りないロングヘアにちょうどいい。</blockquote><figcaption>30代・普通肌</figcaption></figure><figure><blockquote>乾かしたあとの収まりがよく、雨の日もなめらかなまま。</blockquote><figcaption>40代・乾燥肌</figcaption></figure><figure><blockquote>甘すぎない、フレッシュで落ち着いた香りが好み。</blockquote><figcaption>30代・乾燥肌</figcaption></figure><figure><blockquote>うねりやすい季節の味方。ドライヤーやアイロンの熱がケアの時間になる。</blockquote><figcaption>40代・普通肌</figcaption></figure><figure><blockquote>熱を味方にする、という考え方が新鮮。多めになじませると、しっとりまとまる。</blockquote><figcaption>40代・乾燥肌</figcaption></figure><figure><blockquote>ベタつかず、重くないミルク。ドライヤー前に使うと、毛先までしっとり。</blockquote><figcaption>40代・普通肌</figcaption></figure><figure><blockquote>たっぷり入っていて、オイルだけでは足りないロングヘアにちょうどいい。</blockquote><figcaption>30代・普通肌</figcaption></figure><figure><blockquote>乾かしたあとの収まりがよく、雨の日もなめらかなまま。</blockquote><figcaption>40代・乾燥肌</figcaption></figure><figure><blockquote>甘すぎない、フレッシュで落ち着いた香りが好み。</blockquote><figcaption>30代・乾燥肌</figcaption></figure><figure><blockquote>うねりやすい季節の味方。ドライヤーやアイロンの熱がケアの時間になる。</blockquote><figcaption>40代・普通肌</figcaption></figure></div></div>
     <p class="rvw-cta w"><a class="btn pkb" href="#buy">購入する</a><small>クチコミを要約して掲載しています。「モニター」の投稿を含みます。</small></p>
-  </section><section class="sci"><img class="px" src="p/3042.jpg" alt="GRANIヘアミルクのチューブ"><span class="heatbar" aria-hidden="true"></span><div class="w sci-co">
-    <p class="k">HEAT ACTIVE SCIENCE</p>
-    <p class="h2">熱が、スイッチ。<br><span class="g">W成分が、髪の内部へ<sup style="font-size:.35em">※</sup>。</span></p>
-    <p class="lead">ドライヤーの熱をきっかけに、トステア®とγ-ドコサラクトンが髪にはたらきかけます。</p>
-    <p class="nt">※ 毛髪の内部まで　</p>
-  <p class="btns"><a class="btn pkb" href="#buy">成分を見る</a></p>
-  </div></section><section class="pad pdsec" id="buy"><p class="bgword" aria-hidden="true">HAIR MILK</p><div class="w pd">
+  </section><section class="pad pdsec" id="buy"><p class="bgword" aria-hidden="true">HAIR MILK</p><div class="w pd">
     <div class="ph prod"><img src="p/3155.jpg" alt="GRANIシルキーモイストヘアミルク"><span class="glow" aria-hidden="true"></span></div>
     <div>
       <p class="k rv">HAIR MILK</p>
@@ -1156,7 +1141,35 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
   <details class="rv"><summary>アイロンを使う日も使えますか？</summary><p>使えます。乾いた髪に少量をなじませてから、ドライヤーやアイロンで仕上げてください。</p></details>
   <p class="btns rv"><a class="btn pkb" href="#buy">購入する</a></p>
 </div></section>
-<div hidden><section class="dg" id="shindan"><div class="w">
+<div hidden><section class="pin intro" id="pin-intro" style="height:220vh">
+    <div class="stk">
+      <div class="stack" aria-hidden="true"><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p><p>HEAT COUTURE</p></div>
+      <figure class="intro-ph iv" aria-hidden="true"><video src="p/wind.mp4" poster="p/wind.jpg" autoplay muted loop playsinline preload="auto"></video></figure>
+      <div class="w intro-co">
+        <p class="bx tag"><span>熱を、まとう。</span></p>
+        <p class="bx big2"><span>熱で傷む髪から、</span></p>
+        <p class="bx big2"><span>熱で美しくなる髪へ。</span></p>
+        <p class="intro-l">毎日のドライヤーの熱を、ケアのきっかけに。熱に反応する2つの成分が、乾かすたびに髪を仕立てる。それが、ヒートクチュール。</p>
+      </div>
+    </div>
+  </section><section class="pin" id="pin-hz" style="height:380vh">
+    <div class="stk hz">
+      <div class="hz-head"><div><p class="k">4 STRENGTHS</p><p class="h2">GRANIの、4つの強み。</p></div><p class="hz-c"><b id="hz-n">01</b> / 04</p></div>
+      <div class="hz-track" id="hz-track">
+        <a class="hz-card" href="#buy"><img src="p/1093.jpg" alt=""><div><p class="n">01</p><h3>熱が味方</h3><p>ドライヤーの熱で、成分が浸透※。</p></div></a>
+        <a class="hz-card" href="#buy"><img src="p/3042.jpg" alt=""><div><p class="n">02</p><h3>W成分</h3><p>熱に反応する、2つの成分。</p></div></a>
+        <a class="hz-card" href="#buy"><img src="p/1035.jpg" alt=""><div><p class="n">03</p><h3>24時間、保湿・補正</h3><p>夜も、朝も、日中も。</p></div></a>
+        <a class="hz-card" href="#buy"><img src="p/0921.jpg" alt="" style="object-position:40% 50%"><div><p class="n">04</p><h3>静電気から守る</h3><p>潤いをキープして、1日中。</p></div></a>
+      </div>
+      <p class="hz-note">※ 毛髪の内部まで</p>
+    </div>
+  </section><section class="sci"><img class="px" src="p/3042.jpg" alt="GRANIヘアミルクのチューブ"><span class="heatbar" aria-hidden="true"></span><div class="w sci-co">
+    <p class="k">HEAT ACTIVE SCIENCE</p>
+    <p class="h2">熱が、スイッチ。<br><span class="g">W成分が、髪の内部へ<sup style="font-size:.35em">※</sup>。</span></p>
+    <p class="lead">ドライヤーの熱をきっかけに、トステア®とγ-ドコサラクトンが髪にはたらきかけます。</p>
+    <p class="nt">※ 毛髪の内部まで　</p>
+  <p class="btns"><a class="btn pkb" href="#buy">購入する</a></p>
+  </div></section><section class="dg" id="shindan"><div class="w">
     <p class="k rv">HEAT DIAGNOSIS</p>
     <h2 class="rv">あなたの髪に、<br><span class="g">ちょうどいい熱ケアを。</span></h2>
     <p class="dg-lead rv d1">5つの質問、30秒。髪質に合った使う量とコツがわかります。</p>
@@ -1386,59 +1399,9 @@ nav a.gift::before{content:"";width:6px;height:6px;border-radius:50%;background:
   </div></section>
 </main>
 
-<section class="lnb" aria-label="LINE公式アカウント"><div class="w lnb-in">
-  <div class="lnb-l"><p class="lnb-k"><i></i>LINE OFFICIAL ACCOUNT</p><p class="lnb-h">友だち登録で、<span class="lnb-o"><b>10</b><em>%OFF</em></span><span class="lnb-c">クーポンをプレゼント</span></p></div>
-  <a class="lnb-b" href="https://lin.ee/6NXg6k3" target="_blank" rel="noopener"><i></i>友だち追加する<span>→</span></a>
-</div><p class="lnb-bg" aria-hidden="true">LINE FRIENDS — 10%OFF — LINE FRIENDS — 10%OFF —</p></section>
-<section class="salon" id="contact">
-  <p class="bigw" aria-hidden="true">PRO PARTNER</p>
-  <div class="w">
-    <div>
-      <p class="k rv">取扱サロン・ヘアメイクの方 募集中</p>
-      <h2 class="rv d1">ヒートクチュールを、<br><em>プロの現場から。</em></h2>
-      <p class="lead rv d1">ドライヤーの熱で仕上がるヘアミルクは、サロンのブローの最後にも、撮影やブライダルの仕上げにも使えます。GRANIを一緒に広げてくださるサロン様・ヘアメイクの方を募集しています。</p>
-      <p class="tmp rv d1" style="margin:-6px 0 18px">商品・ご注文についてのお問い合わせは、<a href="https://grani-beauty.com/html/email.html">公式ストアのお問い合わせ</a>、またはお電話（<a href="tel:0367210015">03-6721-0015</a>）へ。</p>
-      <ul class="perk rv d2">
-        <li><b>01</b><span><strong>施術・現場でそのまま使える</strong>ブロー前になじませるだけ。サロンにも、撮影・ブライダル・ショーの仕上げにも。</span></li>
-        <li><b>02</b><span><strong>店販・プロ向け提供のご相談</strong>サロンの卸条件、ヘアメイクの方への商品提供はお問い合わせください（仮）。</span></li>
-        <li><b>03</b><span><strong>販促ツールのご用意</strong>POP・サンプル・Instagram素材など（仮）。</span></li>
-      </ul>
-    </div>
-    <div class="cf rv d1" id="cf">
-      <h3>CONTACT</h3>
-      <p class="cs">お問い合わせ ／ 取扱のご相談</p>
-      <form novalidate>
-        <fieldset class="typ"><legend>TYPE</legend>
-          <label><input type="radio" name="type" value="salon" checked><span>取扱サロンのご相談</span></label>
-          <label><input type="radio" name="type" value="pro"><span>ヘアメイク・プロの方</span></label>
-          <label><input type="radio" name="type" value="biz"><span>法人・取材</span></label>
-          <label><input type="radio" name="type" value="other"><span>商品について</span></label>
-        </fieldset>
-        <div class="fg">
-          <div class="fd" data-salon><input id="f-salon" name="salon" placeholder=" " autocomplete="organization"><label for="f-salon">サロン名・会社名・活動名</label></div>
-          <div class="fd"><input id="f-name" name="name" placeholder=" " required autocomplete="name"><label for="f-name">お名前<i>必須</i></label><p class="em">お名前を入力してください</p></div>
-          <div class="fd"><input id="f-mail" name="mail" type="email" placeholder=" " required autocomplete="email"><label for="f-mail">メールアドレス<i>必須</i></label><p class="em">メールアドレスを正しく入力してください</p></div>
-          <div class="fd"><input id="f-tel" name="tel" type="tel" placeholder=" " autocomplete="tel"><label for="f-tel">電話番号</label></div>
-          <div class="fd full" data-salon><input id="f-area" name="area" placeholder=" " autocomplete="address-level1"><label for="f-area">所在地（都道府県・市区町村）</label></div>
-          <div class="fd full"><textarea id="f-msg" name="msg" placeholder=" " required></textarea><label for="f-msg">お問い合わせ内容<i>必須</i></label><p class="em">内容を入力してください</p></div>
-        </div>
-        <label class="agree"><input type="checkbox" id="f-ok" required><span>プライバシーポリシー（仮）に同意して送信します</span></label>
-        <button class="btn" type="submit">送信する</button>
-        <p class="note">※試作フォームです。送信先は公開前に設定します。</p>
-      </form>
-      <div class="thx" role="status"><p>ありがとうございます。</p><span>内容を確認し、担当よりご連絡します。（試作のため実際には送信されていません）</span></div>
-    </div>
-  </div>
-</section>
 
-<footer><div class="w fw">
-  <p class="fl">GRANI</p>
-  <div class="fc"><a href="#top">TOP</a><a href="#heat-couture">HEAT COUTURE</a><a href="#hair-milk">HAIR MILK</a><a href="#how-to-use">HOW TO USE</a><a href="https://grani-beauty.com/view/news/list">TOPICS</a><a href="#contact" data-c>CONTACT</a></div>
-  <div class="fc"><a href="https://grani-beauty.com/view/item/000000000001">オンラインストア</a><a href="https://grani-beauty.com/view/cart">カート</a><a href="https://grani-beauty.com/view/member/mypage">マイページ</a><a href="https://www.instagram.com/grani.beauty/">Instagram</a><a href="https://lin.ee/6NXg6k3">LINE</a></div>
-  <div class="fc fs"><a href="https://grani-beauty.com/view/contract">特定商取引法に基づく表記</a><a href="https://grani-beauty.com/view/policy">プライバシーポリシー</a><a href="https://grani-beauty.com/view/company">会社概要</a></div>
-  <address class="fa">株式会社メイクイット（MAKEit INC.）　〒107-0062 東京都港区南青山2-7-7 MAビル2F　<a href="tel:0367210015">TEL 03-6721-0015</a></address>
-  <p class="fb"><span>© 2026 MAKEit INC.</span><span>試作ページ ／ 一部の写真は生成画像</span></p>
-</div></footer>
+
+<footer><div class="w fw"><p class="fl">GRANI</p><div class="fc fs"><a href="https://grani-beauty.com/view/contract">特定商取引法に基づく表記</a><a href="https://grani-beauty.com/view/policy">プライバシーポリシー</a><a href="https://grani-beauty.com/view/company">会社概要</a></div><address class="fa">株式会社メイクイット（MAKEit INC.）　〒107-0062 東京都港区南青山2-7-7 MAビル2F</address><p class="fb"><span>© 2026 MAKEit INC.</span><span>一部の写真は生成画像です</span></p></div></footer>
 
 <script>
 (function(){
@@ -1584,9 +1547,9 @@ function apply(l){window.LANG=l;document.documentElement.lang=l==="en"?"en":"ja"
  walk(document.body,function(n){if(n.__ja===undefined){if(!/[぀-ヿ一-鿿]/.test(n.nodeValue))return;n.__ja=n.nodeValue;}var o=n.__ja,k=o.trim(),e=window.I18N[k];n.nodeValue=(l==="en"&&e)?o.replace(k,e):o;});
  ["alt","aria-label","placeholder"].forEach(function(a){[].forEach.call(document.querySelectorAll("["+a+"]"),function(el){var key="__ja_"+a;if(el[key]===undefined)el[key]=el.getAttribute(a);var o=el[key],e=window.I18N[o];el.setAttribute(a,(l==="en"&&e)?e:o);});});
  [].forEach.call(btn.querySelectorAll("span"),function(sp){sp.classList.toggle("on",sp.getAttribute("data-l")===l);});
- try{localStorage.setItem("grani-lang",l);}catch(e){}
+ 
  window.dispatchEvent(new Event("resize"));}
-var init="ja";try{init=localStorage.getItem("grani-lang")||"ja";}catch(e){}
+var init="ja";try{init="ja";}catch(e){}
 if(/[?&]lang=en/.test(location.search))init="en";if(/[?&]lang=ja/.test(location.search))init="ja";
 apply(init);
 btn.addEventListener("click",function(){apply(window.LANG==="en"?"ja":"en");});
@@ -1694,32 +1657,17 @@ var cv=document.getElementById("gfSnow");if(cv){var cx=cv.getContext("2d"),P=[],
   document.querySelectorAll('a[href^="https://grani-beauty.com"], a.js-buy').forEach(function(a){a.href=withQ(a.href);});
   // ストーリー
   var pin=document.getElementById("pin-story"),stk=pin.querySelector(".stk"),beats=[].slice.call(pin.querySelectorAll(".beat")),dots=[].slice.call(pin.querySelectorAll(".st-dots i"));
-  var cv=document.getElementById("stc"),cx=cv.getContext("2d"),P=[],W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),warm=0;
-  function rs(){W=stk.clientWidth;H=stk.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
-  rs();addEventListener("resize",rs);
-  for(var i=0;i<90;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.15+Math.random()*.5,d:Math.random()*6.28});
+  var imgs=[].slice.call(pin.querySelectorAll(".st-ph img")),warm=0;
   function prog(){var r=pin.getBoundingClientRect(),h=pin.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/(h||1)));}
   function upd(){
-    var p=prog();warm=Math.max(0,Math.min(1,(p-.62)/.26));
+    var p=prog();warm=Math.max(0,Math.min(1,(p-.74)/.1));
     stk.style.setProperty("--w",warm.toFixed(3));stk.style.setProperty("--sp2",p.toFixed(3));
     var idx=0;beats.forEach(function(b,i){var on=p>=+b.dataset.a&&p<+b.dataset.b;b.classList.toggle("on",on);if(on)idx=i;});
     dots.forEach(function(d,i){d.classList.toggle("on",i===idx);});
+    imgs.forEach(function(im,i){im.classList.toggle("on",i===Math.min(idx,imgs.length-1));});
     var bar=document.getElementById("lpbar");if(bar)bar.classList.toggle("on",scrollY>pin.offsetTop+pin.offsetHeight);
   }
-  function draw(){
-    cx.clearRect(0,0,W,H);
-    P.forEach(function(o){
-      o.d+=.01;
-      var vy=o.s*(1-warm)*0.9 - o.s*warm*1.6; // 雪は下へ、熱の粒は上へ
-      o.y+=vy/H*2.2; o.x+=Math.sin(o.d)*.0006*(1+warm*2);
-      if(o.y>1.02)o.y=-.02; if(o.y<-.02)o.y=1.02;
-      var c=warm<.5?"rgba(230,240,255,"+(0.75*(1-warm*2)+.15)+")":"rgba(255,"+Math.round(200-80*warm)+","+Math.round(120-60*warm)+","+(.35+warm*.55)+")";
-      cx.beginPath();cx.fillStyle=c;cx.arc(o.x*W,o.y*H,o.r*(1+warm*.6),0,6.28);cx.fill();
-    });
-    requestAnimationFrame(draw);
-  }
   addEventListener("scroll",upd,{passive:true});upd();
-  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))draw();
 })();
 </script>
 </body>
