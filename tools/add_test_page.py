@@ -6,7 +6,7 @@
 
   <slug>     英小文字・数字・ハイフン。URL になる（/test/<slug>/）
   <元フォルダ> index.html と画像などが入ったフォルダ。中身を test/<slug>/ にコピーする
-  --pw auto   サイト専用のパスワードを作る（既定。例: hodoke7183）
+  --pw auto   サイト専用の4文字パスワードを作る（既定。例: ho71）
   --pw <文字>  サイト専用のパスワードを指定（英小文字と数字だけ）
   --pw shared  共通パスワード（test）で入るページにする
 
@@ -59,7 +59,15 @@ def main():
     shared = a.pw == "shared"
     pw = None; k = None
     if not shared:
-        pw = (slug.replace("-", "") + str(secrets.randbelow(9000) + 1000)) if a.pw == "auto" else a.pw
+        if a.pw == "auto":
+            idx_now = open(os.path.join(TEST, "index.html"), encoding="utf-8").read()
+            letters = re.sub(r"[^a-z]", "", slug) or "pg"
+            for _ in range(500):
+                cand = letters[:2] + str(secrets.randbelow(90) + 10)
+                if cand != "test" and hashlib.sha256(cand.encode()).hexdigest() not in idx_now: break
+            pw = cand
+        else:
+            pw = a.pw
         if not re.fullmatch(r"[a-z0-9]{4,24}", pw): die("パスワードは英小文字と数字で4〜24文字にしてください")
         h = hashlib.sha256(pw.encode()).hexdigest(); k = h[:8]
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_skin-clinic_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_skin-clinic_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=2674a4bc/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_skin-clinic_ok","1")}catch(e){}try{document.cookie="aim_skin-clinic_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_skin-clinic_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_skin-clinic_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=c0453d28/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_skin-clinic_ok","1")}catch(e){}try{document.cookie="aim_skin-clinic_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -249,6 +249,26 @@ tr:hover td{background:var(--iv)}
 /* sticky */
 .stk{display:none}
 /* SP */
+
+
+.wc .ill{width:100%;aspect-ratio:1;margin:0 auto 26px;position:relative;overflow:hidden}
+.wc .ill img{width:100%;height:100%;object-fit:cover;transition:transform 2.6s var(--ease)}
+.wc:hover .ill.in img{transform:scale(1.06)}
+.wc{padding:22px 22px 40px}
+/* refined worry illustrations */
+.wc .ic{width:132px;height:132px;background:radial-gradient(circle at 40% 35%,#fff,#F4E9DF)}
+.wc .ic svg{width:96px;height:96px;stroke:none;fill:none}
+.wc .ic svg .ln{fill:none;stroke:#B88E77;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 2.2s var(--ease) .2s}
+.wc .ic svg .lp{fill:#FFFDFB;stroke:#C29B86;stroke-width:1.4;stroke-dasharray:110;stroke-dashoffset:110;transition:stroke-dashoffset 1.8s var(--ease) .6s}
+.wc .ic svg .in{fill:#C9A08B;opacity:0;transform:scale(.6);transform-origin:55px 44px;transition:opacity 1s ease 1.4s,transform 1.2s cubic-bezier(.34,1.56,.64,1) 1.4s;clip-path:circle(16px at 55px 44px)}
+.wc .ic svg .sp{fill:none;stroke:#D9BBA9;stroke-width:1.2;stroke-linecap:round;opacity:0;transition:opacity .8s ease 2s}
+.wc.in .ic svg .ln,.wc.in .ic svg .lp{stroke-dashoffset:0}
+.wc.in .ic svg .in{opacity:1;transform:none}
+.wc.in .ic svg .sp{opacity:1;animation:tw 2.6s ease-in-out 2.4s infinite}
+@keyframes tw{50%{opacity:.25}}
+.wc:hover .ic svg .in{transform:scale(1.08)}
+.wc .ic svg *{stroke-dasharray:none}
+.wc .ic svg .ln{stroke-dasharray:120}.wc .ic svg .lp{stroke-dasharray:110}
 @media(max-width:900px){
  .w{padding:0 24px}
  .hd .w{height:64px;padding:0 20px}.nav,.hd .rsv{display:none}
@@ -268,7 +288,7 @@ tr:hover td{background:var(--iv)}
  .sec{padding:110px 0}.sh{margin-bottom:50px}
  .h2{font-size:25px}
  .wg{grid-template-columns:1fr 1fr;gap:12px}
- .wc{padding:34px 14px 28px}.wc .ic{width:80px;height:80px;margin-bottom:18px}.wc .ic svg{width:44px;height:44px}
+ .wc{padding:12px 12px 26px}.wc .ic{width:104px;height:104px;margin-bottom:18px}.wc .ic svg{width:78px;height:78px}
  .wc h3{font-size:19px}.wc p{font-size:12px}
  .wq{font-size:16px;margin-top:50px}
  .tr{grid-template-columns:1fr;gap:56px;margin-bottom:110px}
@@ -310,6 +330,7 @@ tr:hover td{background:var(--iv)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFC3B8"/><stop offset="1" stop-color="#EDE3D9"/></linearGradient></defs></svg>
 <div class="ld" id="ld"><div class="lg"><b>SKIN CLINIC</b><i></i></div></div>
 
 <header class="hd" id="hd"><div class="w">
@@ -337,10 +358,10 @@ tr:hover td{background:var(--iv)}
   <div class="w">
     <div class="sh c"><span class="lab rv">Skin worries</span><h2 class="h2 rv d1">こんな<wbr>肌の<wbr>お悩み、<br>ありませんか。</h2></div>
     <div class="wg">
-      <div class="wc rv"><div class="ic"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22"/><circle cx="22" cy="24" r="1.8"/><circle cx="31" cy="21" r="1.8"/><circle cx="38" cy="28" r="1.8"/><circle cx="26" cy="33" r="1.8"/><circle cx="35" cy="37" r="1.8"/><circle cx="22" cy="41" r="1.8"/></svg></div><p class="en">Pores</p><h3>毛穴</h3><p>毛穴の<wbr>開きや<wbr>黒ずみが、<br>メイクを<wbr>しても<wbr>気に<wbr>なる。</p></div>
-      <div class="wc rv d1"><div class="ic"><svg viewBox="0 0 60 60"><path d="M30 8c12 0 20 9 20 21 0 13-9 23-20 23S10 42 10 29C10 17 18 8 30 8z"/><path d="M22 26c2-3 6-3 7 0s-3 6-6 5-3-3-1-5z"/><circle cx="37" cy="34" r="3"/><circle cx="33" cy="22" r="1.6"/></svg></div><p class="en">Spots</p><h3>シミ</h3><p>ファンデーションでも<br>隠しきれない<wbr>シミが<wbr>ある。</p></div>
-      <div class="wc rv d2"><div class="ic"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/><path d="M14 22c10 4 22 4 32 0M12 32c12 5 24 5 36 0M16 42c9 3 19 3 28 0"/></svg></div><p class="en">Dullness</p><h3>くすみ</h3><p>顔色が<wbr>暗く<wbr>見えて、<br>疲れた<wbr>印象に<wbr>見られる。</p></div>
-      <div class="wc rv d3"><div class="ic"><svg viewBox="0 0 60 60"><path d="M30 10c11 0 19 8 19 20s-8 20-19 20-19-8-19-20 8-20 19-20z"/><path d="M20 26l3 3M38 24l-2 4M26 38l3-2M37 37l-3-1"/><circle cx="30" cy="27" r="2.2"/></svg></div><p class="en">Rough skin</p><h3>肌荒れ</h3><p>ニキビや赤みを<br>くり返してしまう。</p></div>
+      <div class="wc rv"><div class="ill mask"><img src="img/w1.jpg" alt="毛穴のイラスト"></div><p class="en">Pores</p><h3>毛穴</h3><p>毛穴の<wbr>開きや<wbr>黒ずみが、<br>メイクを<wbr>しても<wbr>気に<wbr>なる。</p></div>
+      <div class="wc rv d1"><div class="ill mask"><img src="img/w2.jpg" alt="シミのイラスト"></div><p class="en">Spots</p><h3>シミ</h3><p>ファンデーションでも<br>隠しきれない<wbr>シミが<wbr>ある。</p></div>
+      <div class="wc rv d2"><div class="ill mask"><img src="img/w3.jpg" alt="くすみのイラスト"></div><p class="en">Dullness</p><h3>くすみ</h3><p>顔色が<wbr>暗く<wbr>見えて、<br>疲れた<wbr>印象に<wbr>見られる。</p></div>
+      <div class="wc rv d3"><div class="ill mask"><img src="img/w4.jpg" alt="肌荒れのイラスト"></div><p class="en">Rough skin</p><h3>肌荒れ</h3><p>ニキビや赤みを<br>くり返してしまう。</p></div>
     </div>
     <p class="wq rv">ひとりで<wbr>悩まずに、<em>肌の<wbr>状態を<wbr>知る<wbr>ところから</em>はじめませんか。</p>
   </div>
