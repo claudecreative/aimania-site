@@ -7,17 +7,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>塗料をさがす｜少量塗料のめだか</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=4">
+<link rel="stylesheet" href="v2.css?v=4">
 <style>
-body{background:var(--sky)}
-.nav{position:absolute}
-.wrap{display:grid;grid-template-columns:356px 1fr;padding-right:58px;min-height:100vh}
+body{background:var(--paper)}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:26px;max-width:1440px;margin:0 auto;padding:22px 22px 0;min-height:100vh}
 /* filter panel */
-.side{padding:330px 0 60px 58px}
-.fp{position:sticky;top:24px;width:262px;background:#fff;border-radius:18px;max-height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden}
+.side{padding:0 0 60px}
+.fp{position:sticky;top:98px;width:100%;background:#fff;border:1.5px solid var(--nv);border-radius:22px;max-height:calc(100vh - 116px);display:flex;flex-direction:column;overflow:hidden}
 .fp .fh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--ln)}
-.fp .fh b{font-family:var(--en);font-weight:700;font-size:20px;line-height:1}
+.fp .fh b{font-family:var(--en);font-weight:600;font-size:20px;line-height:1}
 .fp .fh b small{font-family:'Zen Maru Gothic';font-size:11.5px;margin-left:6px}
 .fp .fh button{font-size:12px;font-weight:700;color:#5E7BB0;text-decoration:underline}
 .fp .fb{overflow:auto;padding:4px 18px 18px;scrollbar-width:thin}
@@ -57,19 +57,19 @@ body{background:var(--sky)}
 .gl button:nth-child(4) i{background:radial-gradient(circle at 32% 28%,#fff 0 12%,rgba(255,255,255,.6) 20%,transparent 42%),#6FBCD6}
 .gl button.on{background:var(--nv);color:#fff}
 /* main */
-.mainc{padding:110px 0 120px;min-width:0}
-.top{display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:end;margin-bottom:28px}
+.mainc{padding:0 0 120px;min-width:0}
+.top{display:grid;grid-template-columns:1fr 260px;gap:30px;align-items:center;margin-bottom:22px;background:var(--yel);border:1.5px solid var(--nv);border-radius:32px;padding:34px 40px}
 .top .ttl{font-size:clamp(56px,6vw,88px)}
 .top h1{font-size:18px;font-weight:900;margin-top:10px}
-.top .art{width:300px;animation:float 6s ease-in-out infinite;margin-bottom:-10px}
+.top .art{width:250px;animation:float 6s ease-in-out infinite}
 .sbar{position:relative;z-index:30}
-.sbox{display:flex;align-items:center;background:#fff;border-radius:999px;height:68px;padding:0 8px 0 26px;box-shadow:0 20px 40px -30px rgba(14,62,143,.6)}
+.sbox{display:flex;align-items:center;background:#fff;border:2px solid var(--nv);border-radius:999px;height:66px;padding:0 8px 0 26px;box-shadow:6px 6px 0 var(--nv)}
 .sbox svg.mg{width:24px;height:24px;stroke:var(--nv);fill:none;stroke-width:2.2;flex:0 0 auto}
 .sbox input{flex:1;border:0;outline:none;font-size:18px;font-weight:700;padding:0 16px;background:none;min-width:0}
 .sbox input::placeholder{color:#8EA4CB;font-weight:500}
 .sbox .clr{width:32px;height:32px;border-radius:50%;background:var(--sky3);display:none;place-items:center;margin-right:6px}
 .sbox .clr.on{display:grid}.sbox .clr svg{width:14px;height:14px;stroke:var(--nv);stroke-width:2.4}
-.sbox .go{height:52px;padding:0 28px;border-radius:999px;background:var(--nv);color:#fff;font-weight:700;font-size:16px}
+.sbox .go{height:50px;padding:0 28px;border-radius:999px;background:var(--or);color:#fff;font-weight:700;font-size:16px}
 .sugg{position:absolute;left:0;right:0;top:76px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 24px 50px -24px rgba(14,62,143,.6);display:none}
 .sugg.on{display:block}
 .sugg a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:15px}
@@ -80,35 +80,35 @@ body{background:var(--sky)}
 .sugg .sh{font-family:var(--en);font-weight:700;font-size:11px;letter-spacing:.1em;color:#7C95C2;padding:6px 12px 2px}
 .kw{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .kw span{font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.06em;margin-right:4px}
-.kw button{height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.55);font-size:13px;font-weight:700;transition:background .2s}
+.kw button{height:32px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid var(--ln);font-size:13px;font-weight:700;transition:background .2s}
 .kw button:hover{background:#fff}
 .stats{display:flex;gap:10px;margin:28px 0 30px}
-.stats div{flex:1;background:rgba(255,255,255,.55);border-radius:18px;padding:14px 18px;display:flex;align-items:baseline;gap:10px}
-.stats b{font-family:var(--en);font-weight:700;font-size:38px;line-height:1}
+.stats div{flex:1;background:#fff;border:1.5px solid var(--nv);border-radius:18px;padding:14px 18px;display:flex;align-items:baseline;gap:10px}
+.stats b{font-family:var(--en);font-weight:600;font-size:38px;line-height:1}
 .stats small{font-size:12.5px;font-weight:700}
-.stats div:first-child{background:var(--nv);color:#fff}
+.stats div:first-child{background:var(--teal);color:#fff}.stats div:nth-child(2){background:var(--salmon)}.stats div:nth-child(3){background:var(--sky)}
 .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .bar .count{font-size:14px;font-weight:700;display:flex;align-items:baseline;gap:6px}
-.bar .count b{font-family:var(--en);font-weight:700;font-size:34px;line-height:1}
+.bar .count b{font-family:var(--en);font-weight:600;font-size:34px;line-height:1}
 .act{display:flex;gap:6px;flex-wrap:wrap;flex:1}
-.act button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 8px 0 12px;border-radius:999px;background:#fff;font-size:12.5px;font-weight:700}
+.act button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 8px 0 12px;border-radius:999px;background:#fff;border:1.5px solid var(--nv);font-size:12.5px;font-weight:700}
 .act button i{width:12px;height:12px;border-radius:50%}
 .act button svg{width:16px;height:16px;padding:3px;border-radius:50%;background:var(--sky3);stroke:var(--nv);stroke-width:2.4}
-.sort{position:relative;display:flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 16px;border-radius:999px;background:#fff;font-size:13px;font-weight:700}
+.sort{position:relative;display:flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 16px;border-radius:999px;background:#fff;border:1.5px solid var(--nv);font-size:13px;font-weight:700}
 .sort select{border:0;background:var(--sky3);height:32px;border-radius:999px;padding:0 14px;font-weight:700;font-size:13.5px;outline:none;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .grid .pc2{animation:in .5s var(--ease) both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
 .morew{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:40px}
-.prog{width:240px;height:6px;border-radius:3px;background:rgba(255,255,255,.6);overflow:hidden}
+.prog{width:240px;height:8px;border-radius:4px;background:#fff;border:1.5px solid var(--nv);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--nv);border-radius:3px;transition:width .4s}
 .morew p{font-family:var(--en);font-weight:700;font-size:14px}
-.none{background:#fff;border-radius:24px;padding:50px 20px;text-align:center}
+.none{background:#fff;border:1.5px solid var(--nv);border-radius:24px;padding:50px 20px;text-align:center}
 .none img{width:180px;margin:0 auto 10px}.none p{font-weight:700;margin-bottom:16px}
 .disc{font-size:12px;opacity:.75;margin-top:40px}
 .fbtn{display:none}
 .sheetf{display:none}
-@media(max-width:1180px){.wrap{grid-template-columns:320px 1fr;padding-right:36px}.side{padding-left:36px}.nav{left:36px}.grid{grid-template-columns:repeat(3,1fr)}.top{grid-template-columns:1fr 220px}.top .art{width:220px}}
+@media(max-width:1180px){.wrap{grid-template-columns:260px 1fr;gap:18px}.grid{grid-template-columns:repeat(3,1fr)}.top{grid-template-columns:1fr 220px}.top .art{width:220px}}
 @media(max-width:860px){
  .wrap{display:block;padding:0}
  .side{position:fixed;inset:auto 0 0 0;z-index:430;padding:0;transform:translateY(105%);transition:transform .5s var(--ease)}
@@ -116,8 +116,8 @@ body{background:var(--sky)}
  .fp{position:relative;top:auto;width:100%;max-height:82vh;border-radius:24px 24px 0 0}
  .sheetf{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);background:#fff}
  .sheetf button{flex:1}
- .mainc{padding:84px 16px 110px}
- .top{grid-template-columns:1fr 120px;gap:10px}.top .ttl{font-size:52px}.top h1{font-size:15px}.top .art{width:120px}
+ .mainc{padding:10px 10px 110px}
+ .top{grid-template-columns:1fr 110px;gap:10px;padding:20px 18px;border-radius:24px}.top .ttl{font-size:52px}.top h1{font-size:15px}.top .art{width:120px}
  .sbox{height:56px;padding:0 6px 0 18px}.sbox input{font-size:16px;padding:0 10px}.sbox .go{height:44px;padding:0 16px;font-size:14px}
  .sugg{top:64px}
  .kw{flex-wrap:nowrap;overflow-x:auto;margin:12px -16px 0;padding:0 16px;scrollbar-width:none}.kw button{flex:0 0 auto}
@@ -133,26 +133,19 @@ body{background:var(--sky)}
 </style>
 </head>
 <body>
-<div id="ld" aria-hidden="true"><div><b>LOADING</b><img src="img/a1.png" alt=""></div></div>
-<nav class="nav" id="nav" aria-label="メインメニュー">
-  <a href="index.html" class="lg"><i></i><b>medaka</b></a>
-  <ul>
-    <li><a href="index.html#about">ABOUT</a></li>
-    <li><a href="shop.html" class="cur">SEARCH</a></li>
-    <li><a href="index.html#items">ITEMS</a></li>
-    <li><a href="index.html#use">BY USE</a></li>
-    <li><a href="index.html#guide">GUIDE</a></li>
-    <li><a href="index.html#contact">CONTACT</a></li>
-  </ul>
-  <span class="jp">少量塗料のめだか</span>
-</nav>
-<div class="tr">
-  <a href="#" class="lgn" aria-label="ログイン"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.4"/><path d="M3.6 17.5c1.3-3.3 3.6-5 6.4-5s5.1 1.7 6.4 5"/></svg></a>
-  <a href="#" class="fv" aria-label="お気に入り"><svg viewBox="0 0 20 20"><path d="M10 17s-6-3.8-6-8.3A3.4 3.4 0 0 1 10 6.6a3.4 3.4 0 0 1 6 2.1C16 13.2 10 17 10 17z"/></svg></a>
-  <a href="#" class="cart" data-opencart><svg viewBox="0 0 20 20"><path d="M2 3h3l2 9h9l2-6H6"/><circle cx="8" cy="16.5" r="1.2"/><circle cx="14" cy="16.5" r="1.2"/></svg>CART<b class="cnt">0</b></a>
-  <button class="burger" id="burger" aria-label="メニュー"><svg viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
-</div>
-
+<div class="strip" id="strip" aria-hidden="true"></div>
+<header class="hb">
+  <div class="in">
+    <a href="index.html" class="logo"><img src="img/f1.png" alt=""><span><b>medaka</b><small>少量塗料のめだか</small></span></a>
+    <nav aria-label="メインメニュー"><a href="shop.html" class="cur">塗料をさがす</a><a href="index.html#color">色から</a><a href="index.html#use">用途から</a><a href="index.html#items">新着</a><a href="index.html#first">はじめての方へ</a></nav>
+    <div class="ic" style="margin-left:auto">
+      <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.3-6 8-6s6.5 2 8 6"/></svg>ログイン</a>
+      <a href="#"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/></svg>お気に入り</a>
+      <a href="#" class="cart" data-opencart><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10.2L21 8H7"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>カート<b class="cnt">0</b></a>
+    </div>
+    <a href="index.html" class="mb" aria-label="トップへ"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></a>
+  </div>
+</header>
 <div class="wrap">
   <aside class="side" id="side" aria-label="絞り込み">
     <div class="fp">
@@ -198,12 +191,12 @@ body{background:var(--sky)}
   <a href="#" class="cart" data-opencart><svg viewBox="0 0 26 26"><path d="M3 4h3l2.6 12h11.2L22 8H7.4"/><circle cx="10.5" cy="21" r="1.6"/><circle cx="18" cy="21" r="1.6"/></svg>カート<b class="cnt">0</b></a>
 </nav>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script>
 (function(){
 const {ITEMS,C,F,FAMHEX,TONEHEX,img,yen,card}=MEDAKA;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-addEventListener('load',()=>setTimeout(()=>$('#ld').classList.add('out'),300));setTimeout(()=>$('#ld').classList.add('out'),2000);
+document.getElementById('strip').innerHTML=['#F07E1E','#F6D77A','#2FA4A0','#F2A48C','#BFE3EE','#173A73','#9DBF8A','#D9452B','#A898C8','#B48A5C'].map(c=>`<i style="background:${c}"></i>`).join('');
 $('#st1').textContent=ITEMS.length;$('#st2').textContent=C.length;$('#st3').textContent=new Set(ITEMS.map(p=>p.sk)).size;
 const kana=s=>(s||'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase();
 ITEMS.forEach(p=>p.hay=kana([p.name,p.series,p.color,p.fam,p.tone,p.cat,p.gloss,...p.use,...p.mat,p.fam+'系'].join(' ')));
@@ -284,7 +277,7 @@ const side=$('#side'),ov=()=>document.getElementById('ov');
 const openF=e=>{e&&e.preventDefault();side.classList.add('on');ov().classList.add('on');ov().onclick=closeF};
 const closeF=()=>{side.classList.remove('on');ov().classList.remove('on')};
 $('#openF').onclick=openF;$('#spF').onclick=e=>{e.preventDefault();q.focus();window.scrollTo({top:0,behavior:'smooth'})};$('#sheetGo').onclick=()=>{closeF();$('.bar').scrollIntoView({behavior:'smooth'})};
-$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+
 document.addEventListener('DOMContentLoaded',()=>run(false));
 if(document.readyState!=='loading')run(false);
 })();
