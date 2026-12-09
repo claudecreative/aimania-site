@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_garage-scorpion_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_garage-scorpion_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=09f9afea/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_garage-scorpion_ok","1")}catch(e){}try{document.cookie="aim_garage-scorpion_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USナンバープレート カリフォルニア｜Garage・Scorpion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.bc{padding:22px 0;font-family:var(--cond);font-size:13px;letter-spacing:.16em;color:var(--st2)}
+.bc a:hover{color:var(--iv)}
+.pd{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:start;padding-bottom:110px}
+.gal{position:sticky;top:96px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#0E141E;border:1px solid var(--ln)}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1;position:relative;overflow:hidden}
+.slides img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.slides figure:hover img{transform:scale(1.04)}
+.slides figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:12px;background:rgba(20,28,41,.8);padding:4px 10px}
+.thumbs{display:flex;gap:10px;margin-top:12px}
+.thumbs button{width:86px;aspect-ratio:1;overflow:hidden;border:2px solid transparent;opacity:.55;transition:.3s}
+.thumbs button.on{border-color:var(--yl);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.dots{display:none;justify-content:center;gap:8px;margin-top:12px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--st);transition:.3s}
+.dots i.on{background:var(--yl);width:22px;border-radius:4px}
+.info .cat{font-family:var(--cond);font-weight:700;letter-spacing:.24em;font-size:13px;color:var(--yl)}
+.info h1{font-size:28px;font-weight:900;line-height:1.5;margin:10px 0 16px}
+.price{display:flex;align-items:baseline;gap:10px;padding:16px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.price b{font-family:var(--cond);font-weight:700;font-size:44px;letter-spacing:.02em}
+.price small{font-size:13px;color:var(--st2)}
+.price .stamp{position:static;margin-left:auto;transform:rotate(-6deg)}
+.spec{display:grid;grid-template-columns:110px 1fr;gap:0;margin:22px 0;font-size:14px}
+.spec dt,.spec dd{padding:12px 0;border-bottom:1px solid var(--ln)}
+.spec dt{font-family:var(--cond);font-weight:700;letter-spacing:.18em;color:var(--st2);font-size:13px}
+.rkb{display:inline-flex;align-items:center;gap:10px}
+.rkb b{font-family:var(--sten);font-weight:900;font-size:30px;line-height:1;color:var(--yl);border:2px solid var(--yl);padding:0 10px}
+.rkb small{font-size:12.5px;color:rgba(233,226,208,.72)}
+.acts{display:grid;gap:10px;margin:24px 0}
+.acts .btn{width:100%;height:62px}
+.note{display:grid;gap:8px;font-size:13px;color:rgba(233,226,208,.75);background:var(--nv2);border:1px solid var(--ln);padding:16px 18px}
+.note span{display:flex;gap:10px;align-items:center}
+.note span::before{content:"";width:6px;height:6px;background:var(--yl);transform:rotate(45deg);flex:0 0 6px}
+.acc{margin-top:22px;border-top:1px solid var(--ln)}
+.acc details{border-bottom:1px solid var(--ln)}
+.acc summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:700;display:flex;justify-content:space-between}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-family:var(--cond);font-size:22px;line-height:1;color:var(--yl)}
+.acc details[open] summary::after{content:"−"}
+.acc p{padding:0 0 18px;font-size:14px;color:rgba(233,226,208,.75)}
+.more{background:var(--nv2);padding:90px 0;border-top:1px solid var(--ln)}
+.hs{display:grid;grid-auto-flow:column;grid-auto-columns:270px;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 40px 30px calc((100vw - 1240px)/2 + 40px);scrollbar-width:thin;scrollbar-color:var(--yl) transparent}
+.hs .pcard{scroll-snap-align:start}
+.hs .rv{opacity:1;transform:none}
+.sticky{display:none}
+@media(max-width:960px){
+ .pd{grid-template-columns:1fr;gap:26px;padding-bottom:60px}
+ .gal{position:static;margin:0 -18px}
+ .slides{border:0}
+ .thumbs{display:none}.dots{display:flex}
+ .info h1{font-size:22px}
+ .price b{font-size:36px}
+ .acts{display:none}
+ .hs{grid-auto-columns:200px;padding:10px 18px 30px}
+ .sticky{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(20,28,41,.96);backdrop-filter:blur(10px);border-top:1px solid var(--ln)}
+ .sticky .btn{height:54px;font-size:15px;padding:0 10px}
+ .ft{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="sc" viewBox="0 0 64 64"><g class="scorp"><ellipse cx="32" cy="27" rx="5" ry="4"/><path d="M32 31c-4 0-7 4-7 9s3 8 7 8 7-3 7-8-3-9-7-9z"/><path d="M28 25c-5-2-8-5-10-10M36 25c5-2 8-5 10-10"/><path d="M18 15c-4-1-6 2-4 5 1 1 3 1 4-1M18 15c1-3 4-4 6-2"/><path d="M46 15c4-1 6 2 4 5-1 1-3 1-4-1M46 15c-1-3-4-4-6-2"/><path d="M26 36l-8-3M26 40l-9 1M27 44l-8 4M38 36l8-3M38 40l9 1M37 44l8 4"/><path d="M32 48c0 6 4 10 10 10s9-6 6-11c-2-3-6-3-7 0"/><path d="M41 47l-2-4 4 1"/></g></symbol></svg>
+<div class="ann"><div class="tr"><span>すべて一点もの。売り切れ次第、終了です</span><span>ひとつずつ状態を確認して出品しています</span><span>クレジットカード・Apple Payでお支払いいただけます</span><span>すべて一点もの。売り切れ次第、終了です</span><span>ひとつずつ状態を確認して出品しています</span><span>クレジットカード・Apple Payでお支払いいただけます</span></div></div>
+<header class="hd"><div class="w">
+  <a href="index.html#skip" class="logo"><span class="em"><svg style="color:#141C29"><use href="#sc"/></svg></span><span><b>Garage・Scorpion</b><small>AMERICAN GOODS</small></span></a>
+  <nav class="nav"><a href="index.html#new">NEW ARRIVALS</a><a href="index.html#category">CATEGORY</a><a href="index.html#ooak">ONE OF A KIND</a><a href="index.html#guide">GUIDE</a><a href="index.html#about">ABOUT</a></nav>
+  <div class="icons"><a href="index.html#new" aria-label="検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></a><a href="index.html#member" aria-label="会員"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><a href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10.2L21 7H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="cnt">0</span></a></div>
+</div></header>
+
+<main class="w">
+  <p class="bc"><a href="index.html#skip">HOME</a> ／ <a href="index.html#category">LICENSE PLATE</a> ／ USナンバープレート カリフォルニア</p>
+  <div class="pd">
+    <div class="gal">
+      <div class="slides" id="slides">
+        <figure><img src="img/d1.jpg" alt="ナンバープレート 正面"><figcaption>FRONT</figcaption></figure>
+        <figure><img src="img/d2.jpg" alt="ナンバープレート 角度をつけて"><figcaption>DETAIL</figcaption></figure>
+        <figure><img src="img/d3.jpg" alt="ナンバープレートを壁に飾ったところ"><figcaption>ON THE WALL</figcaption></figure>
+      </div>
+      <div class="thumbs" id="thumbs"><button class="on"><img src="img/d1.jpg" alt=""></button><button><img src="img/d2.jpg" alt=""></button><button><img src="img/d3.jpg" alt=""></button></div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="info">
+      <p class="cat">GARAGE BAY 02 · LICENSE PLATE</p>
+      <h1>USナンバープレート<br>カリフォルニア</h1>
+      <div class="price"><b>¥6,800</b><small>（税込）</small><span class="stamp">残り1点</span></div>
+      <dl class="spec">
+        <dt>RANK</dt><dd><span class="rkb"><b>B</b><small>小さな<wbr>傷や色あせが<wbr>ありますが、<wbr>飾るのに<wbr>問題の<wbr>ない<wbr>状態です。</small></span></dd>
+        <dt>SIZE</dt><dd>約 横30.5cm × 縦15.2cm</dd>
+        <dt>MATERIAL</dt><dd>アルミ</dd>
+        <dt>SHIPPING</dt><dd>Mサイズ ¥1,200<wbr>（目安）</dd>
+      </dl>
+      <div class="acts"><a href="cart.html" class="btn btn-y" id="buy">今すぐ購入<small>BUY NOW</small></a><button class="btn btn-o" id="addc">カートに入れる</button></div>
+      <div class="note"><span>一点ものです。<wbr>売り切れの<wbr>際は<wbr>ご容赦ください。</span><span>お支払いは<wbr>Squareの<wbr>安全な<wbr>決済ページで<wbr>行います。</span><span>写真に<wbr>写っている<wbr>ものが<wbr>すべてです。</span></div>
+      <div class="acc">
+        <details open><summary>商品について</summary><p>アメリカで<wbr>実際に<wbr>使われていた<wbr>雰囲気を<wbr>残した<wbr>ナンバープレートです。<wbr>ガレージの<wbr>壁や<wbr>部屋の<wbr>アクセントに。<wbr>四隅の<wbr>ビス穴で、<wbr>そのまま<wbr>壁に<wbr>掛けられます。</p></details>
+        <details><summary>状態について</summary><p>表面に<wbr>小さな<wbr>傷と、<wbr>縁に<wbr>わずかな<wbr>色あせが<wbr>あります。<wbr>気に<wbr>なる<wbr>点は、<wbr>写真を<wbr>ご確認ください。</p></details>
+        <details><summary>送料・<wbr>お届けに<wbr>ついて</summary><p>ご注文から<wbr>数日以内に<wbr>発送します。<wbr>複数の<wbr>商品を<wbr>まとめて<wbr>ご購入の<wbr>場合は、<wbr>同梱してお届けします。</p></details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="more">
+  <div class="w" style="margin-bottom:30px"><p class="bay"><b>GARAGE BAY 03</b>MORE ONE OF A KIND</p><h2 class="h2">ほかの一点もの</h2></div>
+  <div class="hs" id="hs"></div>
+</section>
+
+<footer class="ft"><div class="haz"></div><div class="w"><div class="bt" style="border:0;padding-top:30px"><span>Garage・Scorpion｜東京都葛飾区｜古物商許可 東京都公安委員会｜写真は<wbr>イメージです<wbr>（AI生成）</span><span>© Garage・Scorpion</span></div></div></footer>
+<div class="sticky"><button class="btn btn-o" id="addc2">カートに入れる</button><a href="cart.html" class="btn btn-y">今すぐ購入</a></div>
+<div class="toast" id="toast"><i>✓</i><span>カートに<wbr>入れました</span><a href="cart.html">カートを見る</a></div>
+<script src="app.js"></script>
+<script>
+document.getElementById('hs').innerHTML=PRODUCTS.filter(function(p){return p.id!=='p2'}).map(cardHTML).join('');bindAdds(document.getElementById('hs'));
+['addc','addc2'].forEach(function(id){document.getElementById(id).onclick=function(){addToCart('p2')}});
+document.getElementById('buy').onclick=function(){var c=getCart();if(!c.find(function(x){return x.id==='p2'})){c.push({id:'p2',q:1});setCart(c)}};
+(function(){var s=document.getElementById('slides'),t=[].slice.call(document.querySelectorAll('#thumbs button')),d=[].slice.call(document.querySelectorAll('#dots i'));
+ t.forEach(function(b,i){b.onclick=function(){s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})}});
+ s.addEventListener('scroll',function(){var i=Math.round(s.scrollLeft/s.clientWidth);t.forEach(function(b,k){b.classList.toggle('on',k===i)});d.forEach(function(b,k){b.classList.toggle('on',k===i)})})})();
+</script>
+</body>
+</html>

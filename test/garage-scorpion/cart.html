@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_garage-scorpion_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_garage-scorpion_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=09f9afea/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_garage-scorpion_ok","1")}catch(e){}try{document.cookie="aim_garage-scorpion_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カート｜Garage・Scorpion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.ch{padding:50px 0 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.steps{display:flex;gap:6px;font-family:var(--cond);font-weight:700;letter-spacing:.16em;font-size:13px}
+.steps span{padding:8px 14px;background:var(--nv2);color:var(--st2)}
+.steps span.on{background:var(--yl);color:#111}
+.cg{display:grid;grid-template-columns:1.4fr .9fr;gap:40px;align-items:start;padding-bottom:110px}
+.items{border-top:2px solid var(--iv)}
+.it{display:grid;grid-template-columns:120px 1fr auto;gap:22px;align-items:center;padding:22px 0;border-bottom:1px solid var(--ln);transition:opacity .4s,transform .4s}
+.it.rm{opacity:0;transform:translateX(30px)}
+.it img{width:120px;aspect-ratio:1;object-fit:cover;border:1px solid var(--ln)}
+.it .cat{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--st2)}
+.it h3{font-size:16px;font-weight:700;line-height:1.5;margin:2px 0 10px}
+.it .ctl{display:flex;align-items:center;gap:14px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--ln)}
+.qty button{width:36px;height:36px;font-size:18px}
+.qty button:disabled{opacity:.3;cursor:default}
+.qty span{width:34px;text-align:center;font-family:var(--cond);font-weight:700;font-size:17px}
+.it .one{font-size:11.5px;color:var(--yl)}
+.it .del{font-size:12.5px;color:var(--st2);text-decoration:underline}
+.it .sub{font-family:var(--cond);font-weight:700;font-size:24px;text-align:right}
+.empty{padding:60px 0;text-align:center;color:var(--st2);display:none}
+.sum{background:var(--iv2);color:#141C29;padding:30px;position:sticky;top:96px}
+.sum h2{font-family:var(--sten);font-weight:900;font-size:36px;line-height:1;margin-bottom:18px}
+.sum dl{display:grid;grid-template-columns:1fr auto;font-size:14.5px}
+.sum dt,.sum dd{padding:12px 0;border-bottom:1px solid #DCD3BF}
+.sum dd{text-align:right;font-family:var(--cond);font-weight:700;font-size:19px}
+.sum .tot dt{font-weight:900;font-size:16px;border:0;padding-top:18px}
+.sum .tot dd{font-size:36px;border:0;padding-top:12px;color:var(--rs)}
+.sum small{display:block;font-size:12px;color:#6A7180;margin:2px 0 18px}
+.sq{width:100%;height:64px;background:#141C29;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:16px;letter-spacing:.06em;transition:background .3s}
+.sq:hover{background:var(--rs)}
+.sq i{width:22px;height:22px;border:3px solid #fff;border-radius:5px;position:relative}
+.sq i::after{content:"";position:absolute;inset:4px;background:#fff;border-radius:1px}
+.sum .pays{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sum .pays span{font-size:11.5px;font-weight:700;border:1px solid #CFC5AE;padding:4px 10px}
+.sum .safe{display:flex;gap:8px;align-items:center;font-size:12px;color:#545C69;margin-top:14px}
+.sum .back{display:block;text-align:center;margin-top:16px;font-size:13px;text-decoration:underline}
+.coupon{display:flex;gap:8px;margin:18px 0 0}
+.coupon input{flex:1;height:44px;border:1px solid #CFC5AE;background:#fff;padding:0 12px;font-size:14px;color:#141C29;outline:none}
+.coupon button{height:44px;padding:0 16px;background:#E2D8C2;font-weight:700;font-size:13px;color:#141C29}
+.fixb{display:none}
+@media(max-width:960px){
+ .ch{flex-direction:column;align-items:flex-start;padding:30px 0 20px}
+ .cg{grid-template-columns:1fr;gap:26px;padding-bottom:40px}
+ .it{grid-template-columns:86px 1fr;gap:14px}
+ .it img{width:86px}
+ .it .sub{grid-column:2;text-align:left;font-size:20px}
+ .sum{position:static;padding:22px 18px}
+ .sum .sq{display:none}
+ .fixb{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--iv2);color:#141C29;box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+ .fixb div{font-size:11px;font-weight:700;line-height:1.3}
+ .fixb b{display:block;font-family:var(--cond);font-size:24px;color:var(--rs)}
+ .fixb .sq{display:flex;flex:1;height:58px;font-size:15px}
+ .ft{padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="sc" viewBox="0 0 64 64"><g class="scorp"><ellipse cx="32" cy="27" rx="5" ry="4"/><path d="M32 31c-4 0-7 4-7 9s3 8 7 8 7-3 7-8-3-9-7-9z"/><path d="M28 25c-5-2-8-5-10-10M36 25c5-2 8-5 10-10"/><path d="M18 15c-4-1-6 2-4 5 1 1 3 1 4-1M18 15c1-3 4-4 6-2"/><path d="M46 15c4-1 6 2 4 5-1 1-3 1-4-1M46 15c-1-3-4-4-6-2"/><path d="M26 36l-8-3M26 40l-9 1M27 44l-8 4M38 36l8-3M38 40l9 1M37 44l8 4"/><path d="M32 48c0 6 4 10 10 10s9-6 6-11c-2-3-6-3-7 0"/><path d="M41 47l-2-4 4 1"/></g></symbol></svg>
+<header class="hd"><div class="w">
+  <a href="index.html#skip" class="logo"><span class="em"><svg style="color:#141C29"><use href="#sc"/></svg></span><span><b>Garage・Scorpion</b><small>AMERICAN GOODS</small></span></a>
+  <nav class="nav"><a href="index.html#new">NEW ARRIVALS</a><a href="index.html#category">CATEGORY</a><a href="index.html#guide">GUIDE</a></nav>
+  <div class="icons"><a href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10.2L21 7H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="cnt">0</span></a></div>
+</div></header>
+<div class="haz thin"></div>
+<main class="w">
+  <div class="ch"><div><p class="bay"><b>GARAGE BAY 07</b>YOUR CART</p><h1 class="h2">CART</h1></div><div class="steps"><span class="on">01 CART</span><span>02 PAYMENT</span><span>03 DONE</span></div></div>
+  <div class="cg">
+    <div><div class="items" id="items"></div><p class="empty" id="empty">カートは<wbr>空です。<br><a href="index.html#new" style="color:var(--yl);text-decoration:underline">商品を見る</a></p></div>
+    <aside class="sum">
+      <h2>ORDER</h2>
+      <dl><dt>小計</dt><dd id="sub">¥0</dd><dt>送料</dt><dd id="ship">¥0</dd><dt class="tot">合計（税込）</dt><dd class="tot" id="tot">¥0</dd></dl>
+      <small>送料は<wbr>商品の<wbr>サイズから<wbr>自動で<wbr>計算しています。</small>
+      <button class="sq" onclick="location.href='#'"><i></i>Squareで<wbr>支払う</button>
+      <div class="pays"><span>クレジットカード</span><span>Apple Pay</span><span>Google Pay</span></div>
+      <p class="safe"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#545C69" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Squareの安全な決済ページに移動します</p>
+      <div class="coupon"><input placeholder="会員クーポンコード"><button>適用</button></div>
+      <a href="index.html#new" class="back">買い物を続ける</a>
+    </aside>
+  </div>
+</main>
+<footer class="ft"><div class="haz"></div><div class="w"><div class="bt" style="border:0;padding-top:30px"><span>Garage・Scorpion｜東京都葛飾区｜古物商許可 東京都公安委員会｜写真は<wbr>イメージです<wbr>（AI生成）</span><span>© Garage・Scorpion</span></div></div></footer>
+<div class="fixb"><div>合計（税込）<b id="tot2">¥0</b></div><button class="sq"><i></i>Squareで<wbr>支払う</button></div>
+<script src="app.js"></script>
+<script>
+var SHIP={p1:1200,p2:1200,p3:1800,p4:800,p5:1800,p6:1200,p7:800,p8:800};
+function render(){var c=getCart(),box=document.getElementById('items');
+ box.innerHTML=c.map(function(x){var p=PRODUCTS.find(function(q){return q.id===x.id});return '<div class="it" data-id="'+p.id+'"><img src="'+p.img+'" alt=""><div><p class="cat">'+p.cat+'<span class="rank">RANK <b>'+p.rank+'</b></span></p><h3>'+p.name+'</h3><div class="ctl"><span class="qty"><button disabled>−</button><span>'+x.q+'</span><button disabled>＋</button></span><span class="one">一点ものです</span><button class="del">削除</button></div></div><p class="sub">'+yen(p.price*x.q)+'</p></div>'}).join('');
+ var sub=c.reduce(function(a,x){return a+PRODUCTS.find(function(q){return q.id===x.id}).price*x.q},0);
+ var ship=c.length?Math.max.apply(null,c.map(function(x){return SHIP[x.id]})):0;
+ document.getElementById('sub').textContent=yen(sub);document.getElementById('ship').textContent=yen(ship);
+ document.getElementById('tot').textContent=yen(sub+ship);document.getElementById('tot2').textContent=yen(sub+ship);
+ document.getElementById('empty').style.display=c.length?'none':'block';refreshCount(false);
+ box.querySelectorAll('.del').forEach(function(b){b.onclick=function(){var it=b.closest('.it');it.classList.add('rm');setTimeout(function(){setCart(getCart().filter(function(x){return x.id!==it.dataset.id}));render()},380)}});}
+render();
+</script>
+</body>
+</html>

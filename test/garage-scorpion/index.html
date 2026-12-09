@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_garage-scorpion_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_garage-scorpion_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=09f9afea/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_garage-scorpion_ok","1")}catch(e){}try{document.cookie="aim_garage-scorpion_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garage・Scorpion｜アメリカン雑貨の一点もの</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* opening */
+.op{position:fixed;inset:0;z-index:500;overflow:hidden;transition:opacity 1s ease,visibility 1s}
+.op.gone{opacity:0;visibility:hidden}
+.op .bg{position:absolute;inset:0}
+.op .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.35) saturate(.7);transition:filter 1.6s ease .9s;transform:scale(1.06)}
+.op.open .bg img{filter:brightness(1) saturate(1);animation:flick 1.4s steps(1) .9s}
+@keyframes flick{0%{filter:brightness(.4)}10%{filter:brightness(1)}20%{filter:brightness(.5)}30%{filter:brightness(1.05)}45%{filter:brightness(.7)}60%,100%{filter:brightness(1)}}
+.op .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 30%,transparent,rgba(10,14,22,.7))}
+.shutter{position:absolute;inset:0 0 18px;z-index:2;background:repeating-linear-gradient(180deg,#2B3647 0,#323F54 14px,#3B4A62 20px,#1A2230 22px,#141B27 26px);box-shadow:inset 0 -30px 40px rgba(0,0,0,.5);transition:transform 1.7s cubic-bezier(.7,0,.2,1);display:grid;place-items:center}
+.op.open .shutter{transform:translateY(-102%)}
+.shutter::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 15%,transparent 85%,rgba(0,0,0,.35)),radial-gradient(70% 50% at 50% 40%,rgba(255,255,255,.06),transparent)}
+.shutter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(#5D6A7E,#2E394A);border-top:2px solid #7C889B}
+.shutter .emb{position:absolute;width:min(70vh,640px);color:rgba(255,255,255,.05);left:50%;top:50%;transform:translate(-50%,-50%)}
+.plate{position:relative;z-index:2;text-align:center;padding:34px 56px 30px;background:linear-gradient(160deg,#A9B3C1,#6C7789 55%,#8E99AA);border-radius:8px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.35),0 30px 60px rgba(0,0,0,.6);color:#141C29}
+.plate::before,.plate::after{content:"";position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E4E8EE,#59647A);box-shadow:0 calc(100% + 0px) 0 transparent}
+.plate::before{left:12px}.plate::after{right:12px}
+.plate .r{position:absolute;bottom:12px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E4E8EE,#59647A)}
+.plate .r.a{left:12px}.plate .r.b{right:12px}
+.plate small{display:block;font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.5em;color:#2A3446}
+.plate b{display:block;font-family:var(--sten);font-weight:900;font-size:clamp(40px,6vw,74px);letter-spacing:.04em;line-height:1.05;margin:8px 0 18px;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.plate button{display:inline-flex;align-items:center;gap:12px;background:#141C29;color:var(--yl);font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.24em;padding:12px 26px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .3s}
+.plate button:hover{background:var(--rs);color:#fff}
+.plate button span{font-family:'Noto Sans JP';font-size:13px;letter-spacing:.1em;color:var(--iv)}
+.plate .bl{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yl);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.op .haz{position:absolute;left:0;right:0;bottom:0;z-index:3}
+.op .skip{position:absolute;right:20px;top:18px;z-index:4;font-family:var(--cond);letter-spacing:.24em;font-size:12px;color:rgba(233,226,208,.6)}
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 100px);display:flex;align-items:center;overflow:hidden}
+.hero .bgi{position:absolute;inset:0}
+.hero .bgi img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.08);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.16) translateX(-2%)}}
+.hero .bgi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,28,41,.96) 0%,rgba(20,28,41,.75) 38%,rgba(20,28,41,.1) 70%),linear-gradient(0deg,rgba(20,28,41,.9),transparent 30%)}
+.hero .w{position:relative;z-index:2;width:100%;padding-top:60px;padding-bottom:90px}
+.neon{display:inline-block;font-family:var(--cond);font-weight:700;font-size:44px;letter-spacing:.2em;color:#FFE6E0;padding:4px 22px 2px;border:3px solid #FF5A4A;border-radius:14px;text-shadow:0 0 6px #FF6A5A,0 0 18px #FF3A2A,0 0 38px #FF3A2A;box-shadow:0 0 10px #FF4A3A,0 0 30px rgba(255,58,42,.6),inset 0 0 14px rgba(255,58,42,.6);animation:neon 5s infinite;margin-bottom:28px;transform:rotate(-3deg)}
+@keyframes neon{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
+.hero h1{font-weight:900;font-size:clamp(34px,4vw,58px);line-height:1.45;letter-spacing:.04em;margin:18px 0 18px;max-width:640px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero h1 em{font-style:normal;color:var(--yl)}
+.hero p.lead{font-size:16px;color:rgba(233,226,208,.82);max-width:520px;margin-bottom:34px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:26px;margin-top:40px;font-family:var(--cond);font-size:14px;letter-spacing:.18em;color:var(--st2)}
+.hero .meta span{display:flex;align-items:center;gap:8px}
+.hero .meta span::before{content:"";width:8px;height:8px;background:var(--yl);transform:rotate(45deg)}
+.hero .badge{position:absolute;right:6%;bottom:110px;z-index:2;width:150px;height:150px}
+.hero .badge svg{width:100%;height:100%;animation:rot 20s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.hero .badge b{position:absolute;inset:0;display:grid;place-items:center;color:var(--yl)}
+.hero .badge b svg{width:56px;height:56px;animation:none}
+.hero>.haz{position:absolute;left:0;right:0;bottom:0;z-index:3}
+/* section */
+.sec{padding:120px 0;position:relative}
+.shd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px}
+.shd .more{font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:15px;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--yl);padding-bottom:4px;white-space:nowrap}
+/* drawers */
+.cat{background:linear-gradient(180deg,var(--nv),var(--nv2))}
+.chest{background:linear-gradient(180deg,#8E2F22,#6E2219);border-radius:14px;padding:22px;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -6px 0 rgba(0,0,0,.3),0 40px 70px -30px rgba(0,0,0,.7);position:relative}
+.chest::before{content:"";position:absolute;left:50%;top:-26px;width:180px;height:30px;margin-left:-90px;border:6px solid #5B6678;border-bottom:0;border-radius:14px 14px 0 0}
+.drs{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.dr{position:relative;height:330px;overflow:hidden;background:#0E141E;border-radius:6px;box-shadow:inset 0 6px 14px rgba(0,0,0,.8)}
+.dr img{position:absolute;left:0;right:0;top:0;height:74%;width:100%;object-fit:cover;filter:brightness(.9)}
+.dr .front{position:absolute;inset:0;background:linear-gradient(180deg,#A9B2BF,#7D8796 50%,#9AA4B2);border-radius:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.3),0 -10px 20px rgba(0,0,0,.4);transition:transform .9s var(--ease);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#141C29}
+.dr .front::before{content:"";position:absolute;left:18%;right:18%;top:22px;height:12px;border-radius:6px;background:linear-gradient(180deg,#E5E9EE,#8B95A3);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.dr .front::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);border-radius:6px;pointer-events:none}
+.dr .lab{background:#F2EBDA;padding:6px 10px;border:1px solid rgba(0,0,0,.25);box-shadow:inset 0 0 0 3px #F2EBDA,inset 0 0 0 4px rgba(0,0,0,.25);text-align:center;position:relative;z-index:1}
+.dr .lab b{display:block;font-family:var(--sten);font-weight:800;font-size:22px;letter-spacing:.04em;line-height:1}
+.dr .lab small{font-size:11.5px;font-weight:700}
+.dr:hover .front,.dr.peek .front{transform:translateY(68%)}
+.dr .no{position:absolute;right:14px;top:44px;font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.2em;color:#3A4556;z-index:1}
+/* grid */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+/* one of a kind */
+.ooak{background:var(--iv2);color:#1E2430}
+.ooak .bay{color:var(--rs)}.ooak .bay b{background:var(--rs);color:#fff}
+.ooak .h2{color:#141C29}
+.ooak .sub{color:#545C69}
+.og>div{min-width:0}
+.og{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.oph{position:relative}
+.oph img{width:100%;aspect-ratio:4/3.3;object-fit:cover;filter:sepia(.15)}
+.oph .ins{position:absolute;right:-14px;bottom:24px;font-family:var(--sten);font-weight:900;font-size:30px;letter-spacing:.06em;color:var(--red);border:4px solid var(--red);padding:4px 16px;transform:rotate(-10deg) scale(1.6);opacity:0;background:rgba(244,239,227,.85);transition:transform .5s cubic-bezier(.34,1.56,.64,1) .6s,opacity .3s ease .6s}
+.oph.in .ins{transform:rotate(-10deg) scale(1);opacity:1}
+.chk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.chk div{background:#fff;border:1px solid #DCD3BF;padding:14px 12px;text-align:center;font-size:13px;font-weight:700}
+.chk i{display:block;font-style:normal;font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.2em;color:var(--rs);margin-bottom:2px}
+.ranks{display:grid;gap:14px;margin-top:30px}
+.rk{display:grid;grid-template-columns:76px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #DCD3BF;padding:18px 22px}
+.rk .L{font-family:var(--sten);font-weight:900;font-size:56px;line-height:1;text-align:center;color:#141C29}
+.rk:nth-child(1) .L{color:#2F7D4F}.rk:nth-child(3) .L{color:var(--rs)}
+.rk h4{font-size:16px;font-weight:900}
+.rk p{font-size:13.5px;color:#545C69;line-height:1.75}
+.gauge{display:flex;gap:4px;margin:8px 0 6px}
+.gauge i{width:30px;height:8px;background:#E3DCCB;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.gauge i.on{background:#141C29}
+.rk:nth-child(1) .gauge i.on{background:#2F7D4F}.rk:nth-child(3) .gauge i.on{background:var(--rs)}
+.ranks.in .gauge i{transform:none}
+.ranks.in .gauge i:nth-child(2){transition-delay:.1s}.ranks.in .gauge i:nth-child(3){transition-delay:.2s}.ranks.in .gauge i:nth-child(4){transition-delay:.3s}.ranks.in .gauge i:nth-child(5){transition-delay:.4s}
+/* ship pay */
+.sp2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--nv2);border:1px solid var(--ln);padding:34px}
+.box h3{font-family:var(--sten);font-weight:800;font-size:34px;letter-spacing:.03em;line-height:1}
+.box h3 small{display:block;font-family:'Noto Sans JP';font-size:14px;font-weight:700;color:var(--st2);letter-spacing:.06em;margin-top:6px}
+.pays{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 16px}
+.pays div{background:var(--iv2);color:#141C29;height:64px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;border-radius:6px}
+.pays svg{width:26px;height:26px}
+.box .nt{font-size:13px;color:rgba(233,226,208,.65)}
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+.tbl th,.tbl td{padding:13px 10px;border-bottom:1px solid var(--ln);text-align:left}
+.tbl th{font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:12.5px;color:var(--st2)}
+.tbl td:last-child,.tbl th:last-child{text-align:right}
+.tbl td:last-child{font-family:var(--cond);font-weight:700;font-size:19px;color:var(--yl)}
+/* member envelope */
+.mem{padding:110px 0}
+.mb{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:linear-gradient(120deg,#1E2A3D,#26344A);border:1px solid var(--ln);padding:50px 60px;overflow:hidden}
+.mb::before{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;color:rgba(255,255,255,.04)}
+.env{position:relative;width:340px;height:220px;margin:40px auto 0;perspective:900px}
+.env .bk{position:absolute;inset:0;background:#C9A878;border-radius:4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.env .card{position:absolute;left:18px;right:18px;top:16px;height:180px;background:var(--iv2);color:#141C29;border:2px dashed var(--rs);padding:20px;text-align:center;transition:transform 1.2s var(--ease) .9s;z-index:2}
+.env .card small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.3em;font-size:12px;color:var(--rs)}
+.env .card b{display:block;font-family:var(--sten);font-weight:900;font-size:40px;line-height:1;margin:6px 0}
+.env .card p{font-size:12.5px;font-weight:700}
+.env .fr{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(160deg,#D8BB8C,#C19F6C);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);border-radius:4px}
+.env .fl{position:absolute;left:0;right:0;top:0;height:62%;z-index:4;background:linear-gradient(180deg,#B8955F,#CDAE7C);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s var(--ease) .3s}
+.env .seal{position:absolute;left:50%;top:52%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--rs);z-index:5;display:grid;place-items:center;color:var(--iv2);transition:opacity .4s .2s}
+.env .seal svg{width:28px;height:28px}
+.mb.in .env .fl{transform:rotateX(180deg);z-index:1}
+.mb.in .env .seal{opacity:0}
+.mb.in .env .card{transform:translateY(-110px)}
+.mf{display:flex;gap:10px;margin-top:24px}
+.mf input{flex:1;height:56px;background:var(--nv);border:1px solid var(--ln);padding:0 16px;font-size:15px;outline:none}
+.mf input:focus{border-color:var(--yl)}
+.mok{display:none;margin-top:16px;color:var(--yl);font-weight:700;font-size:14px}
+@media(max-width:960px){
+ .hero{min-height:0}.hero .w{padding-top:50px;padding-bottom:80px}
+ .hero .bgi::after{background:linear-gradient(180deg,rgba(20,28,41,.3),rgba(20,28,41,.92) 60%)}
+ .hero .bgi img{object-position:70% 50%}
+ .neon{font-size:32px}
+ .hero h1{font-size:30px;margin-top:150px}
+ .hero .ctas .btn{flex:1 1 100%}
+ .hero .badge{display:none}
+ .hero .meta{flex-wrap:wrap;gap:12px 20px}
+ .sec{padding:80px 0}
+ .shd{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:34px}
+ .drs{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .drs::-webkit-scrollbar{display:none}
+ .dr{scroll-snap-align:start;height:300px}
+ .dr .front{transform:translateY(58%);justify-content:flex-start;padding-top:46px}
+ .chest{padding:14px}
+ .grid4{grid-template-columns:1fr 1fr;gap:12px}
+ .pcard .tx{padding:12px}.pcard h3{font-size:13px}.pcard .pr{font-size:18px}.add{width:38px;height:38px}
+ .tagp span{font-size:13px;min-width:56px;padding:10px 8px 6px}
+ .og,.sp2,.mb{grid-template-columns:1fr;gap:34px}
+ .chk{grid-template-columns:1fr 1fr}
+ .rk{grid-template-columns:56px 1fr;gap:12px;padding:16px}.rk .L{font-size:44px}
+ .box{padding:24px 18px}
+ .pays{grid-template-columns:1fr 1fr 1fr}.pays div{font-size:11px;flex-direction:column;gap:2px;height:70px}
+ .mb{padding:30px 18px}
+ .env{width:280px;height:180px}.env .card{height:150px}.env .card b{font-size:32px}
+ .mf{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="sc" viewBox="0 0 64 64"><g class="scorp"><ellipse cx="32" cy="27" rx="5" ry="4"/><path d="M32 31c-4 0-7 4-7 9s3 8 7 8 7-3 7-8-3-9-7-9z"/><path d="M28 25c-5-2-8-5-10-10M36 25c5-2 8-5 10-10"/><path d="M18 15c-4-1-6 2-4 5 1 1 3 1 4-1M18 15c1-3 4-4 6-2"/><path d="M46 15c4-1 6 2 4 5-1 1-3 1-4-1M46 15c-1-3-4-4-6-2"/><path d="M26 36l-8-3M26 40l-9 1M27 44l-8 4M38 36l8-3M38 40l9 1M37 44l8 4"/><path d="M32 48c0 6 4 10 10 10s9-6 6-11c-2-3-6-3-7 0"/><path d="M41 47l-2-4 4 1"/></g></symbol></svg>
+
+<div class="op" id="op">
+  <div class="bg"><img src="img/shelf.jpg" alt=""></div>
+  <div class="shutter"><svg class="emb"><use href="#sc"/></svg>
+    <div class="plate"><span class="r a"></span><span class="r b"></span><small>GARAGE ACCESS</small><b>Garage・Scorpion</b><button id="enter"><span class="bl"></span>ENTER<span>― 入場する</span></button></div>
+  </div>
+  <div class="haz mv"></div>
+  <button class="skip" id="skip">SKIP</button>
+</div>
+
+<div class="ann"><div class="tr"><span>すべて一点もの。売り切れ次第、終了です</span><span>ひとつずつ状態を確認して出品しています</span><span>クレジットカード・Apple Payでお支払いいただけます</span><span>すべて一点もの。売り切れ次第、終了です</span><span>ひとつずつ状態を確認して出品しています</span><span>クレジットカード・Apple Payでお支払いいただけます</span></div></div>
+<header class="hd"><div class="w">
+  <a href="index.html" class="logo"><span class="em"><svg style="color:#141C29"><use href="#sc"/></svg></span><span><b>Garage・Scorpion</b><small>AMERICAN GOODS</small></span></a>
+  <nav class="nav"><a href="#new">NEW ARRIVALS</a><a href="#category">CATEGORY</a><a href="#ooak">ONE OF A KIND</a><a href="#guide">GUIDE</a><a href="#about">ABOUT</a></nav>
+  <div class="icons"><a href="#new" aria-label="検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></a><a href="#member" aria-label="会員"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a><a href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10.2L21 7H7.2"/><circle cx="10" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="cnt">0</span></a></div>
+</div></header>
+
+<section class="hero">
+  <div class="bgi"><img src="img/hero.jpg" alt="ブリキ看板やナンバープレートが掛かったガレージの壁"></div>
+  <div class="w">
+    <span class="neon">OPEN</span>
+    <p class="bay"><b>GARAGE BAY 01</b>AMERICAN GOODS STORE</p>
+    <h1>アメリカの古き良き<br>ガレージから、<em>一点もの</em>を。</h1>
+    <p class="lead">ブリキ看板、<wbr>ナンバープレート、<wbr>キッチン雑貨。<wbr>ひとつずつ<wbr>状態を<wbr>確かめて、<wbr>ガレージの<wbr>棚に<wbr>並べています。</p>
+    <div class="ctas"><a href="#new" class="btn btn-y">商品を見る<small>SHOP NOW</small></a><a href="product.html" class="btn btn-o">今すぐ購入</a></div>
+    <div class="meta"><span>ONE OF A KIND</span><span>CHECKED ONE BY ONE</span><span>TOKYO · KATSUSHIKA</span></div>
+  </div>
+  <div class="badge"><svg viewBox="0 0 150 150"><defs><path id="cpb" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><text font-family="Barlow Condensed" font-weight="700" font-size="14" letter-spacing="5" fill="#F2C230"><textPath href="#cpb">GARAGE · SCORPION · EST. TOKYO · </textPath></text></svg><b><svg><use href="#sc"/></svg></b></div>
+  <div class="haz"></div>
+</section>
+
+<section class="sec cat" id="category">
+  <div class="w">
+    <div class="shd"><div><p class="bay rv"><b>GARAGE BAY 02</b>CATEGORY</p><h2 class="h2 rv d1">OPEN THE DRAWER</h2><p class="sub rv d2">引き出しを<wbr>開けるように、<wbr>気に<wbr>なる<wbr>棚を<wbr>のぞいてみてください。</p></div></div>
+    <div class="chest rv">
+      <div class="drs">
+        <a href="#new" class="dr"><img src="img/p1.jpg" alt="ブリキ看板"><span class="front"><span class="no">01</span><span class="lab"><b>TIN SIGNS</b><small>ブリキ看板</small></span></span></a>
+        <a href="#new" class="dr"><img src="img/p2.jpg" alt="ナンバープレート"><span class="front"><span class="no">02</span><span class="lab"><b>PLATES</b><small>ナンバープレート</small></span></span></a>
+        <a href="#new" class="dr"><img src="img/p4.jpg" alt="キッチン雑貨"><span class="front"><span class="no">03</span><span class="lab"><b>KITCHEN</b><small>キッチン雑貨</small></span></span></a>
+        <a href="#new" class="dr"><img src="img/p5.jpg" alt="ガレージ用品"><span class="front"><span class="no">04</span><span class="lab"><b>GARAGE</b><small>ガレージ用品</small></span></span></a>
+        <a href="#new" class="dr"><img src="img/p7.jpg" alt="アパレル小物"><span class="front"><span class="no">05</span><span class="lab"><b>APPAREL</b><small>アパレル小物</small></span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="new">
+  <div class="w">
+    <div class="shd"><div><p class="bay rv"><b>GARAGE BAY 03</b>NEW ARRIVALS</p><h2 class="h2 rv d1">JUST IN</h2><p class="sub rv d2">今週ガレージに<wbr>入ったばかりの<wbr>一点ものです。</p></div><a href="#new" class="more rv">VIEW ALL →</a></div>
+    <div class="grid4" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec ooak" id="ooak">
+  <div class="w og">
+    <div>
+      <p class="bay rv"><b>GARAGE BAY 04</b>ONE OF A KIND</p>
+      <h2 class="h2 rv d1">CHECKED<br>ONE BY ONE</h2>
+      <p class="sub rv d2">古物商の<wbr>店と<wbr>して、<wbr>ひとつずつ<wbr>状態を<wbr>確認して<wbr>出品しています。<wbr>同じ<wbr>ものは<wbr>二度と<wbr>入らないかもしれない、<wbr>一点ものばかりです。</p>
+      <div class="oph rv" id="oph"><img src="img/d4.jpg" alt="状態を確認しているナンバープレート"><span class="ins">INSPECTED</span></div>
+      <div class="chk rv"><div><i>STEP 1</i>クリーニング</div><div><i>STEP 2</i>傷・サビの確認</div><div><i>STEP 3</i>採寸</div><div><i>STEP 4</i>撮影・出品</div></div>
+    </div>
+    <div>
+      <h3 class="rv" style="font-weight:900;font-size:22px;margin-top:6px">状態ランクの<wbr>見方</h3>
+      <p class="rv" style="font-size:14px;color:#545C69;margin-top:6px">すべての<wbr>商品に、<wbr>A・B・Cの<wbr>状態ランクを<wbr>つけています。<wbr>古い<wbr>ものならではの<wbr>味わいも、<wbr>ありの<wbr>ままに<wbr>お伝えします。</p>
+      <div class="ranks" id="ranks">
+        <div class="rk rv"><span class="L">A</span><div><h4>とても良い</h4><div class="gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p>目立つ傷や<wbr>サビが<wbr>ほとんど<wbr>なく、<wbr>きれいな<wbr>状態です。</p></div></div>
+        <div class="rk rv d1"><span class="L">B</span><div><h4>使用感あり</h4><div class="gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p>小さな<wbr>傷や色あせが<wbr>ありますが、<wbr>飾る・<wbr>使うのに<wbr>問題の<wbr>ない<wbr>状態です。</p></div></div>
+        <div class="rk rv d2"><span class="L">C</span><div><h4>味わいあり</h4><div class="gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><p>サビ・へ<wbr>こみ・塗装のは<wbr>がれが<wbr>あります。<wbr>ヴィンテージの<wbr>風合いと<wbr>してお楽しみください。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="guide">
+  <div class="w">
+    <div class="shd"><div><p class="bay rv"><b>GARAGE BAY 05</b>SHIPPING &amp; PAYMENT</p><h2 class="h2 rv d1">PAY &amp; SHIP</h2></div></div>
+    <div class="sp2">
+      <div class="box rv"><h3>PAYMENT<small>お支払い方法</small></h3>
+        <div class="pays">
+          <div><svg viewBox="0 0 26 26" fill="none" stroke="#141C29" stroke-width="1.6"><rect x="3" y="6" width="20" height="14" rx="2"/><path d="M3 10h20M7 16h5"/></svg>クレジットカード</div>
+          <div><svg viewBox="0 0 26 26" fill="none" stroke="#141C29" stroke-width="1.6"><rect x="7" y="3" width="12" height="20" rx="3"/><path d="M11 19h4"/></svg>Apple Pay</div>
+          <div><svg viewBox="0 0 26 26" fill="none" stroke="#141C29" stroke-width="1.6"><rect x="7" y="3" width="12" height="20" rx="3"/><path d="M11 19h4"/></svg>Google Pay</div>
+        </div>
+        <p class="nt">お支払いは、<wbr>Squareの<wbr>安全な<wbr>決済ページで<wbr>行います。<wbr>カード情報が<wbr>当店に<wbr>保存される<wbr>ことは<wbr>ありません。</p>
+      </div>
+      <div class="box rv d1"><h3>SHIPPING<small>送料の目安</small></h3>
+        <table class="tbl"><tr><th>SIZE</th><th>商品の例</th><th>送料</th></tr>
+          <tr><td>S</td><td>マグカップ・<wbr>キータグ</td><td>¥800</td></tr>
+          <tr><td>M</td><td>ナンバープレート・看板<wbr>（小）</td><td>¥1,200</td></tr>
+          <tr><td>L</td><td>ガソリン缶・ツールボックス</td><td>¥1,800</td></tr></table>
+        <p class="nt" style="margin-top:14px">※地域や<wbr>同梱に<wbr>よって<wbr>変わる<wbr>場合が<wbr>あります。<wbr>商品ページで<wbr>ご確認ください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mem" id="member">
+  <div class="w">
+    <div class="mb rv" id="mb">
+      <div>
+        <p class="bay"><b>GARAGE BAY 06</b>MEMBERS</p>
+        <h2 class="h2">MEMBERS ONLY</h2>
+        <p class="sub">メール会員に<wbr>登録すると、<wbr>会員限定クーポンと<wbr>新入荷の<wbr>お知らせが<wbr>届きます。<wbr>一点ものの<wbr>入荷を<wbr>見逃しません。</p>
+        <form class="mf" id="mf"><input type="email" placeholder="メールアドレス" required><button class="btn btn-y" type="submit">登録する</button></form>
+        <p class="mok" id="mok">ご登録<wbr>ありがとう<wbr>ございます。<wbr>クーポンを<wbr>お送りします。<wbr>（見本の<wbr>ため送信されません）</p>
+      </div>
+      <div class="env"><div class="bk"></div><div class="card"><small>MEMBERS ONLY</small><b>COUPON</b><p>会員限定クーポン</p></div><div class="fr"></div><div class="fl"></div><div class="seal"><svg><use href="#sc"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft" id="about">
+  <div class="haz"></div>
+  <div class="w">
+    <div class="grid">
+      <div><a href="index.html" class="logo"><span class="em"><svg style="color:#141C29"><use href="#sc"/></svg></span><span><b>Garage・Scorpion</b><small>AMERICAN GOODS</small></span></a><p style="margin-top:16px;max-width:300px">アメリカの<wbr>古き良きガレージから、<wbr>一点ものの<wbr>雑貨を<wbr>お届けする<wbr>オンラインショップです。</p></div>
+      <div><h4>ABOUT US</h4><dl><dt>屋号</dt><dd>Garage・Scorpion</dd><dt>所在地</dt><dd>東京都葛飾区</dd><dt>古物商許可</dt><dd>東京都公安委員会</dd></dl></div>
+      <div><h4>SHOP</h4><ul><li><a href="#new">新入荷</a></li><li><a href="#category">カテゴリ</a></li><li><a href="cart.html">カート</a></li><li><a href="#member">メール会員</a></li></ul></div>
+      <div><h4>GUIDE</h4><ul><li><a href="#guide">送料・お支払い</a></li><li><a href="#ooak">状態ランクに<wbr>ついて</a></li><li><a href="#">特定商取引法に<wbr>基づく<wbr>表記</a></li><li><a href="#">プライバシーポリシー</a></li></ul></div>
+    </div>
+    <div class="bt"><span>写真は<wbr>イメージです<wbr>（AI生成）。</span><span>© Garage・Scorpion</span></div>
+    <div class="big">GARAGE · SCORPION</div>
+  </div>
+</footer>
+<div class="toast" id="toast"><i>✓</i><span>カートに<wbr>入れました</span><a href="cart.html">カートを見る</a></div>
+
+<script src="app.js"></script>
+<script>
+document.getElementById('grid').innerHTML=PRODUCTS.map(cardHTML).join('');bindAdds();
+// opening
+(function(){var op=document.getElementById('op');var seen=false;try{seen=sessionStorage.getItem('gs_op')}catch(e){}
+ if(seen||location.hash==='#skip'){op.remove();return}
+ document.body.style.overflow='hidden';
+ function open(){if(op.classList.contains('open'))return;op.classList.add('open');try{sessionStorage.setItem('gs_op','1')}catch(e){}setTimeout(function(){op.classList.add('gone');document.body.style.overflow=''},2700);setTimeout(function(){op.remove()},3800)}
+ document.getElementById('enter').onclick=open;document.getElementById('skip').onclick=function(){open()};setTimeout(open,3200)})();
+reveal();
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}})},{threshold:.3});['oph','ranks','mb'].forEach(function(i){io2.observe(document.getElementById(i))});
+document.getElementById('mf').addEventListener('submit',function(e){e.preventDefault();document.getElementById('mok').style.display='block'});
+</script>
+</body>
+</html>
