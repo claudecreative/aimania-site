@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_medaka_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_medaka_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=ca4d5cde/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_medaka_ok","1")}catch(e){}try{document.cookie="aim_medaka_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>塗料をさがす｜少量塗料のめだか</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css?v=3">
+<style>
+body{background:var(--sky)}
+.nav{position:absolute}
+.wrap{display:grid;grid-template-columns:356px 1fr;padding-right:58px;min-height:100vh}
+/* filter panel */
+.side{padding:330px 0 60px 58px}
+.fp{position:sticky;top:24px;width:262px;background:#fff;border-radius:18px;max-height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden}
+.fp .fh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--ln)}
+.fp .fh b{font-family:var(--en);font-weight:700;font-size:20px;line-height:1}
+.fp .fh b small{font-family:'Zen Maru Gothic';font-size:11.5px;margin-left:6px}
+.fp .fh button{font-size:12px;font-weight:700;color:#5E7BB0;text-decoration:underline}
+.fp .fb{overflow:auto;padding:4px 18px 18px;scrollbar-width:thin}
+.fs{padding:14px 0 12px;border-bottom:1px dashed var(--ln)}
+.fs:last-child{border-bottom:0}
+.fs h4{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;font-weight:900;margin-bottom:8px}
+.fs h4 span{font-family:var(--en);font-weight:700;font-size:11px;letter-spacing:.08em;color:#7C95C2}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.uses button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px 8px;border-radius:12px;background:var(--sky3);text-align:left;font-size:12.5px;font-weight:700;line-height:1.35;transition:.2s;position:relative}
+.uses button svg{width:24px;height:24px;stroke:var(--nv);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
+.uses button em,.chips button em,.tones button em,.gl button em{font-style:normal;font-family:var(--en);font-size:10.5px;font-weight:600;opacity:.6}
+.uses button em{position:absolute;right:9px;top:8px}
+.uses button.on{background:var(--nv);color:#fff}.uses button.on svg{stroke:#fff}
+.fams{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.fams button{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative;transition:transform .2s}
+.fams button:hover{transform:scale(1.1)}
+.fams button.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 2px #fff,0 0 0 4px var(--nv)}
+.fams button.on::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--nv)}
+.fams button[disabled]{opacity:.25;cursor:default}
+.fams-l{font-size:11.5px;margin-top:6px;min-height:18px;color:#5E7BB0;font-weight:700}
+.tones{display:grid;gap:4px}
+.tones button{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:10px;font-size:13px;font-weight:700;transition:.2s}
+.tones button:hover{background:var(--sky3)}
+.tones button .tri{display:flex}.tones button .tri i{width:14px;height:14px;border-radius:50%;margin-right:-4px;box-shadow:0 0 0 1.5px #fff}
+.tones button em{margin-left:auto}
+.tones button.on{background:var(--nv);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;border:1.5px solid var(--ln);font-size:12.5px;font-weight:700;transition:.2s}
+.chips button.on{background:var(--nv);border-color:var(--nv);color:#fff}
+.chips button[disabled],.uses button[disabled],.tones button[disabled],.gl button[disabled]{opacity:.35;cursor:default}
+.gl{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.gl button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:12px;font-size:11px;font-weight:700;line-height:1.3;transition:.2s}
+.gl button i{width:28px;height:28px;border-radius:50%;background:var(--sky2)}
+.gl button:nth-child(1) i{background:#8ECDE2}
+.gl button:nth-child(2) i{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.35),transparent 40%),#8ECDE2}
+.gl button:nth-child(3) i{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.7),transparent 38%),#8ECDE2}
+.gl button:nth-child(4) i{background:radial-gradient(circle at 32% 28%,#fff 0 12%,rgba(255,255,255,.6) 20%,transparent 42%),#6FBCD6}
+.gl button.on{background:var(--nv);color:#fff}
+/* main */
+.mainc{padding:110px 0 120px;min-width:0}
+.top{display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:end;margin-bottom:28px}
+.top .ttl{font-size:clamp(56px,6vw,88px)}
+.top h1{font-size:18px;font-weight:900;margin-top:10px}
+.top .art{width:300px;animation:float 6s ease-in-out infinite;margin-bottom:-10px}
+.sbar{position:relative;z-index:30}
+.sbox{display:flex;align-items:center;background:#fff;border-radius:999px;height:68px;padding:0 8px 0 26px;box-shadow:0 20px 40px -30px rgba(14,62,143,.6)}
+.sbox svg.mg{width:24px;height:24px;stroke:var(--nv);fill:none;stroke-width:2.2;flex:0 0 auto}
+.sbox input{flex:1;border:0;outline:none;font-size:18px;font-weight:700;padding:0 16px;background:none;min-width:0}
+.sbox input::placeholder{color:#8EA4CB;font-weight:500}
+.sbox .clr{width:32px;height:32px;border-radius:50%;background:var(--sky3);display:none;place-items:center;margin-right:6px}
+.sbox .clr.on{display:grid}.sbox .clr svg{width:14px;height:14px;stroke:var(--nv);stroke-width:2.4}
+.sbox .go{height:52px;padding:0 28px;border-radius:999px;background:var(--nv);color:#fff;font-weight:700;font-size:16px}
+.sugg{position:absolute;left:0;right:0;top:76px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 24px 50px -24px rgba(14,62,143,.6);display:none}
+.sugg.on{display:block}
+.sugg a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:15px}
+.sugg a:hover,.sugg a.hl{background:var(--sky3)}
+.sugg a i{width:26px;height:26px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.sugg a img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.sugg a small{margin-left:auto;font-family:var(--en);font-size:12px;opacity:.6}
+.sugg .sh{font-family:var(--en);font-weight:700;font-size:11px;letter-spacing:.1em;color:#7C95C2;padding:6px 12px 2px}
+.kw{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.kw span{font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.06em;margin-right:4px}
+.kw button{height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.55);font-size:13px;font-weight:700;transition:background .2s}
+.kw button:hover{background:#fff}
+.stats{display:flex;gap:10px;margin:28px 0 30px}
+.stats div{flex:1;background:rgba(255,255,255,.55);border-radius:18px;padding:14px 18px;display:flex;align-items:baseline;gap:10px}
+.stats b{font-family:var(--en);font-weight:700;font-size:38px;line-height:1}
+.stats small{font-size:12.5px;font-weight:700}
+.stats div:first-child{background:var(--nv);color:#fff}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.bar .count{font-size:14px;font-weight:700;display:flex;align-items:baseline;gap:6px}
+.bar .count b{font-family:var(--en);font-weight:700;font-size:34px;line-height:1}
+.act{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.act button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 8px 0 12px;border-radius:999px;background:#fff;font-size:12.5px;font-weight:700}
+.act button i{width:12px;height:12px;border-radius:50%}
+.act button svg{width:16px;height:16px;padding:3px;border-radius:50%;background:var(--sky3);stroke:var(--nv);stroke-width:2.4}
+.sort{position:relative;display:flex;align-items:center;gap:8px;height:42px;padding:0 6px 0 16px;border-radius:999px;background:#fff;font-size:13px;font-weight:700}
+.sort select{border:0;background:var(--sky3);height:32px;border-radius:999px;padding:0 14px;font-weight:700;font-size:13.5px;outline:none;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid .pc2{animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.morew{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:40px}
+.prog{width:240px;height:6px;border-radius:3px;background:rgba(255,255,255,.6);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--nv);border-radius:3px;transition:width .4s}
+.morew p{font-family:var(--en);font-weight:700;font-size:14px}
+.none{background:#fff;border-radius:24px;padding:50px 20px;text-align:center}
+.none img{width:180px;margin:0 auto 10px}.none p{font-weight:700;margin-bottom:16px}
+.disc{font-size:12px;opacity:.75;margin-top:40px}
+.fbtn{display:none}
+.sheetf{display:none}
+@media(max-width:1180px){.wrap{grid-template-columns:320px 1fr;padding-right:36px}.side{padding-left:36px}.nav{left:36px}.grid{grid-template-columns:repeat(3,1fr)}.top{grid-template-columns:1fr 220px}.top .art{width:220px}}
+@media(max-width:860px){
+ .wrap{display:block;padding:0}
+ .side{position:fixed;inset:auto 0 0 0;z-index:430;padding:0;transform:translateY(105%);transition:transform .5s var(--ease)}
+ .side.on{transform:none}
+ .fp{position:relative;top:auto;width:100%;max-height:82vh;border-radius:24px 24px 0 0}
+ .sheetf{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);background:#fff}
+ .sheetf button{flex:1}
+ .mainc{padding:84px 16px 110px}
+ .top{grid-template-columns:1fr 120px;gap:10px}.top .ttl{font-size:52px}.top h1{font-size:15px}.top .art{width:120px}
+ .sbox{height:56px;padding:0 6px 0 18px}.sbox input{font-size:16px;padding:0 10px}.sbox .go{height:44px;padding:0 16px;font-size:14px}
+ .sugg{top:64px}
+ .kw{flex-wrap:nowrap;overflow-x:auto;margin:12px -16px 0;padding:0 16px;scrollbar-width:none}.kw button{flex:0 0 auto}
+ .stats{gap:6px;margin:18px 0}.stats div{flex-direction:column;gap:0;padding:10px 12px;border-radius:14px}.stats b{font-size:26px}.stats small{font-size:11px}
+ .fbtn{display:flex;position:sticky;top:8px;z-index:60;gap:8px;margin-bottom:14px}
+ .fbtn button{flex:1;height:46px;border-radius:999px;background:var(--nv);color:#fff;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 20px -12px rgba(14,62,143,.7)}
+ .fbtn button svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+ .fbtn .sort{flex:1;justify-content:center;padding:0 4px}
+ .bar .sort{display:none}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .pc2 .pnm{font-size:14.5px}.pc2 .ptx{padding:10px 10px 12px}.pc2 .ppr{font-size:17px}.qadd{width:36px;height:36px}
+}
+</style>
+</head>
+<body>
+<div id="ld" aria-hidden="true"><div><b>LOADING</b><img src="img/a1.png" alt=""></div></div>
+<nav class="nav" id="nav" aria-label="メインメニュー">
+  <a href="index.html" class="lg"><i></i><b>medaka</b></a>
+  <ul>
+    <li><a href="index.html#about">ABOUT</a></li>
+    <li><a href="shop.html" class="cur">SEARCH</a></li>
+    <li><a href="index.html#items">ITEMS</a></li>
+    <li><a href="index.html#use">BY USE</a></li>
+    <li><a href="index.html#guide">GUIDE</a></li>
+    <li><a href="index.html#contact">CONTACT</a></li>
+  </ul>
+  <span class="jp">少量塗料のめだか</span>
+</nav>
+<div class="tr">
+  <a href="#" class="lgn" aria-label="ログイン"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.4"/><path d="M3.6 17.5c1.3-3.3 3.6-5 6.4-5s5.1 1.7 6.4 5"/></svg></a>
+  <a href="#" class="fv" aria-label="お気に入り"><svg viewBox="0 0 20 20"><path d="M10 17s-6-3.8-6-8.3A3.4 3.4 0 0 1 10 6.6a3.4 3.4 0 0 1 6 2.1C16 13.2 10 17 10 17z"/></svg></a>
+  <a href="#" class="cart" data-opencart><svg viewBox="0 0 20 20"><path d="M2 3h3l2 9h9l2-6H6"/><circle cx="8" cy="16.5" r="1.2"/><circle cx="14" cy="16.5" r="1.2"/></svg>CART<b class="cnt">0</b></a>
+  <button class="burger" id="burger" aria-label="メニュー"><svg viewBox="0 0 18 18"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
+</div>
+
+<div class="wrap">
+  <aside class="side" id="side" aria-label="絞り込み">
+    <div class="fp">
+      <div class="fh"><b>FILTER<small>絞り込み</small></b><button id="reset">すべて解除</button></div>
+      <div class="fb" id="fb"></div>
+      <div class="sheetf"><button class="pillb" style="background:#fff;color:var(--nv);border:1.5px solid var(--ln)" id="sheetReset">解除</button><button class="pillb or" id="sheetGo">結果を見る</button></div>
+    </div>
+  </aside>
+
+  <main class="mainc">
+    <div class="top">
+      <div><div class="ttl">SEARCH</div><h1>500種の少量塗料から、ちょうどいい1缶を。</h1></div>
+      <img class="art" src="img/a2.png" alt="">
+    </div>
+    <div class="sbar">
+      <form class="sbox" id="sform" role="search" autocomplete="off">
+        <svg class="mg" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg>
+        <input id="q" type="search" placeholder="色・用途・商品名で探す（例：ブルー 木部）" aria-label="キーワードで探す">
+        <button type="button" class="clr" id="qclr" aria-label="キーワードを消す"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+        <button class="go">検索</button>
+      </form>
+      <div class="sugg" id="sugg" role="listbox"></div>
+    </div>
+    <div class="kw"><span>POPULAR</span><button data-k="ミント">ミント</button><button data-k="ウォルナット">ウォルナット</button><button data-k="黒板">黒板塗料</button><button data-k="模型">模型用カラー</button><button data-k="さび止め">さび止め</button><button data-k="ゴールド">ゴールド</button><button data-k="ネイビー">ネイビー</button></div>
+    <div class="stats"><div><b id="st1">500</b><small>種類の塗料と道具</small></div><div><b id="st2">53</b><small>色</small></div><div><b id="st3">13</b><small>シリーズ</small></div></div>
+
+    <div class="fbtn"><button id="openF"><svg viewBox="0 0 20 20"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg>絞り込み<span id="fcount"></span></button><label class="sort"><select id="sort2" aria-label="並び替え"></select></label></div>
+    <div class="bar">
+      <p class="count"><b id="cnt">500</b>件</p>
+      <div class="act" id="act"></div>
+      <label class="sort">並び替え<select id="sort" aria-label="並び替え"><option value="rec">おすすめ順</option><option value="new">新着順</option><option value="low">価格が安い順</option><option value="high">価格が高い順</option><option value="color">色順</option></select></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="morew" id="morew"></div>
+    <p class="disc">※サンプルデザインです。商品名・価格（サンプル価格）・在庫は、今のショップの内容に差し替えます。商品写真はイメージです。</p>
+  </main>
+</div>
+
+<nav class="spnav" aria-label="スマホメニュー">
+  <a href="index.html"><svg viewBox="0 0 26 26"><path d="M4 12l9-7 9 7v9H4z"/></svg>ホーム</a>
+  <a href="#" id="spF"><svg viewBox="0 0 26 26"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L22 22"/></svg>さがす</a>
+  <a href="#"><svg viewBox="0 0 26 26"><circle cx="13" cy="9" r="4.5"/><path d="M4.5 23c1.6-4.4 4.6-6.6 8.5-6.6s6.9 2.2 8.5 6.6"/></svg>ログイン</a>
+  <a href="#" class="cart" data-opencart><svg viewBox="0 0 26 26"><path d="M3 4h3l2.6 12h11.2L22 8H7.4"/><circle cx="10.5" cy="21" r="1.6"/><circle cx="18" cy="21" r="1.6"/></svg>カート<b class="cnt">0</b></a>
+</nav>
+
+<script src="app.js?v=3"></script>
+<script>
+(function(){
+const {ITEMS,C,F,FAMHEX,TONEHEX,img,yen,card}=MEDAKA;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('load',()=>setTimeout(()=>$('#ld').classList.add('out'),300));setTimeout(()=>$('#ld').classList.add('out'),2000);
+$('#st1').textContent=ITEMS.length;$('#st2').textContent=C.length;$('#st3').textContent=new Set(ITEMS.map(p=>p.sk)).size;
+const kana=s=>(s||'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).toLowerCase();
+ITEMS.forEach(p=>p.hay=kana([p.name,p.series,p.color,p.fam,p.tone,p.cat,p.gloss,...p.use,...p.mat,p.fam+'系'].join(' ')));
+const ICON={'屋内家具':'<path d="M6 11V6h12v5M4 11h16v4H4zM6 15v5M18 15v5"/>','屋外・ガーデン':'<path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/>','壁・天井':'<path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>','鉄部・門扉':'<path d="M4 20V8M20 20V8M4 9h16M8 9v11M12 9v11M16 9v11M4 6l2-2 2 2M16 6l2-2 2 2"/>','模型・ホビー':'<path d="M3 15l3-5h10l4 5z"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>','小物・雑貨':'<path d="M6 9h12l-1.5 11h-9z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>'};
+const KEYS=['use','fam','tone','mat','gloss','price','cat'];
+const st={q:'',sort:'rec',show:24};KEYS.forEach(k=>st[k]=new Set());
+// read url
+const sp=new URLSearchParams(location.search);sp.forEach((v,k)=>{if(KEYS.includes(k))v.split(',').forEach(x=>x&&st[k].add(x));if(k==='q')st.q=v;if(k==='sort')st.sort=v});
+function priceKey(p){return F.price.find(r=>p.price>=r[1]&&p.price<r[2])[0]}
+function match(p,skip){
+ if(st.q){const ws=kana(st.q).split(/\s+/).filter(Boolean);if(!ws.every(w=>p.hay.includes(w)))return false}
+ for(const k of KEYS){if(k===skip||!st[k].size)continue;const S=st[k];
+  if(k==='use'&&!p.use.some(u=>S.has(u)))return false;
+  if(k==='mat'&&!p.mat.some(u=>S.has(u)))return false;
+  if(k==='fam'&&!S.has(p.fam))return false;
+  if(k==='tone'&&!S.has(p.tone))return false;
+  if(k==='gloss'&&!S.has(p.gloss))return false;
+  if(k==='cat'&&!S.has(p.cat))return false;
+  if(k==='price'&&!S.has(priceKey(p)))return false}
+ return true}
+function countFor(k,v){return ITEMS.filter(p=>match(p,k)&&(k==='use'?p.use.includes(v):k==='mat'?p.mat.includes(v):k==='price'?priceKey(p)===v:p[k]===v)).length}
+function buildFilters(){const on=(k,v)=>st[k].has(v)?'on':'';
+ const sec=(t,en,body)=>`<div class="fs"><h4>${t}<span>${en}</span></h4>${body}</div>`;
+ const n=(k,v)=>countFor(k,v);
+ $('#fb').innerHTML=
+ sec('用途','USE',`<div class="uses">${F.use.map(u=>{const c=n('use',u);return `<button data-k="use" data-v="${u}" class="${on('use',u)}" ${c||st.use.has(u)?'':'disabled'}><svg viewBox="0 0 24 24">${ICON[u]}</svg>${u}<em>${c}</em></button>`}).join('')}</div>`)+
+ sec('色の系統','COLOR',`<div class="fams">${F.fam.map(f=>{const c=n('fam',f);return `<button data-k="fam" data-v="${f}" class="${on('fam',f)}" style="background:${FAMHEX[f]}" title="${f}（${c}）" aria-label="${f}" ${c||st.fam.has(f)?'':'disabled'}></button>`}).join('')}</div><p class="fams-l" id="famL">${[...st.fam].join('・')||'色をえらぶ'}</p>`)+
+ sec('色トーン','TONE',`<div class="tones">${F.tone.map(t=>{const c=n('tone',t);return `<button data-k="tone" data-v="${t}" class="${on('tone',t)}" ${c||st.tone.has(t)?'':'disabled'}><span class="tri">${TONEHEX[t].map(h=>`<i style="background:${h}"></i>`).join('')}</span>${t==='ペール'?'ペール（淡い）':t==='ナチュラル'?'ナチュラル（くすみ）':t}<em>${c}</em></button>`}).join('')}</div>`)+
+ sec('塗る素材','MATERIAL',`<div class="chips">${F.mat.map(m=>{const c=n('mat',m);return `<button data-k="mat" data-v="${m}" class="${on('mat',m)}" ${c||st.mat.has(m)?'':'disabled'}>${m}<em>${c}</em></button>`}).join('')}</div>`)+
+ sec('仕上がりのつや','GLOSS',`<div class="gl">${F.gloss.map(g=>{const c=n('gloss',g);return `<button data-k="gloss" data-v="${g}" class="${on('gloss',g)}" ${c||st.gloss.has(g)?'':'disabled'}><i></i>${g}<em>${c}</em></button>`}).join('')}</div>`)+
+ sec('価格帯','PRICE',`<div class="chips">${F.price.map(r=>{const c=n('price',r[0]);return `<button data-k="price" data-v="${r[0]}" class="${on('price',r[0])}" ${c||st.price.has(r[0])?'':'disabled'}>${r[0]}<em>${c}</em></button>`}).join('')}</div>`)+
+ sec('種類','CATEGORY',`<div class="chips">${F.cat.map(r=>{const c=n('cat',r);return `<button data-k="cat" data-v="${r}" class="${on('cat',r)}" ${c||st.cat.has(r)?'':'disabled'}>${r}<em>${c}</em></button>`}).join('')}</div>`);
+ $$('#fb [data-k]').forEach(b=>b.onclick=()=>{const S=st[b.dataset.k];S.has(b.dataset.v)?S.delete(b.dataset.v):S.add(b.dataset.v);st.show=24;run()});
+ $$('#fb .fams button').forEach(b=>{b.onmouseenter=()=>$('#famL').textContent=b.title;b.onmouseleave=()=>$('#famL').textContent=[...st.fam].join('・')||'色をえらぶ'})}
+const SORT={rec:(a,b)=>b.score-a.score,new:(a,b)=>(b.isNew-a.isNew)||(b.score-a.score),low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,color:(a,b)=>F.fam.indexOf(a.fam)-F.fam.indexOf(b.fam)||a.hex.localeCompare(b.hex)};
+let res=[];
+function run(push=true){res=ITEMS.filter(p=>match(p)).sort(SORT[st.sort]);
+ $('#cnt').textContent=res.length;
+ const g=$('#grid');
+ if(!res.length){g.innerHTML='';$('#morew').innerHTML=`<div class="none" style="width:100%"><img src="img/a3.png" alt="" style="width:110px"><p>条件に合う塗料が見つかりませんでした。<br>条件をひとつ外してみてください。</p><button class="pillb" id="clrAll">条件をすべて解除</button></div>`;$('#clrAll').onclick=clearAll}
+ else{g.innerHTML=res.slice(0,st.show).map(card).join('');
+  const sh=Math.min(st.show,res.length);$('#morew').innerHTML=`<div class="prog"><i style="width:${sh/res.length*100}%"></i></div><p>${sh} / ${res.length}</p>${sh<res.length?'<button class="pillb" id="more">もっと見る</button>':''}`;
+  if($('#more'))$('#more').onclick=()=>{st.show+=24;const prev=g.children.length;run();[...g.children].slice(0,prev).forEach(c=>c.style.animation='none')}}
+ // active chips
+ const act=[];if(st.q)act.push(['q',st.q,`「${st.q}」`]);KEYS.forEach(k=>st[k].forEach(v=>act.push([k,v,v])));
+ $('#act').innerHTML=act.map(a=>`<button data-rk="${a[0]}" data-rv="${a[1]}">${a[0]==='fam'?`<i style="background:${FAMHEX[a[1]]}"></i>`:''}${a[2]}<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>`).join('');
+ $$('#act button').forEach(b=>b.onclick=()=>{if(b.dataset.rk==='q'){st.q='';$('#q').value=''}else st[b.dataset.rk].delete(b.dataset.rv);st.show=24;run()});
+ const fc=KEYS.reduce((a,k)=>a+st[k].size,0);$('#fcount').textContent=fc?`（${fc}）`:'';$('#sheetGo').textContent=`${res.length}件を見る`;
+ $('#qclr').classList.toggle('on',!!st.q);
+ buildFilters();
+ if(push){const u=new URLSearchParams();if(st.q)u.set('q',st.q);KEYS.forEach(k=>st[k].size&&u.set(k,[...st[k]].join(',')));if(st.sort!=='rec')u.set('sort',st.sort);history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''))}}
+function clearAll(){KEYS.forEach(k=>st[k].clear());st.q='';$('#q').value='';st.show=24;run()}
+$('#reset').onclick=clearAll;$('#sheetReset').onclick=clearAll;
+// sort
+$('#sort2').innerHTML=$('#sort').innerHTML;$('#sort').value=st.sort;$('#sort2').value=st.sort;
+['#sort','#sort2'].forEach(s=>$(s).onchange=e=>{st.sort=e.target.value;$('#sort').value=$('#sort2').value=st.sort;run()});
+// search + suggest
+const q=$('#q');q.value=st.q;let hi=-1;
+function sugg(){const v=kana(q.value.trim());const box=$('#sugg');if(!v){box.classList.remove('on');return}
+ const cols=C.filter(c=>kana(c.name+c.fam).includes(v)).slice(0,5);
+ const series=[...new Set(ITEMS.map(p=>p.series))].filter(s=>kana(s).includes(v)).slice(0,3);
+ const uses=F.use.concat(F.mat).filter(s=>kana(s).includes(v)).slice(0,3);
+ const prods=ITEMS.filter(p=>p.hay.includes(v)).slice(0,4);
+ let h='';if(cols.length)h+='<p class="sh">COLOR</p>'+cols.map(c=>`<a href="#" data-s="${c.name}"><i style="background:${c.hex}"></i>${c.name}<small>${ITEMS.filter(p=>p.color===c.name).length}件</small></a>`).join('');
+ if(series.length||uses.length)h+='<p class="sh">KEYWORD</p>'+series.concat(uses).map(s=>`<a href="#" data-s="${s}"><i style="background:var(--sky3)"></i>${s}<small>${ITEMS.filter(p=>p.hay.includes(kana(s))).length}件</small></a>`).join('');
+ if(prods.length)h+='<p class="sh">ITEM</p>'+prods.map(p=>`<a href="#" data-open="${p.id}"><img src="${img(p)}" alt="">${p.name}<small>${yen(p.price)}円〜</small></a>`).join('');
+ box.innerHTML=h||'<p class="sh">候補が見つかりません。Enterでそのまま検索できます</p>';box.classList.add('on');hi=-1;
+ box.querySelectorAll('[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();q.value=a.dataset.s;go()})}
+function go(){st.q=q.value.trim();st.show=24;$('#sugg').classList.remove('on');run();$('.bar').scrollIntoView({behavior:'smooth',block:'start'})}
+q.addEventListener('input',sugg);q.addEventListener('focus',sugg);
+q.addEventListener('keydown',e=>{const as=$$('#sugg a');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,k)=>a.classList.toggle('hl',k===hi))}if(e.key==='Enter'&&hi>=0&&as[hi]){e.preventDefault();as[hi].click()}});
+$('#sform').onsubmit=e=>{e.preventDefault();go()};
+$('#qclr').onclick=()=>{q.value='';st.q='';run();q.focus()};
+document.addEventListener('click',e=>{if(!e.target.closest('.sbar'))$('#sugg').classList.remove('on')});
+$$('.kw [data-k]').forEach(b=>b.onclick=()=>{q.value=b.dataset.k;go()});
+// sp sheet
+const side=$('#side'),ov=()=>document.getElementById('ov');
+const openF=e=>{e&&e.preventDefault();side.classList.add('on');ov().classList.add('on');ov().onclick=closeF};
+const closeF=()=>{side.classList.remove('on');ov().classList.remove('on')};
+$('#openF').onclick=openF;$('#spF').onclick=e=>{e.preventDefault();q.focus();window.scrollTo({top:0,behavior:'smooth'})};$('#sheetGo').onclick=()=>{closeF();$('.bar').scrollIntoView({behavior:'smooth'})};
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+document.addEventListener('DOMContentLoaded',()=>run(false));
+if(document.readyState!=='loading')run(false);
+})();
+</script>
+</body>
+</html>
