@@ -269,6 +269,148 @@ button{border:0;background:none;cursor:pointer}
  .gf .in{padding:12px}.gfs{flex-direction:column;align-items:stretch}
  .co dl{grid-template-columns:110px 1fr}
 }
+
+
+.pi{position:relative;display:flex;align-items:flex-end}
+img.pr{height:var(--h);width:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.pi.new::after{content:"NEW";position:absolute;left:50%;top:-26px;transform:translateX(-50%);font-family:var(--en);font-weight:900;font-size:10px;letter-spacing:.1em;color:#fff;background:var(--co);padding:3px 8px;border-radius:999px;opacity:0;transition:opacity .4s ease 1.2s;animation:pop 2s ease-in-out infinite}
+.pi.new.on::after{opacity:1}
+.row{padding:0 3%}
+.shelf{height:52%;bottom:6%}
+.stage .ph::after{background:linear-gradient(180deg,rgba(255,255,255,0) 22%,rgba(255,255,255,.95) 50%)}
+@media(max-width:960px){img.pr{height:calc(var(--h)*.66)}}
+/* ===== ANALYTICS v2 ===== */
+.card2{display:none}
+.live{position:absolute;right:18px;top:96px;width:272px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:16px;box-shadow:0 30px 60px -24px rgba(21,68,52,.45);z-index:3;animation:fl 7s ease-in-out infinite;animation-delay:-2s}
+.live .lh{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--sub)}
+.live .lh b{display:inline-flex;align-items:center;gap:5px;background:var(--gr);color:#fff;font-family:var(--en);font-size:10px;letter-spacing:.12em;padding:2px 8px;border-radius:999px}
+.live .lh b::before{content:"";width:6px;height:6px;border-radius:50%;background:#7CF2B7;animation:blk 1.2s infinite}
+@keyframes blk{50%{opacity:.2}}
+.live .lh span{margin-left:auto}
+.kp3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.kp3 div{background:var(--bg);border-radius:10px;padding:8px 8px 6px}
+.kp3 small{display:block;font-size:9.5px;color:var(--sub);font-weight:700}
+.kp3 b{font-family:var(--en);font-weight:900;font-size:20px;line-height:1.2;color:var(--ink)}
+.kp3 b em{font-style:normal;font-size:10px;color:var(--co);margin-left:2px}
+.spark{position:relative;height:74px;border-radius:10px;background:linear-gradient(180deg,#fff,var(--bg));overflow:hidden}
+.spark svg{width:100%;height:100%}
+.spark .ln2{fill:none;stroke:var(--gr);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:drw 2.6s var(--ease) 1s forwards}
+.spark .ar2{opacity:0;animation:fdi 1s ease 2.6s forwards}
+.spark .pk{opacity:0;animation:fdi .6s ease 3.2s forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+@keyframes fdi{to{opacity:1}}
+.spark .tag2{position:absolute;right:10px;top:6px;font-size:9.5px;font-weight:700;color:#fff;background:var(--co);padding:2px 8px;border-radius:999px;opacity:0;animation:fdi .6s ease 3.3s forwards}
+.spark .ax{position:absolute;left:8px;right:8px;bottom:3px;display:flex;justify-content:space-between;font-size:8.5px;color:#9AA7A2}
+.rate{display:flex;align-items:center;gap:10px;margin-top:10px}
+.rate .rg2{width:46px;height:46px;flex:0 0 46px}
+.rate .rg2 circle.f{stroke-dasharray:126;stroke-dashoffset:126;animation:rg 2s var(--ease) 1.4s forwards}
+@keyframes rg{to{stroke-dashoffset:52}}
+.rate p{font-size:10.5px;color:var(--sub);line-height:1.5}
+.rate p b{display:block;font-size:12px;color:var(--ink)}
+.voice{margin-top:10px;height:34px;position:relative;overflow:hidden;border-radius:10px;background:var(--co2)}
+.voice div{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:11px;font-weight:700;color:#9C3B2E;transform:translateY(100%);opacity:0;transition:.6s var(--ease)}
+.voice div.on{transform:none;opacity:1}
+.voice div.out{transform:translateY(-100%);opacity:0}
+.card1{z-index:3}
+/* report dashboard */
+.rep{border-radius:26px}
+.rep .top{gap:12px}
+.tabs{display:flex;gap:4px;padding:12px 20px 0;border-bottom:1px solid var(--ln)}
+.tabs button{position:relative;padding:10px 14px 12px;font-size:13px;font-weight:700;color:var(--sub);transition:color .3s}
+.tabs button.on{color:var(--gr)}
+.tabs button::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px;background:var(--co);transform:scaleX(0);transition:transform .4s var(--ease)}
+.tabs button.on::after{transform:none}
+.tabs .prog{margin-left:auto;align-self:center;width:60px;height:3px;border-radius:2px;background:var(--ln);overflow:hidden;position:relative}
+.tabs .prog i{position:absolute;inset:0;background:var(--gr);transform-origin:left;transform:scaleX(0)}
+.tabs .prog i.run{animation:tp 4.5s linear forwards}
+@keyframes tp{to{transform:scaleX(1)}}
+.views{position:relative;min-height:330px}
+.vw{position:absolute;inset:0;padding:20px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .5s,transform .6s var(--ease),visibility .5s}
+.vw.on{opacity:1;visibility:visible;transform:none}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.kp4 div{border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kp4 small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}
+.kp4 b{font-family:var(--en);font-weight:900;font-size:22px}
+.kp4 em{font-style:normal;font-size:10.5px;font-weight:700;color:#2E9E6B;margin-left:4px}
+.g2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.pane{border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.pane h5{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+.pane h5 span{color:var(--co)}
+.lc2 svg{width:100%;height:120px}
+.lc2 .a1{fill:none;stroke:var(--gr);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500}
+.lc2 .a2{fill:none;stroke:var(--co);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500}
+.vw.on .lc2 .a1,.vw.on .lc2 .a2{transition:stroke-dashoffset 2s var(--ease) .2s;stroke-dashoffset:0}
+.vw.on .lc2 .a2{transition-delay:.5s}
+.lg2{display:flex;gap:12px;font-size:10px;color:var(--sub);margin-top:4px}
+.lg2 i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.hb{display:grid;gap:8px}
+.hb div{display:grid;grid-template-columns:44px 1fr 34px;gap:8px;align-items:center;font-size:11px;font-weight:700}
+.hb span{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
+.hb span i{display:block;height:100%;width:var(--w);border-radius:6px;background:var(--gr);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.hb div:nth-child(3) span i{background:var(--co)}
+.vw.on .hb span i{transform:none}
+.hb b{font-family:var(--en);text-align:right}
+/* voice view */
+.senti{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.senti i{height:100%;transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.vw.on .senti i{transform:none}
+.senti i:nth-child(1){background:var(--gr);width:62%}.senti i:nth-child(2){background:#B8CFC5;width:24%;transition-delay:.15s}.senti i:nth-child(3){background:var(--co);width:14%;transition-delay:.3s}
+.sl{display:flex;justify-content:space-between;font-size:10px;color:var(--sub)}
+.cloud{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cloud span{border-radius:999px;padding:4px 10px;font-weight:700;background:var(--gr3);color:var(--gr);opacity:0;transform:scale(.7);transition:.5s cubic-bezier(.34,1.56,.64,1)}
+.vw.on .cloud span{opacity:1;transform:none}
+.cloud span.l{font-size:15px}.cloud span.m{font-size:12.5px}.cloud span.s{font-size:11px;background:var(--bg);color:var(--sub)}
+.cloud span.c{background:var(--co2);color:#B0473A}
+.quotes{display:grid;gap:8px}
+.quotes div{font-size:11.5px;line-height:1.6;background:var(--bg);border-radius:10px;padding:9px 11px 9px 14px;position:relative}
+.quotes div::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--gr)}
+.quotes div.n::before{background:var(--co)}
+.quotes b{display:block;font-size:10px;color:var(--sub)}
+/* price view */
+.pc3{display:flex;align-items:flex-end;justify-content:space-around;height:170px;border-bottom:1px solid var(--ln);padding-top:20px}
+.pc3 div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;width:22%;height:100%}
+.pc3 i{width:100%;height:var(--h);border-radius:10px 10px 0 0;background:var(--gr3);transform:scaleY(0);transform-origin:bottom;transition:transform 1.1s var(--ease);position:relative}
+.pc3 div.best i{background:linear-gradient(180deg,var(--co),#FF9A8B)}
+.vw.on .pc3 i{transform:none}
+.pc3 b{font-family:var(--en);font-size:13px}
+.pc3 small{font-size:10px;color:var(--sub);font-weight:700}
+.pc3 em{font-style:normal;font-family:var(--en);font-weight:900;font-size:15px}
+.pc3 .best em{color:var(--co)}
+.note2{margin-top:10px;font-size:11.5px;background:var(--co2);color:#9C3B2E;border-radius:10px;padding:9px 12px;font-weight:700}
+/* store heatmap */
+.hm{display:grid;grid-template-columns:52px repeat(6,1fr);gap:4px;font-size:10px;font-weight:700;color:var(--sub);align-items:center}
+.hm i{height:30px;border-radius:6px;background:var(--gr);opacity:0;transition:opacity .5s ease}
+.vw.on .hm i{opacity:var(--o)}
+.hm i.hot{background:var(--co)}
+.hm .hd2{text-align:center}
+.hmk{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:10px;color:var(--sub)}
+.hmk span{width:80px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(30,91,71,.15),var(--gr),var(--co))}
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.ins div{border-radius:12px;padding:10px 12px;background:var(--gr3);font-size:11px;color:var(--gr);font-weight:700}
+.ins div b{display:block;font-size:13px;color:var(--ink)}
+.rep .ft2{display:none}
+@media(max-width:960px){
+ .live{width:220px;right:10px;top:70px;padding:12px}
+ .kp3 b{font-size:16px}.spark{height:56px}.rate,.voice{display:none}
+ .kp4{grid-template-columns:1fr 1fr}
+ .g2{grid-template-columns:1fr}
+ .views{min-height:640px}
+ .tabs{overflow-x:auto;padding:10px 12px 0}.tabs button{white-space:nowrap;padding:8px 10px 10px;font-size:12px}.tabs .prog{display:none}
+ .vw{padding:14px}
+ .ins{grid-template-columns:1fr}
+ .hm{grid-template-columns:40px repeat(6,1fr)}
+}
+
+.stw{position:relative}
+.stage{aspect-ratio:.92}
+.live{top:18px;right:18px;width:250px;padding:14px}
+.kp3{margin:10px 0 8px}
+.spark{height:62px}
+.card1{display:none}
+.chipR{position:absolute;right:-34px;bottom:-30px;z-index:4;width:250px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 24px 50px -20px rgba(21,68,52,.4);animation:fl 6s ease-in-out infinite;animation-delay:-1s}
+.chipR .rate{margin-top:0}
+.shelf{height:48%;bottom:5%}
+@media(max-width:960px){.card1{left:8px;bottom:auto;top:auto;display:none}.chipR{right:8px;bottom:-84px;width:230px}.hero{padding-bottom:120px}.chipR .rate,.chipR .voice{display:flex}.chipR .voice{display:block}.live{width:200px;top:12px;right:12px}.spark{height:48px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.pr{opacity:1;transform:none}}
 </style>
 </head>
@@ -289,15 +431,22 @@ button{border:0;background:none;cursor:pointer}
       <div class="ctas"><a href="#contact" class="btn btn-co">まずは話を聞いてみる<i>→</i></a><a href="#flow" class="btn btn-ol">サービスの<wbr>流れを<wbr>見る</a></div>
       <div class="hnote"><span>小さく<wbr>始められる</span><span>売り場選びから<wbr>相談できる</span><span>結果を<wbr>レポートで<wbr>お届け</span></div>
     </div>
-    <div class="stage" id="stage">
+    <div class="stw"><div class="stage" id="stage">
       <div class="ph"><img src="img/shelf.jpg" alt="新商品が並ぶ小売店の棚"></div>
       <div class="card1"><i>🛒</i><div>新商品が<wbr>売り場に<wbr>並びました<small>テスト販売を<wbr>開始</small></div></div>
       <div class="card2">お客さまの反応<div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:85%"></i></div></div>
-      <div class="shelf">
-        <div class="row r1"><span class="pr box c1"></span><span class="pr jar c3"></span><span class="pr bt c4"></span><span class="pr box c2 new"></span><span class="pr can c5"></span></div>
-        <div class="row r2"><span class="pr bag c6"></span><span class="pr can c1"></span><span class="pr jar c2"></span><span class="pr box c4"></span><span class="pr bt c3"></span></div>
+      <div class="live" id="live">
+        <div class="lh"><b>LIVE</b>テスト販売 3日目<span>C店</span></div>
+        <div class="kp3"><div><small>手に取った人</small><b class="cu" data-to="128">0</b></div><div><small>試食した人</small><b class="cu" data-to="64">0</b></div><div><small>購入</small><b class="cu" data-to="37">0</b><b style="font-size:0"></b></div></div>
+        <div class="spark"><svg viewBox="0 0 240 74" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E5B47" stop-opacity=".25"/><stop offset="1" stop-color="#1E5B47" stop-opacity="0"/></linearGradient></defs><path class="ar2" d="M0 60 C20 58 30 54 50 55 S80 50 100 46 S130 44 150 40 S180 18 200 14 S230 22 240 20 L240 74 L0 74Z" fill="url(#sg)"/><path class="ln2" d="M0 60 C20 58 30 54 50 55 S80 50 100 46 S130 44 150 40 S180 18 200 14 S230 22 240 20"/><circle class="pk" cx="200" cy="14" r="4" fill="#FF7461" stroke="#fff" stroke-width="2"/></svg><span class="tag2">夕方に反応 ↑</span><div class="ax"><span>10:00</span><span>14:00</span><span>18:00</span><span>20:00</span></div></div>
       </div>
-      <svg class="hand" id="hand" viewBox="0 0 70 70"><path d="M20 60c-4-8-6-16-4-24l6-14c1-3 5-2 5 1v10l2-18c0-3 5-3 5 0v16l2-14c1-3 5-2 5 1v16l3-9c1-3 5-2 5 1l-3 18c-1 8-6 14-14 16z" fill="#F3C9B4" stroke="#C98F76" stroke-width="1.5"/></svg>
+      <div class="shelf">
+        <div class="row r1"><span class="pi"><img class="pr" src="img/b1.png" alt="" style="--h:93px"></span><span class="pi"><img class="pr" src="img/b3.png" alt="" style="--h:54px"></span><span class="pi new"><img class="pr" src="img/b2.png" alt="" style="--h:90px"></span><span class="pi"><img class="pr" src="img/b4.png" alt="" style="--h:65px"></span><span class="pi"><img class="pr" src="img/b5.png" alt="" style="--h:85px"></span></div>
+        <div class="row r2"><span class="pi"><img class="pr" src="img/b6.png" alt="" style="--h:78px"></span><span class="pi"><img class="pr" src="img/b8.png" alt="" style="--h:85px"></span><span class="pi"><img class="pr" src="img/b9.png" alt="" style="--h:71px"></span><span class="pi"><img class="pr" src="img/b7.png" alt="" style="--h:63px"></span><span class="pi"><img class="pr" src="img/b10.png" alt="" style="--h:86px"></span></div>
+      </div>
+      
+    </div>
+    <div class="chipR"><div class="rate"><svg class="rg2" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="none" stroke="#E8F1ED" stroke-width="6"/><circle class="f" cx="23" cy="23" r="20" fill="none" stroke="#FF7461" stroke-width="6" stroke-linecap="round" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" font-family="Noto Sans" font-weight="900" font-size="11" fill="#1D2A26">29%</text></svg><p><b>試食からの購入率</b>試食した人の約3割が購入</p></div><div class="voice" id="voice"><div class="on">💬 「甘さひかえめで食べやすい」</div><div>💬 「この価格なら、また買いたい」</div><div>💬 「パッケージで中身が分かると◎」</div></div></div>
     </div>
   </div>
 </section>
@@ -338,13 +487,38 @@ button{border:0;background:none;cursor:pointer}
         <div class="lc rv d3"><span class="ic"><svg viewBox="0 0 26 26"><rect x="3" y="6" width="8" height="14" rx="1.5"/><rect x="15" y="6" width="8" height="14" rx="1.5"/><path d="M7 10v6M19 12v4"/></svg></span><h3>売り場ごとの<wbr>違い</h3><p>店舗や<wbr>売り場に<wbr>よって、<wbr>反応が<wbr>どう<wbr>変わるか。</p></div>
       </div>
       <div class="rep rv d1" id="rep">
-        <div class="top"><i></i><i></i><i></i>テスト販売レポート<span>画面イメージ</span></div>
-        <div class="bd">
-          <div><h4>売り場ごとの<wbr>売れ<wbr>行き</h4><div class="chart"><div><i style="--h:44%"></i><small>A店</small></div><div><i style="--h:62%"></i><small>B店</small></div><div><i style="--h:92%"></i><small>C店</small></div><div><i style="--h:55%"></i><small>D店</small></div></div></div>
-          <div><h4>お客さまの<wbr>声メモ</h4><div class="memo"><div><b>試食した方</b>思ったより<wbr>甘さが<wbr>ひかえめで<wbr>食べやすい</div><div><b>手に取った方</b>パッケージで<wbr>中身が<wbr>もう<wbr>少し<wbr>分かると<wbr>嬉しい</div><div><b>購入した方</b>この<wbr>価格なら、<wbr>また<wbr>買いたい</div></div></div>
+        <div class="top"><i></i><i></i><i></i>テスト販売レポート｜新商品 ジャム（試作）<span>画面イメージ</span></div>
+        <div class="tabs" id="tabs"><button class="on">売れ行き</button><button>お客さまの声</button><button>価格の受け止め方</button><button>売り場ごとの違い</button><span class="prog"><i id="tpg"></i></span></div>
+        <div class="views">
+          <div class="vw on">
+            <div class="kp4"><div><small>手に取った人</small><b>412</b><em>▲</em></div><div><small>試食した人</small><b>236</b></div><div><small>購入数</small><b>118</b><em>▲</em></div><div><small>購入率</small><b>29%</b></div></div>
+            <div class="g2">
+              <div class="pane lc2"><h5>日別の売れ行き<span>7日間</span></h5><svg viewBox="0 0 300 120" preserveAspectRatio="none"><g stroke="#EEF2F0"><line x1="0" y1="30" x2="300" y2="30"/><line x1="0" y1="60" x2="300" y2="60"/><line x1="0" y1="90" x2="300" y2="90"/></g><path class="a2" d="M0 96 L50 82 L100 86 L150 64 L200 58 L250 40 L300 30"/><path class="a1" d="M0 106 L50 100 L100 98 L150 86 L200 82 L250 70 L300 60"/></svg><div class="lg2"><span><i style="background:#FF7461"></i>試食</span><span><i style="background:#1E5B47"></i>購入</span><span style="margin-left:auto">1日目〜7日目</span></div></div>
+              <div class="pane"><h5>売り場ごとの購入数</h5><div class="hb"><div>A店<span><i style="--w:46%"></i></span><b>22</b></div><div>B店<span><i style="--w:62%"></i></span><b>30</b></div><div>C店<span><i style="--w:96%"></i></span><b>46</b></div><div>D店<span><i style="--w:40%"></i></span><b>20</b></div></div><p style="font-size:10.5px;color:var(--sub);margin-top:10px">駅前のC店で、夕方の購入が多い傾向</p></div>
+            </div>
+          </div>
+          <div class="vw">
+            <div class="g2">
+              <div class="pane"><h5>声の傾向<span>回答 236件</span></h5><div class="senti"><i></i><i></i><i></i></div><div class="sl"><span>好意的 62%</span><span>ふつう 24%</span><span>気になる 14%</span></div>
+                <div class="cloud"><span class="l">食べやすい</span><span class="m">甘さひかえめ</span><span class="s">量がちょうどいい</span><span class="m c">中身が見えにくい</span><span class="l">また買いたい</span><span class="s">ギフトにも</span><span class="m">香りがいい</span><span class="s c">少し高い</span><span class="s">朝食に合う</span></div></div>
+              <div class="pane"><h5>声のメモ</h5><div class="quotes"><div><b>30代・試食した方</b>思ったより甘さがひかえめで食べやすい</div><div class="n"><b>40代・手に取った方</b>パッケージで中身がもう少し分かると嬉しい</div><div><b>20代・購入した方</b>この価格なら、また買いたい</div></div></div>
+            </div>
+          </div>
+          <div class="vw">
+            <div class="g2">
+              <div class="pane"><h5>「この価格なら買う」と答えた割合<span>3つの価格で比較</span></h5><div class="pc3"><div><em>48%</em><i style="--h:48%"></i><b>¥680</b><small>やや安い</small></div><div class="best"><em>71%</em><i style="--h:71%"></i><b>¥580</b><small>ちょうどいい</small></div><div><em>26%</em><i style="--h:26%"></i><b>¥780</b><small>高い</small></div></div><p class="note2">¥580前後が、手に取りやすい価格帯のようです</p></div>
+              <div class="pane"><h5>価格についての声</h5><div class="quotes"><div><b>購入した方</b>このサイズなら妥当だと思う</div><div class="n"><b>購入しなかった方</b>あと少し安ければ試してみたい</div><div><b>試食した方</b>品質を考えると納得できる</div></div></div>
+            </div>
+          </div>
+          <div class="vw">
+            <div class="pane"><h5>売り場 × 時間帯の反応<span>手に取った人の多さ</span></h5>
+              <div class="hm" id="hm"></div>
+              <div class="hmk">少ない<span></span>多い</div></div>
+            <div class="ins"><div>反応がよかった売り場<b>C店（駅前・夕方）</b></div><div>伸びしろのある売り場<b>B店（住宅街・昼）</b></div><div>次の一手<b>パッケージの見直し</b></div></div>
+          </div>
         </div>
-        <div class="ft2"><span>反応が<wbr>よかった<wbr>売り場<b>C店<wbr>（駅前・夕方）</b></span><span>次の一手<b>パッケージの<wbr>見直し</b></span></div>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -428,11 +602,23 @@ button{border:0;background:none;cursor:pointer}
 requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('go'),100));
 const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>10),{passive:true});
 // shelf products appear one by one (loop)
-(()=>{const ps=[...document.querySelectorAll('.pr')],hand=document.getElementById('hand');function run(){ps.forEach(p=>p.classList.remove('on'));hand.classList.remove('on');ps.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),600+i*320));setTimeout(()=>hand.classList.add('on'),600+ps.length*320+300);setTimeout(run,600+ps.length*320+6000)}run()})();
+(()=>{const ps=[...document.querySelectorAll('.pr')],nw=document.querySelector('.pi.new');function run(){ps.forEach(p=>p.classList.remove('on'));nw.classList.remove('on');ps.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),600+i*280));setTimeout(()=>nw.classList.add('on'),600+ps.length*280);setTimeout(run,600+ps.length*280+7000)}run()})();
 // brand split
 (()=>{const q=document.getElementById('bq');let i=0;q.innerHTML=q.innerHTML.split('<br>').map(l=>[...l].map(c=>`<span class="ch" style="transition-delay:${(i++)*.05}s">${c}</span>`).join('')).join('<br>')})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
 document.querySelectorAll('.rv,#bq').forEach(el=>io.observe(el));
+
+// live card
+(()=>{const lv=document.getElementById('live');lv.querySelectorAll('.cu').forEach(el=>{const to=+el.dataset.to,t0=performance.now()+900;(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/2200));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else setInterval(()=>{if(Math.random()<.5)el.textContent=+el.textContent+1},2600+Math.random()*2000)})(t0)});
+const vs=[...document.querySelectorAll('#voice div')];let k=0;setInterval(()=>{vs[k].classList.remove('on');vs[k].classList.add('out');const o=vs[k];setTimeout(()=>o.classList.remove('out'),600);k=(k+1)%vs.length;vs[k].classList.add('on')},2800)})();
+// heatmap
+(()=>{const h=document.getElementById('hm');const tm=['10時','12時','14時','16時','18時','20時'];const st=[['A店',[.2,.35,.3,.4,.55,.3]],['B店',[.3,.6,.55,.4,.35,.2]],['C店',[.25,.35,.4,.7,1,.8]],['D店',[.2,.25,.3,.35,.45,.3]]];let s='<span></span>'+tm.map(x=>`<span class="hd2">${x}</span>`).join('');st.forEach(([n,v])=>{s+=`<span>${n}</span>`+v.map((o,i)=>`<i class="${o>.9?'hot':''}" style="--o:${Math.max(.15,o)};transition-delay:${i*.06}s"></i>`).join('')});h.innerHTML=s})();
+// tabs auto cycle
+(()=>{const bs=[...document.querySelectorAll('#tabs button')],vw=[...document.querySelectorAll('.vw')],pg=document.getElementById('tpg');let i=0,timer=null,started=false;
+function show(n){i=n;bs.forEach((b,k)=>b.classList.toggle('on',k===n));vw.forEach((v,k)=>v.classList.toggle('on',k===n));pg.classList.remove('run');void pg.offsetWidth;pg.classList.add('run')}
+function loop(){clearInterval(timer);timer=setInterval(()=>show((i+1)%bs.length),4500)}
+bs.forEach((b,n)=>b.addEventListener('click',()=>{show(n);loop()}));
+const ob=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;vw[0].classList.remove('on');setTimeout(()=>{show(0);loop()},300)}},{threshold:.3});ob.observe(document.getElementById('rep'))})();
 document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('on')));
 document.getElementById('fm').addEventListener('submit',e=>{e.preventDefault();let ok=true;[['f1',v=>v.trim()],['f2',v=>v.trim()],['f3',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]].forEach(([id,f])=>{const el=document.getElementById(id);const g=!!f(el.value);el.closest('.gq').classList.toggle('err',!g);if(!g)ok=false});if(ok)document.getElementById('gf').classList.add('sent')});
 </script>
