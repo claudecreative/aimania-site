@@ -90,7 +90,7 @@ a{color:inherit;text-decoration:none}
 /* 24:00 */
 .clock{padding:110px 24px 90px;text-align:center;position:relative}
 .clock svg{width:260px;height:260px;margin:0 auto;display:block;overflow:visible}
-.clock .big{font-family:var(--en);font-weight:900;font-size:86px;line-height:1;letter-spacing:-.02em;margin-top:-178px;position:relative}
+.clock .big{white-space:nowrap;font-family:var(--en);font-weight:900;font-size:80px;line-height:1;letter-spacing:-.02em;margin-top:-178px;position:relative}
 .clock .big em{font-style:normal;color:var(--am);animation:bl 2s steps(1) infinite}
 .clock .cap{margin-top:112px}
 .clock .cap b{display:block;font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.24em;color:var(--am)}
@@ -147,6 +147,143 @@ a{color:inherit;text-decoration:none}
 .foot{padding:50px 24px 40px;border-top:1px solid var(--ln);text-align:center}
 .foot .logo{justify-content:center}
 .foot p{font-size:10.5px;color:var(--sub);margin-top:22px;line-height:1.8}
+/* community */
+.comm .cm-lead{padding:0 24px}
+.net{position:relative;height:260px;border:1px solid var(--ln);overflow:hidden}
+.net canvas{width:100%;height:100%;display:block}
+.nt-cap{position:absolute;left:14px;bottom:10px;font-family:var(--en);font-weight:600;font-size:9.5px;letter-spacing:.24em;color:var(--sub)}
+.cm-lead .txt{margin-top:30px}
+.cm-lead h3{font-size:17px;font-weight:500;line-height:1.9;letter-spacing:.1em;margin-bottom:12px}
+.cm-cards{display:grid;gap:34px;padding:56px 24px 0}
+.cm-cards .im{overflow:hidden}
+.cm-cards img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.4s var(--ease)}
+.cm-cards article:hover img{transform:scale(1.05)}
+.cm-cards small{display:block;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.2em;color:var(--am);margin:16px 0 6px}
+.cm-cards h4{font-size:17px;font-weight:500;letter-spacing:.1em}
+.cm-cards p{font-size:13.5px;line-height:2;margin-top:4px}
+.cm-cards .e,.bs .e{display:block;font-family:var(--en);font-style:italic;font-weight:300;font-size:11px;color:var(--sub)}
+.board{margin:70px 24px 0;border:1px solid var(--ln);padding:28px 22px 24px;background:linear-gradient(180deg,#141417,#0F0F12)}
+.board .bh img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-top:20px;opacity:.85}
+.board h3{font-size:18px;font-weight:500;letter-spacing:.08em;line-height:1.7}
+.bs{font-size:13px;margin-top:6px}
+.bf{display:flex;margin-top:22px;border:1px solid rgba(224,164,88,.6)}
+.bf input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--wh);font:inherit;font-size:15px;padding:0 14px;height:52px}
+.bf input::placeholder{color:rgba(237,232,224,.35)}
+.bf button{border:0;background:var(--am);color:var(--bk);font:inherit;font-weight:700;letter-spacing:.2em;padding:0 22px;cursor:pointer}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.note{position:relative;background:#EDE8E0;color:#1a1a1c;padding:16px 12px 12px;font-size:13px;line-height:1.6;min-height:84px;transform:rotate(var(--r));box-shadow:0 10px 18px -10px rgba(0,0,0,.8);animation:pin .6s var(--ease) both}
+.note::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--am);box-shadow:0 0 10px var(--am);transform:translateX(-50%)}
+.note small{display:block;font-family:var(--en);font-weight:600;font-size:9px;letter-spacing:.16em;color:#8a6a3c;margin-top:8px}
+.note.ex{opacity:.78}
+@keyframes pin{from{opacity:0;transform:translateY(-14px) rotate(0)}}
+@media(min-width:960px){
+ .comm .cm-lead{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;padding:0 8vw}
+ .net{height:380px}
+ .cm-lead .txt{margin-top:0}.cm-lead h3{font-size:26px}
+ .cm-cards{grid-template-columns:repeat(3,1fr);gap:36px;padding:90px 8vw 0}
+ .cm-cards article:nth-child(2){margin-top:60px}
+ .cm-cards h4{font-size:20px}
+ .board{margin:100px 8vw 0;padding:50px 50px 40px}
+ .board .bh{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center}
+ .board .bh img{margin:0}
+ .board h3{font-size:26px}
+ .bf{max-width:640px}
+ .notes{grid-template-columns:repeat(5,1fr);gap:18px}
+}
+/* added */
+.hero .open .cd{font-style:normal;color:var(--wh);margin-left:10px;padding-left:10px;border-left:1px solid var(--ln);letter-spacing:.1em}
+.mq{padding:26px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow:hidden}
+.mq .row{display:flex;align-items:center;gap:28px;width:max-content;animation:mqa 36s linear infinite}
+.mq span{font-family:var(--en);font-weight:900;font-size:22px;letter-spacing:.14em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(237,232,224,.5)}
+.mq i{width:8px;height:8px;border-radius:50%;background:var(--am);box-shadow:0 0 10px var(--am)}
+@keyframes mqa{to{transform:translateX(-50%)}}
+.ng{display:grid;gap:40px;padding:0 24px}
+.ng article img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:brightness(.85);transition:filter .8s}
+.ng article:hover img{filter:brightness(1.05)}
+.ng small{display:block;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.22em;color:var(--am);margin:18px 0 8px}
+.ng h3{font-size:17px;font-weight:500;line-height:1.8;letter-spacing:.1em;margin-bottom:8px}
+.ng p{font-size:13.5px;line-height:2}
+.ng .e{display:block;font-family:var(--en);font-style:italic;font-weight:300;font-size:11px;color:var(--sub)}
+.clock .left{font-family:var(--en);font-weight:300;font-size:13px;letter-spacing:.14em;color:var(--am);margin:14px 0 4px}
+.clock .left b{font-weight:900;font-size:20px;color:var(--wh);margin:0 4px}
+.scenes .hint{font-family:var(--en);font-style:italic;font-weight:300;font-size:11px;color:var(--sub);margin-top:14px}
+.sg{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 10px;scrollbar-width:none;cursor:grab}
+.sg::-webkit-scrollbar{display:none}
+.sg.drag{cursor:grabbing;scroll-snap-type:none}
+.sg figure{flex:0 0 78%;scroll-snap-align:start}
+.sg img{width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none;user-select:none}
+.sg figcaption{font-family:var(--en);font-weight:300;font-size:11.5px;letter-spacing:.06em;color:var(--sub);margin-top:10px}
+.lamp{display:none}
+@media(min-width:960px){
+ body{font-size:15px}
+ .app{max-width:none;box-shadow:none}
+ .lamp{display:block;position:fixed;inset:0;z-index:250;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(224,164,88,.10),transparent 70%);mix-blend-mode:screen}
+ .hd{max-width:none;left:0;transform:none;padding:26px 56px}
+ .logo b{font-size:17px}.logo small{font-size:9.5px}
+ .menu{display:none}
+ .nav{position:fixed;top:26px;left:auto;right:56px;transform:none;width:auto;max-width:none;height:auto;background:none;padding:0;opacity:1;visibility:visible;display:flex;gap:30px;z-index:110}
+ .nav a{border:0;padding:12px 0;flex-direction:column;gap:0;align-items:flex-start}
+ .nav a b{font-size:12px;letter-spacing:.2em;transition:color .3s}
+ .nav a span{display:none}
+ .nav a:hover b{color:var(--am)}
+ .hero{height:100vh;max-height:none;min-height:720px}
+ .hero img{object-position:50% 40%}
+ .hero::after{background:linear-gradient(90deg,rgba(14,14,16,.85) 0%,rgba(14,14,16,.2) 45%,rgba(14,14,16,0) 70%),linear-gradient(180deg,rgba(14,14,16,.4) 0%,transparent 25%,transparent 70%,var(--bk) 100%)}
+ .hero .cp{left:8vw;right:auto;bottom:16vh;text-align:left;padding:0;max-width:640px}
+ .hero h1{font-size:46px;line-height:1.7}
+ .hero .en{font-size:15px}
+ .hero .open{font-size:12px}
+ .scroll{left:auto;right:56px;transform:none}
+ .mq span{font-size:34px}
+ .sec{padding:170px 0 60px}
+ .ttl{padding:0 8vw;margin-bottom:60px}
+ .ttl b{font-size:92px}
+ .ttl span{font-size:15px}
+ .ttl i{width:40px;height:3px;margin-top:22px}
+ .ph{display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
+ .ph .im{grid-row:1;margin:0!important}
+ .ph.l .im{grid-column:1/9}.ph.r .im{grid-column:5/13}
+ .ph .im img{aspect-ratio:16/10}
+ .box{grid-row:1;margin:0 0 -70px!important;padding:52px 50px;align-self:end}
+ .ph.l .box{grid-column:8/12}.ph.r .box{grid-column:2/6}
+ .box h3{font-size:24px}
+ .txt{font-size:15px}.txt .e{font-size:12.5px}
+ .ng{grid-template-columns:repeat(3,1fr);gap:40px;padding:0 8vw}
+ .ng article:nth-child(2){margin-top:80px}.ng article:nth-child(3){margin-top:160px}
+ .ng h3{font-size:20px}
+ .clock{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;padding:180px 8vw 120px;text-align:left}
+ .clock .lab{grid-column:1/-1;justify-content:flex-start!important}
+ .clock .dial{position:relative}
+ .clock svg{width:420px;height:420px}
+ .clock .big{font-size:118px;margin-top:-272px;text-align:center;width:420px;margin-left:auto;margin-right:auto;white-space:nowrap}
+ .clock .cap{margin-top:0}
+ .clock .cap p{font-size:16px}
+ .sg{padding:0 8vw 10px;gap:20px}
+ .sg figure{flex:0 0 360px}
+ .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:0 8vw;padding:34px 0 0}
+ .tl::before{left:0;right:0;top:4px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,var(--am),var(--ln) 80%)}
+ .ti{padding:0}
+ .ti::before{left:0;top:-34px}
+ .ti time{font-size:34px}
+ .tln{margin:20px 8vw 0}
+ .neon{padding:180px 0 40px}
+ .neon .ttl{position:absolute;z-index:3;top:200px}
+ .neon .im img{aspect-ratio:21/9;object-position:50% 30%}
+ .neon .cap{left:8vw;bottom:8vw;max-width:520px}
+ .neon .cap p{font-size:22px}
+ #price,#access{max-width:1100px;margin:0 auto}
+ #price .ttl,#access .ttl{padding:0 40px}
+ .pt,.pn,.ac{margin-left:40px;margin-right:40px}
+ .pt dd{font-size:28px}
+ #access{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
+ #access .ttl{grid-column:1/-1}
+ #access .map{margin:0 0 0 40px}#access .ac{margin:0 40px 0 0}
+ .end{padding:220px 8vw 150px}
+ .end h2{font-size:38px}
+ .end .e{font-size:15px}
+ .btn{max-width:460px;margin:50px auto 0;height:72px;font-size:16px}
+ .foot{padding:60px 56px 50px}
+}
 .rv{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ti,.box,.ph .im img,.hero img,.hero h1,.hero .en,#ld .logo{opacity:1!important;transform:none!important}}
@@ -154,7 +291,7 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 <div id="ld" aria-hidden="true"><div class="logo"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span><b>NIGHT DESK</b><small>coworking cafe / open until 24:00</small></span></div></div>
-<div class="app" id="app">
+<div class="app" id="app"><div class="lamp" id="lamp" aria-hidden="true"></div>
 <header class="hd" id="hd">
   <a href="#" class="logo" aria-label="NIGHT DESK トップへ"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span><b>NIGHT DESK</b><small>coworking cafe / open until 24:00</small></span></a>
   <button class="menu" id="menu" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
@@ -164,7 +301,9 @@ a{color:inherit;text-decoration:none}
   <a href="#open"><b>24:00</b><span>営業時間</span></a>
   <a href="#booth"><b>BOOTH</b><span>ワークブース</span></a>
   <a href="#dropin"><b>DROP IN</b><span>ドロップイン</span></a>
+  <a href="#scenes"><b>SCENES</b><span>夜の景色</span></a>
   <a href="#night"><b>A NIGHT</b><span>夜の過ごし方</span></a>
+  <a href="#community"><b>COMMUNITY</b><span>つながり</span></a>
   <a href="#price"><b>PRICE</b><span>料金</span></a>
   <a href="#access"><b>ACCESS</b><span>アクセス</span></a>
 </nav>
@@ -174,10 +313,12 @@ a{color:inherit;text-decoration:none}
   <div class="cp">
     <h1>閉店を気にせず、<br>もう少しだけ。</h1>
     <span class="en">Stay a little longer, until midnight.</span>
-    <span class="open"><i></i>OPEN UNTIL 24:00</span>
+    <span class="open"><i></i>OPEN UNTIL 24:00<em class="cd" id="cd"></em></span>
   </div>
   <div class="scroll"><i></i>Scroll</div>
 </section>
+
+<div class="mq" aria-hidden="true"><div class="row"><span>STAY A LITTLE LONGER</span><i></i><span>OPEN UNTIL MIDNIGHT</span><i></i><span>DROP IN TONIGHT</span><i></i><span>STAY A LITTLE LONGER</span><i></i><span>OPEN UNTIL MIDNIGHT</span><i></i><span>DROP IN TONIGHT</span><i></i></div></div>
 
 <section class="sec" id="afterwork">
   <div class="ttl rv"><p class="lab">AFTER WORK</p><div class="h"><b>After<br>work.</b><span>仕事のあとに</span></div><i></i></div>
@@ -194,17 +335,26 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
+<section class="sec nights" id="nights">
+  <div class="ttl rv"><p class="lab">FOR THESE NIGHTS</p><div class="h"><b>For these<br>nights.</b><span>こんな夜に</span></div><i></i></div>
+  <div class="ng">
+    <article class="rv"><img src="img/study.jpg" alt="デスクライトの下で勉強する人" loading="lazy"><div><small>01 — STUDY</small><h3>資格の勉強を、<br>毎日少しずつ。</h3><p>帰り道に<wbr>寄って、<wbr>今日の<wbr>分だけ<wbr>進める。<span class="e">A little every night.</span></p></div></article>
+    <article class="rv"><img src="img/typing.jpg" alt="ノートパソコンで作業する手元" loading="lazy"><div><small>02 — SIDE PROJECT</small><h3>副業の作業に、<br>もうひと集中。</h3><p>家ではない<wbr>場所で、<wbr>気持ちを<wbr>切り<wbr>替えて。<span class="e">Switch your mind, not your desk at home.</span></p></div></article>
+    <article class="rv"><img src="img/coffee.jpg" alt="湯気の立つコーヒーとノート" loading="lazy"><div><small>03 — THINK</small><h3>考えごとを、<br>ノートに<wbr>書き出す。</h3><p>コーヒーを<wbr>片手に、<wbr>頭の<wbr>中を<wbr>整理する<wbr>夜も。<span class="e">Coffee, a notebook, and your thoughts.</span></p></div></article>
+  </div>
+</section>
+
 <section class="clock rv" id="open">
   <p class="lab" style="justify-content:center">NIGHT DESK — OPEN UNTIL 24:00</p>
-  <svg viewBox="0 0 260 260" aria-hidden="true">
+  <div class="dial"><svg viewBox="0 0 260 260" aria-hidden="true">
     <circle cx="130" cy="130" r="124" fill="none" stroke="rgba(237,232,224,.18)" stroke-width="1"/>
     <g id="ticks"></g>
     <line class="hand hh" x1="130" y1="130" x2="130" y2="66" stroke="#EDE8E0" stroke-width="2" stroke-linecap="round"/>
     <line class="hand hm" x1="130" y1="130" x2="130" y2="20" stroke="#E0A458" stroke-width="1" stroke-linecap="round"/>
     <circle cx="130" cy="130" r="3" fill="#E0A458"/>
   </svg>
-  <p class="big">24<em>:</em>00</p>
-  <div class="cap"><b>OPEN UNTIL MIDNIGHT</b><p class="txt">夜24時まで、<wbr>開いています。<br>仕事帰りに<wbr>寄っても、<wbr>まだ<wbr>時間は<wbr>たっぷり。<span class="e">We keep the lights on until midnight.</span></p></div>
+  <p class="big">24<em>:</em>00</p></div>
+  <div class="cap"><b>OPEN UNTIL MIDNIGHT</b><p class="left" id="left"></p><p class="txt">夜24時まで、<wbr>開いています。<br>仕事帰りに<wbr>寄っても、<wbr>まだ<wbr>時間は<wbr>たっぷり。<span class="e">We keep the lights on until midnight.</span></p></div>
 </section>
 
 <section class="sec" id="booth">
@@ -231,6 +381,19 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
+<section class="sec scenes" id="scenes">
+  <div class="ttl rv"><p class="lab">SCENES</p><div class="h"><b>Scenes.</b><span>夜の景色</span></div><i></i><p class="hint">← drag →</p></div>
+  <div class="sg" id="sg">
+    <figure><img src="img/wide.jpg" alt="夜の店内" loading="lazy"><figcaption>21:10 — 灯りの<wbr>たまる<wbr>店内</figcaption></figure>
+    <figure><img src="img/window.jpg" alt="夜景の見える窓辺の席" loading="lazy"><figcaption>21:40 — 窓の<wbr>外の<wbr>街あかり</figcaption></figure>
+    <figure><img src="img/counter.jpg" alt="カウンター席" loading="lazy"><figcaption>22:15 — カウンターの<wbr>電球色</figcaption></figure>
+    <figure><img src="img/booth.jpg" alt="ワークブース" loading="lazy"><figcaption>22:40 — ブースの<wbr>デスクライト</figcaption></figure>
+    <figure><img src="img/coffee.jpg" alt="コーヒー" loading="lazy"><figcaption>23:00 — 二杯目の<wbr>コーヒー</figcaption></figure>
+    <figure><img src="img/street.jpg" alt="夜の通り" loading="lazy"><figcaption>23:50 — 帰り道の、<wbr>濡れた<wbr>舗道</figcaption></figure>
+  </div>
+  <p class="tln">※写真は<wbr>イメージです。</p>
+</section>
+
 <section class="sec" id="night">
   <div class="ttl rv"><p class="lab">A NIGHT</p><div class="h"><b>A night.</b><span>夜の過ごし方</span></div><i></i></div>
   <div class="tl">
@@ -240,6 +403,25 @@ a{color:inherit;text-decoration:none}
     <div class="ti"><time>23:30</time><b>帰り支度</b><small>Pack up and head home.</small><img src="img/home.jpg" alt="コートを羽織って帰る人の後ろ姿" loading="lazy"></div>
   </div>
   <p class="tln">※使い方の<wbr>一例です。</p>
+</section>
+
+<section class="sec comm" id="community">
+  <div class="ttl rv"><p class="lab">COMMUNITY</p><div class="h"><b>Community.</b><span>夜の、<wbr>ゆる<wbr>いつながり</span></div><i></i></div>
+  <div class="cm-lead rv">
+    <div class="net"><canvas id="net" aria-hidden="true"></canvas><p class="nt-cap">ONE LIGHT, NEXT TO ANOTHER</p></div>
+    <div class="txt"><h3>ひとりで<wbr>来て、<wbr>ひとりで<wbr>集中する。<br>でも、となりにも<wbr>灯りが<wbr>ある。</h3><p>同じ<wbr>時間に、<wbr>それぞれの<wbr>机に<wbr>向かう<wbr>人が<wbr>いる。<wbr>それだけで、<wbr>もう<wbr>少し<wbr>頑張れる<wbr>夜が<wbr>あります。<wbr>話しかけなくても<wbr>いい、<wbr>ゆる<wbr>いつながりを。<span class="e">Work alone, together. Every lamp you see is someone else's night, too.</span></p></div>
+  </div>
+  <div class="cm-cards">
+    <article class="rv"><div class="im"><img src="img/c1.jpg" alt="長いテーブルでそれぞれ作業する人たちの後ろ姿" loading="lazy"></div><small>IDEA 01 — MOKUMOKU NIGHT</small><h4>夜のもくもく<wbr>作業会</h4><p>同じ<wbr>時間に<wbr>集まって、<wbr>それぞれの<wbr>作業を<wbr>黙々と。<span class="e">Quietly, side by side.</span></p></article>
+    <article class="rv"><div class="im"><img src="img/c4.jpg" alt="ノートを広げて集まる小さな勉強会" loading="lazy"></div><small>IDEA 02 — STUDY CIRCLE</small><h4>夜の勉強会</h4><p>同じ<wbr>資格を<wbr>目指す<wbr>人どうしで、<wbr>進み具合を<wbr>分け合う夜。<span class="e">Share where you are, then keep going.</span></p></article>
+    <article class="rv"><div class="im"><img src="img/c3.jpg" alt="カウンターでコーヒーを片手に話す二人の後ろ姿" loading="lazy"></div><small>IDEA 03 — COUNTER TALK</small><h4>カウンターで、<wbr>ひと言</h4><p>帰り支度の<wbr>ついでに<wbr>「おつかれさま」を<wbr>交わすくらいの<wbr>距離で。<span class="e">Just a word before you go.</span></p></article>
+  </div>
+  <div class="board rv" id="board">
+    <div class="bh"><div><p class="lab">TONIGHT'S GOAL</p><h3>今夜やる<wbr>こと、<wbr>貼っていきませんか。</h3><p class="bs">店内の<wbr>壁の<wbr>ボードのように、<wbr>今夜の<wbr>目標を<wbr>ひとこと。<span class="e">Pin your goal for tonight.</span></p></div><img src="img/c2.jpg" alt="小さなメモが留められた壁のボード" loading="lazy"></div>
+    <form class="bf" id="bf"><input id="bi" maxlength="28" placeholder="例：英単語を50個おぼえる" aria-label="今夜やること"><button>貼る</button></form>
+    <div class="notes" id="notes"></div>
+    <p class="tln" style="margin:14px 0 0">※コミュニティの<wbr>企画は<wbr>サンプルの<wbr>構想です。<wbr>「記入例」は<wbr>見本で、<wbr>書いた<wbr>内容は<wbr>この<wbr>端末の<wbr>中だけに<wbr>残ります。</p>
+  </div>
 </section>
 
 <section class="neon" id="neon">
@@ -298,8 +480,26 @@ setTimeout(start,2300);
 const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>40),{passive:true});
 $('#menu').onclick=()=>{const o=document.body.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
 $$('.nav a').forEach(a=>a.onclick=()=>{document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded',false)});
+
+function tick(){const n=new Date();const m=24*60-(n.getHours()*60+n.getMinutes());const h=Math.floor(m/60),mm=m%60;const s=`あと ${h}時間${String(mm).padStart(2,'0')}分`;$('#cd').textContent=s;$('#left').innerHTML=`今夜の閉店まで<b>${h}:${String(mm).padStart(2,'0')}</b>`}
+tick();setInterval(tick,30000);
+addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
+const sg=$('#sg');let dn=false,sx=0,sl=0;sg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=sg.scrollLeft;sg.classList.add('drag')});addEventListener('pointerup',()=>{dn=false;sg.classList.remove('drag')});addEventListener('pointermove',e=>{if(dn)sg.scrollLeft=sl-(e.clientX-sx)});
+
+/* network canvas */
+(function(){const c=$('#net'),x=c.getContext('2d');let W,H,P=[],t0=0;function rs(){const r=c.getBoundingClientRect();W=c.width=r.width*devicePixelRatio;H=c.height=r.height*devicePixelRatio;P=[];const n=Math.round(r.width/14);for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,on:0,d:Math.random()*2600+i*40,s:(Math.random()*1.4+1)*devicePixelRatio})}rs();addEventListener('resize',rs);
+let st=null;function fr(ts){if(!st)st=ts;const t=ts-st;x.clearRect(0,0,W,H);P.forEach(p=>{p.on=Math.min(1,Math.max(0,(t-p.d)/900))});x.lineWidth=devicePixelRatio*.6;for(let i=0;i<P.length;i++){const a=P[i];if(a.on<=0)continue;for(let j=i+1;j<P.length;j++){const b=P[j];if(b.on<=0)continue;const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<110*devicePixelRatio){x.strokeStyle=`rgba(224,164,88,${(1-d/(110*devicePixelRatio))*.35*Math.min(a.on,b.on)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+P.forEach(p=>{if(p.on<=0){x.fillStyle='rgba(237,232,224,.12)';x.fillRect(p.x,p.y,p.s,p.s*2.2);return}const fl=.75+.25*Math.sin(t/700+p.d);x.fillStyle=`rgba(224,164,88,${p.on*fl})`;x.shadowColor='rgba(224,164,88,.9)';x.shadowBlur=8*devicePixelRatio*p.on;x.fillRect(p.x,p.y,p.s,p.s*2.2);x.shadowBlur=0});
+if(t>16000){st=ts;P.forEach((p,i)=>p.d=Math.random()*2600+i*40)}requestAnimationFrame(fr)}
+const no=new IntersectionObserver(es=>{if(es[0].isIntersecting){requestAnimationFrame(fr);no.disconnect()}});no.observe(c)})();
+/* board */
+const EX=['簿記の問題を20問','副業の請求書をつくる','企画書の見出しだけ決める','英単語を50個おぼえる','読みかけの本を1章'];
+let mine=[];try{mine=JSON.parse(localStorage.getItem('nd_notes')||'[]')}catch(e){}
+function drawNotes(){const r=()=>((Math.random()*5)-2.5).toFixed(1)+'deg';const max=innerWidth>=960?5:4;const m=mine.slice(-max).reverse();const ex=EX.slice(0,Math.max(0,max-m.length));$('#notes').innerHTML=m.map(s=>`<div class="note" style="--r:${r()}">${s.replace(/[<>&]/g,'')}<small>TONIGHT — YOU</small></div>`).join('')+ex.map(s=>`<div class="note ex" style="--r:${r()}">${s}<small>記入例</small></div>`).join('')}
+drawNotes();
+$('#bf').onsubmit=e=>{e.preventDefault();const v=$('#bi').value.trim();if(!v)return;mine.push(v);try{localStorage.setItem('nd_notes',JSON.stringify(mine.slice(-5)))}catch(e){}$('#bi').value='';drawNotes()};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
-$$('.rv,.ti,.neon').forEach(el=>io.observe(el));
+$$('.rv,.ti,.neon,.ng article,.cm-cards article').forEach(el=>io.observe(el));
 const tio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-45% 0px -45% 0px'});
 $$('.ti').forEach(el=>tio.observe(el));
 </script>
