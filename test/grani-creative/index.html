@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GRANI 広告クリエイティブ確認（第1弾）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--en:'Montserrat',sans-serif;--jp:'Noto Sans JP',sans-serif;--ink:#141316;--sub:#6E6B73;--line:#E7E5EA;--bg:#F7F6F8;--pink:#FF2D8F;--yel:#E8FF2E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--jp);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:'palt'}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:48px 0 40px}
+.k{font-family:var(--en);font-weight:800;font-size:12px;letter-spacing:.3em;color:var(--pink);display:flex;align-items:center;gap:12px}
+.k:before{content:"";width:28px;height:2px;background:var(--pink)}
+h1{font-weight:900;font-size:clamp(26px,4vw,40px);line-height:1.35;margin-top:12px}
+header p{color:#c9c7cd;font-size:14px;line-height:1.9;margin-top:14px;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{font-size:12px;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 12px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px;font-size:13px}
+.legend b{font-weight:900}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:3px 10px}
+.t-ed{background:#ECEAF0;color:#3a3742}.t-na{background:#fff;border:1px solid #ccc}.t-bo{background:var(--yel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:18px 0 120px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,19,22,.06);border:2px solid transparent;transition:.2s;display:flex;flex-direction:column}
+.card.sel{border-color:var(--pink);box-shadow:0 14px 40px rgba(255,45,143,.18)}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;background:#F1F0F3}
+.media video,.media img{width:100%;border-radius:12px;display:block;background:#000}
+.media video{aspect-ratio:9/16;object-fit:cover}.media .st{aspect-ratio:4/5;object-fit:cover;align-self:start}
+.ml{font-family:var(--en);font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--sub);margin:4px 2px 0}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.hd{display:flex;align-items:center;gap:10px}
+.lt{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--en);font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rec .lt{background:var(--pink)}
+.nm{font-weight:900;font-size:18px;line-height:1.3}
+.rb{font-size:11px;font-weight:700;color:#fff;background:var(--pink);border-radius:99px;padding:3px 9px;white-space:nowrap}
+dl{margin-top:12px;font-size:13px;line-height:1.7}
+dt{font-size:11px;font-weight:700;color:var(--sub);margin-top:8px}
+.nt{margin-top:10px;font-size:12px;font-weight:700;color:#C2185B}
+.pick{margin-top:auto;padding-top:14px}
+.pick label{display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ink);border-radius:99px;padding:12px;font-weight:900;cursor:pointer;user-select:none}
+.pick input{width:20px;height:20px;accent-color:var(--pink)}
+.sel .pick label{background:var(--pink);border-color:var(--pink);color:#fff}
+.sec{background:#fff;border-radius:22px;padding:28px;margin:24px 0;box-shadow:0 10px 30px rgba(20,19,22,.06)}
+.sec h2{font-weight:900;font-size:20px;padding-left:12px;border-left:4px solid var(--pink);margin-bottom:14px}
+.sec li{font-size:14px;line-height:1.9;margin-left:1.2em}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:9;padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+.bar .w{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cnt{font-weight:900;font-size:16px}.cnt b{color:var(--yel);font-family:var(--en);font-size:22px}
+.chips{display:flex;gap:6px;flex:1}
+.chips span{font-family:var(--en);font-weight:900;width:32px;height:32px;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center}
+.copy{border:0;background:var(--yel);color:var(--ink);font:inherit;font-weight:900;padding:12px 22px;border-radius:99px;cursor:pointer}
+.copy:disabled{opacity:.4;cursor:default}
+.msg{font-size:12px;color:#c9c7cd;width:100%}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:0 0 130px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<p class="k">CREATIVE REVIEW — META ADS 第1弾</p>
+<h1>GRANI 広告クリエイティブ 8案<br>この中から4案をお選びください</h1>
+<p>各案とも「動画15秒（9:16・リール／ストーリーズ用）」と「静止画（4:5・フィード用）」の2本セットです。1つの広告に両方を入れ、表示される場所に合わせてMetaが出し分けます。選んだ4案を2週間配信し、購入単価で良いものに絞ります。</p>
+<div class="meta"><span>株式会社メイクイット 御中</span><span>2026年12月10日</span><span>Aimania 志田恵介</span></div>
+</div></header>
+
+<main class="w">
+<div class="legend"><span><b>デザイン系統：</b></span><span class="tag t-ed">エディトリアル（雑誌風）</span><span class="tag t-na">ネイティブ字幕（UGC風）</span><span class="tag t-bo">ボールドポップ</span><span>ピンクの番号はAimaniaのおすすめです。</span></div>
+<div class="grid" id="grid"></div>
+
+<div class="sec"><h2>選び方の目安</h2><ul>
+<li><b>おすすめはB・D・E・Fの4案</b>です。切り口（成分／季節の悩み／使い方デモ／トレンド）と、デザインの系統（ボールド／雑誌風／UGC風）がばらけるように選んでいます。</li>
+<li>Eの「使い方デモ」は、いま美容広告で最も成果が出ている形式です。Fは「アウトバスはオイルよりミルク」という美容誌でも取り上げられている流れに乗った案です。</li>
+<li>A（口コミ）は、口コミの使用許諾が取れれば強い候補です。H（定期便¥3,000）は価格訴求のため、第2弾での検証をおすすめします。</li>
+<li>迷った場合は、おすすめの4案で進めます。</li></ul></div>
+
+<div class="sec"><h2>ご確認いただきたいこと</h2><ul>
+<li><b>広告表現：</b>化粧品の広告は、薬機法上の確認を広告主様にお願いしています。効能は化粧品の範囲（まとまる・しっとり・ツヤ等）にとどめ、「※使用感には個人差があります」を入れています。気になる表現があればご指摘ください。</li>
+<li><b>口コミの使用許諾（A案）：</b>口コミの文章は仮のものです。実際の口コミや@cosmeの評価を使ってよいか、ご判断をお願いします。許諾がない場合はAを使いません。</li>
+<li><b>音楽：</b>この確認用の動画は無音です。配信時は、Metaが提供する商用利用可能な音源を当てます。</li>
+<li><b>価格表記（H案）：</b>定期便 ¥3,000（税込）／通常 ¥3,960 を使用しています。変更があればお知らせください。</li>
+<li><b>配信開始：</b>ご返信をいただき次第、テスト購入で計測を確認したうえで配信を開始します。</li></ul></div>
+</main>
+<footer>※ 写真・動画の人物はモデルです。成分名：トステア®・γ-ドコサラクトン</footer>
+
+<div class="bar"><div class="w">
+<span class="cnt">選択中 <b id="n">0</b> / 4</span><span class="chips" id="chips"></span>
+<button class="copy" id="copy" disabled>選んだ案をコピー</button>
+<span class="msg" id="msg">4案を選んだら「選んだ案をコピー」を押して、メールやLINEに貼り付けてご返信ください。</span>
+</div></div>
+
+<script>
+var D=[
+['A','口コミで背中を押す','ed',0,'30〜40代。初めてのブランドは口コミを見てから買う慎重派','口コミを重ねて見せる「社会的証明」型','使った人の声が、いちばんの説明です。','口コミの使用許諾が必要'],
+['B','ドライヤーの熱を味方に','bo',1,'20〜30代。毎日ドライヤーを使い、熱ダメージが気になる','成分の理由で選ばせる「成分ストーリー」型','ドライヤーの熱を、味方に。',''],
+['C','夜も朝も日中も、これ1本','na',0,'30代の共働き・ワーママ。ケアは1本で済ませたい時短派','1日のルーティンを見せる「1本完結」型','夜も、朝も、日中も。これ1本。',''],
+['D','冬の広がる髪に','ed',1,'20〜40代。冬の乾燥・静電気で髪が広がる','悩みを冒頭で言い当てる「お悩み直撃」型＋季節','乾燥する冬の、広がる髪に。',''],
+['E','濡れ髪に、これだけ','na',1,'20代のヘアケア初心者・ズボラ派。手間をかけたくない','スマホ撮影風の「使い方デモ」（いま最も伸びている形式）','濡れ髪に、これだけ。',''],
+['F','いま、ミルク','ed',1,'30代。オイルの重さ・ベタつきが苦手','「アウトバスはオイルよりミルク」「素髪感」の流れ','オイルの重さが苦手な人へ。いま、ミルク。',''],
+['G','暗髪ストレートのツヤ','ed',0,'20代。韓国美容が好きで、暗髪ロング','韓国で人気の「暗髪ストレート」','暗髪ストレートは、ツヤで決まる。',''],
+['H','乗り換えるなら定期便','bo',0,'他のヘアミルクを使っていて、価格も比べて検討中','商品を主役にした「オファー」型','ヘアミルク、乗り換えるなら。','第2弾向き（価格訴求）']];
+var TN={ed:['t-ed','エディトリアル'],na:['t-na','ネイティブ字幕'],bo:['t-bo','ボールドポップ']};
+var g=document.getElementById('grid'),sel=[];
+D.forEach(function(d){
+ var c=document.createElement('div');c.className='card'+(d[3]?' rec':'');c.id='c'+d[0];
+ c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4" poster="v/'+d[0]+'.jpg" controls muted playsinline preload="none" loop></video><p class="ml">VIDEO 9:16</p></div><div><img class="st" src="s/'+d[0]+'.jpg" alt="" loading="lazy"><p class="ml">STATIC 4:5</p></div></div>'+
+ '<div class="body"><div class="hd"><span class="lt">'+d[0]+'</span><span class="nm">'+d[1]+'</span>'+(d[3]?'<span class="rb">おすすめ</span>':'')+'</div>'+
+ '<p style="margin-top:8px"><span class="tag '+TN[d[2]][0]+'">'+TN[d[2]][1]+'</span></p>'+
+ '<dl><dt>想定ターゲット</dt><dd>'+d[4]+'</dd><dt>型・トレンド</dt><dd>'+d[5]+'</dd><dt>冒頭のひとこと</dt><dd>「'+d[6]+'」</dd></dl>'+(d[7]?'<p class="nt">※'+d[7]+'</p>':'')+
+ '<div class="pick"><label><input type="checkbox" value="'+d[0]+'">この案を選ぶ</label></div></div>';
+ g.appendChild(c);
+});
+function upd(){
+ document.getElementById('n').textContent=sel.length;
+ document.getElementById('chips').innerHTML=sel.slice().sort().map(function(x){return '<span>'+x+'</span>'}).join('');
+ document.getElementById('copy').disabled=sel.length===0;
+ D.forEach(function(d){document.getElementById('c'+d[0]).classList.toggle('sel',sel.indexOf(d[0])>=0)});
+}
+g.addEventListener('change',function(e){
+ var v=e.target.value;if(!v)return;
+ if(e.target.checked){if(sel.length>=4){e.target.checked=false;document.getElementById('msg').textContent='選べるのは4案までです。外したい案のチェックを外してください。';return}sel.push(v)}
+ else sel=sel.filter(function(x){return x!==v});
+ document.getElementById('msg').textContent='4案を選んだら「選んだ案をコピー」を押して、メールやLINEに貼り付けてご返信ください。';
+ upd();
+});
+document.getElementById('copy').addEventListener('click',function(){
+ var t='【GRANI 広告クリエイティブ 第1弾】選択した案：'+sel.slice().sort().map(function(x){var d=D.filter(function(y){return y[0]===x})[0];return x+'（'+d[1]+'）'}).join('、');
+ var m=document.getElementById('msg');
+ function ok(){m.textContent='コピーしました：'+t}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){m.textContent=t})}else{m.textContent=t}
+});
+document.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('video').forEach(function(o){if(o!==v)o.pause()})})});
+</script>
+</body>
+</html>
