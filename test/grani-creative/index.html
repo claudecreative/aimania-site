@@ -39,7 +39,9 @@ header p{color:#c9c7cd;font-size:14px;line-height:1.9;margin-top:14px;max-width:
 dl{margin-top:12px;font-size:13px;line-height:1.7}
 dt{font-size:11px;font-weight:700;color:var(--sub);margin-top:8px}
 .nt{margin-top:10px;font-size:12px;font-weight:700;color:#C2185B}
-.pick{margin-top:auto;padding-top:14px}
+.pick{padding-top:10px}
+.pv{margin-top:auto;display:block;text-align:center;font-size:13px;font-weight:700;color:var(--ink);background:#F1F0F3;border-radius:99px;padding:11px;text-decoration:none}
+.pv:hover{background:#E7E5EA}
 .pick label{display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ink);border-radius:99px;padding:12px;font-weight:900;cursor:pointer;user-select:none}
 .pick input{width:20px;height:20px;accent-color:var(--pink)}
 .sel .pick label{background:var(--pink);border-color:var(--pink);color:#fff}
@@ -75,10 +77,14 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:0 0 130px}
 <li>A（口コミ）は、口コミの使用許諾が取れれば強い候補です。H（定期便¥3,000）は価格訴求のため、第2弾での検証をおすすめします。</li>
 <li>迷った場合は、おすすめの4案で進めます。</li></ul></div>
 
+<div class="sec"><h2>オプション：Meta AIによる画像バリエーション</h2><ul>
+<li>選んだ広告に、MetaのAIが<b>実際の写真・動画をもとに</b>作る画像バリエーション（レイアウトや文字の配置違い）を追加できます。配信先ごとに反応の良いものをMetaが自動で出し分けます。</li>
+<li>人物の顔や商品をAIで描き直したもの（フルAI生成）は使いません。実写素材のレイアウト違いだけをAimaniaが1枚ずつ確認して採用します。「口コミで選ばれている」など根拠のない文言が入ったものも除外します。</li>
+<li>ご希望の場合は、返信に「AIバリエーションも追加」と書き添えてください。</li></ul></div>
 <div class="sec"><h2>ご確認いただきたいこと</h2><ul>
 <li><b>広告表現：</b>化粧品の広告は、薬機法上の確認を広告主様にお願いしています。効能は化粧品の範囲（まとまる・しっとり・ツヤ等）にとどめ、「※使用感には個人差があります」を入れています。気になる表現があればご指摘ください。</li>
 <li><b>口コミの使用許諾（A案）：</b>口コミの文章は仮のものです。実際の口コミや@cosmeの評価を使ってよいか、ご判断をお願いします。許諾がない場合はAを使いません。</li>
-<li><b>音楽：</b>動画にはBGMを入れています（再生ボタンを押すと音が出ます）。デザインの系統ごとに、雑誌風＝落ち着いたチル、UGC風＝ローファイ、ボールド＝アップテンポのハウスを当てています。曲はAimaniaが制作したオリジナルで、著作権の心配なくそのまま配信に使えます。</li>
+<li><b>音楽：</b>動画にはBGMを入れています（再生ボタンで音が出ます）。各カードの「本番プレビュー（音あり）」は、Metaの広告管理画面で実際に作成した広告のプレビューで、Instagramでの見え方と音をそのまま確認できます（30日間有効）。BGMはAimaniaが制作したオリジナル曲で、著作権の心配なく配信に使えます。</li>
 <li><b>価格表記（H案）：</b>定期便 ¥3,000（税込）／通常 ¥3,960 を使用しています。変更があればお知らせください。</li>
 <li><b>配信開始：</b>ご返信をいただき次第、テスト購入で計測を確認したうえで配信を開始します。</li></ul></div>
 </main>
@@ -100,6 +106,7 @@ var D=[
 ['F','いま、ミルク','ed',1,'30代。オイルの重さ・ベタつきが苦手','「アウトバスはオイルよりミルク」「素髪感」の流れ','オイルの重さが苦手な人へ。いま、ミルク。',''],
 ['G','暗髪ストレートのツヤ','ed',0,'20代。韓国美容が好きで、暗髪ロング','韓国で人気の「暗髪ストレート」','暗髪ストレートは、ツヤで決まる。',''],
 ['H','乗り換えるなら定期便','bo',0,'他のヘアミルクを使っていて、価格も比べて検討中','商品を主役にした「オファー」型','ヘアミルク、乗り換えるなら。','第2弾向き（価格訴求）']];
+var PV={"A": "https://fb.me/29qGVC6KVYEsZLJ", "B": "https://fb.me/2gTGqECIJEaGIPe", "C": "https://fb.me/24Otp278pqX9tmg", "D": "https://fb.me/24ZGPTQYncf5kpj", "E": "https://fb.me/24eamRSTWkzDcl2", "F": "https://fb.me/2jtLEckyNBkt4To", "G": "https://fb.me/1Yl985ra9GGzunp", "H": "https://fb.me/2bYdCVpMRCH4Ww4"};
 var TN={ed:['t-ed','エディトリアル'],na:['t-na','ネイティブ字幕'],bo:['t-bo','ボールドポップ']};
 var g=document.getElementById('grid'),sel=[];
 D.forEach(function(d){
@@ -108,7 +115,7 @@ D.forEach(function(d){
  '<div class="body"><div class="hd"><span class="lt">'+d[0]+'</span><span class="nm">'+d[1]+'</span>'+(d[3]?'<span class="rb">おすすめ</span>':'')+'</div>'+
  '<p style="margin-top:8px"><span class="tag '+TN[d[2]][0]+'">'+TN[d[2]][1]+'</span></p>'+
  '<dl><dt>想定ターゲット</dt><dd>'+d[4]+'</dd><dt>型・トレンド</dt><dd>'+d[5]+'</dd><dt>冒頭のひとこと</dt><dd>「'+d[6]+'」</dd></dl>'+(d[7]?'<p class="nt">※'+d[7]+'</p>':'')+
- '<div class="pick"><label><input type="checkbox" value="'+d[0]+'">この案を選ぶ</label></div></div>';
+ (PV[d[0]]?'<a class="pv" href="'+PV[d[0]]+'" target="_blank" rel="noopener">▶ 本番プレビュー（音あり）を見る</a>':'')+'<div class="pick"><label><input type="checkbox" value="'+d[0]+'">この案を選ぶ</label></div></div>';
  g.appendChild(c);
 });
 function upd(){
