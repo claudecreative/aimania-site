@@ -61,7 +61,7 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:0 0 130px}
 <header><div class="w">
 <p class="k">CREATIVE REVIEW — META ADS 第1弾</p>
 <h1>GRANI 広告クリエイティブ 8案<br>この中から4案をお選びください</h1>
-<p>各案とも「動画15秒（9:16・リール／ストーリーズ用）」と「静止画（4:5・フィード用）」の2本セットです。1つの広告に両方を入れ、表示される場所に合わせてMetaが出し分けます。選んだ4案を2週間配信し、購入単価で良いものに絞ります。</p>
+<p>各案とも「動画15秒・BGM付き（9:16・リール／ストーリーズ用）」と「静止画（4:5・フィード用）」の2本セットです。1つの広告に両方を入れ、表示される場所に合わせてMetaが出し分けます。選んだ4案を2週間配信し、購入単価で良いものに絞ります。</p>
 <div class="meta"><span>株式会社メイクイット 御中</span><span>2026年12月10日</span><span>Aimania 志田恵介</span></div>
 </div></header>
 
@@ -78,7 +78,7 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:0 0 130px}
 <div class="sec"><h2>ご確認いただきたいこと</h2><ul>
 <li><b>広告表現：</b>化粧品の広告は、薬機法上の確認を広告主様にお願いしています。効能は化粧品の範囲（まとまる・しっとり・ツヤ等）にとどめ、「※使用感には個人差があります」を入れています。気になる表現があればご指摘ください。</li>
 <li><b>口コミの使用許諾（A案）：</b>口コミの文章は仮のものです。実際の口コミや@cosmeの評価を使ってよいか、ご判断をお願いします。許諾がない場合はAを使いません。</li>
-<li><b>音楽：</b>この確認用の動画は無音です。配信時は、Metaが提供する商用利用可能な音源を当てます。</li>
+<li><b>音楽：</b>動画にはBGMを入れています（再生ボタンを押すと音が出ます）。デザインの系統ごとに、雑誌風＝落ち着いたチル、UGC風＝ローファイ、ボールド＝アップテンポのハウスを当てています。曲はAimaniaが制作したオリジナルで、著作権の心配なくそのまま配信に使えます。</li>
 <li><b>価格表記（H案）：</b>定期便 ¥3,000（税込）／通常 ¥3,960 を使用しています。変更があればお知らせください。</li>
 <li><b>配信開始：</b>ご返信をいただき次第、テスト購入で計測を確認したうえで配信を開始します。</li></ul></div>
 </main>
@@ -104,7 +104,7 @@ var TN={ed:['t-ed','エディトリアル'],na:['t-na','ネイティブ字幕'],
 var g=document.getElementById('grid'),sel=[];
 D.forEach(function(d){
  var c=document.createElement('div');c.className='card'+(d[3]?' rec':'');c.id='c'+d[0];
- c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4" poster="v/'+d[0]+'.jpg" controls muted playsinline preload="none" loop></video><p class="ml">VIDEO 9:16</p></div><div><img class="st" src="s/'+d[0]+'.jpg" alt="" loading="lazy"><p class="ml">STATIC 4:5</p></div></div>'+
+ c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4" poster="v/'+d[0]+'.jpg" controls playsinline preload="none" loop></video><p class="ml">VIDEO 9:16</p></div><div><img class="st" src="s/'+d[0]+'.jpg" alt="" loading="lazy"><p class="ml">STATIC 4:5</p></div></div>'+
  '<div class="body"><div class="hd"><span class="lt">'+d[0]+'</span><span class="nm">'+d[1]+'</span>'+(d[3]?'<span class="rb">おすすめ</span>':'')+'</div>'+
  '<p style="margin-top:8px"><span class="tag '+TN[d[2]][0]+'">'+TN[d[2]][1]+'</span></p>'+
  '<dl><dt>想定ターゲット</dt><dd>'+d[4]+'</dd><dt>型・トレンド</dt><dd>'+d[5]+'</dd><dt>冒頭のひとこと</dt><dd>「'+d[6]+'」</dd></dl>'+(d[7]?'<p class="nt">※'+d[7]+'</p>':'')+
