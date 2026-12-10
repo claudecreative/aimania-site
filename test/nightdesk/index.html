@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_nightdesk_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_nightdesk_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=504bf4bb/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_nightdesk_ok","1")}catch(e){}try{document.cookie="aim_nightdesk_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
+<title>NIGHT DESK｜24時まで開いている、夜活のコワーキングカフェ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,900;1,300&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0E0E10;--bk2:#17171A;--wh:#EDE8E0;--sub:rgba(237,232,224,.58);--am:#E0A458;--ln:rgba(237,232,224,.14);--en:'Inter',sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#050506}
+body{font-family:'Noto Sans JP',sans-serif;font-weight:400;color:var(--wh);background:#050506;font-size:14px;line-height:2.1;letter-spacing:.06em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+.app{position:relative;max-width:430px;margin:0 auto;background:var(--bk);overflow:hidden;min-height:100vh;box-shadow:0 0 120px rgba(0,0,0,.8)}
+/* grain */
+.app::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.08;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* logo */
+.mark{display:inline-flex;gap:3px;align-items:flex-end;height:18px}
+.mark i{width:2px;background:var(--wh);border-radius:1px}
+.mark i:nth-child(1){height:60%}.mark i:nth-child(2){height:100%;background:var(--am)}.mark i:nth-child(3){height:78%}.mark i:nth-child(4){height:44%;background:var(--am)}.mark i:nth-child(5){height:88%}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font-family:var(--en);font-weight:900;font-size:15px;letter-spacing:.18em;line-height:1}
+.logo small{display:block;font-family:var(--en);font-weight:300;font-size:8.5px;letter-spacing:.14em;color:var(--sub);margin-top:4px}
+/* loading */
+#ld{position:fixed;inset:0;z-index:500;background:#050506;display:grid;place-items:center;transition:opacity 1s,visibility 1s}
+#ld.out{opacity:0;visibility:hidden}
+#ld .logo{flex-direction:column;gap:14px;text-align:center;opacity:0;animation:lit 2.2s ease forwards}
+#ld .mark{height:34px;gap:5px}#ld .mark i{width:3px}
+#ld .logo b{font-size:20px}
+@keyframes lit{0%{opacity:0;filter:blur(6px)}30%{opacity:.25}38%{opacity:.05}55%{opacity:1;filter:blur(0)}62%{opacity:.6}70%,100%{opacity:1;filter:drop-shadow(0 0 10px rgba(224,164,88,.6))}}
+/* header */
+.hd{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;transition:background .4s}
+.hd.sc{background:rgba(14,14,16,.82);backdrop-filter:blur(10px)}
+.menu{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;cursor:pointer}
+.menu span{display:block;width:22px;height:1px;background:var(--wh);position:relative}
+.menu span::before,.menu span::after{content:"";position:absolute;left:0;width:22px;height:1px;background:var(--wh);transition:.4s var(--ease)}
+.menu span::before{top:-7px}.menu span::after{top:7px;width:14px}
+.open .menu span{background:transparent}.open .menu span::before{top:0;transform:rotate(45deg)}.open .menu span::after{top:0;width:22px;transform:rotate(-45deg)}
+.nav{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100vh;z-index:90;background:rgba(10,10,12,.97);padding:110px 32px 40px;opacity:0;visibility:hidden;transition:.5s var(--ease)}
+.open .nav{opacity:1;visibility:visible}
+.nav a{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.nav a b{font-family:var(--en);font-weight:900;font-size:22px;letter-spacing:.06em}
+.nav a span{font-size:12px;color:var(--sub)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;max-height:900px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;transform:scale(1.1);opacity:0;transition:opacity 2s,transform 6s var(--ease)}
+.go .hero img{opacity:1;transform:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,.5) 0%,rgba(14,14,16,0) 30%,rgba(14,14,16,.2) 55%,var(--bk) 98%)}
+.hero .cp{position:absolute;z-index:2;left:0;right:0;bottom:104px;text-align:center;padding:0 24px}
+.hero h1{font-weight:500;font-size:25px;line-height:1.8;letter-spacing:.14em;opacity:0;transform:translateY(16px);transition:1.4s .9s var(--ease)}
+.hero .en{display:block;font-family:var(--en);font-style:italic;font-weight:300;font-size:12.5px;letter-spacing:.08em;color:var(--sub);margin-top:10px;opacity:0;transition:1.4s 1.3s}
+.go .hero h1,.go .hero .en{opacity:1;transform:none}
+.hero .open{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--am)}
+.hero .open i{width:6px;height:6px;border-radius:50%;background:var(--am);box-shadow:0 0 10px var(--am);animation:bl 2.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.3}}
+.scroll{position:absolute;z-index:2;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--en);font-weight:300;font-size:10px;letter-spacing:.3em;color:var(--sub)}
+.scroll i{width:1px;height:40px;background:linear-gradient(var(--wh),transparent);animation:sc 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* common */
+.sec{position:relative;padding:96px 0 40px}
+.lab{display:flex;align-items:center;gap:10px;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.22em;color:var(--am);margin-bottom:20px}
+.lab::before{content:"";width:22px;height:1px;background:var(--am)}
+.ttl{padding:0 24px;margin-bottom:34px}
+.ttl .h{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.ttl b{font-family:var(--en);font-weight:900;font-size:46px;line-height:.95;letter-spacing:-.01em}
+.ttl span{font-size:13px;color:var(--sub);padding-bottom:4px;letter-spacing:.12em}
+.ttl i{display:block;width:24px;height:2px;background:var(--wh);margin-top:16px}
+.txt{font-size:14px;line-height:2.2}
+.txt .e{display:block;font-family:var(--en);font-weight:300;font-style:italic;font-size:11.5px;line-height:1.8;color:var(--sub);margin-top:10px;letter-spacing:.02em}
+.more{display:inline-flex;align-items:center;gap:8px;font-family:var(--en);font-style:italic;font-weight:300;font-size:12.5px;letter-spacing:.06em;border-bottom:1px solid var(--ln);padding-bottom:3px;transition:color .3s,border-color .3s}
+.more:hover{color:var(--am);border-color:var(--am)}
+/* asym photo + box */
+.ph{position:relative}
+.ph .im{overflow:hidden}
+.ph .im img{width:100%;aspect-ratio:4/5;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.6s,transform 2.6s var(--ease)}
+.ph.in .im img{opacity:1;transform:none}
+.ph.l .im{margin-right:56px}.ph.r .im{margin-left:56px}
+.box{position:relative;z-index:2;background:var(--bk);padding:30px 26px 30px;margin-top:-90px;opacity:0;transform:translateX(30px);transition:opacity 1.2s .5s,transform 1.2s .5s var(--ease)}
+.ph.l .box{margin-left:56px}.ph.r .box{margin-right:56px;transform:translateX(-30px)}
+.ph.in .box{opacity:1;transform:none}
+.box h3{font-size:17px;font-weight:500;line-height:1.9;letter-spacing:.1em;margin-bottom:14px}
+.box .ft{display:flex;justify-content:flex-end;margin-top:20px}
+.q{display:block;padding:14px 0 14px 18px;border-left:1px solid var(--am);margin:18px 0;font-size:14.5px;line-height:1.9}
+/* 24:00 */
+.clock{padding:110px 24px 90px;text-align:center;position:relative}
+.clock svg{width:260px;height:260px;margin:0 auto;display:block;overflow:visible}
+.clock .big{font-family:var(--en);font-weight:900;font-size:86px;line-height:1;letter-spacing:-.02em;margin-top:-178px;position:relative}
+.clock .big em{font-style:normal;color:var(--am);animation:bl 2s steps(1) infinite}
+.clock .cap{margin-top:112px}
+.clock .cap b{display:block;font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.24em;color:var(--am)}
+.clock .cap p{margin-top:12px}
+.hand{transform-origin:130px 130px;transition:transform 2.4s var(--ease)}
+.clock.in .hm{transform:rotate(360deg)}.clock.in .hh{transform:rotate(360deg)}
+.tick{stroke:var(--wh);stroke-width:1;opacity:.35}
+/* timeline */
+.tl{position:relative;margin:0 24px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--am),var(--ln) 70%,transparent)}
+.ti{position:relative;padding:0 0 34px;opacity:0;transform:translateY(16px);transition:1s var(--ease)}
+.ti.in{opacity:1;transform:none}
+.ti::before{content:"";position:absolute;left:-27px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bk);box-shadow:inset 0 0 0 1px var(--am)}
+.ti.on::before{background:var(--am);box-shadow:0 0 12px var(--am)}
+.ti time{font-family:var(--en);font-weight:900;font-size:26px;letter-spacing:.02em;line-height:1.2}
+.ti b{display:block;font-weight:500;font-size:15px;margin-top:2px}
+.ti small{display:block;font-family:var(--en);font-style:italic;font-weight:300;font-size:11px;color:var(--sub)}
+.ti img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-top:14px}
+.tln{margin:6px 24px 0;font-size:11px;color:var(--sub)}
+/* neon */
+.neon{position:relative;padding:110px 0 30px}
+.neon .im{position:relative}
+.neon .im img{width:100%;aspect-ratio:2/3;object-fit:cover;filter:brightness(.6);transition:filter 1.8s ease}
+.neon.in .im img{filter:brightness(1);animation:flk 3s 1}
+@keyframes flk{0%{filter:brightness(.4)}10%{filter:brightness(1)}13%{filter:brightness(.5)}18%{filter:brightness(1)}21%{filter:brightness(.7)}26%,100%{filter:brightness(1)}}
+.neon .cap{position:absolute;left:24px;right:24px;bottom:28px;z-index:2}
+.neon .cap p{font-size:15px;line-height:2}
+/* price */
+.pt{margin:0 24px;border-top:1px solid var(--ln)}
+.pt div{display:flex;align-items:baseline;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--ln)}
+.pt dt b{display:block;font-weight:500;font-size:15px}
+.pt dt small{display:block;font-family:var(--en);font-weight:300;font-style:italic;font-size:11px;color:var(--sub)}
+.pt dd{font-family:var(--en);font-weight:600;font-size:22px}
+.pn{margin:16px 24px 0;font-size:11.5px;color:var(--sub)}
+/* access */
+.map{margin:0 24px;border:1px solid var(--ln);position:relative;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map .pin{animation:pul 2.4s ease-in-out infinite}
+@keyframes pul{50%{opacity:.35}}
+.ac{margin:24px 24px 0;border-top:1px solid var(--ln)}
+.ac div{display:grid;grid-template-columns:96px 1fr;padding:16px 0;border-bottom:1px solid var(--ln)}
+.ac dt{font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.16em;color:var(--sub);padding-top:3px}
+.ac dd{font-size:14.5px}
+/* end */
+.end{position:relative;padding:120px 24px 70px;text-align:center}
+.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.end::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--bk),rgba(14,14,16,.3) 40%,var(--bk));z-index:1}
+.end>*{position:relative;z-index:2}
+.end h2{font-weight:500;font-size:21px;letter-spacing:.14em;line-height:1.9}
+.end .e{font-family:var(--en);font-style:italic;font-weight:300;font-size:12px;color:var(--sub);margin-top:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;height:62px;margin-top:36px;border:1px solid var(--am);color:var(--am);font-size:15px;letter-spacing:.2em;transition:background .4s,color .4s,box-shadow .4s}
+.btn:hover,.btn:active{background:var(--am);color:var(--bk);box-shadow:0 0 30px rgba(224,164,88,.4)}
+.btn i{font-family:var(--en);font-style:normal}
+.foot{padding:50px 24px 40px;border-top:1px solid var(--ln);text-align:center}
+.foot .logo{justify-content:center}
+.foot p{font-size:10.5px;color:var(--sub);margin-top:22px;line-height:1.8}
+.rv{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ti,.box,.ph .im img,.hero img,.hero h1,.hero .en,#ld .logo{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="ld" aria-hidden="true"><div class="logo"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span><b>NIGHT DESK</b><small>coworking cafe / open until 24:00</small></span></div></div>
+<div class="app" id="app">
+<header class="hd" id="hd">
+  <a href="#" class="logo" aria-label="NIGHT DESK トップへ"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span><b>NIGHT DESK</b><small>coworking cafe / open until 24:00</small></span></a>
+  <button class="menu" id="menu" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
+</header>
+<nav class="nav" aria-label="メニュー">
+  <a href="#afterwork"><b>AFTER WORK</b><span>仕事のあとに</span></a>
+  <a href="#open"><b>24:00</b><span>営業時間</span></a>
+  <a href="#booth"><b>BOOTH</b><span>ワークブース</span></a>
+  <a href="#dropin"><b>DROP IN</b><span>ドロップイン</span></a>
+  <a href="#night"><b>A NIGHT</b><span>夜の過ごし方</span></a>
+  <a href="#price"><b>PRICE</b><span>料金</span></a>
+  <a href="#access"><b>ACCESS</b><span>アクセス</span></a>
+</nav>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="夜景が見える窓辺の席。ペンダントライトの下にノートパソコン">
+  <div class="cp">
+    <h1>閉店を気にせず、<br>もう少しだけ。</h1>
+    <span class="en">Stay a little longer, until midnight.</span>
+    <span class="open"><i></i>OPEN UNTIL 24:00</span>
+  </div>
+  <div class="scroll"><i></i>Scroll</div>
+</section>
+
+<section class="sec" id="afterwork">
+  <div class="ttl rv"><p class="lab">AFTER WORK</p><div class="h"><b>After<br>work.</b><span>仕事のあとに</span></div><i></i></div>
+  <div class="ph l rv">
+    <div class="im"><img src="img/typing.jpg" alt="夜、ノートパソコンで作業する手元" loading="lazy"></div>
+    <div class="box">
+      <h3>勉強も、副業も、<br>今日の<wbr>うちに<wbr>少しだけ。</h3>
+      <div class="txt">
+        <span class="q">仕事が<wbr>終わって、<wbr>さあ<wbr>作業しようと<wbr>思ったら、<br>カフェは<wbr>もう<wbr>閉まっている。</span>
+        <span class="q">家に<wbr>帰ると、<wbr>つい<wbr>ソファで<wbr>くつろいでしまう。</span>
+        <p>そんな<wbr>夜の<wbr>ために、<wbr>遅くまで<wbr>灯りを<wbr>ともしている<wbr>席が<wbr>あります。<span class="e">For the nights when cafés close too early, and home is a little too comfortable.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clock rv" id="open">
+  <p class="lab" style="justify-content:center">NIGHT DESK — OPEN UNTIL 24:00</p>
+  <svg viewBox="0 0 260 260" aria-hidden="true">
+    <circle cx="130" cy="130" r="124" fill="none" stroke="rgba(237,232,224,.18)" stroke-width="1"/>
+    <g id="ticks"></g>
+    <line class="hand hh" x1="130" y1="130" x2="130" y2="66" stroke="#EDE8E0" stroke-width="2" stroke-linecap="round"/>
+    <line class="hand hm" x1="130" y1="130" x2="130" y2="20" stroke="#E0A458" stroke-width="1" stroke-linecap="round"/>
+    <circle cx="130" cy="130" r="3" fill="#E0A458"/>
+  </svg>
+  <p class="big">24<em>:</em>00</p>
+  <div class="cap"><b>OPEN UNTIL MIDNIGHT</b><p class="txt">夜24時まで、<wbr>開いています。<br>仕事帰りに<wbr>寄っても、<wbr>まだ<wbr>時間は<wbr>たっぷり。<span class="e">We keep the lights on until midnight.</span></p></div>
+</section>
+
+<section class="sec" id="booth">
+  <div class="ttl rv"><p class="lab">BOOTH</p><div class="h"><b>Booth.</b><span>ワークブース</span></div><i></i></div>
+  <div class="ph r rv">
+    <div class="im"><img src="img/booth.jpg" alt="真鍮のデスクライトが灯る、木の仕切りのワークブース" loading="lazy"></div>
+    <div class="box">
+      <h3>集中できる、<br>ワークブース。</h3>
+      <p class="txt">デスクライトの<wbr>灯りだけが<wbr>手元を<wbr>照らす、<wbr>小さな<wbr>自分の<wbr>場所。<wbr>今夜の<wbr>作業に、<wbr>静かに<wbr>向き合えます。<span class="e">A quiet booth, lit only by your desk lamp.</span></p>
+      <div class="ft"><a href="#price" class="more">席を見る →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="dropin">
+  <div class="ttl rv"><p class="lab">DROP IN</p><div class="h"><b>Drop in.</b><span>ドロップイン</span></div><i></i></div>
+  <div class="ph l rv">
+    <div class="im"><img src="img/counter.jpg" alt="電球色の吊り照明が並ぶ木のカウンター席" loading="lazy"></div>
+    <div class="box">
+      <h3>予約なしで、<br>ふらっと<wbr>立ち寄れる。</h3>
+      <p class="txt">ドロップインで<wbr>使えるから、<wbr>思い立った<wbr>夜に<wbr>そのまま。<wbr>帰り道に、<wbr>少しだけ寄り道を。<span class="e">No reservation needed. Just drop in on your way home.</span></p>
+      <div class="ft"><a href="#price" class="more">料金を見る →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="night">
+  <div class="ttl rv"><p class="lab">A NIGHT</p><div class="h"><b>A night.</b><span>夜の過ごし方</span></div><i></i></div>
+  <div class="tl">
+    <div class="ti"><time>19:00</time><b>コーヒーで、<wbr>ひと息</b><small>A cup of coffee to switch modes.</small><img src="img/coffee.jpg" alt="湯気の立つコーヒーとノート" loading="lazy"></div>
+    <div class="ti"><time>20:00</time><b>資格の勉強</b><small>Study for your certificate.</small><img src="img/study.jpg" alt="デスクライトの下で勉強する人の後ろ姿" loading="lazy"></div>
+    <div class="ti"><time>22:00</time><b>副業の作業</b><small>Work on your side project.</small><img src="img/window.jpg" alt="夜景の見える窓辺の席" loading="lazy"></div>
+    <div class="ti"><time>23:30</time><b>帰り支度</b><small>Pack up and head home.</small><img src="img/home.jpg" alt="コートを羽織って帰る人の後ろ姿" loading="lazy"></div>
+  </div>
+  <p class="tln">※使い方の<wbr>一例です。</p>
+</section>
+
+<section class="neon" id="neon">
+  <div class="ttl rv"><p class="lab">NEON</p></div>
+  <div class="im"><img src="img/neon.jpg" alt="壁に灯る「NIGHT DESK」のネオンサイン" loading="lazy">
+    <div class="cap rv"><p>今夜も、<wbr>灯りは<wbr>ついています。</p><span class="txt"><span class="e">The sign is on. Come in.</span></span></div></div>
+</section>
+
+<section class="sec" id="price">
+  <div class="ttl rv"><p class="lab">PRICE</p><div class="h"><b>Price.</b><span>料金</span></div><i></i></div>
+  <dl class="pt rv">
+    <div><dt><b>ドロップイン</b><small>Drop in</small></dt><dd>—</dd></div>
+    <div><dt><b>ワークブース</b><small>Work booth</small></dt><dd>—</dd></div>
+    <div><dt><b>ドリンク</b><small>Drinks</small></dt><dd>—</dd></div>
+  </dl>
+  <p class="pn">※料金は<wbr>ご支給の<wbr>内容に<wbr>差し替えます</p>
+</section>
+
+<section class="sec" id="access">
+  <div class="ttl rv"><p class="lab">ACCESS</p><div class="h"><b>Access.</b><span>アクセス</span></div><i></i></div>
+  <div class="map rv"><svg viewBox="0 0 380 300" aria-label="周辺の地図（イメージ）">
+    <rect width="380" height="300" fill="#121215"/>
+    <g stroke="rgba(237,232,224,.10)" stroke-width="1" fill="none"><path d="M0 60h380M0 140h380M0 230h380M70 0v300M170 0v300M290 0v300"/><path d="M0 20l380 120M40 300L330 0" stroke="rgba(237,232,224,.06)"/></g>
+    <g stroke="rgba(237,232,224,.28)" stroke-width="5" fill="none"><path d="M0 140h380"/><path d="M170 0v300"/></g>
+    <path d="M0 252c80-10 140 20 220 8s110-30 160-20" stroke="rgba(224,164,88,.25)" stroke-width="10" fill="none"/>
+    <g fill="rgba(237,232,224,.07)"><rect x="84" y="74" width="70" height="52"/><rect x="186" y="74" width="90" height="52"/><rect x="84" y="156" width="70" height="60"/><rect x="304" y="156" width="60" height="60"/><rect x="304" y="74" width="60" height="52"/></g>
+    <g fill="rgba(224,164,88,.8)"><rect x="196" y="84" width="3" height="10"/><rect x="204" y="84" width="3" height="16"/><rect x="212" y="84" width="3" height="8"/><rect x="96" y="166" width="3" height="12"/><rect x="104" y="166" width="3" height="6"/></g>
+    <circle class="pin" cx="232" cy="186" r="22" fill="rgba(224,164,88,.18)"/>
+    <circle cx="232" cy="186" r="6" fill="#E0A458"/>
+    <text x="246" y="182" fill="#EDE8E0" font-family="Inter" font-size="10" font-weight="900" letter-spacing="2">NIGHT DESK</text>
+    <text x="14" y="290" fill="rgba(237,232,224,.4)" font-family="Inter" font-size="8" letter-spacing="1.5">MAP — IMAGE</text>
+  </svg></div>
+  <dl class="ac rv">
+    <div><dt>ADDRESS</dt><dd>—</dd></div>
+    <div><dt>OPEN</dt><dd>〜24:00</dd></div>
+    <div><dt>STYLE</dt><dd>ドロップイン可・ワークブースあり</dd></div>
+  </dl>
+</section>
+
+<section class="end">
+  <img src="img/street.jpg" alt="" loading="lazy">
+  <h2>今夜、少しだけ<br>寄り道していきませんか。</h2>
+  <p class="e">See you tonight.</p>
+  <a href="#access" class="btn">今夜、立ち寄ってみる <i>→</i></a>
+</section>
+<footer class="foot">
+  <div class="logo"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span><b>NIGHT DESK</b><small>coworking cafe / open until 24:00</small></span></div>
+  <p>※サンプルデザインです。<wbr>店名は<wbr>架空の<wbr>ものです。<wbr>料金・住所は<wbr>ご支給の<wbr>内容に<wbr>差し替えます。<wbr>写真は<wbr>イメージです。</p>
+</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const t=$('#ticks');let h='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?118:110,r2=124;h+=`<line class="tick" x1="${130+r1*Math.sin(a)}" y1="${130-r1*Math.cos(a)}" x2="${130+r2*Math.sin(a)}" y2="${130-r2*Math.cos(a)}" ${i%5?'':'style="opacity:.7"'}/>`}t.innerHTML=h;
+function start(){$('#ld').classList.add('out');document.body.classList.add('go')}
+setTimeout(start,2300);
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>40),{passive:true});
+$('#menu').onclick=()=>{const o=document.body.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$$('.nav a').forEach(a=>a.onclick=()=>{document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded',false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+$$('.rv,.ti,.neon').forEach(el=>io.observe(el));
+const tio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-45% 0px -45% 0px'});
+$$('.ti').forEach(el=>tio.observe(el));
+</script>
+</body>
+</html>
