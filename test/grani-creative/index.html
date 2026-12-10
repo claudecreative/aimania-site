@@ -23,12 +23,16 @@ header p{color:#c9c7cd;font-size:14px;line-height:1.9;margin-top:14px;max-width:
 .legend b{font-weight:900}
 .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:3px 10px}
 .t-ed{background:#ECEAF0;color:#3a3742}.t-na{background:#fff;border:1px solid #ccc}.t-bo{background:var(--yel)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin:18px 0 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin:18px 0 120px}
 .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(20,19,22,.06);border:2px solid transparent;transition:.2s;display:flex;flex-direction:column}
 .card.sel{border-color:var(--pink);box-shadow:0 14px 40px rgba(255,45,143,.18)}
-.media{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;background:#F1F0F3}
+.media{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 16px 12px;background:#F1F0F3}
+.media>div{width:100%;max-width:320px}
+.media .stw{display:flex;align-items:center;gap:12px;max-width:320px}
+.media .stw img{width:96px;flex:none}
+.media .stw .ml{margin:0}
 .media video,.media img{width:100%;border-radius:12px;display:block;background:#000}
-.media video{aspect-ratio:9/16;object-fit:cover}.media .st{aspect-ratio:4/5;object-fit:cover;align-self:start}
+.media video{aspect-ratio:9/16;object-fit:cover;width:100%;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.18)}.media .st{aspect-ratio:4/5;object-fit:cover;align-self:start}
 .ml{font-family:var(--en);font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--sub);margin:4px 2px 0}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .hd{display:flex;align-items:center;gap:10px}
@@ -111,7 +115,7 @@ var TN={ed:['t-ed','大人・雑誌風'],na:['t-na','UGC・スマホ風'],bo:['t
 var g=document.getElementById('grid'),sel=[];
 D.forEach(function(d){
  var c=document.createElement('div');c.className='card'+(d[3]?' rec':'');c.id='c'+d[0];
- c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4" poster="v/'+d[0]+'.jpg" controls playsinline preload="none" loop></video><p class="ml">VIDEO 9:16</p></div><div><img class="st" src="s/'+d[0]+'.jpg" alt="" loading="lazy"><p class="ml">STATIC 4:5</p></div></div>'+
+ c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4" poster="v/'+d[0]+'.jpg" controls playsinline preload="none" loop></video><p class="ml">VIDEO 9:16（タップで再生・音あり）</p></div><div class="stw"><img class="st" src="s/'+d[0]+'.jpg" alt="" loading="lazy"><p class="ml">STATIC 4:5<br>フィード用の静止画</p></div></div>'+
  '<div class="body"><div class="hd"><span class="lt">'+d[0]+'</span><span class="nm">'+d[1]+'</span>'+(d[3]?'<span class="rb">おすすめ</span>':'')+'</div>'+
  '<p style="margin-top:8px"><span class="tag '+TN[d[2]][0]+'">'+TN[d[2]][1]+'</span></p>'+
  '<dl><dt>想定ターゲット</dt><dd>'+d[4]+'</dd><dt>型・トレンド</dt><dd>'+d[5]+'</dd><dt>冒頭のひとこと</dt><dd>「'+d[6]+'」</dd></dl>'+(d[7]?'<p class="nt">※'+d[7]+'</p>':'')+
