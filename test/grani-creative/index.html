@@ -61,6 +61,7 @@ dt{font-size:11px;font-weight:700;color:var(--sub);margin-top:8px}
 .copy:disabled{opacity:.4;cursor:default}
 .msg{font-size:12px;color:#c9c7cd;width:100%}
 footer{text-align:center;font-size:12px;color:var(--sub);padding:0 0 130px}
+.cat{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 -4px;padding-bottom:10px;border-bottom:2px solid #141316}.cat:first-child{margin-top:0}.cat .cn{font-weight:900;font-size:14px;color:#FF2D8F;letter-spacing:.1em}.cat b{font-size:20px;font-weight:900}.cat em{font-style:normal;font-size:13px;color:#777}
 </style>
 </head>
 <body>
@@ -97,7 +98,10 @@ var D=[
 var PV={};
 var TN={ed:['t-ed','大人・雑誌風'],na:['t-na','UGC・スマホ風'],bo:['t-bo','POP']};
 var g=document.getElementById('grid'),sel=[];
-D.forEach(function(d){
+var CAT=[['POP・SNS型','目を止める。若い人向けのテンポ',['A','B']],['使い方・時短','何をする商品か、すぐ分かる',['C','E']],['口コミ・評価','使った人の声と点数で信頼をつくる',['D','H']],['大人・雑誌風','世界観でブランドを見せる',['F','G']]];
+var BY={};D.forEach(function(d){BY[d[0]]=d});
+CAT.forEach(function(ct,ci){var h=document.createElement('div');h.className='cat';h.innerHTML='<span class="cn">0'+(ci+1)+'</span><b>'+ct[0]+'</b><em>'+ct[1]+'</em>';g.appendChild(h);ct[2].forEach(function(k){mk(BY[k])})});
+function mk(d){
  var c=document.createElement('div');c.className='card'+(d[3]?' rec':'');c.id='c'+d[0];
  c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4" poster="v/'+d[0]+'.jpg" controls playsinline preload="none" loop></video><p class="ml">VIDEO 9:16（タップで再生・音あり）</p></div><div class="stw"><img class="st" src="s/'+d[0]+'.jpg" alt="" loading="lazy"><p class="ml">STATIC 4:5<br>フィード用の静止画</p></div></div>'+
  '<div class="body"><div class="hd"><span class="lt">'+d[0]+'</span><span class="nm">'+d[1]+'</span>'+(d[3]?'<span class="rb">おすすめ</span>':'')+'</div>'+
@@ -105,7 +109,7 @@ D.forEach(function(d){
  '<dl><dt>想定ターゲット</dt><dd>'+d[4]+'</dd><dt>型・トレンド</dt><dd>'+d[5]+'</dd><dt>冒頭のひとこと</dt><dd>「'+d[6]+'」</dd></dl>'+(d[7]?'<p class="nt">※'+d[7]+'</p>':'')+
  (PV[d[0]]?'<a class="pv" href="'+PV[d[0]]+'" target="_blank" rel="noopener">▶ 本番プレビュー（音あり）を見る</a>':'')+'<div class="pick"><label><input type="checkbox" value="'+d[0]+'">この案を選ぶ</label></div></div>';
  g.appendChild(c);
-});
+}
 function upd(){
  document.getElementById('n').textContent=sel.length;
  document.getElementById('chips').innerHTML=sel.slice().sort().map(function(x){return '<span>'+x+'</span>'}).join('');
