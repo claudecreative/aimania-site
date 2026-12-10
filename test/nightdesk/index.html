@@ -1,507 +1,357 @@
 <!DOCTYPE html>
+
 <html lang="ja">
 <head>
 <!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_nightdesk_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_nightdesk_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=504bf4bb/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_nightdesk_ok","1")}catch(e){}try{document.cookie="aim_nightdesk_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
 
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0E0E10">
-<title>NIGHT DESK｜24時まで開いている、夜活のコワーキングカフェ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;0,900;1,300&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="#0E0E10" name="theme-color"/>
+<title>NIGHT DESK｜coworking cafe / open until 24:00</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&amp;family=Noto+Sans+JP:wght@300;400;500;700&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;display=swap" rel="stylesheet"/>
 <style>
-:root{--bk:#0E0E10;--bk2:#17171A;--wh:#EDE8E0;--sub:rgba(237,232,224,.58);--am:#E0A458;--ln:rgba(237,232,224,.14);--en:'Inter',sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--bk:#0E0E10;--wh:#E9E5DE;--sub:rgba(233,229,222,.6);--am:#E0A458;--ln:rgba(233,229,222,.16);--en:'Roboto',sans-serif;--se:'Cormorant Garamond',serif;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:#050506}
-body{font-family:'Noto Sans JP',sans-serif;font-weight:400;color:var(--wh);background:#050506;font-size:14px;line-height:2.1;letter-spacing:.06em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+html{scroll-behavior:smooth}
+body{font-family:'Roboto','Noto Sans JP',sans-serif;font-weight:400;color:var(--wh);background:var(--bk);font-size:13px;line-height:2;letter-spacing:.04em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;line-break:strict;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--am);outline-offset:3px}
-.app{position:relative;max-width:430px;margin:0 auto;background:var(--bk);overflow:hidden;min-height:100vh;box-shadow:0 0 120px rgba(0,0,0,.8)}
-/* grain */
-.app::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.08;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* logo */
-.mark{display:inline-flex;gap:3px;align-items:flex-end;height:18px}
-.mark i{width:2px;background:var(--wh);border-radius:1px}
-.mark i:nth-child(1){height:60%}.mark i:nth-child(2){height:100%;background:var(--am)}.mark i:nth-child(3){height:78%}.mark i:nth-child(4){height:44%;background:var(--am)}.mark i:nth-child(5){height:88%}
-.logo{display:flex;align-items:center;gap:10px}
-.logo b{font-family:var(--en);font-weight:900;font-size:15px;letter-spacing:.18em;line-height:1}
-.logo small{display:block;font-family:var(--en);font-weight:300;font-size:8.5px;letter-spacing:.14em;color:var(--sub);margin-top:4px}
+:focus-visible{outline:1px solid var(--am);outline-offset:4px}
+/* logo mark: lit windows */
+.mk{display:inline-flex;gap:2px;align-items:stretch;height:34px}
+.mk i{width:4px;background:var(--wh)}
+.mk i:nth-child(2),.mk i:nth-child(5){background:var(--am)}
+.mk i:nth-child(1){height:82%;align-self:flex-end}.mk i:nth-child(3){height:92%;align-self:flex-end}.mk i:nth-child(6){height:70%;align-self:flex-end}
 /* loading */
-#ld{position:fixed;inset:0;z-index:500;background:#050506;display:grid;place-items:center;transition:opacity 1s,visibility 1s}
+#ld{position:fixed;inset:0;z-index:500;background:var(--bk);display:grid;place-items:center;transition:opacity 1.2s,visibility 1.2s}
 #ld.out{opacity:0;visibility:hidden}
-#ld .logo{flex-direction:column;gap:14px;text-align:center;opacity:0;animation:lit 2.2s ease forwards}
-#ld .mark{height:34px;gap:5px}#ld .mark i{width:3px}
-#ld .logo b{font-size:20px}
-@keyframes lit{0%{opacity:0;filter:blur(6px)}30%{opacity:.25}38%{opacity:.05}55%{opacity:1;filter:blur(0)}62%{opacity:.6}70%,100%{opacity:1;filter:drop-shadow(0 0 10px rgba(224,164,88,.6))}}
-/* header */
-.hd{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;transition:background .4s}
-.hd.sc{background:rgba(14,14,16,.82);backdrop-filter:blur(10px)}
-.menu{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;cursor:pointer}
-.menu span{display:block;width:22px;height:1px;background:var(--wh);position:relative}
-.menu span::before,.menu span::after{content:"";position:absolute;left:0;width:22px;height:1px;background:var(--wh);transition:.4s var(--ease)}
-.menu span::before{top:-7px}.menu span::after{top:7px;width:14px}
-.open .menu span{background:transparent}.open .menu span::before{top:0;transform:rotate(45deg)}.open .menu span::after{top:0;width:22px;transform:rotate(-45deg)}
-.nav{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100vh;z-index:90;background:rgba(10,10,12,.97);padding:110px 32px 40px;opacity:0;visibility:hidden;transition:.5s var(--ease)}
+#ld .mk{height:90px;gap:4px}#ld .mk i{width:10px;opacity:0;animation:on .5s ease forwards}
+#ld .mk i:nth-child(1){animation-delay:.1s}#ld .mk i:nth-child(2){animation-delay:.35s}#ld .mk i:nth-child(3){animation-delay:.5s}#ld .mk i:nth-child(4){animation-delay:.75s}#ld .mk i:nth-child(5){animation-delay:.9s}#ld .mk i:nth-child(6){animation-delay:1.1s}
+@keyframes on{0%{opacity:0}40%{opacity:.6}55%{opacity:.15}100%{opacity:1}}
+/* fixed corners */
+.corner{position:fixed;z-index:120;left:48px;bottom:24px;transition:bottom .6s var(--ease),top .6s var(--ease)}
+.corner .mk{height:30px}.corner .mk i{width:3.5px}
+.sc .corner{bottom:calc(100% - 64px)}
+.menu{position:fixed;z-index:130;right:48px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--wh);cursor:pointer;font-family:var(--en);font-size:9px;letter-spacing:.06em;transition:bottom .6s var(--ease)}
+.menu i{display:block;width:24px;height:3px;background:var(--wh);box-shadow:0 5px 0 var(--wh),0 10px 0 var(--wh);margin-bottom:10px;transition:.4s}
+.sc .menu{bottom:calc(100% - 62px)}
+.open .menu i{box-shadow:none;transform:translateY(5px) rotate(45deg)}
+.nav{position:fixed;inset:0;z-index:110;background:rgba(14,14,16,.97);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.6s var(--ease)}
 .open .nav{opacity:1;visibility:visible}
-.nav a{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln)}
-.nav a b{font-family:var(--en);font-weight:900;font-size:22px;letter-spacing:.06em}
-.nav a span{font-size:12px;color:var(--sub)}
+.nav ul{list-style:none;text-align:center}
+.nav a{display:block;padding:10px 0;font-family:var(--en);font-weight:700;font-size:26px;letter-spacing:.08em}
+.nav a small{display:block;font-family:'Noto Sans JP';font-weight:300;font-size:11px;color:var(--sub);letter-spacing:.14em}
+.nav a:hover{color:var(--am)}
 /* hero */
-.hero{position:relative;height:100svh;min-height:640px;max-height:900px}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;transform:scale(1.1);opacity:0;transition:opacity 2s,transform 6s var(--ease)}
-.go .hero img{opacity:1;transform:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,.5) 0%,rgba(14,14,16,0) 30%,rgba(14,14,16,.2) 55%,var(--bk) 98%)}
-.hero .cp{position:absolute;z-index:2;left:0;right:0;bottom:104px;text-align:center;padding:0 24px}
-.hero h1{font-weight:500;font-size:25px;line-height:1.8;letter-spacing:.14em;opacity:0;transform:translateY(16px);transition:1.4s .9s var(--ease)}
-.hero .en{display:block;font-family:var(--en);font-style:italic;font-weight:300;font-size:12.5px;letter-spacing:.08em;color:var(--sub);margin-top:10px;opacity:0;transition:1.4s 1.3s}
-.go .hero h1,.go .hero .en{opacity:1;transform:none}
-.hero .open{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--am)}
-.hero .open i{width:6px;height:6px;border-radius:50%;background:var(--am);box-shadow:0 0 10px var(--am);animation:bl 2.4s ease-in-out infinite}
-@keyframes bl{50%{opacity:.3}}
-.scroll{position:absolute;z-index:2;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--en);font-weight:300;font-size:10px;letter-spacing:.3em;color:var(--sub)}
-.scroll i{width:1px;height:40px;background:linear-gradient(var(--wh),transparent);animation:sc 2.4s ease-in-out infinite;transform-origin:top}
-@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-/* common */
-.sec{position:relative;padding:96px 0 40px}
-.lab{display:flex;align-items:center;gap:10px;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.22em;color:var(--am);margin-bottom:20px}
-.lab::before{content:"";width:22px;height:1px;background:var(--am)}
-.ttl{padding:0 24px;margin-bottom:34px}
-.ttl .h{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
-.ttl b{font-family:var(--en);font-weight:900;font-size:46px;line-height:.95;letter-spacing:-.01em}
-.ttl span{font-size:13px;color:var(--sub);padding-bottom:4px;letter-spacing:.12em}
-.ttl i{display:block;width:24px;height:2px;background:var(--wh);margin-top:16px}
-.txt{font-size:14px;line-height:2.2}
-.txt .e{display:block;font-family:var(--en);font-weight:300;font-style:italic;font-size:11.5px;line-height:1.8;color:var(--sub);margin-top:10px;letter-spacing:.02em}
-.more{display:inline-flex;align-items:center;gap:8px;font-family:var(--en);font-style:italic;font-weight:300;font-size:12.5px;letter-spacing:.06em;border-bottom:1px solid var(--ln);padding-bottom:3px;transition:color .3s,border-color .3s}
-.more:hover{color:var(--am);border-color:var(--am)}
-/* asym photo + box */
-.ph{position:relative}
-.ph .im{overflow:hidden}
-.ph .im img{width:100%;aspect-ratio:4/5;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.6s,transform 2.6s var(--ease)}
-.ph.in .im img{opacity:1;transform:none}
-.ph.l .im{margin-right:56px}.ph.r .im{margin-left:56px}
-.box{position:relative;z-index:2;background:var(--bk);padding:30px 26px 30px;margin-top:-90px;opacity:0;transform:translateX(30px);transition:opacity 1.2s .5s,transform 1.2s .5s var(--ease)}
-.ph.l .box{margin-left:56px}.ph.r .box{margin-right:56px;transform:translateX(-30px)}
-.ph.in .box{opacity:1;transform:none}
-.box h3{font-size:17px;font-weight:500;line-height:1.9;letter-spacing:.1em;margin-bottom:14px}
-.box .ft{display:flex;justify-content:flex-end;margin-top:20px}
-.q{display:block;padding:14px 0 14px 18px;border-left:1px solid var(--am);margin:18px 0;font-size:14.5px;line-height:1.9}
-/* 24:00 */
-.clock{padding:110px 24px 90px;text-align:center;position:relative}
-.clock svg{width:260px;height:260px;margin:0 auto;display:block;overflow:visible}
-.clock .big{white-space:nowrap;font-family:var(--en);font-weight:900;font-size:80px;line-height:1;letter-spacing:-.02em;margin-top:-178px;position:relative}
-.clock .big em{font-style:normal;color:var(--am);animation:bl 2s steps(1) infinite}
-.clock .cap{margin-top:112px}
-.clock .cap b{display:block;font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.24em;color:var(--am)}
-.clock .cap p{margin-top:12px}
-.hand{transform-origin:130px 130px;transition:transform 2.4s var(--ease)}
-.clock.in .hm{transform:rotate(360deg)}.clock.in .hh{transform:rotate(360deg)}
-.tick{stroke:var(--wh);stroke-width:1;opacity:.35}
+.hero{position:relative;height:100svh;min-height:620px;display:grid;place-items:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 2s .4s,transform 7s var(--ease)}
+.go .hero img{opacity:.78;transform:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,rgba(14,14,16,.5),rgba(14,14,16,.15) 70%),linear-gradient(180deg,rgba(14,14,16,.2),rgba(14,14,16,0) 40%,var(--bk))}
+.hero .c{position:relative;z-index:2;text-align:center;opacity:0;transition:opacity 1.6s 1s}
+.go .hero .c{opacity:1}
+.hero .c .mk{height:96px;gap:4px}.hero .c .mk i{width:11px}
+.hero .nm{display:block;font-family:var(--en);font-weight:700;font-size:15px;letter-spacing:.14em;margin-top:22px}
+.hero .nm span{font-weight:300}
+.hero .sb{display:block;font-family:var(--en);font-size:10px;letter-spacing:.14em;color:var(--sub);margin-top:2px}
+.hero h1{font-weight:400;font-size:19px;letter-spacing:.2em;line-height:2;margin-top:54px}
+.hero .en{display:block;font-family:var(--se);font-style:italic;font-size:17px;color:var(--sub);margin-top:2px;letter-spacing:.02em}
+.sd{position:absolute;z-index:2;left:50%;bottom:76px;transform:translateX(-50%);text-align:center;font-family:var(--se);font-style:italic;font-size:14px;color:var(--sub)}
+.sd i{display:block;font-style:normal;font-family:var(--en);margin-top:2px;animation:dn 2s ease-in-out infinite}
+@keyframes dn{50%{transform:translateY(5px)}}
+/* layout */
+.wrap{width:min(890px,calc(100% - 64px));margin:0 auto}
+.blk{position:relative;padding:150px 0 0}
+.h2{font-family:var(--en);font-weight:700;font-size:46px;line-height:1.1;letter-spacing:.01em}
+.h2 span{font-weight:300;font-size:.62em;margin-left:.3em;letter-spacing:.06em}
+.h2+i{display:block;width:34px;height:1.5px;background:var(--wh);margin:22px 0 34px}
+.blk.r .hh{margin-left:56%}
+.lab{display:flex;align-items:center;gap:10px;font-family:var(--en);font-weight:700;font-size:11px;letter-spacing:.04em;margin-bottom:14px}
+.lab::before{content:"—";font-weight:400}
+.tx p{font-size:12.5px;line-height:2;margin-bottom:16px}
+.tx p.e{font-family:var(--en);font-weight:400;color:var(--wh);opacity:.86;letter-spacing:.02em}
+.vm{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--se);font-style:italic;font-size:14px;letter-spacing:.02em;transition:color .3s}
+.vm i{font-style:normal;font-family:var(--en);font-weight:300;font-size:18px;line-height:1;transition:transform .3s}
+.vm:hover{color:var(--am)}.vm:hover i{transform:translateX(5px)}
+/* notched collage */
+.cl{position:relative;display:grid;isolation:isolate}
+.cl .ph{position:relative;overflow:hidden}
+.cl .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);opacity:0;transition:opacity 1.6s,transform 2.4s var(--ease)}
+.cl.in .ph img{opacity:1;transform:none}
+.cl .tx{opacity:0;transform:translateY(16px);transition:1.2s .4s var(--ease)}
+.cl.in .tx{opacity:1;transform:none}
+/* A: text top-left, photo L-shape */
+.A{grid-template-columns:44% 56%;margin-left:-11%;width:111%}
+.A .tx{grid-column:1;grid-row:1;padding:0 50px 50px 11%;align-self:start}
+.A .ph{grid-column:1/3;grid-row:1/3;clip-path:polygon(44% 0,100% 0,100% 82%,93% 82%,93% 100%,0 100%,0 60%,44% 60%);aspect-ratio:900/600;z-index:-1;margin-left:0}
+.A .tx{position:relative;z-index:2}
+.A .vm{grid-column:2;grid-row:2;justify-self:end;align-self:end;margin:0 -2% 0 0;transform:translateY(12px)}
+/* B: text top-right, photo left-heavy */
+.B{grid-template-columns:56% 44%;width:100%}
+.B .tx{grid-column:2;grid-row:1;padding:0 0 50px 34px;position:relative;z-index:2}
+.B .ph{grid-column:1/3;grid-row:1/3;clip-path:polygon(0 0,56% 0,56% 30%,100% 30%,100% 100%,22% 100%,22% 88%,0 88%);aspect-ratio:890/640;z-index:-1}
+.B .vm{grid-column:1;grid-row:2;align-self:end;justify-self:start;transform:translate(2px,12px)}
+/* 24 */
+.clock{padding:170px 0 0;text-align:center}
+.clock .num{font-family:var(--en);font-weight:900;font-size:clamp(96px,16vw,200px);line-height:1;letter-spacing:-.02em}
+.clock .num em{font-style:normal;color:var(--am);animation:bk 2s steps(1) infinite}
+@keyframes bk{50%{opacity:.25}}
+.clock .ln{width:1px;height:70px;background:var(--ln);margin:30px auto}
+.clock p{font-size:12.5px}
+.clock .left{font-family:var(--en);font-size:11px;letter-spacing:.14em;color:var(--am);margin-top:12px}
 /* timeline */
-.tl{position:relative;margin:0 24px;padding-left:28px}
-.tl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--am),var(--ln) 70%,transparent)}
-.ti{position:relative;padding:0 0 34px;opacity:0;transform:translateY(16px);transition:1s var(--ease)}
-.ti.in{opacity:1;transform:none}
-.ti::before{content:"";position:absolute;left:-27px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bk);box-shadow:inset 0 0 0 1px var(--am)}
-.ti.on::before{background:var(--am);box-shadow:0 0 12px var(--am)}
-.ti time{font-family:var(--en);font-weight:900;font-size:26px;letter-spacing:.02em;line-height:1.2}
-.ti b{display:block;font-weight:500;font-size:15px;margin-top:2px}
-.ti small{display:block;font-family:var(--en);font-style:italic;font-weight:300;font-size:11px;color:var(--sub)}
-.ti img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-top:14px}
-.tln{margin:6px 24px 0;font-size:11px;color:var(--sub)}
-/* neon */
-.neon{position:relative;padding:110px 0 30px}
-.neon .im{position:relative}
-.neon .im img{width:100%;aspect-ratio:2/3;object-fit:cover;filter:brightness(.6);transition:filter 1.8s ease}
-.neon.in .im img{filter:brightness(1);animation:flk 3s 1}
-@keyframes flk{0%{filter:brightness(.4)}10%{filter:brightness(1)}13%{filter:brightness(.5)}18%{filter:brightness(1)}21%{filter:brightness(.7)}26%,100%{filter:brightness(1)}}
-.neon .cap{position:absolute;left:24px;right:24px;bottom:28px;z-index:2}
-.neon .cap p{font-size:15px;line-height:2}
-/* price */
-.pt{margin:0 24px;border-top:1px solid var(--ln)}
-.pt div{display:flex;align-items:baseline;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--ln)}
-.pt dt b{display:block;font-weight:500;font-size:15px}
-.pt dt small{display:block;font-family:var(--en);font-weight:300;font-style:italic;font-size:11px;color:var(--sub)}
-.pt dd{font-family:var(--en);font-weight:600;font-size:22px}
-.pn{margin:16px 24px 0;font-size:11.5px;color:var(--sub)}
-/* access */
-.map{margin:0 24px;border:1px solid var(--ln);position:relative;overflow:hidden}
-.map svg{display:block;width:100%;height:auto}
-.map .pin{animation:pul 2.4s ease-in-out infinite}
-@keyframes pul{50%{opacity:.35}}
-.ac{margin:24px 24px 0;border-top:1px solid var(--ln)}
-.ac div{display:grid;grid-template-columns:96px 1fr;padding:16px 0;border-bottom:1px solid var(--ln)}
-.ac dt{font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.16em;color:var(--sub);padding-top:3px}
-.ac dd{font-size:14.5px}
-/* end */
-.end{position:relative;padding:120px 24px 70px;text-align:center}
-.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
-.end::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--bk),rgba(14,14,16,.3) 40%,var(--bk));z-index:1}
-.end>*{position:relative;z-index:2}
-.end h2{font-weight:500;font-size:21px;letter-spacing:.14em;line-height:1.9}
-.end .e{font-family:var(--en);font-style:italic;font-weight:300;font-size:12px;color:var(--sub);margin-top:6px}
-.btn{display:flex;align-items:center;justify-content:center;gap:12px;height:62px;margin-top:36px;border:1px solid var(--am);color:var(--am);font-size:15px;letter-spacing:.2em;transition:background .4s,color .4s,box-shadow .4s}
-.btn:hover,.btn:active{background:var(--am);color:var(--bk);box-shadow:0 0 30px rgba(224,164,88,.4)}
-.btn i{font-family:var(--en);font-style:normal}
-.foot{padding:50px 24px 40px;border-top:1px solid var(--ln);text-align:center}
-.foot .logo{justify-content:center}
-.foot p{font-size:10.5px;color:var(--sub);margin-top:22px;line-height:1.8}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ln)}
+.tl div{padding:22px 20px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--bk);box-shadow:inset 0 0 0 1px var(--wh)}
+.tl div:first-child::before{background:var(--am);box-shadow:none}
+.tl time{font-family:var(--en);font-weight:700;font-size:22px}
+.tl b{display:block;font-weight:500;font-size:13px}
+.tl small{display:block;font-family:var(--en);font-size:11px;color:var(--sub)}
+.tl img{width:100%;aspect-ratio:1;object-fit:cover;margin-top:16px}
+.nt{font-size:11px;color:var(--sub);margin-top:16px}
 /* community */
-.comm .cm-lead{padding:0 24px}
-.net{position:relative;height:260px;border:1px solid var(--ln);overflow:hidden}
-.net canvas{width:100%;height:100%;display:block}
-.nt-cap{position:absolute;left:14px;bottom:10px;font-family:var(--en);font-weight:600;font-size:9.5px;letter-spacing:.24em;color:var(--sub)}
-.cm-lead .txt{margin-top:30px}
-.cm-lead h3{font-size:17px;font-weight:500;line-height:1.9;letter-spacing:.1em;margin-bottom:12px}
-.cm-cards{display:grid;gap:34px;padding:56px 24px 0}
-.cm-cards .im{overflow:hidden}
-.cm-cards img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.4s var(--ease)}
-.cm-cards article:hover img{transform:scale(1.05)}
-.cm-cards small{display:block;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.2em;color:var(--am);margin:16px 0 6px}
-.cm-cards h4{font-size:17px;font-weight:500;letter-spacing:.1em}
-.cm-cards p{font-size:13.5px;line-height:2;margin-top:4px}
-.cm-cards .e,.bs .e{display:block;font-family:var(--en);font-style:italic;font-weight:300;font-size:11px;color:var(--sub)}
-.board{margin:70px 24px 0;border:1px solid var(--ln);padding:28px 22px 24px;background:linear-gradient(180deg,#141417,#0F0F12)}
-.board .bh img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-top:20px;opacity:.85}
-.board h3{font-size:18px;font-weight:500;letter-spacing:.08em;line-height:1.7}
-.bs{font-size:13px;margin-top:6px}
-.bf{display:flex;margin-top:22px;border:1px solid rgba(224,164,88,.6)}
-.bf input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--wh);font:inherit;font-size:15px;padding:0 14px;height:52px}
-.bf input::placeholder{color:rgba(237,232,224,.35)}
-.bf button{border:0;background:var(--am);color:var(--bk);font:inherit;font-weight:700;letter-spacing:.2em;padding:0 22px;cursor:pointer}
-.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.note{position:relative;background:#EDE8E0;color:#1a1a1c;padding:16px 12px 12px;font-size:13px;line-height:1.6;min-height:84px;transform:rotate(var(--r));box-shadow:0 10px 18px -10px rgba(0,0,0,.8);animation:pin .6s var(--ease) both}
-.note::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--am);box-shadow:0 0 10px var(--am);transform:translateX(-50%)}
-.note small{display:block;font-family:var(--en);font-weight:600;font-size:9px;letter-spacing:.16em;color:#8a6a3c;margin-top:8px}
-.note.ex{opacity:.78}
-@keyframes pin{from{opacity:0;transform:translateY(-14px) rotate(0)}}
-@media(min-width:960px){
- .comm .cm-lead{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;padding:0 8vw}
- .net{height:380px}
- .cm-lead .txt{margin-top:0}.cm-lead h3{font-size:26px}
- .cm-cards{grid-template-columns:repeat(3,1fr);gap:36px;padding:90px 8vw 0}
- .cm-cards article:nth-child(2){margin-top:60px}
- .cm-cards h4{font-size:20px}
- .board{margin:100px 8vw 0;padding:50px 50px 40px}
- .board .bh{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center}
- .board .bh img{margin:0}
- .board h3{font-size:26px}
- .bf{max-width:640px}
- .notes{grid-template-columns:repeat(5,1fr);gap:18px}
-}
-/* added */
-.hero .open .cd{font-style:normal;color:var(--wh);margin-left:10px;padding-left:10px;border-left:1px solid var(--ln);letter-spacing:.1em}
-.mq{padding:26px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow:hidden}
-.mq .row{display:flex;align-items:center;gap:28px;width:max-content;animation:mqa 36s linear infinite}
-.mq span{font-family:var(--en);font-weight:900;font-size:22px;letter-spacing:.14em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(237,232,224,.5)}
-.mq i{width:8px;height:8px;border-radius:50%;background:var(--am);box-shadow:0 0 10px var(--am)}
-@keyframes mqa{to{transform:translateX(-50%)}}
-.ng{display:grid;gap:40px;padding:0 24px}
-.ng article img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:brightness(.85);transition:filter .8s}
-.ng article:hover img{filter:brightness(1.05)}
-.ng small{display:block;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.22em;color:var(--am);margin:18px 0 8px}
-.ng h3{font-size:17px;font-weight:500;line-height:1.8;letter-spacing:.1em;margin-bottom:8px}
-.ng p{font-size:13.5px;line-height:2}
-.ng .e{display:block;font-family:var(--en);font-style:italic;font-weight:300;font-size:11px;color:var(--sub)}
-.clock .left{font-family:var(--en);font-weight:300;font-size:13px;letter-spacing:.14em;color:var(--am);margin:14px 0 4px}
-.clock .left b{font-weight:900;font-size:20px;color:var(--wh);margin:0 4px}
-.scenes .hint{font-family:var(--en);font-style:italic;font-weight:300;font-size:11px;color:var(--sub);margin-top:14px}
-.sg{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 10px;scrollbar-width:none;cursor:grab}
-.sg::-webkit-scrollbar{display:none}
-.sg.drag{cursor:grabbing;scroll-snap-type:none}
-.sg figure{flex:0 0 78%;scroll-snap-align:start}
-.sg img{width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none;user-select:none}
-.sg figcaption{font-family:var(--en);font-weight:300;font-size:11.5px;letter-spacing:.06em;color:var(--sub);margin-top:10px}
-.lamp{display:none}
-@media(min-width:960px){
- body{font-size:15px}
- .app{max-width:none;box-shadow:none}
- .lamp{display:block;position:fixed;inset:0;z-index:250;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(224,164,88,.10),transparent 70%);mix-blend-mode:screen}
- .hd{max-width:none;left:0;transform:none;padding:26px 56px}
- .logo b{font-size:17px}.logo small{font-size:9.5px}
- .menu{display:none}
- .nav{position:fixed;top:26px;left:auto;right:56px;transform:none;width:auto;max-width:none;height:auto;background:none;padding:0;opacity:1;visibility:visible;display:flex;gap:30px;z-index:110}
- .nav a{border:0;padding:12px 0;flex-direction:column;gap:0;align-items:flex-start}
- .nav a b{font-size:12px;letter-spacing:.2em;transition:color .3s}
- .nav a span{display:none}
- .nav a:hover b{color:var(--am)}
- .hero{height:100vh;max-height:none;min-height:720px}
- .hero img{object-position:50% 40%}
- .hero::after{background:linear-gradient(90deg,rgba(14,14,16,.85) 0%,rgba(14,14,16,.2) 45%,rgba(14,14,16,0) 70%),linear-gradient(180deg,rgba(14,14,16,.4) 0%,transparent 25%,transparent 70%,var(--bk) 100%)}
- .hero .cp{left:8vw;right:auto;bottom:16vh;text-align:left;padding:0;max-width:640px}
- .hero h1{font-size:46px;line-height:1.7}
- .hero .en{font-size:15px}
- .hero .open{font-size:12px}
- .scroll{left:auto;right:56px;transform:none}
- .mq span{font-size:34px}
- .sec{padding:170px 0 60px}
- .ttl{padding:0 8vw;margin-bottom:60px}
- .ttl b{font-size:92px}
- .ttl span{font-size:15px}
- .ttl i{width:40px;height:3px;margin-top:22px}
- .ph{display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
- .ph .im{grid-row:1;margin:0!important}
- .ph.l .im{grid-column:1/9}.ph.r .im{grid-column:5/13}
- .ph .im img{aspect-ratio:16/10}
- .box{grid-row:1;margin:0 0 -70px!important;padding:52px 50px;align-self:end}
- .ph.l .box{grid-column:8/12}.ph.r .box{grid-column:2/6}
- .box h3{font-size:24px}
- .txt{font-size:15px}.txt .e{font-size:12.5px}
- .ng{grid-template-columns:repeat(3,1fr);gap:40px;padding:0 8vw}
- .ng article:nth-child(2){margin-top:80px}.ng article:nth-child(3){margin-top:160px}
- .ng h3{font-size:20px}
- .clock{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;padding:180px 8vw 120px;text-align:left}
- .clock .lab{grid-column:1/-1;justify-content:flex-start!important}
- .clock .dial{position:relative}
- .clock svg{width:420px;height:420px}
- .clock .big{font-size:118px;margin-top:-272px;text-align:center;width:420px;margin-left:auto;margin-right:auto;white-space:nowrap}
- .clock .cap{margin-top:0}
- .clock .cap p{font-size:16px}
- .sg{padding:0 8vw 10px;gap:20px}
- .sg figure{flex:0 0 360px}
- .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:0 8vw;padding:34px 0 0}
- .tl::before{left:0;right:0;top:4px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,var(--am),var(--ln) 80%)}
- .ti{padding:0}
- .ti::before{left:0;top:-34px}
- .ti time{font-size:34px}
- .tln{margin:20px 8vw 0}
- .neon{padding:180px 0 40px}
- .neon .ttl{position:absolute;z-index:3;top:200px}
- .neon .im img{aspect-ratio:21/9;object-position:50% 30%}
- .neon .cap{left:8vw;bottom:8vw;max-width:520px}
- .neon .cap p{font-size:22px}
- #price,#access{max-width:1100px;margin:0 auto}
- #price .ttl,#access .ttl{padding:0 40px}
- .pt,.pn,.ac{margin-left:40px;margin-right:40px}
- .pt dd{font-size:28px}
- #access{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
- #access .ttl{grid-column:1/-1}
- #access .map{margin:0 0 0 40px}#access .ac{margin:0 40px 0 0}
- .end{padding:220px 8vw 150px}
- .end h2{font-size:38px}
- .end .e{font-size:15px}
- .btn{max-width:460px;margin:50px auto 0;height:72px;font-size:16px}
- .foot{padding:60px 56px 50px}
-}
-.rv{opacity:0;transform:translateY(20px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.cm{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.cm figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cm .lab{margin:16px 0 4px}
+.cm p{font-size:12.5px}
+.cm small{font-family:var(--en);font-size:11px;color:var(--sub)}
+.board{margin-top:60px;border-top:1px solid var(--ln);padding-top:34px;display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
+.board h3{font-weight:500;font-size:16px;letter-spacing:.1em;line-height:1.8}
+.bf{display:flex;border-bottom:1px solid var(--wh);margin-top:18px}
+.bf input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--wh);font:inherit;font-size:14px;padding:10px 0}
+.bf input::placeholder{color:rgba(233,229,222,.35)}
+.bf button{background:none;border:0;color:var(--wh);font-family:var(--se);font-style:italic;font-size:15px;cursor:pointer;padding:0 4px}
+.bf button:hover{color:var(--am)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{position:relative;background:#E9E5DE;color:#151517;padding:14px 12px 10px;font-size:12px;line-height:1.6;min-height:74px;transform:rotate(var(--r));animation:pn .6s var(--ease) both}
+.note::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--am);transform:translateX(-50%)}
+.note small{display:block;font-family:var(--en);font-size:8.5px;letter-spacing:.12em;color:#8a6a3c;margin-top:6px}
+.note.ex{opacity:.72}
+@keyframes pn{from{opacity:0;transform:translateY(-10px)}}
+/* neon */
+.neon{padding:170px 0 0}
+.neon .im{width:min(1100px,100%);margin:0 auto;position:relative}
+.neon img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.35);transition:filter 1.8s}
+.neon.in img{filter:brightness(1);animation:fk 2.6s 1}
+@keyframes fk{0%{filter:brightness(.3)}12%{filter:brightness(1)}15%{filter:brightness(.45)}20%,100%{filter:brightness(1)}}
+.neon .cp{text-align:center;margin-top:26px}
+/* price/access */
+.tbl{border-top:1px solid var(--ln)}
+.tbl div{display:grid;grid-template-columns:200px 1fr auto;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--ln)}
+.tbl dt{font-weight:500;font-size:13.5px}
+.tbl dd small{font-family:var(--en);font-size:11px;color:var(--sub)}
+.tbl dd.v{font-family:var(--en);font-weight:700;font-size:18px}
+.acc{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:start}
+.map svg{width:100%;height:auto;display:block}
+/* end */
+.end{position:relative;margin-top:170px;padding:150px 0 140px;text-align:center;overflow:hidden}
+.end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+.end::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bk),rgba(14,14,16,.4) 40%,var(--bk))}
+.end>*{position:relative;z-index:2}
+.end h2{font-weight:400;font-size:19px;letter-spacing:.2em;line-height:2}
+.end .en{font-family:var(--se);font-style:italic;font-size:16px;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:40px;border:1px solid var(--am);color:var(--am);padding:18px 46px;font-size:13.5px;letter-spacing:.24em;transition:background .4s,color .4s}
+.btn:hover{background:var(--am);color:var(--bk)}
+.foot{padding:40px 48px 110px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:10.5px;color:var(--sub);border-top:1px solid var(--ln)}
+.foot b{display:block;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--wh)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.ti,.box,.ph .im img,.hero img,.hero h1,.hero .en,#ld .logo{opacity:1!important;transform:none!important}}
+@media(max-width:860px){
+ body{font-size:13px}
+ .corner{left:20px;bottom:18px}.menu{right:18px;bottom:16px}.sc .corner{bottom:calc(100% - 52px)}.sc .menu{bottom:calc(100% - 54px)}
+ .corner .mk{height:24px}.corner .mk i{width:3px}
+ .hero img{object-position:62% 50%}
+ .hero .c .mk{height:70px}.hero .c .mk i{width:8px}
+ .hero h1{font-size:17px;margin-top:40px}
+ .wrap{width:calc(100% - 40px)}
+ .blk{padding-top:110px}
+ .h2{font-size:34px}
+ .blk.r .hh{margin-left:0;text-align:right}.blk.r .hh i{margin-left:auto}
+ .A,.B{display:block;width:auto;margin:0}
+ .A .tx,.B .tx{padding:0 0 22px}
+ .A .ph{clip-path:polygon(0 0,100% 0,100% 86%,72% 86%,72% 100%,0 100%);aspect-ratio:4/5;margin:0 -20px}
+ .B .ph{clip-path:polygon(28% 0,100% 0,100% 100%,0 100%,0 14%,28% 14%);aspect-ratio:4/5;margin:0 -20px}
+ .A .vm{position:absolute;right:6%;bottom:2%;transform:none}
+ .B .vm{display:flex;width:max-content;margin:14px 0 0 auto;transform:none}
+ .A{position:relative}
+ .tl{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--ln);padding-left:22px}
+ .tl div{padding:0 0 30px}.tl div::before{left:-26px;top:10px}
+ .tl img{aspect-ratio:16/9}
+ .cm{grid-template-columns:1fr;gap:34px}.cm figure img{aspect-ratio:3/2}
+ .board{grid-template-columns:1fr;gap:24px}
+ .tbl div{grid-template-columns:1fr auto}.tbl dd small{display:none}
+ .acc{grid-template-columns:1fr;gap:20px}
+ .neon .im{width:100%}.neon img{aspect-ratio:1/1;object-position:72% 50%}
+ .end{padding:110px 20px 100px}.end h2{font-size:17px}
+ .btn{padding:18px 30px;width:100%;justify-content:center}
+ .foot{padding:30px 20px 90px;flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.cl .tx,.cl .ph img,.hero img,.hero .c{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
-<div id="ld" aria-hidden="true"><div class="logo"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span><b>NIGHT DESK</b><small>coworking cafe / open until 24:00</small></span></div></div>
-<div class="app" id="app"><div class="lamp" id="lamp" aria-hidden="true"></div>
-<header class="hd" id="hd">
-  <a href="#" class="logo" aria-label="NIGHT DESK トップへ"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span><b>NIGHT DESK</b><small>coworking cafe / open until 24:00</small></span></a>
-  <button class="menu" id="menu" aria-label="メニューを開く" aria-expanded="false"><span></span></button>
-</header>
-<nav class="nav" aria-label="メニュー">
-  <a href="#afterwork"><b>AFTER WORK</b><span>仕事のあとに</span></a>
-  <a href="#open"><b>24:00</b><span>営業時間</span></a>
-  <a href="#booth"><b>BOOTH</b><span>ワークブース</span></a>
-  <a href="#dropin"><b>DROP IN</b><span>ドロップイン</span></a>
-  <a href="#scenes"><b>SCENES</b><span>夜の景色</span></a>
-  <a href="#night"><b>A NIGHT</b><span>夜の過ごし方</span></a>
-  <a href="#community"><b>COMMUNITY</b><span>つながり</span></a>
-  <a href="#price"><b>PRICE</b><span>料金</span></a>
-  <a href="#access"><b>ACCESS</b><span>アクセス</span></a>
-</nav>
-
+<div aria-hidden="true" id="ld"><span class="mk"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<a aria-label="NIGHT DESK トップへ" class="corner" href="#"><span class="mk"><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+<button aria-expanded="false" aria-label="メニュー" class="menu" id="menu"><i></i>MENU</button>
+<nav aria-label="メニュー" class="nav"><ul>
+<li><a href="#afterwork">AFTER WORK<small>仕事の<wbr>あとに</small></a></li>
+<li><a href="#open">24:00<small>営業時間</small></a></li>
+<li><a href="#booth">BOOTH<small>ワークブース</small></a></li>
+<li><a href="#dropin">DROP IN<small>ドロップイン</small></a></li>
+<li><a href="#night">A NIGHT<small>夜の<wbr>過ごし方</small></a></li>
+<li><a href="#community">COMMUNITY<small>夜の<wbr>つながり</small></a></li>
+<li><a href="#price">PRICE<small>料金</small></a></li>
+<li><a href="#access">ACCESS<small>アクセス</small></a></li>
+</ul></nav>
 <section class="hero">
-  <img src="img/hero.jpg" alt="夜景が見える窓辺の席。ペンダントライトの下にノートパソコン">
-  <div class="cp">
-    <h1>閉店を気にせず、<br>もう少しだけ。</h1>
-    <span class="en">Stay a little longer, until midnight.</span>
-    <span class="open"><i></i>OPEN UNTIL 24:00<em class="cd" id="cd"></em></span>
-  </div>
-  <div class="scroll"><i></i>Scroll</div>
-</section>
-
-<div class="mq" aria-hidden="true"><div class="row"><span>STAY A LITTLE LONGER</span><i></i><span>OPEN UNTIL MIDNIGHT</span><i></i><span>DROP IN TONIGHT</span><i></i><span>STAY A LITTLE LONGER</span><i></i><span>OPEN UNTIL MIDNIGHT</span><i></i><span>DROP IN TONIGHT</span><i></i></div></div>
-
-<section class="sec" id="afterwork">
-  <div class="ttl rv"><p class="lab">AFTER WORK</p><div class="h"><b>After<br>work.</b><span>仕事のあとに</span></div><i></i></div>
-  <div class="ph l rv">
-    <div class="im"><img src="img/typing.jpg" alt="夜、ノートパソコンで作業する手元" loading="lazy"></div>
-    <div class="box">
-      <h3>勉強も、副業も、<br>今日の<wbr>うちに<wbr>少しだけ。</h3>
-      <div class="txt">
-        <span class="q">仕事が<wbr>終わって、<wbr>さあ<wbr>作業しようと<wbr>思ったら、<br>カフェは<wbr>もう<wbr>閉まっている。</span>
-        <span class="q">家に<wbr>帰ると、<wbr>つい<wbr>ソファで<wbr>くつろいでしまう。</span>
-        <p>そんな<wbr>夜の<wbr>ために、<wbr>遅くまで<wbr>灯りを<wbr>ともしている<wbr>席が<wbr>あります。<span class="e">For the nights when cafés close too early, and home is a little too comfortable.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec nights" id="nights">
-  <div class="ttl rv"><p class="lab">FOR THESE NIGHTS</p><div class="h"><b>For these<br>nights.</b><span>こんな夜に</span></div><i></i></div>
-  <div class="ng">
-    <article class="rv"><img src="img/study.jpg" alt="デスクライトの下で勉強する人" loading="lazy"><div><small>01 — STUDY</small><h3>資格の勉強を、<br>毎日少しずつ。</h3><p>帰り道に<wbr>寄って、<wbr>今日の<wbr>分だけ<wbr>進める。<span class="e">A little every night.</span></p></div></article>
-    <article class="rv"><img src="img/typing.jpg" alt="ノートパソコンで作業する手元" loading="lazy"><div><small>02 — SIDE PROJECT</small><h3>副業の作業に、<br>もうひと集中。</h3><p>家ではない<wbr>場所で、<wbr>気持ちを<wbr>切り<wbr>替えて。<span class="e">Switch your mind, not your desk at home.</span></p></div></article>
-    <article class="rv"><img src="img/coffee.jpg" alt="湯気の立つコーヒーとノート" loading="lazy"><div><small>03 — THINK</small><h3>考えごとを、<br>ノートに<wbr>書き出す。</h3><p>コーヒーを<wbr>片手に、<wbr>頭の<wbr>中を<wbr>整理する<wbr>夜も。<span class="e">Coffee, a notebook, and your thoughts.</span></p></div></article>
-  </div>
-</section>
-
-<section class="clock rv" id="open">
-  <p class="lab" style="justify-content:center">NIGHT DESK — OPEN UNTIL 24:00</p>
-  <div class="dial"><svg viewBox="0 0 260 260" aria-hidden="true">
-    <circle cx="130" cy="130" r="124" fill="none" stroke="rgba(237,232,224,.18)" stroke-width="1"/>
-    <g id="ticks"></g>
-    <line class="hand hh" x1="130" y1="130" x2="130" y2="66" stroke="#EDE8E0" stroke-width="2" stroke-linecap="round"/>
-    <line class="hand hm" x1="130" y1="130" x2="130" y2="20" stroke="#E0A458" stroke-width="1" stroke-linecap="round"/>
-    <circle cx="130" cy="130" r="3" fill="#E0A458"/>
-  </svg>
-  <p class="big">24<em>:</em>00</p></div>
-  <div class="cap"><b>OPEN UNTIL MIDNIGHT</b><p class="left" id="left"></p><p class="txt">夜24時まで、<wbr>開いています。<br>仕事帰りに<wbr>寄っても、<wbr>まだ<wbr>時間は<wbr>たっぷり。<span class="e">We keep the lights on until midnight.</span></p></div>
-</section>
-
-<section class="sec" id="booth">
-  <div class="ttl rv"><p class="lab">BOOTH</p><div class="h"><b>Booth.</b><span>ワークブース</span></div><i></i></div>
-  <div class="ph r rv">
-    <div class="im"><img src="img/booth.jpg" alt="真鍮のデスクライトが灯る、木の仕切りのワークブース" loading="lazy"></div>
-    <div class="box">
-      <h3>集中できる、<br>ワークブース。</h3>
-      <p class="txt">デスクライトの<wbr>灯りだけが<wbr>手元を<wbr>照らす、<wbr>小さな<wbr>自分の<wbr>場所。<wbr>今夜の<wbr>作業に、<wbr>静かに<wbr>向き合えます。<span class="e">A quiet booth, lit only by your desk lamp.</span></p>
-      <div class="ft"><a href="#price" class="more">席を見る →</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="dropin">
-  <div class="ttl rv"><p class="lab">DROP IN</p><div class="h"><b>Drop in.</b><span>ドロップイン</span></div><i></i></div>
-  <div class="ph l rv">
-    <div class="im"><img src="img/counter.jpg" alt="電球色の吊り照明が並ぶ木のカウンター席" loading="lazy"></div>
-    <div class="box">
-      <h3>予約なしで、<br>ふらっと<wbr>立ち寄れる。</h3>
-      <p class="txt">ドロップインで<wbr>使えるから、<wbr>思い立った<wbr>夜に<wbr>そのまま。<wbr>帰り道に、<wbr>少しだけ寄り道を。<span class="e">No reservation needed. Just drop in on your way home.</span></p>
-      <div class="ft"><a href="#price" class="more">料金を見る →</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec scenes" id="scenes">
-  <div class="ttl rv"><p class="lab">SCENES</p><div class="h"><b>Scenes.</b><span>夜の景色</span></div><i></i><p class="hint">← drag →</p></div>
-  <div class="sg" id="sg">
-    <figure><img src="img/wide.jpg" alt="夜の店内" loading="lazy"><figcaption>21:10 — 灯りの<wbr>たまる<wbr>店内</figcaption></figure>
-    <figure><img src="img/window.jpg" alt="夜景の見える窓辺の席" loading="lazy"><figcaption>21:40 — 窓の<wbr>外の<wbr>街あかり</figcaption></figure>
-    <figure><img src="img/counter.jpg" alt="カウンター席" loading="lazy"><figcaption>22:15 — カウンターの<wbr>電球色</figcaption></figure>
-    <figure><img src="img/booth.jpg" alt="ワークブース" loading="lazy"><figcaption>22:40 — ブースの<wbr>デスクライト</figcaption></figure>
-    <figure><img src="img/coffee.jpg" alt="コーヒー" loading="lazy"><figcaption>23:00 — 二杯目の<wbr>コーヒー</figcaption></figure>
-    <figure><img src="img/street.jpg" alt="夜の通り" loading="lazy"><figcaption>23:50 — 帰り道の、<wbr>濡れた<wbr>舗道</figcaption></figure>
-  </div>
-  <p class="tln">※写真は<wbr>イメージです。</p>
-</section>
-
-<section class="sec" id="night">
-  <div class="ttl rv"><p class="lab">A NIGHT</p><div class="h"><b>A night.</b><span>夜の過ごし方</span></div><i></i></div>
-  <div class="tl">
-    <div class="ti"><time>19:00</time><b>コーヒーで、<wbr>ひと息</b><small>A cup of coffee to switch modes.</small><img src="img/coffee.jpg" alt="湯気の立つコーヒーとノート" loading="lazy"></div>
-    <div class="ti"><time>20:00</time><b>資格の勉強</b><small>Study for your certificate.</small><img src="img/study.jpg" alt="デスクライトの下で勉強する人の後ろ姿" loading="lazy"></div>
-    <div class="ti"><time>22:00</time><b>副業の作業</b><small>Work on your side project.</small><img src="img/window.jpg" alt="夜景の見える窓辺の席" loading="lazy"></div>
-    <div class="ti"><time>23:30</time><b>帰り支度</b><small>Pack up and head home.</small><img src="img/home.jpg" alt="コートを羽織って帰る人の後ろ姿" loading="lazy"></div>
-  </div>
-  <p class="tln">※使い方の<wbr>一例です。</p>
-</section>
-
-<section class="sec comm" id="community">
-  <div class="ttl rv"><p class="lab">COMMUNITY</p><div class="h"><b>Community.</b><span>夜の、<wbr>ゆる<wbr>いつながり</span></div><i></i></div>
-  <div class="cm-lead rv">
-    <div class="net"><canvas id="net" aria-hidden="true"></canvas><p class="nt-cap">ONE LIGHT, NEXT TO ANOTHER</p></div>
-    <div class="txt"><h3>ひとりで<wbr>来て、<wbr>ひとりで<wbr>集中する。<br>でも、となりにも<wbr>灯りが<wbr>ある。</h3><p>同じ<wbr>時間に、<wbr>それぞれの<wbr>机に<wbr>向かう<wbr>人が<wbr>いる。<wbr>それだけで、<wbr>もう<wbr>少し<wbr>頑張れる<wbr>夜が<wbr>あります。<wbr>話しかけなくても<wbr>いい、<wbr>ゆる<wbr>いつながりを。<span class="e">Work alone, together. Every lamp you see is someone else's night, too.</span></p></div>
-  </div>
-  <div class="cm-cards">
-    <article class="rv"><div class="im"><img src="img/c1.jpg" alt="長いテーブルでそれぞれ作業する人たちの後ろ姿" loading="lazy"></div><small>IDEA 01 — MOKUMOKU NIGHT</small><h4>夜のもくもく<wbr>作業会</h4><p>同じ<wbr>時間に<wbr>集まって、<wbr>それぞれの<wbr>作業を<wbr>黙々と。<span class="e">Quietly, side by side.</span></p></article>
-    <article class="rv"><div class="im"><img src="img/c4.jpg" alt="ノートを広げて集まる小さな勉強会" loading="lazy"></div><small>IDEA 02 — STUDY CIRCLE</small><h4>夜の勉強会</h4><p>同じ<wbr>資格を<wbr>目指す<wbr>人どうしで、<wbr>進み具合を<wbr>分け合う夜。<span class="e">Share where you are, then keep going.</span></p></article>
-    <article class="rv"><div class="im"><img src="img/c3.jpg" alt="カウンターでコーヒーを片手に話す二人の後ろ姿" loading="lazy"></div><small>IDEA 03 — COUNTER TALK</small><h4>カウンターで、<wbr>ひと言</h4><p>帰り支度の<wbr>ついでに<wbr>「おつかれさま」を<wbr>交わすくらいの<wbr>距離で。<span class="e">Just a word before you go.</span></p></article>
-  </div>
-  <div class="board rv" id="board">
-    <div class="bh"><div><p class="lab">TONIGHT'S GOAL</p><h3>今夜やる<wbr>こと、<wbr>貼っていきませんか。</h3><p class="bs">店内の<wbr>壁の<wbr>ボードのように、<wbr>今夜の<wbr>目標を<wbr>ひとこと。<span class="e">Pin your goal for tonight.</span></p></div><img src="img/c2.jpg" alt="小さなメモが留められた壁のボード" loading="lazy"></div>
-    <form class="bf" id="bf"><input id="bi" maxlength="28" placeholder="例：英単語を50個おぼえる" aria-label="今夜やること"><button>貼る</button></form>
-    <div class="notes" id="notes"></div>
-    <p class="tln" style="margin:14px 0 0">※コミュニティの<wbr>企画は<wbr>サンプルの<wbr>構想です。<wbr>「記入例」は<wbr>見本で、<wbr>書いた<wbr>内容は<wbr>この<wbr>端末の<wbr>中だけに<wbr>残ります。</p>
-  </div>
-</section>
-
-<section class="neon" id="neon">
-  <div class="ttl rv"><p class="lab">NEON</p></div>
-  <div class="im"><img src="img/neon.jpg" alt="壁に灯る「NIGHT DESK」のネオンサイン" loading="lazy">
-    <div class="cap rv"><p>今夜も、<wbr>灯りは<wbr>ついています。</p><span class="txt"><span class="e">The sign is on. Come in.</span></span></div></div>
-</section>
-
-<section class="sec" id="price">
-  <div class="ttl rv"><p class="lab">PRICE</p><div class="h"><b>Price.</b><span>料金</span></div><i></i></div>
-  <dl class="pt rv">
-    <div><dt><b>ドロップイン</b><small>Drop in</small></dt><dd>—</dd></div>
-    <div><dt><b>ワークブース</b><small>Work booth</small></dt><dd>—</dd></div>
-    <div><dt><b>ドリンク</b><small>Drinks</small></dt><dd>—</dd></div>
-  </dl>
-  <p class="pn">※料金は<wbr>ご支給の<wbr>内容に<wbr>差し替えます</p>
-</section>
-
-<section class="sec" id="access">
-  <div class="ttl rv"><p class="lab">ACCESS</p><div class="h"><b>Access.</b><span>アクセス</span></div><i></i></div>
-  <div class="map rv"><svg viewBox="0 0 380 300" aria-label="周辺の地図（イメージ）">
-    <rect width="380" height="300" fill="#121215"/>
-    <g stroke="rgba(237,232,224,.10)" stroke-width="1" fill="none"><path d="M0 60h380M0 140h380M0 230h380M70 0v300M170 0v300M290 0v300"/><path d="M0 20l380 120M40 300L330 0" stroke="rgba(237,232,224,.06)"/></g>
-    <g stroke="rgba(237,232,224,.28)" stroke-width="5" fill="none"><path d="M0 140h380"/><path d="M170 0v300"/></g>
-    <path d="M0 252c80-10 140 20 220 8s110-30 160-20" stroke="rgba(224,164,88,.25)" stroke-width="10" fill="none"/>
-    <g fill="rgba(237,232,224,.07)"><rect x="84" y="74" width="70" height="52"/><rect x="186" y="74" width="90" height="52"/><rect x="84" y="156" width="70" height="60"/><rect x="304" y="156" width="60" height="60"/><rect x="304" y="74" width="60" height="52"/></g>
-    <g fill="rgba(224,164,88,.8)"><rect x="196" y="84" width="3" height="10"/><rect x="204" y="84" width="3" height="16"/><rect x="212" y="84" width="3" height="8"/><rect x="96" y="166" width="3" height="12"/><rect x="104" y="166" width="3" height="6"/></g>
-    <circle class="pin" cx="232" cy="186" r="22" fill="rgba(224,164,88,.18)"/>
-    <circle cx="232" cy="186" r="6" fill="#E0A458"/>
-    <text x="246" y="182" fill="#EDE8E0" font-family="Inter" font-size="10" font-weight="900" letter-spacing="2">NIGHT DESK</text>
-    <text x="14" y="290" fill="rgba(237,232,224,.4)" font-family="Inter" font-size="8" letter-spacing="1.5">MAP — IMAGE</text>
-  </svg></div>
-  <dl class="ac rv">
-    <div><dt>ADDRESS</dt><dd>—</dd></div>
-    <div><dt>OPEN</dt><dd>〜24:00</dd></div>
-    <div><dt>STYLE</dt><dd>ドロップイン可・ワークブースあり</dd></div>
-  </dl>
-</section>
-
-<section class="end">
-  <img src="img/street.jpg" alt="" loading="lazy">
-  <h2>今夜、少しだけ<br>寄り道していきませんか。</h2>
-  <p class="e">See you tonight.</p>
-  <a href="#access" class="btn">今夜、立ち寄ってみる <i>→</i></a>
-</section>
-<footer class="foot">
-  <div class="logo"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span><b>NIGHT DESK</b><small>coworking cafe / open until 24:00</small></span></div>
-  <p>※サンプルデザインです。<wbr>店名は<wbr>架空の<wbr>ものです。<wbr>料金・住所は<wbr>ご支給の<wbr>内容に<wbr>差し替えます。<wbr>写真は<wbr>イメージです。</p>
-</footer>
+<img alt="夜景の見える窓辺のカウンター席" src="img/n_hero.jpg"/>
+<div class="c">
+<span class="mk"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<span class="nm">NIGHT DESK</span>
+<span class="sb">coworking cafe / open until 24:00</span>
+<h1>閉店を<wbr>気に<wbr>せず、<br/>もう<wbr>少しだけ。</h1>
+<span class="en">Stay a little longer, until midnight.</span>
 </div>
+<a class="sd" href="#afterwork">Scroll Down<i>↓</i></a>
+</section>
+<section class="blk" id="afterwork">
+<div class="wrap">
+<div class="hh rv"><h2 class="h2">AFTER WORK</h2><i></i></div>
+<div class="cl A">
+<div class="tx">
+<p class="lab">FOR THE NIGHTS</p>
+<p>仕事が<wbr>終わって、<wbr>さあ<wbr>作業しようと<wbr>思ったら、<wbr>カフェは<wbr>もう<wbr>閉まっている。<wbr>家に<wbr>帰ると、<wbr>つい<wbr>ソファで<wbr>くつろいでしまう。</p>
+<p>NIGHT DESKは、<wbr>そんな<wbr>夜の<wbr>ために<wbr>24時まで<wbr>灯りを<wbr>ともす、<wbr>コワーキングカフェです。<wbr>資格の<wbr>勉強も、<wbr>副業の<wbr>作業も、<wbr>今日の<wbr>うちに<wbr>少しだけ。</p>
+<p class="e">When cafés close too early and home is a little too comfortable — NIGHT DESK keeps the lights on until midnight, for your study and side projects.</p>
+</div>
+<div class="ph"><img alt="夜のラウンジ。低いソファと小さな電球の灯り" loading="lazy" src="img/n_lounge.jpg"/></div>
+<a class="vm" href="#open">View More<i>→</i></a>
+</div>
+</div>
+</section>
+<section class="clock rv" id="open">
+<div class="wrap">
+<p class="lab" style="justify-content:center">NIGHT DESK — OPEN UNTIL 24:00</p>
+<p class="num">24<em>:</em>00</p>
+<div class="ln"></div>
+<p>夜24時まで、<wbr>開いています。<br/>仕事帰りに<wbr>寄っても、<wbr>まだ<wbr>時間は<wbr>たっぷり。</p>
+<p style="font-family:var(--en);color:var(--sub);font-size:12px">We keep the lights on until midnight.</p>
+<p class="left" id="left"></p>
+</div>
+</section>
+<section class="blk r" id="booth">
+<div class="wrap">
+<div class="hh rv"><h2 class="h2">BOOTH</h2><i></i></div>
+<div class="cl B">
+<div class="tx">
+<p class="lab">YOUR OWN DESK</p>
+<p>デスクライトの<wbr>灯りが<wbr>手元だけを<wbr>照らす、<wbr>集中できる<wbr>ワークブース。<wbr>今夜の<wbr>作業に、<wbr>静かに<wbr>向き合えます。</p>
+<p class="e">A quiet work booth, lit only by your desk lamp. Just you and tonight's work.</p>
+</div>
+<div class="ph"><img alt="真鍮のデスクライトが灯るワークブースの列" loading="lazy" src="img/n_booths.jpg"/></div>
+<a class="vm" href="#price">View More<i>→</i></a>
+</div>
+</div>
+</section>
+<section class="blk" id="dropin">
+<div class="wrap">
+<div class="hh rv"><h2 class="h2">DROP IN</h2><i></i></div>
+<div class="cl A">
+<div class="tx">
+<p class="lab">NO RESERVATION</p>
+<p>予約なしで、<wbr>ふらっと<wbr>立ち寄れる。<wbr>ドロップインで<wbr>使えるから、<wbr>思い立った<wbr>夜に<wbr>そのまま。<wbr>帰り道に、<wbr>少しだけ寄り道を。</p>
+<p class="e">No reservation needed. Drop in on your way home, whenever the night calls.</p>
+</div>
+<div class="ph"><img alt="ウォルナットのカウンターと吊り照明" loading="lazy" src="img/n_counter.jpg"/></div>
+<a class="vm" href="#price">View More<i>→</i></a>
+</div>
+</div>
+</section>
+<section class="blk r" id="night">
+<div class="wrap">
+<div class="hh rv"><h2 class="h2">A NIGHT</h2><i></i></div>
+<p class="lab rv">ONE EXAMPLE</p>
+<div class="tl rv">
+<div><time>19:00</time><b>コーヒーで、<wbr>ひと息</b><small>Coffee to switch modes.</small><img alt="ウォルナットのテーブルのコーヒー" loading="lazy" src="img/n_coffee.jpg"/></div>
+<div><time>20:00</time><b>資格の勉強</b><small>Study for your certificate.</small><img alt="ワークブース" loading="lazy" src="img/n_booths.jpg" style="object-position:30% 50%"/></div>
+<div><time>22:00</time><b>副業の作業</b><small>Work on your side project.</small><img alt="窓辺の席" loading="lazy" src="img/n_window.jpg"/></div>
+<div><time>23:30</time><b>帰り支度</b><small>Pack up and head home.</small><img alt="夜の外観" loading="lazy" src="img/n_ext.jpg"/></div>
+</div>
+<p class="nt">※使い方の<wbr>一例です。</p>
+</div>
+</section>
+<section class="blk" id="community">
+<div class="wrap">
+<div class="hh rv"><h2 class="h2">COMMUNITY</h2><i></i></div>
+<div class="cl B" style="margin-bottom:70px">
+<div class="tx">
+<p class="lab">WORK ALONE, TOGETHER</p>
+<p>ひとりで<wbr>来て、<wbr>ひとりで<wbr>集中する。<wbr>でも、<wbr>同じ<wbr>時間に<wbr>それぞれの<wbr>机に<wbr>向かう<wbr>人が<wbr>いる。<wbr>話しかけなくても<wbr>いい、<wbr>ゆる<wbr>いつながりの<wbr>ある<wbr>夜を。</p>
+<p class="e">Every lamp you see is someone else's night, too.</p>
+</div>
+<div class="ph"><img alt="長いテーブルでそれぞれ作業する人たちの後ろ姿" loading="lazy" src="img/n_table.jpg"/></div>
+</div>
+<div class="cm">
+<figure class="rv"><img alt="窓辺で離れて作業する人たち" loading="lazy" src="img/n_hero.jpg" style="object-position:72% 50%"/><p class="lab">MOKUMOKU NIGHT</p><p>夜のもくもく<wbr>作業会</p><small>Quietly, side by side.</small></figure>
+<figure class="rv"><img alt="ラウンジの一角" loading="lazy" src="img/n_corner.jpg"/><p class="lab">STUDY CIRCLE</p><p>夜の勉強会</p><small>Share where you are, then keep going.</small></figure>
+<figure class="rv"><img alt="夜のカウンター" loading="lazy" src="img/n_counter.jpg"/><p class="lab">COUNTER TALK</p><p>カウンターで、<wbr>ひと言</p><small>Just a word before you go.</small></figure>
+</div>
+<div class="board rv">
+<div><p class="lab">TONIGHT'S GOAL</p><h3>今夜やる<wbr>こと、<br/>ひとこと<wbr>貼っていきませんか。</h3>
+<form class="bf" id="bf"><input aria-label="今夜やること" id="bi" maxlength="28" placeholder="例：英単語を50個おぼえる"/><button>Pin →</button></form></div>
+<div class="notes" id="notes"></div>
+</div>
+<p class="nt">※コミュニティの<wbr>企画は<wbr>サンプルの<wbr>構想です。<wbr>「記入例」は<wbr>見本で、<wbr>書いた<wbr>内容は<wbr>この<wbr>端末の<wbr>中だけに<wbr>残ります。</p>
+</div>
+</section>
+<section class="neon" id="neon">
+<div class="im"><img alt="壁に灯る「NIGHT DESK」のネオンサイン" loading="lazy" src="img/n_neon.jpg"/></div>
+<div class="cp rv"><p>今夜も、灯りはついています。</p><p style="font-family:var(--se);font-style:italic;font-size:15px;color:var(--sub)">The sign is on. Come in.</p></div>
+</section>
+<section class="blk r" id="price">
+<div class="wrap">
+<div class="hh rv"><h2 class="h2">PRICE</h2><i></i></div>
+<dl class="tbl rv">
+<div><dt>ドロップイン</dt><dd><small>Drop in</small></dd><dd class="v">—</dd></div>
+<div><dt>ワークブース</dt><dd><small>Work booth</small></dd><dd class="v">—</dd></div>
+<div><dt>ドリンク</dt><dd><small>Drinks</small></dd><dd class="v">—</dd></div>
+</dl>
+<p class="nt">※料金は<wbr>ご支給の<wbr>内容に<wbr>差し替えます</p>
+</div>
+</section>
+<section class="blk" id="access">
+<div class="wrap">
+<div class="hh rv"><h2 class="h2">ACCESS</h2><i></i></div>
+<div class="acc rv">
+<div class="map"><svg aria-label="周辺の地図（イメージ）" viewbox="0 0 380 260"><rect fill="#141417" height="260" width="380"></rect><g fill="none" stroke="rgba(233,229,222,.12)"><path d="M0 60h380M0 140h380M0 210h380M70 0v260M170 0v260M290 0v260"></path></g><g fill="none" stroke="rgba(233,229,222,.3)" stroke-width="4"><path d="M0 140h380M170 0v260"></path></g><g fill="rgba(233,229,222,.06)"><rect height="52" width="70" x="84" y="74"></rect><rect height="52" width="90" x="186" y="74"></rect><rect height="40" width="70" x="84" y="156"></rect><rect height="40" width="60" x="304" y="156"></rect></g><circle cx="232" cy="176" fill="#E0A458" r="5"></circle><text fill="#E9E5DE" font-family="Roboto" font-size="9" font-weight="700" letter-spacing="2" x="244" y="180">NIGHT DESK</text><text fill="rgba(233,229,222,.4)" font-family="Roboto" font-size="7" letter-spacing="1.5" x="12" y="250">MAP — IMAGE</text></svg></div>
+<dl class="tbl">
+<div><dt>住所</dt><dd><small>Address</small></dd><dd class="v">—</dd></div>
+<div><dt>営業時間</dt><dd><small>Open</small></dd><dd class="v">〜24:00</dd></div>
+<div><dt>利用</dt><dd><small>Style</small></dd><dd style="font-size:12.5px">ドロップイン可・ワークブースあり</dd></div>
+</dl>
+</div>
+</div>
+</section>
+<section class="end">
+<img alt="" loading="lazy" src="img/n_ext.jpg"/>
+<h2>今夜、<wbr>少しだけ<br/>寄り道していきませんか。</h2>
+<p class="en">See you tonight.</p>
+<a class="btn" href="#access">今夜、<wbr>立ち寄ってみる<wbr> <span>→</span></a>
+</section>
+<footer class="foot"><div><b>NIGHT DESK</b>coworking cafe / open until 24:00</div><p>※サンプルデザインです。<wbr>店名は<wbr>架空の<wbr>ものです。<wbr>料金・住所は<wbr>ご支給の<wbr>内容に<wbr>差し替えます。<wbr>写真は<wbr>イメージです。</p></footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const t=$('#ticks');let h='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?118:110,r2=124;h+=`<line class="tick" x1="${130+r1*Math.sin(a)}" y1="${130-r1*Math.cos(a)}" x2="${130+r2*Math.sin(a)}" y2="${130-r2*Math.cos(a)}" ${i%5?'':'style="opacity:.7"'}/>`}t.innerHTML=h;
-function start(){$('#ld').classList.add('out');document.body.classList.add('go')}
-setTimeout(start,2300);
-const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>40),{passive:true});
+setTimeout(()=>{$('#ld').classList.add('out');document.body.classList.add('go')},1700);
+addEventListener('scroll',()=>document.body.classList.toggle('sc',scrollY>innerHeight*.6),{passive:true});
 $('#menu').onclick=()=>{const o=document.body.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
 $$('.nav a').forEach(a=>a.onclick=()=>{document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded',false)});
-
-function tick(){const n=new Date();const m=24*60-(n.getHours()*60+n.getMinutes());const h=Math.floor(m/60),mm=m%60;const s=`あと ${h}時間${String(mm).padStart(2,'0')}分`;$('#cd').textContent=s;$('#left').innerHTML=`今夜の閉店まで<b>${h}:${String(mm).padStart(2,'0')}</b>`}
-tick();setInterval(tick,30000);
-addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
-const sg=$('#sg');let dn=false,sx=0,sl=0;sg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn=true;sx=e.clientX;sl=sg.scrollLeft;sg.classList.add('drag')});addEventListener('pointerup',()=>{dn=false;sg.classList.remove('drag')});addEventListener('pointermove',e=>{if(dn)sg.scrollLeft=sl-(e.clientX-sx)});
-
-/* network canvas */
-(function(){const c=$('#net'),x=c.getContext('2d');let W,H,P=[],t0=0;function rs(){const r=c.getBoundingClientRect();W=c.width=r.width*devicePixelRatio;H=c.height=r.height*devicePixelRatio;P=[];const n=Math.round(r.width/14);for(let i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,on:0,d:Math.random()*2600+i*40,s:(Math.random()*1.4+1)*devicePixelRatio})}rs();addEventListener('resize',rs);
-let st=null;function fr(ts){if(!st)st=ts;const t=ts-st;x.clearRect(0,0,W,H);P.forEach(p=>{p.on=Math.min(1,Math.max(0,(t-p.d)/900))});x.lineWidth=devicePixelRatio*.6;for(let i=0;i<P.length;i++){const a=P[i];if(a.on<=0)continue;for(let j=i+1;j<P.length;j++){const b=P[j];if(b.on<=0)continue;const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<110*devicePixelRatio){x.strokeStyle=`rgba(224,164,88,${(1-d/(110*devicePixelRatio))*.35*Math.min(a.on,b.on)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
-P.forEach(p=>{if(p.on<=0){x.fillStyle='rgba(237,232,224,.12)';x.fillRect(p.x,p.y,p.s,p.s*2.2);return}const fl=.75+.25*Math.sin(t/700+p.d);x.fillStyle=`rgba(224,164,88,${p.on*fl})`;x.shadowColor='rgba(224,164,88,.9)';x.shadowBlur=8*devicePixelRatio*p.on;x.fillRect(p.x,p.y,p.s,p.s*2.2);x.shadowBlur=0});
-if(t>16000){st=ts;P.forEach((p,i)=>p.d=Math.random()*2600+i*40)}requestAnimationFrame(fr)}
-const no=new IntersectionObserver(es=>{if(es[0].isIntersecting){requestAnimationFrame(fr);no.disconnect()}});no.observe(c)})();
-/* board */
-const EX=['簿記の問題を20問','副業の請求書をつくる','企画書の見出しだけ決める','英単語を50個おぼえる','読みかけの本を1章'];
+function tick(){const n=new Date(),m=24*60-(n.getHours()*60+n.getMinutes());$('#left').textContent=`TONIGHT — ${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} LEFT`}tick();setInterval(tick,30000);
+const EX=['簿記の問題を20問','副業の請求書をつくる','企画書の見出しだけ決める','英単語を50個おぼえる'];
 let mine=[];try{mine=JSON.parse(localStorage.getItem('nd_notes')||'[]')}catch(e){}
-function drawNotes(){const r=()=>((Math.random()*5)-2.5).toFixed(1)+'deg';const max=innerWidth>=960?5:4;const m=mine.slice(-max).reverse();const ex=EX.slice(0,Math.max(0,max-m.length));$('#notes').innerHTML=m.map(s=>`<div class="note" style="--r:${r()}">${s.replace(/[<>&]/g,'')}<small>TONIGHT — YOU</small></div>`).join('')+ex.map(s=>`<div class="note ex" style="--r:${r()}">${s}<small>記入例</small></div>`).join('')}
-drawNotes();
-$('#bf').onsubmit=e=>{e.preventDefault();const v=$('#bi').value.trim();if(!v)return;mine.push(v);try{localStorage.setItem('nd_notes',JSON.stringify(mine.slice(-5)))}catch(e){}$('#bi').value='';drawNotes()};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
-$$('.rv,.ti,.neon,.ng article,.cm-cards article').forEach(el=>io.observe(el));
-const tio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-45% 0px -45% 0px'});
-$$('.ti').forEach(el=>tio.observe(el));
+function draw(){const r=()=>((Math.random()*4)-2).toFixed(1)+'deg';const m=mine.slice(-4).reverse(),ex=EX.slice(0,Math.max(0,4-m.length));$('#notes').innerHTML=m.map(s=>`<div class="note" style="--r:${r()}">${s.replace(/[<>&]/g,'')}<small>TONIGHT — YOU</small></div>`).join('')+ex.map(s=>`<div class="note ex" style="--r:${r()}">${s}<small>記入例</small></div>`).join('')}
+draw();$('#bf').onsubmit=e=>{e.preventDefault();const v=$('#bi').value.trim();if(!v)return;mine.push(v);try{localStorage.setItem('nd_notes',JSON.stringify(mine.slice(-4)))}catch(e){}$('#bi').value='';draw()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+$$('.rv,.cl,.neon').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
