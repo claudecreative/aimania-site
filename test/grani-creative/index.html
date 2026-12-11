@@ -88,7 +88,7 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:0 0 130px}
 <script>
 var D=[
 ['A','コメント返信「重くならない？」','bo',1,'10〜20代。SNSのコメントや口コミで商品を知る','TikTokで伸びている「コメントに答える」型','（コメント）オイルって重くならない？→答えます。',''],
-['A2','コメント返信＋フォロワープレゼント（検証）','bo',1,'10〜20代。SNSで商品を知り、キャンペーンに反応しやすい','A に「毎月フォロワー30名に1本プレゼント」の告知を画面上部に最初から最後まで出した検証版','（コメント）オイルって重くならない？→答えます。',''],
+['A2','コメント返信＋フォロワープレゼント（検証）','bo',1,'10〜20代。SNSで商品を知り、キャンペーンに反応しやすい','A に「毎月フォロワー30名に1本プレゼント」の告知を、画面下の帯（フッター）で最初から最後まで出した検証版','（コメント）オイルって重くならない？→答えます。',''],
 ['B','ドライヤーの熱を味方に','bo',0,'20代。毎日ドライヤーを使い、熱ダメージが気になる','成分の理由で選ばせる「成分ストーリー」型（POP）','ドライヤーの熱を、味方に。',''],
 ['C','朝も夜もこれ1本（時短）','na',1,'忙しい10〜20代。ケアは1本で済ませたい','夜・朝・日中の使う場面を、大きな文字で順に見せる型','これ1本で、夜・朝・日中',''],
 ['D','口コミの点数（数字で見せる）','bo',1,'口コミや評価を見てから買う10〜30代','@cosmeの平均点と件数を大きく見せる「数字」型（背景は商品）','使った人の、評価。@cosme平均5.7',''],
@@ -99,12 +99,12 @@ var D=[
 var PV={A:'https://fb.me/24ZGPTQYncf5kpj',A2:'https://fb.me/24eamRSTWkzDcl2',B:'https://fb.me/29qGVC6KVYEsZLJ',C:'https://fb.me/2gTGqECIJEaGIPe',D:'https://fb.me/2bYdCVpMRCH4Ww4'};
 var TN={ed:['t-ed','大人・雑誌風'],na:['t-na','UGC・スマホ風'],bo:['t-bo','POP']};
 var g=document.getElementById('grid'),sel=[];
-var CAT=[['POP・SNS型','目を止める。若い人向けのテンポ',['A','A2','B']],['使い方・時短','何をする商品か、すぐ分かる',['C','E']],['口コミ・評価','使った人の声と点数で信頼をつくる',['D','H']],['大人・雑誌風','世界観でブランドを見せる',['F','G']]];
+var CAT=[['配信中の5本（12/11 19:00〜）','Meta広告で2週間テスト中。1日¥17,000（1週目）',['A','A2','B','C','D']],['予備','今回は配信していない案。次の入れ替え候補',['E','F','G','H']]];
 var BY={};D.forEach(function(d){BY[d[0]]=d});
 CAT.forEach(function(ct,ci){var h=document.createElement('div');h.className='cat';h.innerHTML='<span class="cn">0'+(ci+1)+'</span><b>'+ct[0]+'</b><em>'+ct[1]+'</em>';g.appendChild(h);ct[2].forEach(function(k){mk(BY[k])})});
 function mk(d){
  var c=document.createElement('div');c.className='card'+(d[3]?' rec':'');c.id='c'+d[0];
- c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4?v=12110950" poster="v/'+d[0]+'.jpg?v=12110950" controls playsinline preload="none" loop></video><p class="ml">VIDEO 9:16（タップで再生・音あり）</p></div><div class="stw"><img class="st" src="s/'+d[0]+'.jpg?v=12110950" alt="" loading="lazy"><p class="ml">STATIC 4:5<br>フィード用の静止画</p></div></div>'+
+ c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4?v=12110957" poster="v/'+d[0]+'.jpg?v=12110957" controls playsinline preload="none" loop></video><p class="ml">VIDEO 9:16（タップで再生・音あり）</p></div><div class="stw"><img class="st" src="s/'+d[0]+'.jpg?v=12110957" alt="" loading="lazy"><p class="ml">STATIC 4:5<br>フィード用の静止画</p></div></div>'+
  '<div class="body"><div class="hd"><span class="lt">'+d[0]+'</span><span class="nm">'+d[1]+'</span>'+(d[3]?'<span class="rb">おすすめ</span>':'')+'</div>'+
  '<p style="margin-top:8px"><span class="tag '+TN[d[2]][0]+'">'+TN[d[2]][1]+'</span></p>'+
  '<dl><dt>想定ターゲット</dt><dd>'+d[4]+'</dd><dt>型・トレンド</dt><dd>'+d[5]+'</dd><dt>冒頭のひとこと</dt><dd>「'+d[6]+'」</dd></dl>'+(d[7]?'<p class="nt">※'+d[7]+'</p>':'')+
