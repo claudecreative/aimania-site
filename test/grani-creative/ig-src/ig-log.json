@@ -1,14 +1,24 @@
 {
- "note": "Daily Instagram posts for @grani.beauty. 3 posts per day = 1 grid row; each row has exactly one explainer post (product effect). Append one entry per post.",
- "posts": [
-  {
-   "date": "2026-12-11",
-   "slot": 2,
-   "type": "explainer",
-   "theme": "朝のスタイリング／夜のケアに1本（AM/PM 使い分け図解）",
-   "caption_head": "朝も、夜も、GRANI 1本で。",
-   "file": "posts/20261211_1147.jpg",
-   "photo": "tube_cut.png"
-  }
- ]
+  "note": "Daily Instagram posts for @grani.beauty. 3 posts per day = 1 grid row; each row has exactly one explainer post (product effect). Append one entry per post.",
+  "posts": [
+    {
+      "date": "2026-12-11",
+      "slot": 2,
+      "type": "explainer",
+      "theme": "朝のスタイリング／夜のケアに1本（AM/PM 使い分け図解）",
+      "caption_head": "朝も、夜も、GRANI 1本で。",
+      "file": "posts/20261211_1147.jpg",
+      "photo": "tube_cut.png"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": 3,
+      "type": "product_review",
+      "theme": "@cosme 平均5.7/7・187件＋口コミ「熱を当てるとまとまりやすい」（公式サイト掲載の要約）",
+      "caption_head": "＠cosme 平均5.7／7、187件のクチコミ。",
+      "file": "posts/20261212_1947.jpg",
+      "photo": "3155.jpg",
+      "note": "19:47枠の遅延実行（実投稿 01:5x JST）"
+    }
+  ]
 }
