@@ -412,7 +412,120 @@ button{font:inherit;color:inherit}
  .ck h3{font-size:20px}
  .cl3{grid-template-columns:1fr;gap:16px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fd{opacity:1;transform:none}.ph svg path{stroke-dashoffset:0}.fl::before{transform:none}}
+
+/* ===== motion & visuals v2 ===== */
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,197,24,.55)}50%{box-shadow:0 0 0 8px rgba(245,197,24,0)}}
+.sh h2::before{transition:background .5s .3s,box-shadow .5s .3s}
+.sh.in h2::before{background:var(--y);box-shadow:0 0 14px 3px rgba(245,197,24,.7);animation:glow 2.4s 1s infinite}
+.ct .sh.in h2::before{background:var(--y)}
+#wli{position:relative}
+#wli::after{content:"";position:absolute;left:-5px;bottom:-6px;width:12px;height:12px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(245,197,24,.25),0 0 22px 6px rgba(245,197,24,.75);animation:glow 1.4s infinite}
+/* FV circuit background */
+.fv{position:relative;overflow:hidden}
+.fv .w{position:relative;z-index:1}
+.cir{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cir .b{fill:none;stroke:#E3E6EC;stroke-width:1.5}
+.cir .f{fill:none;stroke:var(--y);stroke-width:2;stroke-dasharray:14 220;animation:flow 6s linear infinite}
+.cir .f.d2{animation-duration:8s;animation-delay:-3s}.cir .f.d3{animation-duration:7s;animation-delay:-5s}
+.cir circle{fill:#fff;stroke:#D5DAE3;stroke-width:1.5}
+.cir circle.lit{fill:var(--y);stroke:var(--y);animation:blink 3s infinite}
+@keyframes flow{to{stroke-dashoffset:-234}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.spk{fill:var(--y);filter:drop-shadow(0 0 6px rgba(245,197,24,.95))}
+.fv h1{animation:up 1s .2s both}.fv .sub{animation:up 1s .4s both}.fv .bs{animation:up 1s .6s both}.fv .eb{animation:up 1s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.ph svg.bulb{position:absolute;inset:auto;z-index:4;right:-18px;top:-34px;width:84px;height:auto;pointer-events:none;overflow:visible}
+.bulb .gl{fill:var(--y);opacity:0;animation:on 4s 1.6s infinite}
+.bulb .ry{stroke:var(--y);stroke-width:3;stroke-linecap:round;opacity:0;animation:on 4s 1.6s infinite}
+@keyframes on{0%,8%{opacity:0}10%{opacity:1}13%{opacity:.3}16%,80%{opacity:1}100%{opacity:0}}
+/* photo marquee */
+.mq{padding:0 0 6px;overflow:hidden;background:#fff}
+.mq .tk{display:flex;gap:14px;width:max-content;animation:mq 46s linear infinite}
+.mq:hover .tk{animation-play-state:paused}
+.mq figure{position:relative;width:300px;height:200px;border-radius:8px;overflow:hidden;flex:none}
+.mq img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mq figure:hover img{transform:scale(1.07)}
+.mq figcaption{position:absolute;left:10px;bottom:10px;background:rgba(27,42,74,.85);color:#fff;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:3px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* parallax band */
+.band{position:relative;height:560px;overflow:hidden;display:flex;align-items:center;color:#fff}
+.band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(17,27,50,.82),rgba(17,27,50,.35) 55%,rgba(17,27,50,0))}
+.band .w{position:relative;z-index:2}
+.band small{display:block;font-family:var(--en);font-size:13px;letter-spacing:.24em;color:var(--y);font-weight:700}
+.band h2{font-size:clamp(30px,3.6vw,50px);font-weight:900;line-height:1.45;margin:12px 0 16px;letter-spacing:.04em}
+.band p{font-size:17px;max-width:30em;color:rgba(255,255,255,.9)}
+.band .ln{display:block;width:0;height:3px;background:var(--y);margin-top:26px;transition:width 1.4s .3s ease;box-shadow:0 0 14px rgba(245,197,24,.8)}
+.band.in .ln{width:220px}
+.band .btn{margin-top:26px;padding:14px 28px;font-size:16px;background:var(--y);color:var(--nv);border-color:var(--y)}
+/* image reveals */
+.rc img,.cc img,.wb img,.pane>img{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1) .15s,transform .6s}
+.fd.in img,.pane.in>img{clip-path:inset(0 0 0 0)}
+.cc,.rc{overflow:hidden}
+.cc img{transition:clip-path 1.2s cubic-bezier(.7,0,.2,1) .15s,transform .6s}
+.cc:hover img,.rc:hover img{transform:scale(1.05)}
+.rc .bd,.cc{position:relative}
+.cs .cc:nth-child(2),.rs .rc:nth-child(2),.tr .tc:nth-child(2){transition-delay:.12s}
+.cs .cc:nth-child(3),.rs .rc:nth-child(3),.tr .tc:nth-child(3){transition-delay:.24s}
+.tr .tc:nth-child(4){transition-delay:.36s}
+/* trouble icon motion */
+.tc .ic{transition:background .3s,box-shadow .3s,transform .3s}
+.tc:hover .ic,.tc.on .ic{background:var(--y);box-shadow:0 0 0 6px rgba(245,197,24,.25),0 0 24px rgba(245,197,24,.6);transform:scale(1.06)}
+.tc.on .ic{animation:glow 2s infinite}
+.tc .ic svg{transition:transform .4s}
+.tc:hover .ic svg{transform:rotate(-8deg)}
+/* flow spark */
+.fl .spark{position:absolute;top:31px;left:10%;width:12px;height:12px;border-radius:50%;background:var(--y);box-shadow:0 0 16px 4px rgba(245,197,24,.85);z-index:2;opacity:0}
+.fl.in .spark{opacity:1;animation:run 4.2s 1.6s ease-in-out infinite}
+@keyframes run{0%{left:10%}85%,100%{left:calc(90% - 12px)}}
+.fs .n{transition:background .4s,box-shadow .4s}
+.fl.in .fs .n{animation:lt 4.2s 1.6s infinite}
+.fl.in .fs:nth-child(2) .n{animation-delay:1.6s}.fl.in .fs:nth-child(3) .n{animation-delay:2.4s}.fl.in .fs:nth-child(4) .n{animation-delay:3.2s}.fl.in .fs:nth-child(5) .n{animation-delay:4s}
+.fl.in .fs:nth-child(6) .n{animation-delay:4.8s}
+@keyframes lt{0%,100%{box-shadow:none}8%{box-shadow:0 0 0 7px rgba(245,197,24,.3),0 0 22px rgba(245,197,24,.7)}20%{box-shadow:none}}
+/* works item hover */
+.it{transition:border-color .25s,transform .25s,box-shadow .25s}
+.it:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(27,42,74,.08)}
+.it:hover i{background:var(--y)}
+.it i{transition:background .3s}
+.pane.in .it{animation:up .7s both}
+.pane.in .it:nth-child(2){animation-delay:.08s}.pane.in .it:nth-child(3){animation-delay:.16s}.pane.in .it:nth-child(4){animation-delay:.24s}.pane.in .it:nth-child(5){animation-delay:.32s}
+/* contact glow */
+.ct{position:relative;overflow:hidden}
+.ct::before{content:"";position:absolute;right:-12%;top:-30%;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.22),rgba(245,197,24,0) 65%);animation:breath 6s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.12);opacity:.7}}
+.ct .w{position:relative;z-index:1}
+.tb strong svg{animation:ring 2.8s infinite;transform-origin:50% 50%}
+@keyframes ring{0%,60%,100%{transform:none}64%{transform:rotate(-14deg)}68%{transform:rotate(12deg)}72%{transform:rotate(-10deg)}76%{transform:rotate(6deg)}80%{transform:none}}
+/* part A motion */
+.cover .wire path{stroke-dasharray:2200;stroke-dashoffset:2200;animation:drw 2.4s .3s ease forwards}
+.cover .wire circle{fill:var(--y);filter:drop-shadow(0 0 6px rgba(245,197,24,.9))}
+.cover h2{animation:up 1.1s .2s both}.cover small{animation:up 1.1s both}
+.k3{transition:transform .35s,box-shadow .35s,opacity .9s ease}
+.k3:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(27,42,74,.1)}
+.k3 .no{background:linear-gradient(90deg,var(--nv) 50%,#F5C518 50%);background-size:200% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position .6s}
+.k3:hover .no{background-position:-100% 0}
+.tln::before{transform-origin:left;transform:scaleX(0);transition:transform 1.8s ease .3s}
+.tln.in::before{transform:none}
+.st .dot{transition:transform .4s}
+.tln.in .st .dot{animation:pop .5s both}
+.tln.in .st:nth-child(2) .dot{animation-delay:.4s}.tln.in .st:nth-child(3) .dot{animation-delay:.8s}.tln.in .st:nth-child(4) .dot{animation-delay:1.2s}.tln.in .st:nth-child(5) .dot{animation-delay:1.6s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.divi{overflow:hidden}
+.divi::after{content:"";position:absolute;left:-30%;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(245,197,24,.18),transparent);animation:sweep 4s infinite}
+@keyframes sweep{to{left:130%}}
+@media(max-width:900px){
+ .ph svg.bulb{width:58px;right:-6px;top:-24px}
+ .mq figure{width:220px;height:150px}
+ .band{height:460px;align-items:flex-end;padding-bottom:44px}
+ .band::before{background:linear-gradient(0deg,rgba(17,27,50,.88),rgba(17,27,50,.3) 70%,rgba(17,27,50,.1))}
+ .band h2{font-size:28px}.band p{font-size:15px}
+ .band img{object-position:72% 50%}
+ .fl .spark{display:none}
+ .tln::before{transform-origin:top;transform:scaleY(0)}
+ .ct::before{width:480px;height:480px;right:-40%;top:-10%}
+}
+@media (prefers-reduced-motion:reduce){.rc img,.cc img,.wb img,.pane>img{clip-path:none!important}.mq .tk{animation:none!important}*,*::before,*::after{animation:none!important;transition:none!important}.fd{opacity:1;transform:none}.ph svg path{stroke-dashoffset:0}.fl::before{transform:none}}
 </style>
 </head>
 <body>
@@ -536,6 +649,16 @@ button{font:inherit;color:inherit}
 </header>
 <div aria-hidden="true" class="wl" id="wl"><i id="wli"></i></div>
 <section class="fv" id="top">
+<svg aria-hidden="true" class="cir" preserveaspectratio="xMidYMid slice" viewbox="0 0 1440 760">
+<path class="b" d="M-20 120H260V40H620" id="cp1"></path><path class="f" d="M-20 120H260V40H620"></path>
+<path class="b" d="M1460 690H1180V610H900V720H700" id="cp2"></path><path class="f d2" d="M1460 690H1180V610H900V720H700"></path>
+<path class="b" d="M-20 620H120V700H460" id="cp3"></path><path class="f d3" d="M-20 620H120V700H460"></path>
+<path class="b" d="M1460 70H1320V150"></path>
+<circle class="lit" cx="620" cy="40" r="6"></circle><circle cx="260" cy="120" r="5"></circle><circle class="lit" cx="700" cy="720" r="6"></circle><circle cx="900" cy="610" r="5"></circle><circle class="lit" cx="460" cy="700" r="6"></circle><circle cx="1320" cy="150" r="5"></circle>
+<circle class="spk" r="5"><animatemotion dur="5s" repeatcount="indefinite"><mpath href="#cp1"></mpath></animatemotion></circle>
+<circle class="spk" r="5"><animatemotion begin="1s" dur="6.5s" repeatcount="indefinite"><mpath href="#cp2"></mpath></animatemotion></circle>
+<circle class="spk" r="4"><animatemotion begin="2s" dur="4.5s" repeatcount="indefinite"><mpath href="#cp3"></mpath></animatemotion></circle>
+</svg>
 <div class="w">
 <div>
 <p class="eb"><i class="tm"></i>住宅・店舗・事務所の<wbr>電気工事</p>
@@ -548,6 +671,7 @@ button{font:inherit;color:inherit}
 <p class="note">お見積もりだけの<wbr>ご相談も<wbr>歓迎です。</p>
 </div>
 <div class="ph">
+<svg aria-hidden="true" class="bulb" viewbox="0 0 80 96"><g class="ry"><path d="M40 4v8M10 18l6 6M70 18l-6 6M4 46h8M76 46h-8" fill="none"></path></g><circle class="gl" cx="40" cy="46" r="24" style="filter:blur(8px)"></circle><path d="M28 64a20 20 0 1 1 24 0v8H28z" fill="#fff" stroke="#1B2A4A" stroke-width="3"></path><path class="gl" d="M28 64a20 20 0 1 1 24 0v8H28z"></path><path d="M30 78h20M33 85h14" stroke="#1B2A4A" stroke-linecap="round" stroke-width="3"></path><path d="M36 64v-10l4-6 4 6v10" fill="none" stroke="#1B2A4A" stroke-width="2"></path></svg>
 <div class="sld" id="sld"><img alt="分電盤を点検する電気工事士の手元" class="on" data-c="分電盤の点検" src="img/fv.jpg"/><img alt="天井照明を交換する様子" data-c="照明の交換" src="img/w_home.jpg"/><img alt="コンセントを取り付ける手元" data-c="コンセントの増設" src="img/c1.jpg"/><div class="dots"></div><span class="cap" id="cap">分電盤の<wbr>点検</span></div>
 <svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100"><path d="M-2 8V-2H70M102 40V102H30" vector-effect="non-scaling-stroke"></path></svg>
 <svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100"><circle cx="70" cy="-2" r="1.2" vector-effect="non-scaling-stroke"></circle><circle cx="30" cy="102" r="1.2" vector-effect="non-scaling-stroke"></circle></svg>
@@ -562,6 +686,7 @@ button{font:inherit;color:inherit}
 <p class="tr-n fd" style="margin-top:30px"><span>小さな<wbr>工事でも、<wbr>まずは<wbr>ご相談ください。</span></p>
 </div>
 </section>
+<div aria-label="作業の様子" class="mq"><div class="tk"><figure><img alt="分電盤の点検" loading="lazy" src="img/fv.jpg"/><figcaption>分電盤の<wbr>点検</figcaption></figure><figure><img alt="照明の交換" loading="lazy" src="img/w_home.jpg"/><figcaption>照明の交換</figcaption></figure><figure><img alt="コンセントの増設" loading="lazy" src="img/c1.jpg"/><figcaption>コンセントの<wbr>増設</figcaption></figure><figure><img alt="店舗の照明" loading="lazy" src="img/w_shop.jpg"/><figcaption>店舗の照明</figcaption></figure><figure><img alt="配線の接続" loading="lazy" src="img/r1.jpg"/><figcaption>配線の接続</figcaption></figure><figure><img alt="エアコン専用回路" loading="lazy" src="img/c2.jpg"/><figcaption>エアコン専用回路</figcaption></figure><figure><img alt="事前のご説明" loading="lazy" src="img/r2.jpg"/><figcaption>事前の<wbr>ご説明</figcaption></figure><figure><img alt="工事後の片付け" loading="lazy" src="img/r3.jpg"/><figcaption>工事後の<wbr>片付け</figcaption></figure><figure><img alt="分電盤の点検" aria-hidden="true" loading="lazy" src="img/fv.jpg"/><figcaption>分電盤の<wbr>点検</figcaption></figure><figure><img alt="照明の交換" aria-hidden="true" loading="lazy" src="img/w_home.jpg"/><figcaption>照明の交換</figcaption></figure><figure><img alt="コンセントの増設" aria-hidden="true" loading="lazy" src="img/c1.jpg"/><figcaption>コンセントの<wbr>増設</figcaption></figure><figure><img alt="店舗の照明" aria-hidden="true" loading="lazy" src="img/w_shop.jpg"/><figcaption>店舗の照明</figcaption></figure><figure><img alt="配線の接続" aria-hidden="true" loading="lazy" src="img/r1.jpg"/><figcaption>配線の接続</figcaption></figure><figure><img alt="エアコン専用回路" aria-hidden="true" loading="lazy" src="img/c2.jpg"/><figcaption>エアコン専用回路</figcaption></figure><figure><img alt="事前のご説明" aria-hidden="true" loading="lazy" src="img/r2.jpg"/><figcaption>事前の<wbr>ご説明</figcaption></figure><figure><img alt="工事後の片付け" aria-hidden="true" loading="lazy" src="img/r3.jpg"/><figcaption>工事後の<wbr>片付け</figcaption></figure></div></div>
 <section class="sec g" id="works">
 <div class="w">
 <div class="sh fd"><small>SERVICE</small><h2>対応できる<wbr>工事</h2><p>コンセント増設・照明交換・分電盤・エアコン専用回路など、<wbr>暮らしと<wbr>仕事の<wbr>電気まわりを<wbr>承ります。</p></div>
@@ -586,13 +711,23 @@ button{font:inherit;color:inherit}
 <section class="sec g" id="flow">
 <div class="w">
 <div class="sh fd"><small>FLOW</small><h2>ご依頼の<wbr>流れ</h2></div>
-<div class="fl fd">
+<div class="fl fd"><span aria-hidden="true" class="spark"></span>
 <div class="fs"><span class="n"><svg fill="none" stroke="#1B2A4A" stroke-width="1.8" viewbox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"></path></svg></span><small>STEP 1</small><h3>お問い合わせ</h3><p>お電話か<wbr>フォームで、<wbr>お困りごとを<wbr>お聞かせ<wbr>ください。</p></div>
 <div class="fs"><span class="n"><svg fill="none" stroke="#1B2A4A" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span><small>STEP 2</small><h3>現地確認</h3><p>現場に<wbr>うかが<wbr>い、<wbr>状態を<wbr>確認します。</p></div>
 <div class="fs"><span class="n"><svg fill="none" stroke="#1B2A4A" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="14" x="5" y="3"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span><small>STEP 3</small><h3>お見積もり</h3><p>作業内容と<wbr>金額を、<wbr>事前に<wbr>ご説明します。</p></div>
 <div class="fs"><span class="n"><svg fill="none" stroke="#1B2A4A" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></span><small>STEP 4</small><h3>工事</h3><p>資格を<wbr>持った<wbr>職人が、<wbr>丁寧に<wbr>作業します。</p></div>
 <div class="fs"><span class="n" style="background:#F5C518"><svg fill="none" stroke="#1B2A4A" stroke-width="2" viewbox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"></path></svg></span><small>STEP 5</small><h3>完了確認</h3><p>仕上がりを<wbr>一緒に<wbr>確認して、<wbr>お引き渡しです。</p></div>
 </div>
+</div>
+</section>
+<section class="band" id="band">
+<img alt="明かりの灯る夕暮れの住宅" loading="lazy" src="img/band.jpg"/>
+<div class="w">
+<small>SAFE &amp; CAREFUL</small>
+<h2>暮らしの<wbr>明かりを、<br/>安心して<wbr>任せられる<wbr>人に。</h2>
+<p>小さな<wbr>工事でも、<wbr>ひとつずつ<wbr>丁寧に。<wbr>工事の<wbr>前に<wbr>内容を<wbr>ご説明し、<wbr>終わった<wbr>あとの<wbr>片付けまで<wbr>責任を<wbr>持って行います。</p>
+<span class="ln"></span>
+<a class="btn" href="#contact">相談してみる</a>
 </div>
 </section>
 <section class="sec" id="reason">
@@ -725,6 +860,9 @@ $$('.tc').forEach(b=>b.onclick=()=>{$$('.tc').forEach(x=>{x.classList.toggle('on
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.pane').forEach(p=>{p.hidden=p.id!=='p-'+b.dataset.p;if(!p.hidden)p.classList.add('in')})});
 const cks=$$('#cks input');cks.forEach(c=>c.onchange=()=>{const n=cks.filter(x=>x.checked).length;$('#mt').style.width=(n/cks.length*100)+'%';const r=$('#res');r.classList.toggle('hot',n>0);
 r.textContent=n===0?'当てはまる項目にチェックしてみてください。':n<3?'チェックが'+n+'つ。気になる点があれば、点検だけのご相談もどうぞ。':'チェックが'+n+'つ。一度、電気まわりを見てもらうのがおすすめです。'});
+
+$$('.band').forEach(el=>io.observe(el));
+(()=>{const b=$('#band');if(!b)return;const im=b.querySelector('img');function px(){const r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translateY('+(p*-60)+'px)'}addEventListener('scroll',px,{passive:true});px()})();
 $('#fm').onsubmit=e=>{e.preventDefault();$('#msg').textContent='※デザイン案のため、送信は行われません。'};
 </script>
 </body>
