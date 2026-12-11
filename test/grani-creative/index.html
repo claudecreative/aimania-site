@@ -104,7 +104,7 @@ var BY={};D.forEach(function(d){BY[d[0]]=d});
 CAT.forEach(function(ct,ci){var h=document.createElement('div');h.className='cat';h.innerHTML='<span class="cn">0'+(ci+1)+'</span><b>'+ct[0]+'</b><em>'+ct[1]+'</em>';g.appendChild(h);ct[2].forEach(function(k){mk(BY[k])})});
 function mk(d){
  var c=document.createElement('div');c.className='card'+(d[3]?' rec':'');c.id='c'+d[0];
- c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4?v=12111002" poster="v/'+d[0]+'.jpg?v=12111002" controls playsinline preload="none" loop></video><p class="ml">VIDEO 9:16（タップで再生・音あり）</p></div><div class="stw"><img class="st" src="s/'+d[0]+'.jpg?v=12111002" alt="" loading="lazy"><p class="ml">STATIC 4:5<br>フィード用の静止画</p></div></div>'+
+ c.innerHTML='<div class="media"><div><video src="v/'+d[0]+'.mp4?v=12111010" poster="v/'+d[0]+'.jpg?v=12111010" controls playsinline preload="none" loop></video><p class="ml">VIDEO 9:16（タップで再生・音あり）</p></div><div class="stw"><img class="st" src="s/'+d[0]+'.jpg?v=12111010" alt="" loading="lazy"><p class="ml">STATIC 4:5<br>フィード用の静止画</p></div></div>'+
  '<div class="body"><div class="hd"><span class="lt">'+d[0]+'</span><span class="nm">'+d[1]+'</span>'+(d[3]?'<span class="rb">おすすめ</span>':'')+'</div>'+
  '<p style="margin-top:8px"><span class="tag '+TN[d[2]][0]+'">'+TN[d[2]][1]+'</span></p>'+
  '<dl><dt>想定ターゲット</dt><dd>'+d[4]+'</dd><dt>型・トレンド</dt><dd>'+d[5]+'</dd><dt>冒頭のひとこと</dt><dd>「'+d[6]+'」</dd></dl>'+(d[7]?'<p class="nt">※'+d[7]+'</p>':'')+
