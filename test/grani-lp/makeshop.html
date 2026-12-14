@@ -1021,7 +1021,7 @@ nav a.gift::before{ content:"";width:6px;height:6px;border-radius:50%;background
 .beat.last .lt{ font-weight:900;font-size:clamp(40px,10vw,96px);line-height:1.18;letter-spacing:-.01em;transform:translateY(20px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .beat.last.on .lt{ transform:none}
 .beat.last .lt em{ font-style:normal;color:var(--yel)}
-.st-dots{ position:absolute;left:clamp(20px,6vw,96px);bottom:7svh;display:flex;gap:8px}
+.st-dots{ position:absolute;left:clamp(20px,6vw,96px);bottom:7svh;display:flex;gap:8px;z-index:3}
 .st-dots i{ width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:.4s}
 .st-dots i.on{ background:var(--yel);width:24px;border-radius:6px}
 .st-sc{ position:absolute;right:22px;bottom:7svh;font-family:var(--en);font-weight:800;font-size:9px;letter-spacing:.32em;writing-mode:vertical-rl;opacity:calc(1 - var(--sp2,0) * 6)}
@@ -1179,7 +1179,7 @@ main .k:not(.matou)::after{ content:none!important}
 <header id="hd"><div class="w"><a class="logo" href="https://grani-beauty.com/" target="_blank" rel="noopener">GRANI</a><nav aria-label="メニュー"><button type="button" class="lang" id="lang" aria-label="Switch language" hidden><span data-l="ja">JP</span><i>/</i><span data-l="en">EN</span></button><a href="#order" class="buy">ご注文</a></nav></div></header>
 
 <!-- ============ TOP ============ -->
-<main data-view="top"><section class="pin" id="pin-story" style="height:460vh">
+<main data-view="top"><section class="pin" id="pin-story" style="height:100svh">
   <div class="stk story">
     <div class="st-ph">
       <img class="on" src="https://aimania.tech/test/grani-lp/p/h1093.jpg" alt="" style="object-position:50% 20%">
@@ -1901,15 +1901,16 @@ var cv=document.getElementById("gfSnow");if(cv){ var cx=cv.getContext("2d"),P=[]
   // \u30b9\u30c8\u30fc\u30ea\u30fc
   var pin=document.getElementById("pin-story"),stk=pin.querySelector(".stk"),beats=[].slice.call(pin.querySelectorAll(".beat")),dots=[].slice.call(pin.querySelectorAll(".st-dots i"));
   var imgs=[].slice.call(pin.querySelectorAll(".st-ph img")),warm=0;
-  function prog(){ var r=pin.getBoundingClientRect(),h=pin.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/(h||1)));}
-  function upd(){
-    var p=prog();warm=Math.max(0,Math.min(1,(p-.74)/.1));
-    stk.style.setProperty("--w",warm.toFixed(3));stk.style.setProperty("--sp2",p.toFixed(3));
-    var idx=0;beats.forEach(function(b,i){ var on=p>=+b.dataset.a&&p<+b.dataset.b;b.classList.toggle("on",on);if(on)idx=i;});
-    dots.forEach(function(d,i){ d.classList.toggle("on",i===idx);});
-    imgs.forEach(function(im,i){ im.classList.toggle("on",i===Math.min(idx,imgs.length-1));});
-    var bar=document.getElementById("lpbar");if(bar)bar.classList.toggle("on",scrollY>pin.offsetTop+pin.offsetHeight);
-  }
+  // auto slide (no scroll)
+  var idx=0,tm=null,wt=0,raf=0,DUR=[2600,2600,2600,2600,4600];
+  function setW(to){ cancelAnimationFrame(raf);var from=warm,t0=performance.now();(function st(t){ var k=Math.min(1,(t-t0)/900);warm=from+(to-from)*k;stk.style.setProperty("--w",warm.toFixed(3));if(k<1)raf=requestAnimationFrame(st);})(t0);}
+  function show(n){ idx=n;beats.forEach(function(b,i){ b.classList.toggle("on",i===n);});
+    dots.forEach(function(d,i){ d.classList.toggle("on",i===n);});
+    imgs.forEach(function(im,i){ im.classList.toggle("on",i===Math.min(n,imgs.length-1));});
+    setW(n===beats.length-1?1:0);clearTimeout(tm);tm=setTimeout(function(){ show((idx+1)%beats.length);},DUR[n]||2600);}
+  dots.forEach(function(d,i){ d.style.cursor="pointer";d.addEventListener("click",function(){ show(i);});});
+  show(0);
+  function upd(){ var bar=document.getElementById("lpbar");if(bar)bar.classList.toggle("on",scrollY>pin.offsetTop+pin.offsetHeight);}
   addEventListener("scroll",upd,{ passive:true});upd();
 })();
 (function(){
