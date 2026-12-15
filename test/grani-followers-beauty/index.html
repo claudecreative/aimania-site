@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GRANI 美容系フォロワー一覧</title>
+<meta name="claude:search" content="インスタグラム公式アカウントのフォロワーのうち、美容・コスメ系でフォロワー1000人以上のアカウントを、フォロワー数の多い順に並べた一覧。アカウント名からプロフィールに飛べる。PR依頼先の候補リスト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141316);--ink:light-dark(#26242a,#f1eff3);--g1:light-dark(#8c8891,#a7a3ad);--g3:light-dark(#eeedf0,#26242a);--pk:#ff2d8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#26242a;color:#fff;padding:36px 0 30px}
+header h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px;font-weight:900}
+header h1 b{color:var(--pk)}
+header p{margin:0;color:#c9c6cc;font-size:15px}
+.kp{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}
+.kp div{font-size:13px;color:#c9c6cc}.kp strong{display:block;font-size:28px;color:#fff;font-weight:900;line-height:1.2}
+.kp div:first-child strong{color:var(--pk)}
+</style>
+<header><div class="w">
+<h1><b>美容系</b>フォロワー一覧（1,000人以上）</h1>
+<p>@grani.beauty のフォロワー304人のうち、フォロワー1,000人以上の85人のプロフィールを確認し、美容・コスメ・スキンケア・ヘアケアについて書いている37人をフォロワー数の多い順に並べました（2026年12月15日 17時台時点）。</p>
+<div class="kp">
+<div><strong>37人</strong>美容系・1,000人以上</div>
+<div><strong>5人</strong>5,000人以上</div>
+<div><strong>7人</strong>懸賞と記載</div>
+<div><strong>3人</strong>PR依頼はDMと記載</div>
+</div>
+</div></header>
+
+<style>
+main{padding:26px 0 40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:12px;color:var(--g1);font-weight:700;text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:11px 10px;border-bottom:1px solid var(--g3);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.r{font-weight:900;color:var(--g1);width:2.5em}
+tr.top td.r{color:var(--pk)}
+td.f{font-weight:900;font-size:17px}
+tr.top td.f{color:var(--pk)}
+td a{font-weight:700;text-decoration:none;border-bottom:1px solid var(--pk);overflow-wrap:anywhere}
+td a:hover{color:var(--pk)}
+.tag{display:inline-block;font-size:11px;color:var(--g1);border:1px solid var(--g1);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.nt{margin-top:22px;font-size:13px;color:var(--g1)}
+.nt li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--g3)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--g1);font-weight:400;font-size:12px}.stack td:empty{display:none}td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<main><div class="w">
+<table class="stack">
+<thead><tr><th>順位</th><th>アカウント</th><th class="n">フォロワー</th><th class="n">フォロー中</th><th>プロフィールのジャンル</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+<ul class="nt">
+<li>アカウント名を押すと、Instagramのプロフィールが開きます。</li>
+<li>印：「懸賞」＝プロフィールに懸賞と記載、「モニター」＝モニター・アンバサダー活動を記載、「PR可」＝PRや依頼はDMでと記載。</li>
+<li>フォロー中がフォロワーと同じくらい多いアカウントは、フォローし合って増えた分を含む可能性があります。</li>
+<li>プロフィールの分類が「健康・美容」でも、投稿内容が美容でない2件は除いています。</li>
+</ul>
+</div></main>
+
+<script>
+{
+const D=[["pigmamapg", "3.7万", "9,009", "美容・お出かけ（グラスサンドアート講師）", ""], ["sango_beauty35", "8,885", "9,801", "スキンケアとメイクの発信", ""], ["zhizianli", "6,314", "1.5万", "懸賞・LIPSでコスメ投稿", "懸賞"], ["choco20250816", "5,091", "7,996", "美容・エイジングケア（50代）", ""], ["chizuru_skin", "5,024", "9,201", "スキンケア・コスメ・モニター", "モニター"], ["raccosme2", "4,067", "5,574", "コスメ・美容・雑誌付録", "懸賞"], ["mfluv__v", "3,608", "8,437", "ヘアケア・スイーツ・お取り寄せ", "懸賞"], ["piyokoooo2022", "3,521", "4,521", "美容垢・モデル（PR・モニター依頼はDMと記載）", "PR可"], ["rei_00925_", "3,422", "6,002", "30代美容好き・ママ（LIPS）", ""], ["say_9_ca", "3,283", "3,582", "美容と食のライフスタイル（40代）", ""], ["hula.2021.sougo", "3,245", "8,581", "美容好きママ", ""], ["callicarpaas", "3,180", "4,431", "コスメ・スキンケア", ""], ["yutoch0114", "3,064", "3,921", "コスメ・スキンケア・ヘアケア", "懸賞"], ["935funk0710", "3,037", "4,328", "化粧品・美容・コスメ／愛犬・映画", ""], ["nandoyo55", "2,799", "8,242", "時短コスメのレビュー", ""], ["hana.mamemane", "2,636", "7,591", "食べること・美容・雑貨", ""], ["alice___969", "2,484", "3,677", "コスメ・グルメ・ガジェットの使用レビュー", ""], ["sa_tin37", "2,242", "7,681", "料理・スイーツ・コスメ・旅行（依頼はDMと記載）", "PR可"], ["renqrd.cosme", "2,240", "3,747", "コスメ・美容・グルメ", ""], ["o_dekochan", "2,139", "8,909", "美容・コスメ・韓国", "懸賞"], ["mayu_mm2619", "2,136", "7,616", "美容・グルメ・ママ", ""], ["ena._09030_", "2,004", "8,315", "コスメ・美肌アイテムの紹介", ""], ["reina_gt0105", "1,997", "249", "ギター×美容・コスメ（コスメ公式アンバサダー・モニター）", "モニター"], ["hitom_i859", "1,712", "1万", "美容・健康のモニター", "モニター"], ["ani_iku41", "1,690", "1万", "美容・コスメ・スキンケア・ネイル", "懸賞"], ["nurse.cosme", "1,619", "1,730", "美容・コスメ", ""], ["skip.beat3_love", "1,501", "8,701", "コスメ・美容（@cosme・LIPSなどに口コミ投稿）", ""], ["maru_runpa", "1,438", "1,819", "韓国コスメ・スキンケア・ネイル", "懸賞"], ["wtpmptw", "1,294", "2,448", "コスメ・お菓子", ""], ["kewpie881", "1,213", "8,429", "食・コスメ・旅・美容（依頼はDMと記載）", "PR可"], ["mimosa_1921", "1,185", "2,129", "コスメレビュー（敏感肌・乾燥肌）", ""], ["akiko_kisanuki", "1,165", "1,746", "美容・化粧品・スキンケア・メイク", ""], ["healthcare_beauty_aroma", "1,159", "661", "健康・美容・サプリ（成分重視）", ""], ["mokotata3", "1,135", "3,603", "韓国美容・新作コスメ・スキンケア", ""], ["hippo.37458", "1,087", "1,884", "美容コスメ・グルメ・腸活・フェムケア", ""], ["fifi_wanwan", "1,079", "1,880", "ネイル・香水・パーソナルカラー", ""], ["sakura15555", "1,051", "1,006", "コスメ（LIPS投稿）・着物・雑貨", ""]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('tb').innerHTML=D.map((d,i)=>`<tr class="${i<5?'top':''}"><td class="r">${i+1}</td><td><a href="https://www.instagram.com/${esc(d[0])}/" target="_blank" rel="noopener">@${esc(d[0])}</a>${d[4]?`<span class="tag">${esc(d[4])}</span>`:''}</td><td class="n f">${esc(d[1])}</td><td class="n">${esc(d[2])}</td><td>${esc(d[3])}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
