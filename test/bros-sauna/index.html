@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_bros-sauna_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_bros-sauna_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=790aa3e9/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_bros-sauna_ok","1")}catch(e){}try{document.cookie="aim_bros-sauna_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0A09">
+<title>ブロスサウナ｜電気サウナストーブ・チラー｜デザイン提案サンプル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0B0A09;--bk2:#14110F;--wh:#F3EEE7;--sub:rgba(243,238,231,.62);--ln:rgba(243,238,231,.14);--hot:#FF6A2B;--hot2:#FFB25B;--ice:#7FD3FF;--gold:#E9B872;--en:'Oswald',sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bk);color:var(--wh);font-family:'Zen Kaku Gothic New',sans-serif;font-size:15px;line-height:1.9;letter-spacing:.04em;font-feature-settings:"palt";-webkit-font-smoothing:antialiased;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.w{width:min(1240px,calc(100% - 96px));margin:0 auto}
+.en{font-family:var(--en);text-transform:uppercase;letter-spacing:.14em}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.mask{overflow:hidden}
+.mask>*{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+.in .mask>*,.mask.in>*{transform:none}
+/* loader */
+#ld{position:fixed;inset:0;z-index:999;background:#000;display:grid;place-items:center;transition:opacity 1s .2s,visibility 1s .2s}
+#ld.out{opacity:0;visibility:hidden}
+#ld img{height:46px;opacity:0;animation:ldi 1.4s .2s forwards}
+#ld i{position:absolute;left:50%;bottom:30%;width:180px;height:2px;margin-left:-90px;background:rgba(255,255,255,.12);overflow:hidden}
+#ld i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--hot),var(--hot2));transform:translateX(-100%);animation:ldb 1.3s .2s var(--ease) forwards}
+@keyframes ldi{to{opacity:1}}@keyframes ldb{to{transform:none}}
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:30px;padding:26px 48px;transition:background .4s,padding .4s}
+.hd.sc{background:rgba(11,10,9,.82);backdrop-filter:blur(10px);padding:16px 48px}
+.hd .lg img{height:30px}
+.hd nav{margin-left:auto;display:flex;gap:28px}
+.hd nav a{font-family:var(--en);font-size:13px;font-weight:500;letter-spacing:.18em;position:relative;padding:4px 0}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--hot);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hd .ct{font-family:var(--en);font-size:13px;letter-spacing:.16em;padding:11px 22px;background:var(--hot);color:#140A05;font-weight:600;transition:background .3s}
+.hd .ct:hover{background:var(--hot2)}
+.burger{display:none}
+/* hero */
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden}
+.hero .bgw{position:absolute;inset:-6%;}
+.hero .bgw img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.08);animation:hz 14s ease-out forwards}
+@keyframes hz{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0,rgba(0,0,0,.45) 38%,rgba(0,0,0,0) 62%),linear-gradient(0deg,var(--bk) 0,rgba(0,0,0,0) 30%);pointer-events:none}
+#steam{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.hero .in-c{position:absolute;z-index:3;left:48px;top:50%;transform:translateY(-46%);width:min(620px,44vw)}
+.hero .tag{font-family:var(--en);font-size:14px;letter-spacing:.42em;color:var(--hot2);display:flex;align-items:center;gap:16px;opacity:0;transition:opacity 1s 1.8s}
+.hero .tag::before{content:"";width:48px;height:1px;background:var(--hot2)}
+.hero .ttl{width:100%;mix-blend-mode:screen;margin:14px 0 6px -14px;clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--ease) 1.5s}
+.hero .lead{font-family:'Zen Old Mincho';font-weight:700;font-size:clamp(20px,1.8vw,26px);letter-spacing:.18em;line-height:1.9;opacity:0;transform:translateY(20px);transition:1.2s var(--ease) 2.4s}
+.hero .lead small{display:block;font-family:var(--en);font-size:13px;letter-spacing:.24em;color:var(--sub);margin-top:6px}
+.hero .bt{display:flex;gap:14px;margin-top:34px;opacity:0;transition:opacity 1s 2.8s}
+.go .hero .tag,.go .hero .lead,.go .hero .bt{opacity:1;transform:none}
+.go .hero .ttl{clip-path:inset(0 0 0 0)}
+.btn{display:inline-flex;align-items:center;gap:16px;padding:17px 30px;font-weight:700;font-size:15px;letter-spacing:.12em;border:1px solid rgba(255,255,255,.5);position:relative;overflow:hidden;transition:color .4s,border-color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--hot);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover{color:#140A05;border-color:var(--hot)}
+.btn:hover::before{transform:none}
+.btn.fill{background:var(--hot);border-color:var(--hot);color:#140A05}
+.btn.fill::before{background:var(--wh)}
+.btn i{font-style:normal;font-family:var(--en);transition:transform .3s}
+.btn:hover i{transform:translateX(5px)}
+.hero .meta{position:absolute;z-index:3;right:48px;bottom:46px;display:flex;gap:40px;text-align:right}
+.hero .meta div{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--sub)}
+.hero .meta b{display:block;font-family:'Anton';font-weight:400;font-size:44px;letter-spacing:.02em;color:var(--wh);line-height:1.1}
+.hero .meta b span{font-size:.45em;margin-left:4px;color:var(--hot2)}
+.scr{position:absolute;z-index:3;left:48px;bottom:40px;font-family:var(--en);font-size:11px;letter-spacing:.3em;display:flex;align-items:center;gap:14px;color:var(--sub)}
+.scr i{width:80px;height:1px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.scr i::after{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:var(--hot);animation:sl 2s infinite}
+@keyframes sl{to{left:100%}}
+/* marquee */
+.mq{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow:hidden;padding:26px 0;background:var(--bk)}
+.mq .tk{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq span{font-family:'Anton';font-size:84px;line-height:1;letter-spacing:.02em;padding:0 34px;display:flex;align-items:center;gap:68px;white-space:nowrap}
+.mq span.o{color:transparent;-webkit-text-stroke:1.2px rgba(243,238,231,.45)}
+.mq span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--hot);box-shadow:0 0 20px var(--hot)}
+.mq span.c::after{background:var(--ice);box-shadow:0 0 20px var(--ice)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* section heads */
+.sec{position:relative;padding:160px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:70px}
+.sh .no{font-family:var(--en);font-size:13px;letter-spacing:.3em;color:var(--hot2);display:block;margin-bottom:14px}
+.sh h2{font-family:'Anton';font-weight:400;font-size:clamp(64px,8vw,128px);line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+.sh h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--wh)}
+.sh .jp{font-size:18px;font-weight:700;letter-spacing:.2em;margin-top:18px}
+.sh p.d{max-width:440px;color:var(--sub);font-size:15px}
+/* statement */
+.st>*,.sf>*,.fq>*,.prods>*{min-width:0}
+.st{display:grid;grid-template-columns:1.05fr 1fr;gap:90px;align-items:center}
+.st .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.st .ph img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.st .ph .cap{position:absolute;left:20px;bottom:18px;font-family:var(--en);font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.8)}
+.st h3{font-family:'Zen Old Mincho';font-weight:900;font-size:clamp(34px,3.6vw,54px);line-height:1.5;letter-spacing:.08em}
+.st h3 em{font-style:normal;color:var(--hot2)}
+.st p{color:var(--sub);margin-top:30px;font-size:16px;line-height:2.2}
+.st .sig{margin-top:40px;display:flex;align-items:center;gap:18px;font-family:var(--en);font-size:12px;letter-spacing:.3em;color:var(--sub)}
+.st .sig::before{content:"";width:60px;height:1px;background:var(--gold)}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.nums div{padding:50px 34px;border-right:1px solid var(--ln);position:relative;overflow:hidden}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-family:'Anton';font-weight:400;font-size:clamp(56px,6vw,96px);line-height:1;letter-spacing:.01em}
+.nums b small{font-size:.38em;margin-left:6px;color:var(--hot2);font-family:var(--en);font-weight:500}
+.nums .cold b small{color:var(--ice)}
+.nums span{display:block;margin-top:14px;font-size:14px;color:var(--sub);letter-spacing:.12em}
+.nums div::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--hot),transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease)}
+.nums .cold::before{background:linear-gradient(90deg,var(--ice),transparent)}
+.nums.in div::before{transform:none}
+/* action band (sticky photo w/ text) */
+.act{position:relative;height:220vh}
+.act .stk{position:sticky;top:0;height:100vh;overflow:hidden}
+.act .stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--s,1.25));will-change:transform}
+.act .stk::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,0),rgba(0,0,0,.7))}
+.act .words{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.act .words p{font-family:'Anton';font-size:clamp(80px,13vw,220px);line-height:.9;text-transform:uppercase;opacity:var(--o1,0);transform:translateY(var(--y1,40px));text-shadow:0 10px 60px rgba(0,0,0,.6)}
+.act .words p.l2{color:transparent;-webkit-text-stroke:2px var(--hot2);opacity:var(--o2,0);transform:translateY(var(--y2,40px))}
+.act .words small{display:block;margin-top:30px;font-family:'Zen Old Mincho';font-weight:700;font-size:22px;letter-spacing:.3em;opacity:var(--o2,0)}
+/* products */
+.prods{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.pc{position:relative;background:var(--bk2);overflow:hidden;display:flex;flex-direction:column;min-height:560px;border:1px solid var(--ln);transition:border-color .4s}
+.pc:hover{border-color:rgba(255,106,43,.6)}
+.pc.big{grid-column:span 7;min-height:720px}
+.pc.mid{grid-column:span 5;min-height:720px}
+.pc.sm{grid-column:span 4}
+.pc .im{flex:1;position:relative;overflow:hidden;background:#000}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pc:hover .im img{transform:scale(1.06)}
+.pc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bk2),rgba(0,0,0,0) 45%)}
+.pc .bd{padding:0 34px 34px;position:relative;margin-top:-90px;z-index:2}
+.pc .k{font-family:var(--en);font-size:12px;letter-spacing:.3em;color:var(--hot2)}
+.pc.cold .k{color:var(--ice)}
+.pc h3{font-size:28px;font-weight:900;letter-spacing:.08em;margin:8px 0 14px;line-height:1.4}
+.pc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.pc li{font-size:13px;border:1px solid var(--ln);padding:4px 12px;letter-spacing:.08em;color:var(--sub)}
+.pc li b{font-family:var(--en);color:var(--wh);font-weight:500;margin-right:3px}
+.pc p{font-size:14px;color:var(--sub);margin-top:14px}
+.pc .more{position:absolute;right:30px;top:28px;z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-family:var(--en);transition:.4s}
+.pc:hover .more{background:var(--hot);border-color:var(--hot);color:#140A05;transform:rotate(-45deg)}
+/* safety */
+.safe{background:linear-gradient(180deg,var(--bk),#100D0B)}
+.sf{display:grid;grid-template-columns:420px 1fr;gap:100px;align-items:center}
+.pse{position:relative;width:420px;height:420px}
+.pse svg{width:100%;height:100%}
+.pse .rot{position:absolute;inset:0;animation:rot 40s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.pse .dm path{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.4s var(--ease)}
+.pse.in .dm path{stroke-dashoffset:0}
+.sf h3{font-family:'Zen Old Mincho';font-weight:900;font-size:clamp(32px,3.4vw,50px);line-height:1.5;letter-spacing:.06em}
+.sf h3 em{font-style:normal;color:var(--gold)}
+.sf p{color:var(--sub);margin-top:26px;font-size:16px;line-height:2.1}
+.sf .chk{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sf .chk div{border:1px solid var(--ln);padding:22px 22px;font-size:14px;color:var(--sub)}
+.sf .chk b{display:block;font-size:17px;color:var(--wh);margin-bottom:4px;letter-spacing:.08em}
+.sf .note{font-size:12px;color:rgba(243,238,231,.4);margin-top:18px}
+/* heat & cool */
+.hc{display:flex;height:86vh;min-height:620px;gap:6px}
+.hc .side{position:relative;flex:1;overflow:hidden;transition:flex 1s var(--ease);cursor:pointer}
+.hc .side:hover,.hc .side.on{flex:1.9}
+.hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter 1s}
+.hc .side:hover img{transform:scale(1.05)}
+.hc .side::after{content:"";position:absolute;inset:0}
+.hc .hot::after{background:linear-gradient(0deg,rgba(40,10,0,.9),rgba(40,10,0,0) 55%)}
+.hc .cold::after{background:linear-gradient(0deg,rgba(0,18,32,.9),rgba(0,18,32,0) 55%)}
+.hc .tx{position:absolute;z-index:2;left:44px;right:44px;bottom:44px}
+.hc .deg{font-family:'Anton';font-size:clamp(90px,11vw,180px);line-height:.85}
+.hc .hot .deg{background:linear-gradient(180deg,#FFE0A8,var(--hot) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hc .cold .deg{background:linear-gradient(180deg,#fff,var(--ice) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hc .deg small{font-size:.35em;vertical-align:top;margin-left:6px}
+.hc h3{font-size:26px;font-weight:900;letter-spacing:.12em;margin-top:14px}
+.hc p{color:rgba(255,255,255,.78);max-width:420px;margin-top:8px;font-size:14px;max-height:0;opacity:0;overflow:hidden;transition:max-height .8s var(--ease),opacity .6s}
+.hc .side:hover p,.hc .side.on p{max-height:200px;opacity:1}
+.hc .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:88px;height:88px;border-radius:50%;background:var(--bk);border:1px solid var(--ln);display:grid;place-items:center;font-family:var(--en);font-size:13px;letter-spacing:.2em;pointer-events:none}
+.hcw{position:relative}
+/* scenes */
+.scn{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--ln)}
+.sc{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bk)}
+.sc img{width:100%;height:100%;object-fit:cover;filter:grayscale(.5) brightness(.7);transition:filter .8s,transform 1.2s var(--ease)}
+.sc:hover img{filter:none;transform:scale(1.06)}
+.sc .t{position:absolute;left:26px;right:26px;bottom:24px;z-index:2}
+.sc .t small{font-family:var(--en);font-size:11px;letter-spacing:.3em;color:var(--hot2)}
+.sc .t b{display:block;font-size:22px;letter-spacing:.14em;margin-top:4px}
+.sc .t span{display:block;font-size:13px;color:var(--sub);margin-top:4px}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,0) 50%)}
+/* works */
+.wk{border-top:1px solid var(--ln)}
+.wr{display:grid;grid-template-columns:120px 1fr 200px 60px;align-items:center;gap:30px;padding:30px 10px;border-bottom:1px solid var(--ln);position:relative;transition:padding .4s,background .4s}
+.wr:hover{background:rgba(255,106,43,.06);padding-left:24px}
+.wr .c{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--hot2)}
+.wr h4{font-size:19px;font-weight:700;letter-spacing:.06em}
+.wr .p{font-size:13px;color:var(--sub);letter-spacing:.1em}
+.wr .a{font-family:var(--en);font-size:20px;text-align:right;transition:transform .3s}
+.wr:hover .a{transform:translateX(6px);color:var(--hot)}
+.wk-n{margin-top:18px;font-size:12px;color:rgba(243,238,231,.4)}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1.4fr;gap:80px}
+.qa{border-bottom:1px solid var(--ln)}
+.qa button{width:100%;display:flex;align-items:center;gap:20px;padding:26px 4px;text-align:left;font-size:17px;font-weight:700;letter-spacing:.06em}
+.qa button b{font-family:'Anton';font-weight:400;font-size:26px;color:var(--hot);width:30px}
+.qa button i{margin-left:auto;width:18px;height:18px;position:relative;flex:none}
+.qa button i::before,.qa button i::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--wh);transition:transform .4s}
+.qa button i::after{transform:rotate(90deg)}
+.qa.op button i::after{transform:none}
+.qa .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.qa.op .an{grid-template-rows:1fr}
+.qa .an>div{overflow:hidden}
+.qa .an p{padding:0 4px 28px 54px;color:var(--sub);font-size:15px}
+/* contact */
+.cta{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.cta img.bg{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.35) 60%,rgba(0,0,0,.2))}
+.cta .w{position:relative;z-index:2}
+.cta h2{font-family:'Anton';font-weight:400;font-size:clamp(70px,10vw,170px);line-height:.9;text-transform:uppercase}
+.cta h2 span{display:block;color:transparent;-webkit-text-stroke:2px var(--hot2)}
+.cta p.j{font-family:'Zen Old Mincho';font-weight:700;font-size:24px;letter-spacing:.2em;margin:30px 0 40px}
+.cta .bts{display:flex;gap:14px;flex-wrap:wrap}
+.cta .sm{margin-top:26px;font-size:13px;color:var(--sub)}
+/* footer */
+.ft{padding:90px 0 60px;border-top:1px solid var(--ln)}
+.ft .w{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:60px}
+.ft img{height:34px;margin-bottom:24px}
+.ft p{font-size:13px;color:var(--sub);line-height:2}
+.ft h5{font-family:var(--en);font-size:12px;letter-spacing:.3em;color:var(--hot2);margin-bottom:16px;font-weight:500}
+.ft ul{list-style:none;font-size:14px;line-height:2.3}
+.ft ul a:hover{color:var(--hot2)}
+.ft .cp{grid-column:1/-1;border-top:1px solid var(--ln);padding-top:26px;display:flex;justify-content:space-between;font-family:var(--en);font-size:11px;letter-spacing:.2em;color:rgba(243,238,231,.4)}
+.cursor{position:fixed;z-index:500;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--hot);pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+.cursor.big{width:60px;height:60px}
+@media(max-width:960px){
+ body{font-size:14px}
+ .w{width:calc(100% - 40px)}
+ .hd,.hd.sc{padding:14px 20px}
+ .hd nav,.hd .ct{display:none}
+ .burger{display:grid;place-items:center;margin-left:auto;width:44px;height:44px}
+ .burger i{width:26px;height:2px;background:#fff;box-shadow:0 -8px 0 #fff,0 8px 0 #fff}
+ .hd.op nav{display:flex;flex-direction:column;position:fixed;inset:0;background:rgba(11,10,9,.97);justify-content:center;align-items:center;gap:22px;z-index:-1}
+ .hd.op nav a{font-size:28px}
+ .hero .in-c{left:20px;right:20px;width:auto;top:auto;bottom:150px;transform:none}
+ .hero::after{background:linear-gradient(0deg,rgba(0,0,0,.95) 0,rgba(0,0,0,.6) 45%,rgba(0,0,0,.1) 75%)}
+ .hero .bt{flex-direction:column}
+ .hero .tag{letter-spacing:.2em;font-size:12px}
+ .hero .meta{left:20px;right:20px;bottom:30px;justify-content:space-between;gap:10px}
+ .hero .meta b{font-size:30px}
+ .scr{display:none}
+ .mq span{font-size:48px;gap:40px;padding:0 20px}
+ .sec{padding:100px 0}
+ .sh{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:44px}
+ .st,.sf,.fq{grid-template-columns:1fr;gap:44px}
+ .nums{grid-template-columns:1fr 1fr}
+ .nums div{padding:30px 18px;border-bottom:1px solid var(--ln)}
+ .nums div:nth-child(2n){border-right:0}
+ .act{height:180vh}
+ .prods{grid-template-columns:1fr}
+ .pc.big,.pc.mid,.pc.sm{grid-column:auto;min-height:480px}
+ .pse{width:280px;height:280px;margin:0 auto}
+ .sf .chk{grid-template-columns:1fr}
+ .hc{flex-direction:column;height:auto}
+ .hc .side{min-height:440px}
+ .hc p{max-height:none;opacity:1}
+ .hc .vs{display:none}
+ .scn{grid-template-columns:1fr 1fr}
+ .wr{grid-template-columns:1fr 30px;gap:6px 10px}
+ .wr .c,.wr .p{grid-column:1}
+ .wr .a{grid-row:1/4;grid-column:2}
+ .ft .w{grid-template-columns:1fr;gap:40px}
+ .cursor{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.mask>*{opacity:1;transform:none}.hero .ttl{clip-path:none}#steam{display:none}}
+</style>
+</head>
+<body>
+<div id="ld"><img src="img/logo.png" alt="ブロスサウナ"><i></i></div>
+<div class="cursor" id="cur"></div>
+
+<header class="hd" id="hd">
+  <a href="#top" class="lg"><img src="img/logo.png" alt="ブロスサウナ"></a>
+  <nav id="nav"><a href="#about">About</a><a href="#products">Products</a><a href="#safety">Safety</a><a href="#cool">Heat&amp;Cool</a><a href="#works">Works</a><a href="#faq">FAQ</a></nav>
+  <a href="#contact" class="ct">CONTACT</a>
+  <button class="burger" id="bg" aria-label="メニュー"><i></i></button>
+</header>
+
+<section class="hero" id="top">
+  <div class="bgw"><img src="img/hero.jpg" alt="ロウリュで蒸気が立ちのぼるサウナ室"></div>
+  <canvas id="steam"></canvas>
+  <div class="in-c">
+    <p class="tag en">Finnish Electric Sauna Stove</p>
+    <img class="ttl" src="img/type_heat.png" alt="熱は、本物。">
+    <p class="lead">フィンランド式ロウリュを、日本の安全基準で。<small>Real heat. Real löyly. Certified in Japan.</small></p>
+    <div class="bt"><a href="#products" class="btn fill">製品を見る<i>→</i></a><a href="#contact" class="btn">導入の相談をする<i>→</i></a></div>
+  </div>
+  <div class="meta">
+    <div>Max Temp<b>110<span>℃</span></b></div>
+    <div>Output<b>4.5–21<span>kW</span></b></div>
+    <div>Cold Plunge<b>3<span>℃</span></b></div>
+  </div>
+  <div class="scr en">Scroll<i></i></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="tk">
+  <span>Löyly</span><span class="o">Heat</span><span>Steam</span><span class="o c">Cold Plunge</span><span class="c">Totonou</span><span class="o">Bros Sauna</span>
+  <span>Löyly</span><span class="o">Heat</span><span>Steam</span><span class="o c">Cold Plunge</span><span class="c">Totonou</span><span class="o">Bros Sauna</span>
+</div></div>
+
+<section class="sec" id="about">
+  <div class="w st">
+    <div class="ph rv"><img src="img/rouryu_man.jpg" alt="ロウリュの準備をする男性" data-par="0.12"><span class="cap">THE RITUAL OF LÖYLY</span></div>
+    <div>
+      <span class="sh"><span><span class="no">01 / ABOUT</span></span></span>
+      <h3 class="rv">石に水を打つ。<br>立ちのぼる<em>熱い蒸気</em>が、<br>サウナを<br class="sp">本物にする。</h3>
+      <p class="rv">フィンランドをはじめとするヨーロッパ諸国を実際に訪れ、サウナとその文化を体験してきた私たちが、独自に開発した電気サウナストーブ。ロウリュ（水・アロマ）にしっかり応える熱量で、自宅にも、別荘にも、施設にも、本場の体験を届けます。</p>
+      <p class="sig rv">ELECTRIC SAUNA STOVE SPECIALIST</p>
+    </div>
+  </div>
+</section>
+
+<div class="w"><div class="nums" id="nums">
+  <div><b><span data-n="110">0</span><small>℃</small></b><span>業務用モデル 最高温度</span></div>
+  <div><b><span data-n="21">0</span><small>kW</small></b><span>業務用モデル 最大出力（12〜21kW）</span></div>
+  <div><b>4.5<small>/6/9kW</small></b><span>家庭用・小規模施設向けの3規格</span></div>
+  <div class="cold"><b><span data-n="3">0</span><small>℃</small></b><span>チラー「冷エール」最低水温</span></div>
+</div></div>
+
+<section class="act" id="act">
+  <div class="stk">
+    <img src="img/steam_macro.jpg" alt="熱した石に水がかかり蒸気が上がる瞬間" id="actimg">
+    <div class="words"><p class="l1">Pour.</p><p class="l2">Feel the heat.</p><small>熱い一打で、空気が変わる。</small></div>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <div class="w">
+    <div class="sh"><div><span class="no">02 / PRODUCTS</span><h2 class="rv">Product<br><span class="o">Line up</span></h2><p class="jp rv">製品ラインナップ</p></div><p class="d rv">業務用の大出力モデルから、自宅で使える家庭用、水風呂をつくるチラー、サウナルームまで。サウナに必要な「熱」と「冷」をそろえます。</p></div>
+    <div class="prods">
+      <article class="pc big rv"><span class="more">→</span><div class="im"><img src="img/p_tower.jpg" alt="業務用タワー型サウナストーブ"></div><div class="bd"><p class="k en">For Business</p><h3>業務用サウナストーブ</h3><ul><li><b>12–21</b>kW</li><li>最高<b>110</b>℃</li><li>本格ロウリュ対応</li></ul><p>旅館・ホテル・貸別荘・温浴施設の毎日の営業を支える大出力モデル。洗練されたデザインで、高級施設のサウナ室にも馴染みます。</p></div></article>
+      <article class="pc mid rv"><span class="more">→</span><div class="im"><img src="img/w_sao.jpg" alt="設置されたサウナストーブ"></div><div class="bd"><p class="k en">For Home &amp; Villa</p><h3>サウナストーブ<br>SAT / SAO / LOOP</h3><ul><li><b>4.5</b>kW</li><li><b>6</b>kW</li><li><b>9</b>kW（三相）</li></ul><p>ひし形PSE認証取得。自宅でもロウリュを楽しめる家庭用モデル。</p></div></article>
+      <article class="pc sm cold rv"><span class="more">→</span><div class="im"><img src="img/p_chiller.jpg" alt="チラー冷エールと専用バスタブ"></div><div class="bd"><p class="k en">Cold Plunge</p><h3>チラー「冷エール」</h3><ul><li>最低<b>3</b>℃</li><li><b>100</b>V</li><li>工事不要</li></ul></div></article>
+      <article class="pc sm rv"><span class="more">→</span><div class="im"><img src="img/p_alumi.jpg" alt="アルミ外装のサウナルーム"></div><div class="bd"><p class="k en">Outdoor Room</p><h3>アルミサウナルーム</h3><ul><li>2名 / 3〜4名</li><li>屋外設置</li></ul></div></article>
+      <article class="pc sm rv"><span class="more">→</span><div class="im"><img src="img/w_barrel.jpg" alt="バレル型サウナルーム"></div><div class="bd"><p class="k en">Sauna Room</p><h3>自宅・家庭用<br>サウナルーム</h3><ul><li>木材を選べる</li><li>バレル式も</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec safe" id="safety">
+  <div class="w">
+    <div class="sh"><div><span class="no">03 / SAFETY</span><h2 class="rv">Certified<br><span class="o">Safety</span></h2><p class="jp rv">日本で安全に使えるために</p></div></div>
+    <div class="sf">
+      <div class="pse" id="pse">
+        <svg class="rot" viewBox="0 0 420 420"><defs><path id="cc" d="M210 210 m-190 0 a190 190 0 1 1 380 0 a190 190 0 1 1 -380 0"/></defs><text font-family="Oswald" font-size="15" letter-spacing="7" fill="rgba(233,184,114,.7)"><textPath href="#cc">TÜV CERTIFIED · PSE · ELECTRICAL APPLIANCE AND MATERIAL SAFETY · JAPAN ·</textPath></text></svg>
+        <svg class="dm" viewBox="0 0 420 420"><path d="M210 70 350 210 210 350 70 210Z" fill="none" stroke="#E9B872" stroke-width="4"/><text x="210" y="200" text-anchor="middle" font-family="Anton" font-size="78" fill="#F3EEE7" letter-spacing="10">PS</text><text x="210" y="285" text-anchor="middle" font-family="Anton" font-size="78" fill="#F3EEE7">E</text></svg>
+      </div>
+      <div>
+        <h3 class="rv">ひし形<em>PSE認証</em>取得。<br>熱を楽しむ前に、<br>安全を証明しました。</h3>
+        <p class="rv">PSE認証は、電化製品の火災や感電などから使用者を守るための法律への適合を示すもの。ブロスサウナのストーブは、ドイツに本部を置く世界的認証機関TÜVの認定を受け、日本の厳しい電気製品の規格であるひし形PSE認証を取得しています。</p>
+        <div class="chk rv"><div><b>サウナストーブ</b>ひし形PSE認証取得</div><div><b>チラー「冷エール」</b>丸形PSE取得済み</div></div>
+        <p class="note">※製品ごとの認証内容は各製品ページをご確認ください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cool" style="padding-bottom:0">
+  <div class="w"><div class="sh"><div><span class="no">04 / HEAT &amp; COOL</span><h2 class="rv">Heat <span class="o">&amp;</span><br>Cool</h2><p class="jp rv">熱と冷で、ととのう。</p></div><p class="d rv">110℃の熱気と、3℃の水風呂。ブロスサウナは、サウナに欠かせない両方をそろえられる電気ストーブとチラーの専門店です。</p></div></div>
+  <div class="hcw">
+    <div class="hc" id="hc">
+      <div class="side hot on"><img src="img/steam_hot.jpg" alt="熱いロウリュ"><div class="tx"><p class="deg">110<small>℃</small></p><h3>HEAT ── 熱の一打</h3><p>熱した石に水を打つ。爆ぜる音と、一気に広がる蒸気。業務用モデルは最高110℃・本格ロウリュ対応。</p></div></div>
+      <div class="side cold"><img src="img/plunge.jpg" alt="水風呂に入る男性"><div class="tx"><p class="deg">3<small>℃</small></p><h3>COOL ── 冷の一瞬</h3><p>最低水温3℃のチラー「冷エール」。コンセントにつないでホースを入れるだけで、浴槽の水を冷やせます。</p></div></div>
+    </div>
+    <span class="vs">VS</span>
+  </div>
+</section>
+
+<section class="sec" id="scenes">
+  <div class="w"><div class="sh"><div><span class="no">05 / SCENES</span><h2 class="rv">Where<br><span class="o">it heats</span></h2><p class="jp rv">ご自宅に、別荘に、施設に。</p></div><p class="d rv">個人・法人を問わずご購入いただけます。北海道から沖縄まで、全国配送の実績があります。</p></div></div>
+  <div class="scn">
+    <div class="sc rv"><img src="img/w_log.jpg" alt="ログハウスのサウナ"><div class="t"><small class="en">Home</small><b>ご自宅に</b><span>自宅でロウリュを</span></div></div>
+    <div class="sc rv"><img src="img/lake.jpg" alt="湖畔のサウナ"><div class="t"><small class="en">Villa</small><b>別荘・貸別荘に</b><span>施設の価値を上げる一台</span></div></div>
+    <div class="sc rv"><img src="img/w_facility.jpg" alt="海の見える施設のサウナ"><div class="t"><small class="en">Hotel / Spa</small><b>旅館・ホテルに</b><span>毎日の営業を支える大出力</span></div></div>
+    <div class="sc rv"><img src="img/totonoi.jpg" alt="サウナでくつろぐ人たち"><div class="t"><small class="en">Gym / Athlete</small><b>ジム・アスリートに</b><span>アイスバスで回復を</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="works" style="padding-top:40px">
+  <div class="w">
+    <div class="sh"><div><span class="no">06 / WORKS</span><h2 class="rv">Works</h2><p class="jp rv">導入実績</p></div><a href="#contact" class="btn rv">事例をもっと見る<i>→</i></a></div>
+    <div class="wk">
+      <a class="wr rv" href="#contact"><span class="c">CORPORATE</span><h4>1日1組限定のcometa伊勢志摩にサウナストーブ導入</h4><span class="p">サウナストーブ</span><span class="a">→</span></a>
+      <a class="wr rv" href="#contact"><span class="c">CORPORATE</span><h4>館山の高級貸別荘にサウナ施工とアイスバスを導入</h4><span class="p">ストーブ・アイスバス</span><span class="a">→</span></a>
+      <a class="wr rv" href="#contact"><span class="c">ATHLETE</span><h4>日本体育大学水泳部 競泳ブロック様の練習拠点に冷エールを導入</h4><span class="p">冷エール</span><span class="a">→</span></a>
+      <a class="wr rv" href="#contact"><span class="c">CORPORATE</span><h4>熊本県「野草カフェ&amp;サウナ 月と小屋」に冷エールを導入</h4><span class="p">冷エール</span><span class="a">→</span></a>
+      <a class="wr rv" href="#contact"><span class="c">PRIVATE</span><h4>こだわり内装の土管サウナにブロスサウナのストーブを導入</h4><span class="p">サウナストーブ</span><span class="a">→</span></a>
+    </div>
+    <p class="wk-n">※事例タイトルは現行サイトの導入事例から掲載しています。</p>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:40px">
+  <div class="w fq">
+    <div class="sh" style="display:block"><span class="no">07 / FAQ</span><h2 class="rv">FAQ</h2><p class="jp rv">よくあるご質問</p></div>
+    <div>
+      <div class="qa op rv"><button aria-expanded="true"><b>Q</b>電気代はどのぐらいかかりますか？<i></i></button><div class="an"><div><p>6kW規格の製品で1時間あたり240円です（1kW 40円換算）。地域によって電気料金が異なりますので、設置予定場所の電気料金をご確認ください。</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false"><b>Q</b>ストーブへのロウリュ（水/アロマ）は可能ですか？<i></i></button><div class="an"><div><p>可能です。ロウリュでフィンランドサウナをお楽しみください。</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false"><b>Q</b>ルームの施工は行っていますか？<i></i></button><div class="an"><div><p>弊社ではルームを含め施工は行っておりません。ルームの販売を行っている提携店様のご紹介が可能です。</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false"><b>Q</b>商業施設への納品は可能ですか？<i></i></button><div class="an"><div><p>個人・法人問わずご購入いただけます。設置やブースの設置などに関しては詳細をご説明しますので、一度お問い合わせください。</p></div></div></div>
+      <div class="qa rv"><button aria-expanded="false"><b>Q</b>どこでも配送してもらえますか？<i></i></button><div class="an"><div><p>全国配送に対応しています。北海道から沖縄まで実績があります。</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <img class="bg" src="img/cabin.jpg" alt="夕暮れの湖畔のサウナ小屋" data-par="0.15">
+  <div class="w">
+    <h2 class="rv">Build your<span>real sauna.</span></h2>
+    <p class="j rv">本格サウナを、つくろう。</p>
+    <div class="bts rv"><a href="#contact" class="btn fill">お見積もり・無料相談<i>→</i></a><a href="#contact" class="btn">資料請求・実物を見たい<i>→</i></a></div>
+    <p class="sm rv">ショールーム・設置施設で実物をご覧いただけます（完全予約制）。</p>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="w">
+    <div><img src="img/logo.png" alt="ブロスサウナ"><p>企画販売会社　ブロスインターナショナル株式会社<br>〒158-0095 東京都世田谷区瀬田4-23-17</p></div>
+    <div><h5>PRODUCTS</h5><ul><li><a href="#products">業務用サウナストーブ</a></li><li><a href="#products">サウナストーブ SAT / SAO / LOOP</a></li><li><a href="#products">チラー「冷エール」</a></li><li><a href="#products">サウナルーム</a></li></ul></div>
+    <div><h5>INFORMATION</h5><ul><li><a href="#works">導入実績</a></li><li><a href="#faq">よくあるご質問</a></li><li><a href="#contact">代理店募集</a></li><li><a href="#contact">お問い合わせ</a></li></ul></div>
+    <p class="cp"><span>© BROS SAUNA</span><span>DESIGN PROPOSAL SAMPLE ／ 一部画像は生成イメージです</span></p>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('load',()=>{setTimeout(()=>{$('#ld').classList.add('out');document.body.classList.add('go')},1500)});
+setTimeout(()=>{$('#ld').classList.add('out');document.body.classList.add('go')},4000);
+addEventListener('scroll',()=>$('#hd').classList.toggle('sc',scrollY>60),{passive:true});
+$('#bg').onclick=()=>$('#hd').classList.toggle('op');$$('#nav a').forEach(a=>a.onclick=()=>$('#hd').classList.remove('op'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv,#nums,#pse').forEach(e=>io.observe(e));
+// count up
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();$$('#nums [data-n]').forEach(n=>{const t=+n.dataset.n,s=performance.now();(function f(x){const p=Math.min(1,(x-s)/1600);n.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)})}}),{threshold:.4}).observe($('#nums'));
+// parallax
+const par=$$('[data-par]');
+// action sticky
+const act=$('#act');
+function onScroll(){
+  par.forEach(el=>{const r=el.getBoundingClientRect();const c=r.top+r.height/2-innerHeight/2;el.style.transform='translateY('+(-c*el.dataset.par)+'px)'});
+  const r=act.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(act.offsetHeight-innerHeight)));
+  act.style.setProperty('--s',1.25-p*.25);
+  act.style.setProperty('--o1',Math.min(1,p*3));act.style.setProperty('--y1',(1-Math.min(1,p*3))*40+'px');
+  const p2=Math.min(1,Math.max(0,(p-.35)*3));act.style.setProperty('--o2',p2);act.style.setProperty('--y2',(1-p2)*40+'px');
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// heat cool
+$$('#hc .side').forEach(s=>{s.addEventListener('mouseenter',()=>{$$('#hc .side').forEach(x=>x.classList.toggle('on',x===s))});s.addEventListener('click',()=>{$$('#hc .side').forEach(x=>x.classList.toggle('on',x===s))})});
+// faq
+$$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.toggle('op');b.setAttribute('aria-expanded',o)});
+// cursor
+const cur=$('#cur');addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});$$('a,button,.side,.pc').forEach(a=>{a.addEventListener('mouseenter',()=>cur.classList.add('big'));a.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
+// steam particles
+(()=>{const c=$('#steam'),x=c.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let W,H,P=[];
+function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}rs();addEventListener('resize',rs);
+const spr=document.createElement('canvas');spr.width=spr.height=128;const g=spr.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,240,225,.11)');gr.addColorStop(1,'rgba(255,240,225,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+function add(){P.push({x:W*(.55+Math.random()*.3),y:H*(.62+Math.random()*.2),r:60+Math.random()*120,vx:(Math.random()-.5)*.4,vy:-(.5+Math.random()*1.1),a:0,l:0,L:260+Math.random()*200})}
+let on=true;new IntersectionObserver(es=>on=es[0].isIntersecting).observe(c);
+(function f(){requestAnimationFrame(f);if(!on)return;x.clearRect(0,0,W,H);if(P.length<45&&Math.random()<.35)add();
+P=P.filter(p=>p.l<p.L);P.forEach(p=>{p.l++;p.x+=p.vx+Math.sin(p.l/40)*.3;p.y+=p.vy;p.r+=.5;const t=p.l/p.L;x.globalAlpha=Math.sin(t*Math.PI)*.9;x.drawImage(spr,p.x-p.r,p.y-p.r,p.r*2,p.r*2)});x.globalAlpha=1})()})();
+</script>
+</body>
+</html>
