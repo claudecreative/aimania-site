@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes ldi{to{opacity:1}}@keyframes ldb{to{transform:none}}
 /* header */
 .hd{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;gap:30px;padding:26px 48px;transition:background .4s,padding .4s}
-.hd.sc{background:rgba(11,10,9,.82);backdrop-filter:blur(10px);padding:16px 48px}
+.hd.is-scr{background:rgba(11,10,9,.82);backdrop-filter:blur(10px);padding:16px 48px}
 .hd .lg img{height:30px}
 .hd nav{margin-left:auto;display:flex;gap:28px}
 .hd nav a{font-family:var(--en);font-size:13px;font-weight:500;letter-spacing:.18em;position:relative;padding:4px 0}
@@ -230,11 +230,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ft h5{font-family:var(--en);font-size:12px;letter-spacing:.3em;color:var(--hot2);margin-bottom:16px;font-weight:500}
 .ft ul{list-style:none;font-size:14px;line-height:2.3}
 .ft ul a:hover{color:var(--hot2)}
-.ft .cp{grid-column:1/-1;border-top:1px solid var(--ln);padding-top:26px;display:flex;justify-content:space-between;font-family:var(--en);font-size:11px;letter-spacing:.2em;color:rgba(243,238,231,.4)}
+.ft .copy{grid-column:1/-1;border-top:1px solid var(--ln);padding-top:26px;display:flex;justify-content:space-between;font-family:var(--en);font-size:11px;letter-spacing:.2em;color:rgba(243,238,231,.4)}
 @media(max-width:960px){
  body{font-size:14px}
  .w{width:calc(100% - 40px)}
- .hd,.hd.sc{padding:14px 20px}
+ .hd,.hd.is-scr{padding:14px 20px}
  .hd nav,.hd .ct{display:none}
  .burger{display:grid;place-items:center;margin-left:auto;width:44px;height:44px}
  .burger i{width:26px;height:2px;background:#fff;box-shadow:0 -8px 0 #fff,0 8px 0 #fff}
@@ -514,7 +514,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div><img src="img/logo.png" alt="ブロスサウナ"><p>企画販売会社　ブロスインターナショナル株式会社<br>〒158-0095 東京都世田谷区瀬田4-23-17</p></div>
     <div><h5>PRODUCTS</h5><ul><li><a href="#products">業務用サウナストーブ</a></li><li><a href="#products">サウナストーブ SAT / SAO / LOOP</a></li><li><a href="#products">チラー「冷エール」</a></li><li><a href="#products">サウナルーム</a></li></ul></div>
     <div><h5>INFORMATION</h5><ul><li><a href="#works">導入実績</a></li><li><a href="#faq">よくあるご質問</a></li><li><a href="#contact">代理店募集</a></li><li><a href="#contact">お問い合わせ</a></li></ul></div>
-    <p class="cp"><span>© BROS SAUNA</span><span>DESIGN PROPOSAL SAMPLE ／ 一部画像は生成イメージです</span></p>
+    <p class="copy"><span>© BROS SAUNA</span><span>DESIGN PROPOSAL SAMPLE ／ 一部画像は生成イメージです</span></p>
   </div>
 </footer>
 
@@ -522,7 +522,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 addEventListener('load',()=>{setTimeout(()=>{$('#ld').classList.add('out');document.body.classList.add('go')},1500)});
 setTimeout(()=>{$('#ld').classList.add('out');document.body.classList.add('go')},4000);
-addEventListener('scroll',()=>$('#hd').classList.toggle('sc',scrollY>60),{passive:true});
+addEventListener('scroll',()=>$('#hd').classList.toggle('is-scr',scrollY>60),{passive:true});
 $('#bg').onclick=()=>$('#hd').classList.toggle('op');$$('#nav a').forEach(a=>a.onclick=()=>$('#hd').classList.remove('op'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv,#nums,#pse').forEach(e=>io.observe(e));
@@ -547,7 +547,7 @@ $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList
 // cursor
 
 
-(()=>{const h=$('#top'),sl=$$('#slides .sl'),cp=$$('.cp'),st=$$('#cycle .cy'),tags=['Finnish Electric Sauna Stove','Cold Plunge Chiller','Heat, Cool, Totonou'];const D=[7000,6000,7500];let i=0,t;
+(()=>{const h=$('#top'),sl=$$('#slides .sl'),cp=$$('.cp-wrap .cp'),st=$$('#cycle .cy'),tags=['Finnish Electric Sauna Stove','Cold Plunge Chiller','Heat, Cool, Totonou'];const D=[7000,6000,7500];let i=0,t;
 function go(k){i=k;sl.forEach((e,j)=>e.classList.toggle('on',j===k));cp.forEach((e,j)=>e.classList.toggle('on',j===k));st.forEach((e,j)=>{e.classList.remove('on');void e.offsetWidth;e.style.setProperty('--dur',D[j]+'ms');e.classList.toggle('on',j===k)});h.dataset.m=['heat','cool','calm'][k];$('#htag').textContent=tags[k];clearTimeout(t);t=setTimeout(()=>go((i+1)%3),D[k])}
 const start=()=>go(0);if(document.body.classList.contains('go'))start();else{const ob=new MutationObserver(()=>{if(document.body.classList.contains('go')){ob.disconnect();start()}});ob.observe(document.body,{attributes:true})}})();
 
