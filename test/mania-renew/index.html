@@ -363,6 +363,12 @@ body.xray .xbtn{background:#7CCBEE}
 .twin .wk .ct{display:none}
 .twin .lk .tx{color:#FFD21F!important}
 
+/* eye only in hero; circle elsewhere */
+.twin:not(.eye){--W:calc(var(--R)*2);--H:calc(var(--R)*2);-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='black'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='black'/></svg>")}
+.scope .ring{display:none;position:absolute;left:50%;top:50%;width:calc(var(--R)*2);height:calc(var(--R)*2);transform:translate(-50%,-50%);border-radius:50%;border:3px solid #1D1D1F;box-shadow:0 0 0 7px rgba(255,210,31,.7)}
+.scope.round svg{display:none}.scope.round .ring{display:block}
+.scope.round span{bottom:calc(50% - var(--R) - 30px)}
+
 @media (max-width:760px){
  .w{padding:0 22px}
  .hd nav{display:none}.hd .w{height:62px}.logo{font-size:20px}.hd .btn{margin-left:auto}
@@ -545,7 +551,7 @@ body.xray .xbtn{background:#7CCBEE}
  <div><a class="logo" href="#"><span class="chr rb" aria-hidden="true" style="font-size:2px"></span>AI mania inc.</a><p class="cp">Stay hungry, Stay mania. © AI mania inc.</p></div>
  <nav><a href="#manifesto">ポリシー</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">実績・サンプル</a><a href="#contact">相談する</a></nav>
 </div></footer>
-<div class="scope" id="scope" aria-hidden="true"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path class="glow" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><path class="lid" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><g class="lash"><path d="M60 22l-6-12M80 14l-3-13M100 11V-2M120 14l3-13M140 22l6-12"/></g><circle class="iris" cx="100" cy="60" r="34"/><circle class="pup" cx="100" cy="60" r="14"/></svg><span>AI EYE ◉ ここはコード</span></div>
+<div class="scope" id="scope" aria-hidden="true"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path class="glow" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><path class="lid" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><g class="lash"><path d="M60 22l-6-12M80 14l-3-13M100 11V-2M120 14l3-13M140 22l6-12"/></g><circle class="iris" cx="100" cy="60" r="34"/><circle class="pup" cx="100" cy="60" r="14"/></svg><i class="ring"></i><span>AI EYE ◉ ここはコード</span></div>
 
 <script>
 (function(){
@@ -606,10 +612,10 @@ SECS.forEach(function(sec){
  while(n=walker.nextNode()){if(n.nodeValue.trim())ts.push(n)}
  ts.forEach(function(t){var sp=document.createElement('span');sp.className='tx';sp.textContent=t.nodeValue.trim();t.parentNode.replaceChild(sp,t)});
  var lg=tw.querySelector('.win .bd');if(lg){lg.innerHTML=L.map(function(x){return '<p style="opacity:1;animation:none;transform:none">log("'+x[0]+'","'+x[1]+'")</p>'}).join('')}
- sec.appendChild(tw);TW.push([sec,tw]);
+ if(sec.classList.contains('hero'))tw.classList.add('eye');sec.appendChild(tw);TW.push([sec,tw]);
 });
 var sc=document.getElementById('scope'),mx=-999,my=-999,last=0,t1=performance.now(),R=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R'))||170;
-function place(){sc.style.transform='translate('+(mx-R*1.35)+'px,'+(my-R*.81)+'px)';
+var heroEl=document.querySelector('.hero');function place(){var hr=heroEl.getBoundingClientRect(),inH=my<hr.bottom;sc.classList.toggle('round',!inH);sc.querySelector('span').textContent=inH?'AI EYE ◉ ここはコード':'AI SCOPE ◎ ここもコード';sc.style.transform='translate('+(mx-R*1.35)+'px,'+(my-R*.81)+'px)';
  for(var i=0;i<TW.length;i++){var r=TW[i][0].getBoundingClientRect();if(r.bottom<my-R||r.top>my+R){TW[i][1].style.setProperty('--lx','-999px');continue}TW[i][1].style.setProperty('--lx',(mx-r.left)+'px');TW[i][1].style.setProperty('--ly',(my-r.top)+'px')}}
 addEventListener('pointermove',function(e){if(st)return;mx=e.clientX;my=e.clientY;last=performance.now();place()},{passive:true});
 addEventListener('scroll',place,{passive:true});
