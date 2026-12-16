@@ -1,112 +1,130 @@
 {
-  "note": "Daily Instagram posts for @grani.beauty. 3 posts per day = 1 grid row; each row has exactly one explainer post (product effect). Append one entry per post.",
-  "posts": [
-    {
-      "date": "2026-12-11",
-      "slot": 2,
-      "type": "explainer",
-      "theme": "朝のスタイリング／夜のケアに1本（AM/PM 使い分け図解）",
-      "caption_head": "朝も、夜も、GRANI 1本で。",
-      "file": "posts/20261211_1147.jpg",
-      "photo": "tube_cut.png"
-    },
-    {
-      "date": "2026-12-12",
-      "slot": 3,
-      "type": "product_review",
-      "theme": "@cosme 平均5.7/7・187件＋口コミ「熱を当てるとまとまりやすい」（公式サイト掲載の要約）",
-      "caption_head": "＠cosme 平均5.7／7、187件のクチコミ。",
-      "file": "posts/20261212_1947.jpg",
-      "photo": "3155.jpg",
-      "note": "19:47枠の遅延実行（実投稿 01:5x JST）"
-    },
-    {
-      "date": "2026-12-12",
-      "slot": 1,
-      "type": "worldview",
-      "theme": "風に、ほどける髪（白背景・髪がなびくモデル／SILKY MOIST）",
-      "caption_head": "風に、ほどける髪。",
-      "file": "posts/20261212_0747.jpg",
-      "photo": "1316.jpg",
-      "note": "7:47枠の遅延実行（実投稿 08:4x JST）"
-    },
-    {
-      "date": "2026-12-12",
-      "slot": 2,
-      "type": "explainer",
-      "theme": "熱で働くW成分の図解（トステア®＝内側／γ-ドコサラクトン＝表面＋使用量の目安）",
-      "caption_head": "ドライヤーの熱で、はたらくW成分。",
-      "file": "posts/20261212_1147.jpg",
-      "photo": "tube_cut.png"
-    },
-    {
-      "date": "2026-12-13",
-      "slot": 1,
-      "type": "illustration",
-      "theme": "漫画「GRANIのある朝」（寝ぐせ→毛先にヘアミルク→ドライヤーでさらさら→駅で褒められる）",
-      "caption_head": "GRANIのある朝☀️ 寝ぐせの日も、乾かすだけでさらさらに。",
-      "file": "manga/asa.jpg",
-      "url": "https://www.instagram.com/p/Dg3a4OJz_Ei/",
-      "note": "12/12 19:47 の yoru は未投稿（ログ・プロフィールとも無し）。asa を先に投稿"
-    },
-    {
-      "date": "2026-12-13",
-      "slot": 2,
-      "type": "explainer",
-      "theme": "使い方3ステップ（タオルドライ→毛先中心→乾かすだけ＋ベタつかない/重くならない）",
-      "caption_head": "濡れ髪に、これだけ。乾かすだけの3ステップ🌸",
-      "file": "posts/20261213_1147.jpg",
-      "photo": "2491.jpg",
-      "url": "https://www.instagram.com/p/Dg32TKkTomh/",
-      "note": "hiru漫画は直近6投稿にillustration（12/13 asa）があるため見送り"
-    },
-    {
-      "date": "2026-12-14",
-      "slot": 3,
-      "type": "illustration",
-      "theme": "漫画「GRANIのある夜」（帰宅→毛先にヘアミルク→ドライヤーでさらさら→明日の朝が楽しみ）",
-      "caption_head": "GRANIのある夜🌙",
-      "file": "manga/yoru.jpg",
-      "note": "定期タスクが利用上限で止まっていたため、志田さんの指示で手動投稿（23:15 JST）"
-    },
-    {
-      "date": "2026-12-15",
-      "slot": 1,
-      "type": "worldview",
-      "theme": "朝の世界観：チューブで片目を隠すモデル（MORNING RITUAL／まなざしまで、整う朝）",
-      "caption_head": "まなざしまで、整う朝。",
-      "file": "posts/20261215_0747.jpg",
-      "photo": "0921.jpg",
-      "url": "https://www.instagram.com/p/Dg8kUeUzY4O/"
-    },
-    {
-      "date": "2026-12-15",
-      "slot": 3,
-      "type": "ingredient",
-      "theme": "熱で働く2成分のCG風図解（温風が、スイッチ。WET→WARM AIR→DRYの3段階＋トステア®／γ-ドコサラクトン）",
-      "caption_head": "温風が、スイッチ。ドライヤーの熱ではたらく2つの成分🔥",
-      "file": "posts/20261215_1147.jpg",
-      "photo": "tube_cut.png",
-      "url": "https://www.instagram.com/p/Dg92phHz9i2/",
-      "note": "11:47枠でChrome未接続のため未投稿だった画像を19:47枠で投稿"
-    },
-    {
-      "date": "2026-12-15",
-      "slot": 2,
-      "type": "howto",
-      "theme": "夜のタイムライン（22:30タオルドライ→22:32毛先にヘアミルク→22:35熱でケア→7:00まとまったまま朝）月と星の夜ビジュアル。11:47未投稿分を20:37に手動で補填",
-      "caption_head": "今夜の5分が、明日の美髪になる🌙",
-      "file": "posts/20261215_2037.jpg"
-    },
-    {
-      "date": "2026-12-16",
-      "slot": 1,
-      "type": "product_review",
-      "theme": "使った人の、声。公式サイト掲載レビュー3件（購入品30代★7／購入品40代★6／モニター40代★6）＋@cosme 平均5.7/7・187件。商品写真（ガラスキューブ）",
-      "caption_head": "使った人の、声。＠cosme 平均5.7／7・187件🌸",
-      "file": "posts/20261216_0747.jpg",
-      "photo": "3042.jpg",
-      "url": "https://www.instagram.com/p/Dg_JtG6TNHo/"
-    }
-  ]
+ "note": "Daily Instagram posts for @grani.beauty. 3 posts per day = 1 grid row; each row has exactly one explainer post (product effect). Append one entry per post.",
+ "posts": [
+  {
+   "date": "2026-12-11",
+   "slot": 2,
+   "type": "explainer",
+   "theme": "朝のスタイリング／夜のケアに1本（AM/PM 使い分け図解）",
+   "caption_head": "朝も、夜も、GRANI 1本で。",
+   "file": "posts/20261211_1147.jpg",
+   "photo": "tube_cut.png"
+  },
+  {
+   "date": "2026-12-12",
+   "slot": 3,
+   "type": "product_review",
+   "theme": "@cosme 平均5.7/7・187件＋口コミ「熱を当てるとまとまりやすい」（公式サイト掲載の要約）",
+   "caption_head": "＠cosme 平均5.7／7、187件のクチコミ。",
+   "file": "posts/20261212_1947.jpg",
+   "photo": "3155.jpg",
+   "note": "19:47枠の遅延実行（実投稿 01:5x JST）"
+  },
+  {
+   "date": "2026-12-12",
+   "slot": 1,
+   "type": "worldview",
+   "theme": "風に、ほどける髪（白背景・髪がなびくモデル／SILKY MOIST）",
+   "caption_head": "風に、ほどける髪。",
+   "file": "posts/20261212_0747.jpg",
+   "photo": "1316.jpg",
+   "note": "7:47枠の遅延実行（実投稿 08:4x JST）"
+  },
+  {
+   "date": "2026-12-12",
+   "slot": 2,
+   "type": "explainer",
+   "theme": "熱で働くW成分の図解（トステア®＝内側／γ-ドコサラクトン＝表面＋使用量の目安）",
+   "caption_head": "ドライヤーの熱で、はたらくW成分。",
+   "file": "posts/20261212_1147.jpg",
+   "photo": "tube_cut.png"
+  },
+  {
+   "date": "2026-12-13",
+   "slot": 1,
+   "type": "illustration",
+   "theme": "漫画「GRANIのある朝」（寝ぐせ→毛先にヘアミルク→ドライヤーでさらさら→駅で褒められる）",
+   "caption_head": "GRANIのある朝☀️ 寝ぐせの日も、乾かすだけでさらさらに。",
+   "file": "manga/asa.jpg",
+   "url": "https://www.instagram.com/p/Dg3a4OJz_Ei/",
+   "note": "12/12 19:47 の yoru は未投稿（ログ・プロフィールとも無し）。asa を先に投稿"
+  },
+  {
+   "date": "2026-12-13",
+   "slot": 2,
+   "type": "explainer",
+   "theme": "使い方3ステップ（タオルドライ→毛先中心→乾かすだけ＋ベタつかない/重くならない）",
+   "caption_head": "濡れ髪に、これだけ。乾かすだけの3ステップ🌸",
+   "file": "posts/20261213_1147.jpg",
+   "photo": "2491.jpg",
+   "url": "https://www.instagram.com/p/Dg32TKkTomh/",
+   "note": "hiru漫画は直近6投稿にillustration（12/13 asa）があるため見送り"
+  },
+  {
+   "date": "2026-12-14",
+   "slot": 3,
+   "type": "illustration",
+   "theme": "漫画「GRANIのある夜」（帰宅→毛先にヘアミルク→ドライヤーでさらさら→明日の朝が楽しみ）",
+   "caption_head": "GRANIのある夜🌙",
+   "file": "manga/yoru.jpg",
+   "note": "定期タスクが利用上限で止まっていたため、志田さんの指示で手動投稿（23:15 JST）"
+  },
+  {
+   "date": "2026-12-15",
+   "slot": 1,
+   "type": "worldview",
+   "theme": "朝の世界観：チューブで片目を隠すモデル（MORNING RITUAL／まなざしまで、整う朝）",
+   "caption_head": "まなざしまで、整う朝。",
+   "file": "posts/20261215_0747.jpg",
+   "photo": "0921.jpg",
+   "url": "https://www.instagram.com/p/Dg8kUeUzY4O/"
+  },
+  {
+   "date": "2026-12-15",
+   "slot": 3,
+   "type": "ingredient",
+   "theme": "熱で働く2成分のCG風図解（温風が、スイッチ。WET→WARM AIR→DRYの3段階＋トステア®／γ-ドコサラクトン）",
+   "caption_head": "温風が、スイッチ。ドライヤーの熱ではたらく2つの成分🔥",
+   "file": "posts/20261215_1147.jpg",
+   "photo": "tube_cut.png",
+   "url": "https://www.instagram.com/p/Dg92phHz9i2/",
+   "note": "11:47枠でChrome未接続のため未投稿だった画像を19:47枠で投稿"
+  },
+  {
+   "date": "2026-12-15",
+   "slot": 2,
+   "type": "howto",
+   "theme": "夜のタイムライン（22:30タオルドライ→22:32毛先にヘアミルク→22:35熱でケア→7:00まとまったまま朝）月と星の夜ビジュアル。11:47未投稿分を20:37に手動で補填",
+   "caption_head": "今夜の5分が、明日の美髪になる🌙",
+   "file": "posts/20261215_2037.jpg"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": 1,
+   "type": "product_review",
+   "theme": "使った人の、声。公式サイト掲載レビュー3件（購入品30代★7／購入品40代★6／モニター40代★6）＋@cosme 平均5.7/7・187件。商品写真（ガラスキューブ）",
+   "caption_head": "使った人の、声。＠cosme 平均5.7／7・187件🌸",
+   "file": "posts/20261216_0747.jpg",
+   "photo": "3042.jpg",
+   "url": "https://www.instagram.com/p/Dg_JtG6TNHo/"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "manual",
+   "type": "manga",
+   "theme": "GRANIのある昼（4コマ：オフィス→ふわっと香る→朝つけたヘアミルク→夕方までさらさら）",
+   "caption_head": "GRANIのある昼☀️",
+   "file": "posts/20261216_1035.jpg",
+   "url": "https://www.instagram.com/p/Dg_b0zEzmHF/"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "manual",
+   "type": "model_manga",
+   "theme": "モデル×漫画キャラ共演（熱を、味方に。／わたしも使ってる！）ChatGPTで12/12作成の画像",
+   "caption_head": "熱を、味方に。🔥",
+   "file": "posts/20261216_kyoen.jpg",
+   "url": "https://www.instagram.com/p/Dg_cJWDTFs1/"
+  }
+ ]
 }
