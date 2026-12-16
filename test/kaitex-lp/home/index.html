@@ -48,9 +48,9 @@ button{font:inherit;cursor:pointer}
 .h-hero .grid{position:relative;display:grid;grid-template-columns:.95fr 1.05fr;gap:30px;align-items:center;padding-bottom:110px}
 .h-hero .script{font-size:clamp(26px,2.8vw,40px);line-height:1;white-space:nowrap;transform:rotate(-4deg);display:inline-block;margin-left:-4px}
 .h-hero .eyebrow{font-size:13.5px;font-weight:700;color:var(--green);letter-spacing:.12em;margin:14px 0 18px}
-.h-hero h1{font-weight:900;color:var(--brown);line-height:1;font-size:clamp(38px,5vw,66px)}
-.h-hero h1 .band{display:inline-block;background:var(--green);color:#fff;padding:.18em .34em .2em;margin:0 0 .16em;border-radius:6px;opacity:0;transform:translateX(-20px);animation:bin .8s var(--ease) forwards}
-.h-hero h1 .band:nth-child(2){animation-delay:.18s;background:#fff;color:var(--green);box-shadow:0 6px 20px rgba(107,84,66,.12)}
+.h-hero .h1x{font-weight:900;color:var(--brown);line-height:1;font-size:clamp(38px,5vw,66px)}
+.h-hero .h1x .band{display:inline-block;background:var(--green);color:#fff;padding:.18em .34em .2em;margin:0 0 .16em;border-radius:6px;opacity:0;transform:translateX(-20px);animation:bin .8s var(--ease) forwards}
+.h-hero .h1x .band:nth-child(2){animation-delay:.18s;background:#fff;color:var(--green);box-shadow:0 6px 20px rgba(107,84,66,.12)}
 @keyframes bin{to{opacity:1;transform:none}}
 .h-hero .sub{margin-top:18px;font-size:clamp(19px,1.9vw,24px);font-weight:900;color:var(--brown)}
 .h-hero .lead{margin-top:10px;color:var(--mute);max-width:28em;font-size:15px}
@@ -247,6 +247,107 @@ section{position:relative}
 .fcta .x{position:absolute;right:12px;top:6px;border:0;background:none;color:var(--mute);font-size:18px}
 .spbar{display:none}
 
+
+/* pain */
+.pain{position:relative;min-height:100svh;padding-top:100px;background:#f6ede2;overflow:hidden;display:flex;flex-direction:column}
+.pain-bg{position:absolute;inset:0;opacity:.16}
+.pain-bg img{width:100%;height:100%;object-fit:cover;filter:blur(4px) saturate(.6)}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.glow.g1{width:560px;height:560px;left:-160px;top:-80px;background:rgba(255,160,90,.55);animation:gl 9s ease-in-out infinite alternate}
+.glow.g2{width:620px;height:620px;right:-200px;bottom:-120px;background:rgba(120,180,230,.55);animation:gl 11s ease-in-out infinite alternate-reverse}
+@keyframes gl{to{transform:translate(60px,40px) scale(1.1)}}
+.doodle{position:absolute;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.d-sun{width:120px;left:6%;top:130px;stroke:var(--terra);animation:rot 18s linear infinite}
+.d-snow{width:96px;right:7%;top:120px;stroke:#6fa7cf;animation:rot 24s linear infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.flakes i{position:absolute;top:-20px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(111,167,207,.8);animation:fall linear infinite}
+.flakes i:nth-child(1){left:62%;animation-duration:9s}.flakes i:nth-child(2){left:70%;animation-duration:12s;animation-delay:-3s}.flakes i:nth-child(3){left:78%;animation-duration:10s;animation-delay:-6s}.flakes i:nth-child(4){left:86%;animation-duration:13s;animation-delay:-2s}.flakes i:nth-child(5){left:93%;animation-duration:11s;animation-delay:-8s}.flakes i:nth-child(6){left:66%;animation-duration:14s;animation-delay:-10s}.flakes i:nth-child(7){left:82%;animation-duration:9.5s;animation-delay:-5s}.flakes i:nth-child(8){left:97%;animation-duration:12.5s;animation-delay:-1s}
+@keyframes fall{to{transform:translate(-40px,110vh)}}
+.pain-in{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding-bottom:110px}
+.pain-eye{grid-column:1/-1;align-self:end}
+.pain-eye span{display:inline-block;font-weight:700;font-size:14px;color:var(--brown);padding:6px 18px;border-radius:30px;background:#fff;box-shadow:0 6px 16px rgba(107,84,66,.1)}
+.pain-h{font-weight:900;color:var(--brown);font-size:clamp(30px,3.9vw,60px);line-height:1.35}.pain-h .l{white-space:nowrap}
+.pain-h .l{display:block;overflow:hidden}
+.pain-h .l>span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards .2s}
+.pain-h .l:nth-child(2)>span{animation-delay:.35s}.pain-h .l:nth-child(3)>span{animation-delay:.5s}
+@keyframes up{to{transform:none}}
+.pain-h em{font-style:normal}.pain-h .hot{color:#d9733a}.pain-h .cold{color:#3d86bf}
+.voices{position:relative;height:540px}
+.voice{position:absolute;width:220px}
+.voice .ring{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 18px 40px rgba(107,84,66,.15)}
+.voice.v1 .ring{background:radial-gradient(circle at 50% 40%,#ffd6b3,#fbe9da 70%)}
+.voice.v2 .ring{background:radial-gradient(circle at 50% 40%,#cfe4f4,#eaf3fa 70%)}
+.voice.v3 .ring{background:radial-gradient(circle at 50% 40%,#dcefe5,#f1f8f4 70%)}
+.voice .who{position:relative;height:270px;border-radius:0 0 110px 110px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.voice .who img{height:225px;width:auto;max-width:none;transform:translateY(30px);opacity:0;animation:popu .9s var(--ease) forwards}
+@keyframes popu{to{transform:none;opacity:1}}
+.voice.v1{left:0;top:200px}.voice.v2{left:36%;top:60px}.voice.v3{right:0;top:240px}
+.voice.v1 .who img{animation-delay:.9s}.voice.v2 .who img{animation-delay:1.3s}.voice.v3 .who img{animation-delay:1.7s}
+.say{position:absolute;z-index:3;left:50%;top:-34px;width:max-content;max-width:210px;transform:translateX(-50%);background:#fff;color:var(--brown);font-weight:900;font-size:15px;line-height:1.55;padding:12px 16px;border-radius:20px;box-shadow:0 12px 26px rgba(107,84,66,.18);opacity:0;transition:opacity .3s}
+.say.on{opacity:1}
+.say::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.say i{display:inline-block;width:2px;height:1em;background:var(--brown);vertical-align:-2px;margin-left:2px;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.voice .tag{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);z-index:3;font-family:'Caveat';font-size:20px;color:#fff;background:var(--terra);padding:0 14px;border-radius:20px}
+.voice.v2 .tag{background:#3d86bf}.voice.v3 .tag{background:var(--green)}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:90px;fill:var(--cream);z-index:1}
+/* aru */
+.aru{padding:clamp(70px,9vw,110px) 0;background:var(--cream)}
+.aru-head{text-align:center;margin-bottom:40px}
+.aru-head .sc{font-size:42px;line-height:1;display:block}
+.aru-head h2{font-size:clamp(26px,3.3vw,42px);font-weight:900;color:var(--brown);line-height:1.45;margin-top:6px}
+.aru-head p{color:var(--mute)}
+.aru-grid{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:start}
+.aru-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.aru-cards button{position:relative;text-align:left;font-size:14.5px;font-weight:500;line-height:1.6;color:var(--mute);background:#fff;border:2px solid #fff;border-radius:22px;padding:18px 18px 18px 74px;box-shadow:0 8px 20px rgba(107,84,66,.08);transition:.3s var(--ease)}
+.aru-cards button b{display:block;font-size:17px;font-weight:900;color:var(--brown)}
+.aru-cards .e{position:absolute;left:18px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:21px;transition:.3s}
+.aru-cards button:hover{transform:translateY(-3px) rotate(-.5deg)}
+.aru-cards button.on{border-color:var(--terra);background:#fffaf5;box-shadow:0 12px 26px rgba(201,141,99,.25)}
+.aru-cards button.on .e{background:var(--terra);transform:scale(1.12) rotate(-8deg)}
+.aru-cards button.on::after{content:"あるある！";position:absolute;right:14px;top:-10px;font-size:11.5px;font-weight:900;color:#fff;background:var(--terra);padding:2px 10px;border-radius:20px;transform:rotate(4deg)}
+.aru-meter{position:sticky;top:110px;background:#fff;border-radius:30px;padding:26px;text-align:center;box-shadow:0 20px 44px rgba(107,84,66,.15)}
+.gauge{position:relative;width:180px;margin:0 auto}
+.gauge svg{transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:16}
+.gauge .tr{stroke:var(--cream)}
+.gauge .vl{stroke:url(#gg);stroke-linecap:round;stroke-dasharray:528;stroke-dashoffset:528;transition:stroke-dashoffset .6s var(--ease)}
+.gauge p{position:absolute;inset:0;display:grid;place-content:center}
+.gauge b{font-family:'Caveat';font-size:84px;line-height:.8;color:var(--terra)}
+.gauge span{font-size:14px;color:var(--mute);font-weight:700}
+.aru-msg{font-weight:900;color:var(--brown);font-size:16.5px;line-height:1.6;margin:14px 0 16px;min-height:3.2em}
+.aru-meter .btn{width:100%}
+.aru-skip{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--green);text-decoration:underline}
+/* hook compare */
+.hook{padding:clamp(80px,10vw,120px) 0;background:var(--w)}
+.hook-head{text-align:center;margin-bottom:34px}
+.hook-1{font-size:clamp(28px,3.6vw,46px);font-weight:900;color:var(--brown);line-height:1.45}
+.hook-2{margin-top:12px;font-size:clamp(18px,2vw,24px);font-weight:700;color:var(--ink)}
+.mk2{background:linear-gradient(transparent 55%,rgba(201,141,99,.35) 55%)}
+.cmp{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/9;border-radius:30px;overflow:hidden;box-shadow:0 26px 50px rgba(107,84,66,.2);touch-action:pan-y;cursor:ew-resize;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .a{filter:sepia(.25) saturate(1.2)}
+.cmp .b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .b img{filter:saturate(.9) hue-rotate(-8deg)}
+.cmp .lab{position:absolute;top:20px;z-index:2;font-family:'Caveat';font-size:30px;line-height:1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.cmp .lab b{display:block;font-family:'Zen Maru Gothic';font-size:15px;margin-top:4px}
+.cmp .la{left:24px}.cmp .lb{right:24px;text-align:right}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;z-index:3}
+.cmp .hd i{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;color:var(--brown);display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.cmp-note{text-align:center;margin-top:14px;font-family:'Caveat';font-size:22px;color:var(--terra)}
+/* method diagrams */
+.dg{display:block;width:100%;height:150px;margin:6px 0 4px;background:var(--cream);border-radius:18px}
+.dg .arr{animation:arr 2.4s ease-in-out infinite}
+@keyframes arr{0%{transform:translateX(-14px);opacity:0}30%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+@media (max-width:900px){
+ .pain-in{grid-template-columns:1fr}
+ .voices{height:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -18px 0;padding:60px 18px 24px}
+ .voice{position:relative;left:auto!important;right:auto!important;top:auto!important;flex:0 0 70%;width:auto;scroll-snap-align:center}
+ .aru-grid{grid-template-columns:1fr}.aru-meter{position:relative;top:auto}
+ .d-sun{width:70px;top:90px}.d-snow{width:60px}
+}
+@media (max-width:600px){.aru-cards{grid-template-columns:1fr}.cmp{aspect-ratio:4/5;border-radius:22px}.pain-h{font-size:27px}.voice .who{height:230px}.voice .who img{height:195px}}
+
 @media (max-width:900px){
  .h-nav,.h-hd .btn{display:none}.h-burger{display:block}
  .h-hd.op .h-nav{display:flex;position:fixed;top:90px;left:14px;right:14px;flex-direction:column;background:#fff;border-radius:24px;padding:20px 24px;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
@@ -281,7 +382,7 @@ section{position:relative}
  .form{padding:24px 18px;border-radius:24px}
  .talk .face{width:66px;height:66px}.talk .bub{font-size:14px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.h-hero h1 .band{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.h-hero .h1x .band{opacity:1;transform:none}}
 </style>
 </head>
 <body class="hp">
@@ -305,19 +406,75 @@ section{position:relative}
 
 <header class="h-hd" id="hd"><div class="in">
  <div class="h-logos"><a href="https://www.canki.co.jp/" target="_blank" rel="noopener noreferrer"><img class="lgkx" src="../common/logo-kaitex.png" alt="カイテックス" width="939" height="148"></a><span>住まいの断熱</span><a href="https://www.canki.co.jp/" target="_blank" rel="noopener noreferrer"><img class="lgck" src="../common/logo-canki.png" alt="株式会社かんき建設" width="1024" height="120"></a></div>
- <nav class="h-nav" id="nav" aria-label="ページ内"><a href="#worries">住まいの悩み</a><a href="#check">かんたんチェック</a><a href="#purposes">2つの目的</a><a href="#methods">具体的な方法</a><a href="#case">施工事例</a><a href="#subsidy">補助金</a></nav>
+ <nav class="h-nav" id="nav" aria-label="ページ内"><a href="#aruaru">あるある</a><a href="#worries">住まいの悩み</a><a href="#check">かんたんチェック</a><a href="#purposes">2つの目的</a><a href="#methods">具体的な方法</a><a href="#case">施工事例</a><a href="#subsidy">補助金</a></nav>
  <a class="btn btn-cta" href="#contact">住まいの相談<svg><use href="#i-arrow"/></svg></a>
  <button class="h-burger" id="burger" aria-label="メニュー" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></header>
 
 <main id="main">
+<section class="pain" id="top">
+ <div class="pain-bg"><img src="img/hero_family.jpg" alt="" width="1024" height="1024"></div>
+ <div class="glow g1"></div><div class="glow g2"></div>
+ <svg class="doodle d-sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="18"/><path d="M50 10v14M50 76v14M10 50h14M76 50h14M22 22l10 10M68 68l10 10M22 78l10-10M68 32l10-10"/></svg>
+ <svg class="doodle d-snow" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8v84M14 29l72 42M14 71l72-42M40 14l10 8 10-8M40 86l10-8 10 8"/></svg>
+ <div class="flakes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="wrap pain-in">
+  <p class="pain-eye"><span>ご家族から、こんな声が聞こえてきませんか？</span></p>
+  <h1 class="pain-h"><span class="l"><span>家の中なのに、</span></span><span class="l"><span><em class="hot">“暑い”</em><em class="cold">“寒い”</em>を</span></span><span class="l"><span>がまんしていませんか？</span></span></h1>
+  <div class="voices">
+   <figure class="voice v1"><div class="ring"></div><div class="who"><img src="img/p_h_hot.webp" alt="暑さで汗をぬぐう女性（イメージ）" width="578" height="640"></div><figcaption class="say" data-t="2階の部屋、エアコンをつけても暑い…"></figcaption><span class="tag">夏</span></figure>
+   <figure class="voice v2"><div class="ring"></div><div class="who"><img src="img/p_h_cold.webp" alt="寒そうに手を温める女性（イメージ）" width="699" height="640"></div><figcaption class="say" data-t="窓のそばに行くと、すっと冷たい。"></figcaption><span class="tag">冬</span></figure>
+   <figure class="voice v3"><div class="ring"></div><div class="who"><img src="img/p_h_bill.webp" alt="考え込む女性（イメージ）" width="736" height="640"></div><figcaption class="say" data-t="冷暖房をつけっぱなし。光熱費が気になる…"></figcaption><span class="tag">一年中</span></figure>
+  </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 90, 480 0, 720 40 S 1200 80, 1440 30 V90 H0z"/></svg>
+ <span class="badge" style="right:16px;top:96px">写真・人物はイメージです</span>
+</section>
+
+<section class="aru" id="aruaru">
+ <div class="wrap">
+  <div class="aru-head rv"><span class="sc">Check it!</span><h2>わが家の“あるある”、<br>いくつ当てはまりますか？</h2><p>当てはまるものをタップしてください。</p></div>
+  <div class="aru-grid">
+   <div class="aru-cards" id="aru">
+    <button type="button"><span class="e">💧</span>冬の朝、<b>窓ガラスがびっしょり</b></button>
+    <button type="button"><span class="e">🚪</span>リビングから廊下に出ると、<b>ひやっとする</b></button>
+    <button type="button"><span class="e">☀️</span>夏、<b>2階の部屋が涼しくならない</b></button>
+    <button type="button"><span class="e">🌀</span>エアコンの効きが、<b>部屋によって違う</b></button>
+    <button type="button"><span class="e">🪟</span>冬になると、<b>窓際に座りたくない</b></button>
+    <button type="button"><span class="e">🛁</span>洗面所やお風呂が寒くて、<b>冬がゆううつ</b></button>
+    <button type="button"><span class="e">🧦</span>暖房をつけても、<b>足元だけ冷える</b></button>
+    <button type="button"><span class="e">🧾</span>光熱費の明細を見ると、<b>ため息が出る</b></button>
+   </div>
+   <aside class="aru-meter rv">
+    <div class="gauge"><svg viewBox="0 0 200 200"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#7fb7d9"/><stop offset=".5" stop-color="#2c7a5f"/><stop offset="1" stop-color="#c98d63"/></linearGradient></defs><circle cx="100" cy="100" r="84" class="tr"/><circle cx="100" cy="100" r="84" class="vl" id="gv"/></svg><p><b id="aruN">0</b><span>/ 8</span></p></div>
+    <p class="aru-msg" id="aruMsg">タップして、数えてみましょう。</p>
+    <a class="btn btn-cta" href="#check">30秒チェックへ<svg><use href="#i-arrow"/></svg></a>
+    <a class="aru-skip" href="#contact">このまま相談する →</a>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="hook" id="hook">
+ <div class="wrap">
+  <div class="hook-head rv"><p class="hook-1">“うちだけ？”と<br>思っていた、その暑さ・寒さ。</p><p class="hook-2">窓・壁・天井から、<span class="mk2">見直せること</span>があります。</p></div>
+  <div class="cmp rv" id="cmp" aria-label="夏と冬の比較。左右にドラッグできます">
+   <img class="a" src="img/h27_0.jpg" alt="夏の暑い部屋（イメージ）" width="832" height="466">
+   <div class="b" id="cmpB"><img src="img/h45.jpg" alt="冬の結露した窓（イメージ）" width="828" height="463"></div>
+   <span class="lab la">SUMMER<b>夏は、こもる暑さ</b></span><span class="lab lb">WINTER<b>冬は、窓からの冷え</b></span>
+   <div class="hd" id="cmpH"><i>⇆</i></div>
+   <span class="badge" style="left:12px;bottom:12px;top:auto">イメージ画像</span>
+  </div>
+  <p class="cmp-note">← ドラッグして、夏と冬を見比べる →</p>
+ </div>
+</section>
 <!-- 1 FV -->
-<section class="h-hero" id="top">
+<section class="h-hero" id="answer">
  <div class="wrap grid">
   <div>
-   <span class="sc script">Comfortable home, every season.</span>
-   <p class="eyebrow">住まいの断熱 ／ ご家族で過ごす時間のために</p>
-   <h1><span class="band">暑い、寒い、</span><br><span class="band">を快適に</span></h1>
+   <span class="sc script">That's why, KAITEX.</span>
+   <p class="eyebrow">その悩み、カイテックスへ。 ／ 住まいの断熱</p>
+   <p class="h1x"><span class="band">暑い、寒い、</span><br><span class="band">を快適に</span></p>
    <p class="sub">家族が心地よく過ごせる住まいへ。</p>
    <p class="lead">窓からの冷気や部屋ごとの温度差など、住まいの悩みに合わせて断熱方法をご提案します。</p>
    <div class="cta">
@@ -408,8 +565,8 @@ section{position:relative}
  <div class="wrap">
   <div class="sh rv"><span class="sc">How to insulate</span><p class="tag">方法 ／ 具体的な断熱のしかた</p><h2>住まいに合わせて選ぶ、<br>最適な方法。</h2><p class="lead">住まいの構造や、気になっている悩みに合わせて、適した方法や組み合わせをご提案します。</p></div>
   <div class="meth">
-   <article class="rv" data-m="spray"><div class="ph"><span class="badge" style="left:14px;top:14px">イメージ写真</span><img src="img/m_spray.jpg" alt="吹き付け断熱のイメージ" width="1400" height="1050"></div><div class="bd"><p class="lbl">方法 01</p><h3>吹き付け断熱</h3><p>壁や天井の内部に断熱材を吹き付けて、すき間なく充填する方法です。断熱材が隙間に入り込むため、複雑な形状の部分にも対応しやすいのが特長です。</p><ul><li>壁・天井・屋根裏など、広い面の断熱に向いています。</li><li>すき間からの熱の出入りを減らしたい住まいに。</li><li>新築・リフォームのどちらでも検討できます。</li></ul></div></article>
-   <article class="rv" data-m="window"><div class="ph"><img src="img/m_window.jpg" alt="二重窓のイメージ" width="1050" height="1400" style="object-position:center 40%"></div><div class="bd"><p class="lbl">方法 02</p><h3>二重窓</h3><p>既存の窓の内側にもう一枚窓を設けて、ガラスとガラスの間に空気の層をつくる方法です。窓まわりの冷気や結露が気になる場合に検討しやすい方法です。</p><ul><li>窓からの冷気・熱気をやわらげたい住まいに。</li><li>結露が気になる窓の対策として。</li><li>既存の窓を活かしたまま施工できる場合があります。</li></ul></div></article>
+   <article class="rv" data-m="spray"><div class="ph"><span class="badge" style="left:14px;top:14px">イメージ写真</span><img src="img/m_spray.jpg" alt="吹き付け断熱のイメージ" width="1400" height="1050"></div><div class="bd"><svg class="dg" viewBox="0 0 400 150" aria-hidden="true"><text x="16" y="24" font-size="12" fill="#8a7666" font-family="Zen Maru Gothic">壁の中のイメージ</text><rect x="150" y="20" width="100" height="120" fill="#f3e3c8" stroke="#6b5442" stroke-width="3"/><g fill="#f7d88f"><circle cx="160" cy="34" r="10"/><circle cx="180" cy="34" r="10"/><circle cx="200" cy="34" r="10"/><circle cx="220" cy="34" r="10"/><circle cx="240" cy="34" r="10"/><circle cx="160" cy="56" r="10"/><circle cx="180" cy="56" r="10"/><circle cx="200" cy="56" r="10"/><circle cx="220" cy="56" r="10"/><circle cx="240" cy="56" r="10"/><circle cx="160" cy="78" r="10"/><circle cx="180" cy="78" r="10"/><circle cx="200" cy="78" r="10"/><circle cx="220" cy="78" r="10"/><circle cx="240" cy="78" r="10"/><circle cx="160" cy="100" r="10"/><circle cx="180" cy="100" r="10"/><circle cx="200" cy="100" r="10"/><circle cx="220" cy="100" r="10"/><circle cx="240" cy="100" r="10"/><circle cx="160" cy="122" r="10"/><circle cx="180" cy="122" r="10"/><circle cx="200" cy="122" r="10"/><circle cx="220" cy="122" r="10"/><circle cx="240" cy="122" r="10"/></g><rect x="150" y="20" width="100" height="120" fill="none" stroke="#6b5442" stroke-width="3"/><g class="arr" stroke="#d9733a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M60 60 h60 M108 50 l12 10 -12 10"/></g><text x="40" y="100" font-size="13" fill="#d9733a" font-family="Zen Maru Gothic" font-weight="700">外の熱・冷気</text><text x="262" y="70" font-size="13" fill="#2c7a5f" font-family="Zen Maru Gothic" font-weight="700">すき間なく</text><text x="262" y="88" font-size="13" fill="#2c7a5f" font-family="Zen Maru Gothic" font-weight="700">充填する</text></svg><p class="lbl">方法 01</p><h3>吹き付け断熱</h3><p>壁や天井の内部に断熱材を吹き付けて、すき間なく充填する方法です。断熱材が隙間に入り込むため、複雑な形状の部分にも対応しやすいのが特長です。</p><ul><li>壁・天井・屋根裏など、広い面の断熱に向いています。</li><li>すき間からの熱の出入りを減らしたい住まいに。</li><li>新築・リフォームのどちらでも検討できます。</li></ul></div></article>
+   <article class="rv" data-m="window"><div class="ph"><img src="img/m_window.jpg" alt="二重窓のイメージ" width="1050" height="1400" style="object-position:center 40%"></div><div class="bd"><svg class="dg" viewBox="0 0 400 150" aria-hidden="true"><text x="16" y="24" font-size="12" fill="#8a7666" font-family="Zen Maru Gothic">窓の断面のイメージ</text><rect x="165" y="20" width="10" height="120" fill="#bfe0f2" stroke="#6b5442" stroke-width="2"/><rect x="225" y="20" width="10" height="120" fill="#bfe0f2" stroke="#6b5442" stroke-width="2"/><rect x="175" y="20" width="50" height="120" fill="#eef7fc"/><text x="180" y="84" font-size="12" fill="#3d86bf" font-family="Zen Maru Gothic" font-weight="700">空気の層</text><g class="arr" stroke="#3d86bf" stroke-width="4" fill="none" stroke-linecap="round"><path d="M70 60 h70 M128 50 l12 10 -12 10"/></g><text x="40" y="100" font-size="13" fill="#3d86bf" font-family="Zen Maru Gothic" font-weight="700">外の冷気</text><text x="150" y="146" font-size="11" fill="#8a7666" font-family="Zen Maru Gothic">今の窓</text><text x="212" y="146" font-size="11" fill="#8a7666" font-family="Zen Maru Gothic">内窓</text><text x="258" y="70" font-size="13" fill="#2c7a5f" font-family="Zen Maru Gothic" font-weight="700">もう一枚の窓で</text><text x="258" y="88" font-size="13" fill="#2c7a5f" font-family="Zen Maru Gothic" font-weight="700">空気の層をつくる</text></svg><p class="lbl">方法 02</p><h3>二重窓</h3><p>既存の窓の内側にもう一枚窓を設けて、ガラスとガラスの間に空気の層をつくる方法です。窓まわりの冷気や結露が気になる場合に検討しやすい方法です。</p><ul><li>窓からの冷気・熱気をやわらげたい住まいに。</li><li>結露が気になる窓の対策として。</li><li>既存の窓を活かしたまま施工できる場合があります。</li></ul></div></article>
   </div>
   <div class="meth-note rv"><img src="img/h46.jpg" alt="窓の断面サンプルを見せて説明する担当者（イメージ）" width="828" height="463"><p>吹き付け断熱と二重窓は、目的や悩みに応じて組み合わせて提案する場合があります。<small>「快適さ」と「省エネ」のどちらを優先したいかによっても、適した方法は変わります。</small></p></div>
  </div>
@@ -491,9 +648,9 @@ $$('#nav a').forEach(a=>a.onclick=()=>$('#hd').classList.remove('op'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(e=>io.observe(e));
 let closed=false;$('#fx').onclick=()=>{closed=true;$('#fcta').classList.remove('on')};
-const ct=$('#contact'),ck=$('#check');
-addEventListener('scroll',()=>{const show=scrollY>innerHeight*.7,r=ct.getBoundingClientRect(),c=ck.getBoundingClientRect(),inC=r.top<innerHeight&&r.bottom>0,inK=c.top<innerHeight*.6&&c.bottom>innerHeight*.4;
- $('#fcta').classList.toggle('on',show&&!closed&&!inC&&!inK);$('#spbar').classList.toggle('on',show&&!inC)},{passive:true});
+const ct=$('#contact'),ck=$('#check'),ar=$('#aruaru');
+addEventListener('scroll',()=>{const show=scrollY>innerHeight*.7,r=ct.getBoundingClientRect(),c=ck.getBoundingClientRect(),inC=r.top<innerHeight&&r.bottom>0,inK=c.top<innerHeight*.6&&c.bottom>innerHeight*.4;const ra=ar.getBoundingClientRect(),inA=ra.top<innerHeight*.5&&ra.bottom>innerHeight*.5;
+ $('#fcta').classList.toggle('on',show&&!closed&&!inC&&!inK&&!inA);$('#spbar').classList.toggle('on',show&&!inC)},{passive:true});
 
 const Q=$$('.ck-q'),prog=$$('.ck-prog i'),ans={};let idx=0;
 const L={type:{house:'戸建て',apt:'マンション・集合住宅'},pain:{cold:'窓から冷気が入る',hot:'夏に部屋が暑い',dew:'結露が気になる',gap:'部屋ごとの温度差'},where:{window:'窓まわり',wall:'壁・天井・2階',whole:'家全体',unknown:'よく分からない'},prio:{comfort:'快適に過ごしたい',save:'光熱費も見直したい',both:'どちらも大切'}};
@@ -533,6 +690,18 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();let ok=true;
  [['#f-nm',v=>v.trim()],['#f-em',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]].forEach(([s,f])=>{const el=$(s),bad=!f(el.value);el.closest('.fld').classList.toggle('bad',bad);if(bad&&ok){ok=false;el.focus()}});
  const ag=$('#f-ag').checked;$('#agErr').style.display=ag?'none':'block';if(!ag)ok=false;
  if(!ok)return;$('#formBody').style.display='none';$('#thanks').classList.add('on');$('#form').scrollIntoView({behavior:'smooth',block:'center'})});
+})();
+</script>
+<script>
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.say').forEach((el,k)=>setTimeout(()=>{el.classList.add('on');const t=el.dataset.t;let i=0;const c=document.createElement('i');(function st(){el.textContent=t.slice(0,i);el.appendChild(c);if(i++<t.length)setTimeout(st,60);else setTimeout(()=>c.remove(),1200)})()},1300+k*1500));
+const N=$$('#aru button'),M=['タップして、数えてみましょう。','ひとつでもあれば、断熱の見直しが助けになるかもしれません。','季節ごとの“がまん”、整理してみませんか？','その悩み、わが家に合う方法から考えてみましょう。'];
+N.forEach(b=>b.onclick=()=>{b.classList.toggle('on');const on=N.filter(x=>x.classList.contains('on')),n=on.length;$('#aruN').textContent=n;$('#gv').style.strokeDashoffset=528-528*n/8;$('#aruMsg').textContent=n===0?M[0]:n<=2?M[1]:n<=4?M[2]:M[3];
+ const m=$('#f-msg');if(m&&!m.dataset.touched)m.value=n?'【当てはまった“あるある”】\n・'+on.map(x=>x.innerText.replace(/\s+/g,'').replace(/^\W+?/,'')).join('\n・'):''});
+const fm=$('#f-msg');if(fm)fm.addEventListener('input',()=>fm.dataset.touched=1);
+const c=$('#cmp');let drag=false;const set=x=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%')};
+c.addEventListener('pointerdown',e=>{drag=true;set(e.clientX)});addEventListener('pointermove',e=>{if(drag)set(e.clientX)});addEventListener('pointerup',()=>drag=false);
+let auto=0;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto){auto=1;let t=0;const an=()=>{t+=.02;if(drag)return;c.style.setProperty('--x',(50+30*Math.sin(t*2.2))+'%');if(t<2.9)requestAnimationFrame(an);else c.style.setProperty('--x','50%')};an()}},{threshold:.5});io.observe(c);
 })();
 </script>
 </body>
