@@ -435,6 +435,17 @@ body.xray .xbtn{background:#7CCBEE}
 .fmsg[hidden]{display:none}
 @media (max-width:760px){.fr2,.fr3{grid-template-columns:1fr}#contact-form{padding:20px}.fbt{flex-direction:column}.fbt .btn{justify-content:center}}
 
+/* eye switch */
+.eyesw{position:fixed;left:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:10px;background:#1D1D1F;color:#fff;border:2px solid #1D1D1F;border-radius:999px;padding:6px 8px 6px 14px;font-family:'DotGothic16';font-size:12px;letter-spacing:.1em;cursor:pointer;box-shadow:4px 4px 0 var(--y);user-select:none}
+.eyesw .tg{position:relative;width:46px;height:24px;border-radius:999px;background:#444;transition:background .2s}
+.eyesw .tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.eyesw[aria-checked="true"] .tg{background:#19C25F}
+.eyesw[aria-checked="true"] .tg::after{transform:translateX(22px)}
+.eyesw .ic{width:22px;height:14px}
+body.eyeoff .scope,body.eyeoff .twin{display:none!important}
+body.eyeoff.xray .twin{display:block!important}
+@media (max-width:760px){.eyesw{left:10px;bottom:10px;font-size:11px}}
+
 @media (max-width:760px){
  .w{padding:0 22px}
  .hd nav{display:none}.hd .w{height:62px}.logo{font-size:20px}.hd .btn{margin-left:auto}
@@ -641,6 +652,7 @@ body.xray .xbtn{background:#7CCBEE}
  <div><a class="logo" href="#"><span class="chr rb" aria-hidden="true" style="font-size:2px"></span>AI mania inc.</a><p class="cp">Stay hungry, Stay mania. © AI mania inc.</p></div>
  <nav><a href="#manifesto">ポリシー</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">実績・サンプル</a><a href="#contact">相談する</a></nav>
 </div></footer>
+<button type="button" class="eyesw" id="eyesw" role="switch" aria-checked="true"><svg class="ic" viewBox="0 0 200 120"><path d="M2 60 Q100 -38 198 60 Q100 158 2 60Z" fill="none" stroke="#FFD21F" stroke-width="12"/><circle cx="100" cy="60" r="26" fill="#7CCBEE"/></svg><span id="eyelb">AI EYE ON</span><i class="tg"></i></button>
 <div class="scope" id="scope" aria-hidden="true"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path class="glow" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><path class="lid" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><g class="lash"><path d="M60 22l-6-12M80 14l-3-13M100 11V-2M120 14l3-13M140 22l6-12"/></g><circle class="iris" cx="100" cy="60" r="34"/><circle class="pup" cx="100" cy="60" r="14"/></svg><i class="ring"></i><span>AI EYE ◉ ここはコード</span></div>
 
 <script>
@@ -705,6 +717,15 @@ $('form-copy').addEventListener('click',function(){var b=this;
  function sel(){txt.focus();txt.select();}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt.value).then(function(){b.textContent='コピーしました';},sel);}else{sel();}});
 }
+})();
+
+/* eye switch */
+(function(){var b=document.getElementById('eyesw'),lb=document.getElementById('eyelb');if(!b)return;
+ function set(on){document.body.classList.toggle('eyeoff',!on);b.setAttribute('aria-checked',on?'true':'false');lb.textContent=on?'AI EYE ON':'AI EYE OFF';try{localStorage.setItem('mania_eye',on?'1':'0')}catch(e){}}
+ var on=true;try{on=localStorage.getItem('mania_eye')!=='0'}catch(e){}
+ set(on);
+ b.addEventListener('click',function(e){e.stopPropagation();set(document.body.classList.contains('eyeoff'))});
+ addEventListener('keydown',function(e){if((e.key==='e'||e.key==='E')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))b.click()});
 })();
 /* coins & score */
 var score=0,sEl=document.getElementById('score');
