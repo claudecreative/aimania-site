@@ -176,7 +176,7 @@ h1,h2,h3{font-weight:700;letter-spacing:.06em}
 .cta h2{font-size:34px;margin-top:6px}
 .cta p{opacity:.85;margin-top:10px}
 .cta .btn{background:#fff;color:var(--teal);padding:20px 46px;font-size:17px}
-.cta .smile{position:absolute;right:340px;top:-20px;width:170px;fill:none;stroke:#bfe0db;stroke-width:1.6;stroke-linecap:round;opacity:.7}
+.cta .smile{position:absolute;right:40px;top:40px;width:170px;fill:none;stroke:#bfe0db;stroke-width:1.6;stroke-linecap:round;opacity:.7}
 
 /* footer */
 .ft{background:#24302e;color:rgba(255,255,255,.8);padding:60px 0 36px;font-size:13.5px}
@@ -233,6 +233,83 @@ h1,h2,h3{font-weight:700;letter-spacing:.06em}
  .cta .in{grid-template-columns:1fr;text-align:center}.cta h2{font-size:23px}.cta .btn{width:100%}.cta .smile{right:-30px;top:-40px;width:130px}
  .ft .in{flex-direction:column;align-items:flex-start}.ft nav{flex-wrap:wrap;gap:10px 18px}
 }
+
+/* ===== v2 additions ===== */
+.mq{background:var(--teal);color:#e3f1ef;overflow:hidden;white-space:nowrap;padding:18px 0}
+.mq .tr{display:inline-flex;gap:60px;animation:mq 38s linear infinite;font-family:'Jost';font-weight:300;font-size:22px;letter-spacing:.32em;text-transform:uppercase}
+.mq .tr span{display:inline-flex;align-items:center;gap:60px}
+.mq .tr span::after{content:"";width:8px;height:8px;border-radius:50%;background:#bfe0db}
+@keyframes mq{to{transform:translateX(-50%)}}
+.prom .head{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;text-align:left}
+.prom .head .ph{position:relative}
+.prom .head .ph img{border-radius:200px 200px 28px 28px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.prom .head .ph::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1.5px dashed var(--teal2);border-radius:200px 200px 28px 28px;z-index:-1}
+.prom .head p.ld{color:var(--mute);margin-top:18px;max-width:30em}
+.prom article{transition:transform .35s,box-shadow .35s}
+.prom article:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(47,111,107,.12)}
+.ff .curve path{stroke-dashoffset:0;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+.ff .ic{transition:transform .35s}
+.ff article:hover .ic{transform:translateY(-6px) rotate(-3deg)}
+.web{background:var(--w);overflow:hidden}
+.web .lay{display:grid;grid-template-columns:520px 1fr;gap:80px;align-items:center}
+.web .ph{position:relative}
+.web .ph img{border-radius:28px;aspect-ratio:5/4;object-fit:cover;width:100%}
+.web .ph .bub{position:absolute;right:-34px;bottom:40px;background:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 20px 40px rgba(40,50,45,.12);display:flex;gap:14px;align-items:center;font-weight:700;font-size:15px}
+.web .ph .bub i{width:46px;height:46px;border-radius:50%;background:var(--teal2);color:#fff;display:grid;place-items:center}
+.web .ph .bub svg{width:22px;height:22px}
+.web ul{list-style:none;margin-top:34px;display:grid;gap:16px}
+.web li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 22px}
+.web li i{width:56px;height:56px;border-radius:16px;background:var(--sand);color:var(--teal);display:grid;place-items:center}
+.web li i svg{width:26px;height:26px}
+.web li b{display:block;font-size:17px}
+.web li small{color:var(--mute);font-size:13.5px}
+.web .btn{margin-top:32px}
+.fam{background:#fff;overflow:hidden}
+.fam .lay{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.fam .clg{position:relative;height:520px}
+.fam .clg img{position:absolute;object-fit:cover;box-shadow:0 24px 50px rgba(40,50,45,.12)}
+.fam .clg .a{left:0;top:0;width:330px;height:330px;border-radius:50%}
+.fam .clg .b{right:0;bottom:0;width:340px;height:250px;border-radius:28px}
+.fam .clg .tag{position:absolute;left:250px;top:300px;background:var(--teal2);color:#fff;border-radius:40px;padding:10px 22px;font-weight:700;font-size:14px;z-index:2}
+.fam .pts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.fam .pts div{background:var(--w);border-radius:18px;padding:20px 22px}
+.fam .pts b{display:flex;align-items:center;gap:10px;font-size:16px}
+.fam .pts b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal2)}
+.fam .pts p{font-size:13.5px;color:var(--mute);margin-top:6px;line-height:1.75}
+.svc article img{transition:transform .6s}
+.svc article{position:relative}
+.svc article .imw{overflow:hidden}
+.svc article:hover img{transform:scale(1.06)}
+.tour .row{cursor:grab}
+.tour img{transition:transform .5s}
+.tour figure:hover img{transform:scale(1.03)}
+.cta{padding:0}
+.cta .lay{display:grid;grid-template-columns:1fr 440px;gap:0;align-items:stretch;position:relative;max-width:none}
+.cta .lay>div:first-child{padding:100px 60px 100px max(40px,calc((100vw - 1120px)/2))}
+.cta .side{position:relative}
+.cta .side img{width:100%;height:100%;object-fit:cover}
+.cta .btn{margin-top:30px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.mq .tr,.ff .curve path{animation:none}}
+@media (max-width:600px){
+ .mq .tr{font-size:15px}
+ .prom .head{grid-template-columns:1fr;gap:34px;text-align:center}
+ .prom .head .ph{margin:0 14px}
+ .prom .head p.ld{margin-left:auto;margin-right:auto}
+ .web .lay,.fam .lay{grid-template-columns:1fr;gap:44px}
+ .web .ph .bub{right:10px;bottom:-24px;font-size:13px;padding:12px 16px}
+ .fam .clg{height:360px}
+ .fam .clg .a{width:220px;height:220px}
+ .fam .clg .b{width:230px;height:170px}
+ .fam .clg .tag{left:auto;right:20px;top:150px}
+ .fam .pts{grid-template-columns:1fr}
+ .cta .lay{grid-template-columns:1fr}
+ .cta .lay>div:first-child{padding:70px 24px 50px}
+ .cta .side{height:240px}
+ .cta .btn{width:100%}
+}
 </style>
 </head>
 <body>
@@ -272,6 +349,8 @@ h1,h2,h3{font-weight:700;letter-spacing:.06em}
  </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div class="tr"><span>For your smile</span><span>Gentle care</span><span>Talk first</span><span>Clear estimate</span><span>For your smile</span><span>Gentle care</span><span>Talk first</span><span>Clear estimate</span></div></div>
+
 <!-- news -->
 <section class="news"><div class="wrap"><div class="in">
  <div><p class="lab en">News</p><h2>お知らせ</h2></div>
@@ -288,15 +367,15 @@ h1,h2,h3{font-weight:700;letter-spacing:.06em}
  <span class="blob" style="width:520px;height:420px;left:-200px;top:-140px;background:#e6ddcf"></span>
  <svg class="doodle" style="width:140px;right:80px;top:70px" viewBox="0 0 140 100" aria-hidden="true"><path d="M20 80 C 40 40, 80 30, 120 20"/><path d="M60 52 c-10-12-2-26 12-26 0 14-4 22-12 26z"/><path d="M92 36 c-6-12 4-22 16-20-2 12-8 18-16 20z"/></svg>
  <div class="wrap">
-  <div class="head"><p class="lab en">Our promise</p><h2 class="h2">初めての方への、3つの約束</h2></div>
+  <div class="head rv"><div><p class="lab en">Our promise</p><h2 class="h2">初めての方への、<br>3つの約束</h2><p class="ld">「何をされるか分からない」が、いちばんの不安かもしれません。だからこそ、始める前のご説明を大切にしています。</p></div><div class="ph"><img src="img/chair.jpg" alt="診療チェアで説明を受ける患者の後ろ姿" width="1536" height="1024"></div></div>
   <div class="grid">
-   <article><span class="n">01</span>
+   <article class="rv"><span class="n">01</span>
     <svg class="il" viewBox="0 0 110 110"><rect x="22" y="18" width="56" height="74" rx="6"/><path d="M32 36h36M32 48h36M32 60h24"/><circle cx="76" cy="76" r="16" fill="#FBFAF7"/><path d="M69 76l5 5 9-10"/></svg>
     <h3>治療の前に、<br>説明と見積もり</h3><p>検査の結果と治療の選択肢をご説明し、費用の目安をお伝えしてから治療を始めます。</p></article>
-   <article><span class="n">02</span>
+   <article class="rv"><span class="n">02</span>
     <svg class="il" viewBox="0 0 110 110"><path d="M55 92s-30-17-30-40a16 16 0 0 1 30-8 16 16 0 0 1 30 8c0 23-30 40-30 40z"/><path d="M42 52c4 6 22 6 26 0"/></svg>
     <h3>痛みに配慮した<br>治療</h3><p>痛みが苦手な方は、遠慮なくお伝えください。治療中も、声をかけながら進めます。</p></article>
-   <article><span class="n">03</span>
+   <article class="rv"><span class="n">03</span>
     <svg class="il" viewBox="0 0 110 110"><circle cx="40" cy="44" r="14"/><path d="M18 88c2-16 12-24 22-24s20 8 22 24"/><path d="M66 34h28v20H78l-8 6v-6h-4z"/></svg>
     <h3>無理に通院を<br>すすめない</h3><p>通院の回数やペースは、ご希望とご都合をうかがいながら、一緒に決めていきます。</p></article>
   </div>
@@ -318,17 +397,51 @@ h1,h2,h3{font-weight:700;letter-spacing:.06em}
  </div>
 </section>
 
+
+<!-- web reserve -->
+<section class="sec web">
+ <div class="wrap lay">
+  <div class="ph rv"><img src="img/phone.jpg" alt="受付カウンターでスマートフォンを操作する手元" width="1536" height="1024"><div class="bub"><i><svg><use href="#i-cal"/></svg></i>ご都合のよい日時を<br>WEBで選べます</div></div>
+  <div class="rv">
+   <p class="lab en">Web reservation</p><h2 class="h2">ご予約は、<br>スマートフォンからも。</h2>
+   <ul>
+    <li><i><svg><use href="#i-cal"/></svg></i><p><b>日時を選んで予約</b><small>空いている日時から、ご都合に合わせてお選びください。</small></p></li>
+    <li><i><svg><use href="#i-chat"/></svg></i><p><b>気になることを事前に</b><small>ご予約の際に、気になることをお書き添えいただけます。</small></p></li>
+    <li><i><svg><use href="#i-tel"/></svg></i><p><b>お電話でも受付</b><small>WEBが苦手な方は、お電話でご相談ください。</small></p></li>
+   </ul>
+   <a class="btn btn-r" href="#reserve"><svg><use href="#i-cal"/></svg>WEB予約へ進む</a>
+  </div>
+ </div>
+</section>
+
+<!-- family -->
+<section class="sec fam">
+ <div class="wrap lay">
+  <div class="clg rv"><img class="a" src="img/kids.jpg" alt="子ども用の歯ブラシを持つ小さな手" width="1254" height="1254"><img class="b" src="img/hyg.jpg" alt="器具を準備する歯科衛生士の手元" width="1536" height="1024"><span class="tag">ご家族みなさまに</span></div>
+  <div class="rv">
+   <p class="lab en">For family</p><h2 class="h2">お子さまから大人の方まで、<br>それぞれのペースで。</h2>
+   <p style="color:var(--mute);margin-top:18px">年齢やお口の状態によって、気をつけたいことは変わります。おひとりずつ、お話をうかがいながら進めます。</p>
+   <div class="pts">
+    <div><b>お子さま</b><p>歯医者さんに慣れるところから、ゆっくり始めます。</p></div>
+    <div><b>大人の方</b><p>むし歯や歯ぐきの気になることを、まずご相談ください。</p></div>
+    <div><b>ご年配の方</b><p>入れ歯や噛み合わせのお悩みも、お聞かせください。</p></div>
+    <div><b>しばらくぶりの方</b><p>久しぶりの受診でも、気がねなくお越しください。</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <!-- services -->
 <section class="sec svc" id="service">
  <div class="wrap">
   <div class="head"><div><p class="lab en">Service</p><h2 class="h2">診療案内</h2></div><p style="color:var(--mute);max-width:26em">お口の状態やご希望に合わせて、診療内容ごとにご相談をお受けしています。</p></div>
   <div class="grid">
-   <article><img src="img/t1.jpg" alt="グラスに立てた歯ブラシ" width="900" height="675"><div class="bd"><span class="en">General</span><h3>一般歯科</h3><p>むし歯や歯周病など、日常のお口の<br>お悩みをご相談いただけます。</p><a class="more" href="#">詳しく見る →</a></div></article>
-   <article><img src="img/t2.jpg" alt="子ども用の小さな歯ブラシとおもちゃ" width="900" height="675"><div class="bd"><span class="en">Kids</span><h3>小児歯科</h3><p>お子さまのペースに合わせて、<br>歯医者さんに慣れるところから。</p><a class="more" href="#">詳しく見る →</a></div></article>
-   <article><img src="img/t3.jpg" alt="デンタルフロスとミントの葉" width="900" height="675"><div class="bd"><span class="en">Prevention</span><h3>予防歯科</h3><p>定期的なチェックとクリーニングで、<br>お口の健康を保つお手伝いを。</p><a class="more" href="#">詳しく見る →</a></div></article>
-   <article><img src="img/t4.jpg" alt="トレーの上の透明なマウスピース" width="900" height="675"><div class="bd"><span class="en">Orthodontics</span><h3>矯正歯科</h3><p>歯並びや噛み合わせについて、<br>方法と期間の目安をご説明します。</p><a class="more" href="#">詳しく見る →</a></div></article>
-   <article><img src="img/t5.jpg" alt="白いセラミックの歯の模型" width="900" height="675"><div class="bd"><span class="en">Aesthetic</span><h3>審美歯科</h3><p>歯の色や形のお悩みについて、<br>選択肢を一緒に確認します。</p><a class="more" href="#">詳しく見る →</a></div></article>
-   <article><img src="img/t6.jpg" alt="布の上に置いたインプラントの模型" width="900" height="675"><div class="bd"><span class="en">Implant</span><h3>インプラント</h3><p>検査と説明を重ねたうえで、<br>治療の進め方をご相談します。</p><a class="more" href="#">詳しく見る →</a></div></article>
+   <article class="rv"><div class="imw"><img src="img/t1.jpg" alt="グラスに立てた歯ブラシ" width="900" height="675"></div><div class="bd"><span class="en">General</span><h3>一般歯科</h3><p>むし歯や歯周病など、日常のお口の<br>お悩みをご相談いただけます。</p><a class="more" href="#">詳しく見る →</a></div></article>
+   <article class="rv"><div class="imw"><img src="img/t2.jpg" alt="子ども用の小さな歯ブラシとおもちゃ" width="900" height="675"></div><div class="bd"><span class="en">Kids</span><h3>小児歯科</h3><p>お子さまのペースに合わせて、<br>歯医者さんに慣れるところから。</p><a class="more" href="#">詳しく見る →</a></div></article>
+   <article class="rv"><div class="imw"><img src="img/t3.jpg" alt="デンタルフロスとミントの葉" width="900" height="675"></div><div class="bd"><span class="en">Prevention</span><h3>予防歯科</h3><p>定期的なチェックとクリーニングで、<br>お口の健康を保つお手伝いを。</p><a class="more" href="#">詳しく見る →</a></div></article>
+   <article class="rv"><div class="imw"><img src="img/t4.jpg" alt="トレーの上の透明なマウスピース" width="900" height="675"></div><div class="bd"><span class="en">Orthodontics</span><h3>矯正歯科</h3><p>歯並びや噛み合わせについて、<br>方法と期間の目安をご説明します。</p><a class="more" href="#">詳しく見る →</a></div></article>
+   <article class="rv"><div class="imw"><img src="img/t5.jpg" alt="白いセラミックの歯の模型" width="900" height="675"></div><div class="bd"><span class="en">Aesthetic</span><h3>審美歯科</h3><p>歯の色や形のお悩みについて、<br>選択肢を一緒に確認します。</p><a class="more" href="#">詳しく見る →</a></div></article>
+   <article class="rv"><div class="imw"><img src="img/t6.jpg" alt="布の上に置いたインプラントの模型" width="900" height="675"></div><div class="bd"><span class="en">Implant</span><h3>インプラント</h3><p>検査と説明を重ねたうえで、<br>治療の進め方をご相談します。</p><a class="more" href="#">詳しく見る →</a></div></article>
   </div>
  </div>
 </section>
@@ -422,10 +535,9 @@ h1,h2,h3{font-weight:700;letter-spacing:.06em}
 
 <!-- cta -->
 <section class="cta" id="reserve">
- <svg class="smile" viewBox="0 0 170 120" aria-hidden="true"><path d="M20 40 C 60 110, 110 110, 150 40"/><path d="M40 52 C 70 80, 100 80, 130 52"/><path d="M58 20 q4 -8 8 0M104 20 q4 -8 8 0"/></svg>
- <div class="wrap in">
-  <div><p class="en">Reservation</p><h2>まずはお気軽にご相談ください</h2><p>WEB予約から、ご都合のよい日時をお選びいただけます。</p></div>
-  <a class="btn" href="#reserve"><svg><use href="#i-cal"/></svg>WEB予約</a>
+ <div class="lay">
+  <div><svg class="smile" viewBox="0 0 170 120" aria-hidden="true"><path d="M20 40 C 60 110, 110 110, 150 40"/><path d="M40 52 C 70 80, 100 80, 130 52"/><path d="M58 20 q4 -8 8 0M104 20 q4 -8 8 0"/></svg><p class="en">Reservation</p><h2>まずはお気軽に<br>ご相談ください</h2><p>WEB予約から、ご都合のよい日時をお選びいただけます。</p><a class="btn" href="#reserve"><svg><use href="#i-cal"/></svg>WEB予約</a></div>
+  <div class="side"><img src="img/plant.jpg" alt="窓辺の光と観葉植物" width="1122" height="1402"></div>
  </div>
 </section>
 
@@ -433,5 +545,10 @@ h1,h2,h3{font-weight:700;letter-spacing:.06em}
  <div class="in"><p class="wm">DENTAL CLINIC</p><nav><a href="#about">医院について</a><a href="#service">診療案内</a><a href="#first">初めての方へ</a><a href="#fee">料金について</a><a href="#access">アクセス</a></nav></div>
  <p class="cp">© DENTAL CLINIC</p>
 </div></footer>
+<script>
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]static/.test(location.search)){els.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});
+var r=document.querySelector('.tour .row');if(r){var d=0,x=0,l=0;r.addEventListener('pointerdown',function(e){d=1;x=e.clientX;l=r.scrollLeft;r.style.cursor='grabbing'});addEventListener('pointerup',function(){d=0;r.style.cursor=''});r.addEventListener('pointermove',function(e){if(d)r.scrollLeft=l-(e.clientX-x)})}})();
+</script>
 </body>
 </html>
