@@ -116,7 +116,7 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
 /* what we do */
 .do{background:#fff;padding:140px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .pil{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border:2px solid var(--ink);border-radius:22px;overflow:hidden}
-.pil article{padding:40px 34px 38px;position:relative}
+.pil article{padding:40px 28px 34px;position:relative}
 .pil article+article{border-left:2px solid var(--ink)}
 .pil .top{display:flex;justify-content:space-between;align-items:flex-start}
 .pil .vb{font-family:'Shippori Mincho',serif;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:.06em}
@@ -125,14 +125,14 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
 .pil .ds{font-size:14.5px;color:var(--mute)}
 .pil ul{list-style:none;margin-top:24px;display:grid;gap:10px}
 .pil li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:12px 16px;font-weight:700;font-size:14.5px}
-.pil li span{font-weight:400;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.pil li span{font-weight:400;font-size:11.5px;color:var(--mute);white-space:nowrap}
 .pil .new{position:absolute;right:30px;top:-1px;background:var(--r);color:#fff;font-family:'DotGothic16';font-size:12px;padding:3px 10px;border-radius:0 0 8px 8px}
 .pil article.hl{background:#FFFBE6}
 
 /* live */
 .live{padding:140px 0}
 .live .w{display:grid;grid-template-columns:1fr 560px;gap:70px;align-items:center}
-.live h2{font-family:'Shippori Mincho',serif;font-weight:500;font-size:40px;line-height:1.55;letter-spacing:.06em;margin-top:18px}
+.live h2{font-family:'Shippori Mincho',serif;font-weight:500;font-size:34px;line-height:1.55;letter-spacing:.06em;margin-top:18px}
 .live .ld{color:var(--mute);margin-top:22px}
 .live .pts{margin-top:30px;display:grid;gap:14px}
 .live .pts div{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center}
@@ -268,6 +268,101 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
  .gm{transform:scale(.84);transform-origin:top center;margin-bottom:-80px}
 }
 
+/* ===== AI SCOPE : world is made of code ===== */
+:root{--R:170px}
+.twin{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;--W:calc(var(--R)*2.7);--H:calc(var(--R)*1.62*var(--ey,1));-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'><path d='M2 60 Q100 -38 198 60 Q100 158 2 60Z' fill='black'/></svg>") no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'><path d='M2 60 Q100 -38 198 60 Q100 158 2 60Z' fill='black'/></svg>") no-repeat;-webkit-mask-size:var(--W) var(--H);mask-size:var(--W) var(--H);-webkit-mask-position:calc(var(--lx,-9999px) - var(--W)/2) calc(var(--ly,-9999px) - var(--H)/2);mask-position:calc(var(--lx,-9999px) - var(--W)/2) calc(var(--ly,-9999px) - var(--H)/2);
+ background:#0A0C11;background-image:linear-gradient(rgba(124,203,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,203,238,.07) 1px,transparent 1px);background-size:24px 24px;
+ font-family:'JetBrains Mono','DotGothic16',monospace}
+body.xray .twin{-webkit-mask:none;mask:none}
+.twin *{color:#9FB4D3!important;background-color:transparent!important;border-color:rgba(124,203,238,.45)!important;box-shadow:none!important;text-shadow:none!important;font-family:'JetBrains Mono','DotGothic16',monospace!important;font-style:normal!important}
+.twin *:not(.chr):not(.rbw):not(.cap):not(.drop){background-image:none!important}
+.twin .rbw,.twin .rbv{opacity:.55;filter:saturate(1.4)}
+.twin [data-t]{outline:1px dashed rgba(124,203,238,.28);outline-offset:2px}
+.twin [data-t]::before{content:attr(data-t)!important;position:absolute!important;left:0!important;top:-15px!important;width:auto!important;height:auto!important;background:none!important;font:10px/1 'JetBrains Mono',monospace!important;color:#FF8DEA!important;white-space:nowrap;letter-spacing:0!important;transform:none!important;clip-path:none!important;display:block!important;z-index:2;opacity:.9}
+.twin .tx{color:#C3E88D!important}
+.twin .tx::before{content:'"';color:#FFD21F}.twin .tx::after{content:'"';color:#FFD21F}
+.twin h1 .tx,.twin h2 .tx,.twin .en .tx,.twin .vb .tx,.twin .t .tx{color:#82AAFF!important}
+.twin .btn,.twin button{border:1px solid #7CCBEE!important;border-radius:4px!important}
+.twin .chr{position:relative;filter:drop-shadow(0 0 4px rgba(124,203,238,.6))}
+.twin .chr::after{content:""!important;position:absolute;inset:0;background-image:linear-gradient(rgba(124,203,238,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(124,203,238,.9) 1px,transparent 1px)!important;background-size:1em 1em!important;opacity:.7;display:block!important}
+.twin .chr::before{content:attr(data-t)!important;position:absolute!important;left:50%!important;top:-16px!important;transform:translateX(-50%)!important;font:9px/1 'JetBrains Mono'!important;color:#FFD21F!important;white-space:nowrap;background:none!important;width:auto!important;height:auto!important;display:block!important}
+.twin .cap,.twin .drop{opacity:.6}
+.twin .cm{display:block;color:#5C6A82!important;font-size:11px;line-height:1.6;white-space:pre;position:absolute;pointer-events:none}
+.scope{position:fixed;z-index:40;left:0;top:0;width:calc(var(--R)*2.7);height:calc(var(--R)*1.62);pointer-events:none;transform:translate(-9999px,-9999px)}
+.scope svg{width:100%;height:100%;overflow:visible;transform:scaleY(var(--ey,1));transition:transform .06s}
+.scope .lid{fill:none;stroke:#1D1D1F;stroke-width:3;vector-effect:non-scaling-stroke}
+.scope .glow{fill:none;stroke:rgba(255,210,31,.75);stroke-width:10;vector-effect:non-scaling-stroke}
+.scope .iris{fill:none;stroke:#FFD21F;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:4 4;transform-origin:100px 60px;animation:irs 8s linear infinite}
+.scope .pup{fill:none;stroke:#7CCBEE;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.scope .lash{stroke:#1D1D1F;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:square}
+@keyframes irs{to{transform:rotate(360deg)}}
+.scope span{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);background:#1D1D1F;color:#fff;font-family:'DotGothic16';font-size:11px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+body.xray .scope{display:none}
+.xbtn{font:inherit;font-family:'DotGothic16';font-size:12px;letter-spacing:.12em;background:var(--y);color:var(--ink);border:0;border-radius:4px;padding:2px 10px;cursor:pointer}
+body.xray .xbtn{background:#7CCBEE}
+@media (hover:none){:root{--R:110px}}
+
+/* works grid */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.tabs button{font:inherit;font-family:'DotGothic16';font-size:14px;letter-spacing:.12em;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:8px 16px;cursor:pointer;display:inline-flex;gap:10px;align-items:center;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.tabs button b{font-weight:400;background:var(--plat);border-radius:4px;padding:0 6px;font-size:12px}
+.tabs button.on{background:var(--ink);color:#fff}.tabs button.on b{background:var(--y);color:var(--ink)}
+.tabs button:active{transform:translateY(4px);box-shadow:none}
+.wg{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:14px;margin-top:30px}
+.wk{position:relative;display:block;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--plat);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.wk.big{grid-column:span 2;grid-row:span 2}
+.wk>img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.wk:hover{transform:translate(-4px,-4px) rotate(-1.2deg);box-shadow:6px 6px 0 var(--ink);z-index:2}
+.wk:nth-child(even):hover{transform:translate(-4px,-4px) rotate(1.2deg)}
+.wk:hover>img{transform:scale(1.08)}
+.wk .ct{position:absolute;left:8px;top:8px;z-index:2;background:var(--ink);color:#fff;font-family:'DotGothic16';font-size:11px;letter-spacing:.1em;padding:1px 8px;border-radius:4px}
+.wk[data-c~="lp"] .ct{background:var(--b)}.wk[data-c~="game"] .ct{background:var(--g);color:var(--ink)}.wk[data-c~="booth"] .ct{background:var(--r)}.wk[data-c~="real"] .ct{background:var(--y);color:var(--ink)}.wk[data-c~="secret"] .ct{background:#5A5A5A;color:#fff}
+.wk .ov{position:absolute;inset:auto 0 0 0;z-index:3;background:var(--ink);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;transform:translateY(101%);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.wk:hover .ov,.wk:focus-visible .ov{transform:none}
+.wk .ov b{font-size:13px;font-weight:700;line-height:1.4}
+.wk .ov em{font-style:normal;font-family:'DotGothic16';font-size:12px;background:var(--y);color:var(--ink);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.works:not([data-f="all"]) .wk{display:none}
+.works[data-f="real"] .wk[data-c~="real"],.works[data-f="lp"] .wk[data-c~="lp"],.works[data-f="game"] .wk[data-c~="game"],.works[data-f="video"] .wk[data-c~="video"],.works[data-f="booth"] .wk[data-c~="booth"],.works[data-f="auto"] .wk[data-c~="auto"]{display:block}
+.wg.pop .wk{animation:tpop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes tpop{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.vis.sc4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:var(--ink)}
+.vis.sc4 img{width:100%;height:100%;object-fit:cover}
+.vis.gr i{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{filter:brightness(1.25) saturate(1.3);transform:scale(.92)}}
+.vis{position:absolute;inset:0;display:grid;place-items:center}
+.vis b{position:absolute;right:10px;bottom:10px;font-family:'DotGothic16';font-weight:400;font-size:11px;background:#fff;border:1.5px solid var(--ink);border-radius:4px;padding:1px 8px}
+.vis.gr{place-items:stretch;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:6px;place-content:center;background:#FFF6D6}
+.vis.gr i{border:2px solid var(--ink);border-radius:6px}
+.vis.gr .chr{position:absolute;left:16px;bottom:14px}
+.vis.bo{background:#EAF4F8}.vis.bo svg{width:72%}
+.ico{display:inline-grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:7px;background:#fff;flex:none;margin-right:10px}
+.ico svg{width:17px;height:17px}
+.pil li{justify-content:flex-start}.pil li b{flex:1;font-weight:700}
+.twin h1{font-size:clamp(34px,5.4vw,78px)!important;letter-spacing:-.04em!important;line-height:calc(clamp(64px,10.5vw,150px)*.98)!important;white-space:nowrap}
+.twin h2{letter-spacing:-.05em!important}
+.twin .wk .th img,.twin .vis{opacity:.25}
+@media (max-width:1100px){.wg{grid-template-columns:repeat(3,1fr)}}
+@media (hover:none){.wk .ov{transform:none;padding:6px 8px}.wk .ov em{display:none}.wk .ov b{font-size:11px}}
+@media (max-width:760px){.wg{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}.tabs button{font-size:12px;padding:6px 10px}}
+
+.band{overflow:hidden;border-top:2px solid var(--ink);background:var(--paper);padding:18px 0}
+.band .bt{display:flex;align-items:center;gap:34px;width:max-content;will-change:transform}
+.band span{font-family:'EB Garamond';font-style:italic;font-size:76px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.band span:nth-of-type(even){-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.band i{display:block}
+.cn{position:fixed;z-index:60;pointer-events:none;font-family:'DotGothic16';font-size:16px;color:var(--ink);animation:coin .8s ease-out forwards;display:flex;align-items:center;gap:6px}
+.cn::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--y);border:2px solid var(--ink)}
+@keyframes coin{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(-50%,-140%) scale(1);opacity:0}}
+.hud .sc.up{animation:pop .3s}
+@media (max-width:760px){.band span{font-size:44px}}
+
+.twin .lk{outline:1.5px solid #FFD21F!important;outline-offset:3px}
+.twin .lk::before{color:#0A0C11!important;background:#FFD21F!important;padding:2px 6px!important;font-size:11px!important;border-radius:3px;top:-22px!important;z-index:5}
+.twin .wk.lk::before{top:6px!important;left:6px!important}
+.twin .wk .ov{transform:none!important}
+.twin .wk .ct{display:none}
+.twin .lk .tx{color:#FFD21F!important}
+
 @media (max-width:760px){
  .w{padding:0 22px}
  .hd nav{display:none}.hd .w{height:62px}.logo{font-size:20px}.hd .btn{margin-left:auto}
@@ -295,10 +390,11 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
 </head>
 <body>
 
-<div class="hud" aria-hidden="true"><div class="w"><span>1UP <b>004210</b></span><span class="hs">HI-SCORE <b>999999</b></span><span class="sg">STAGE <b>01</b> POLICY</span><span class="hp">♥♥♥</span><span class="ic">INSERT COIN ▶ 相談する</span></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-campaign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 10h4l8-5v14l-8-5H3z"/><path d="M7 14l1 6h3l-1-5"/><path d="M18 9c1.5 1 1.5 5 0 6"/></symbol><symbol id="ic-lp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 8h18"/><path d="M6 6h.01M8 6h.01"/><path d="M6 11h8M6 14h12M6 17h6"/></symbol><symbol id="ic-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9v6l5-3z"/></symbol><symbol id="ic-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 10v5M4.5 12.5h5"/><path d="M15 11h.01M18 13h.01M16 15h.01"/></symbol><symbol id="ic-booth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M12 11l8-4M12 11L4 7M12 11v10"/></symbol><symbol id="ic-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M9 6h6M9 9h6M9 12h4"/></symbol><symbol id="ic-sns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18M15 3v18M3 15h18"/></symbol><symbol id="ic-content" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8 12h8M8 15h5"/><path d="M18 1v3M16.5 2.5h3"/></symbol><symbol id="ic-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol><symbol id="ic-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 17v-4M11 17V8M15 17v-6M19 17v-9" /></symbol><symbol id="ic-buddy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-4 2-6 5-6s4 1 4 1 1-1 4-1 5 2 5 6"/></symbol><symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/><path d="M12 13h5M12 16h4"/></symbol><symbol id="ic-grow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 20h16"/><path d="M7 20v-5M12 20V9M17 20V4"/><path d="M14 6l3-3 3 3"/></symbol></defs></svg>
+<div class="hud"><div class="w"><span>1UP <b class="sc" id="score">000000</b></span><span class="hs">HI-SCORE <b>999999</b></span><span class="sg">STAGE <b>01</b> POLICY</span><span class="hp">♥♥♥</span><button class="xbtn" id="xbtn" type="button">AI EYE：ぜんぶ見る [X]</button><span class="ic">INSERT COIN ▶ 相談する</span></div></div>
 <header class="hd"><div class="w">
  <a class="logo" href="#"><span class="chr rb" aria-hidden="true" style="font-size:2px"></span>AI mania inc.</a>
- <nav><a href="#manifesto">ポリシー</a><a href="#gacha">ガチャ</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">事例</a><a href="#motto">モットー</a></nav>
+ <nav><a href="#manifesto">ポリシー</a><a href="#gacha">ガチャ</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">実績・サンプル</a><a href="#motto">モットー</a></nav>
  <a class="btn" href="#contact">相談する</a>
 </div></header>
 
@@ -307,22 +403,12 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
   <p class="eb px">AI mania inc. ／ OUR POLICY</p>
   <h1><span>Stay hungry,</span><span>Stay <span class="m">mania.</span></span></h1>
   <p class="jp">AIに、いちばん夢中な会社でいよう。</p>
-  <p class="lead">新しいAIが出たら、その日のうちにさわってみる。<br>つくるのも、まわすのも、そだてるのも。<br>あなたの会社の「AIでできること」を、となりで一緒にふやしていきます。</p>
+  <p class="lead">つくる。まわす。そだてる。ぜんぶ、AIで。</p>
   <div class="bt"><a class="btn" href="#contact">まずは話してみる <span class="ar">→</span></a><a class="btn lt" href="#do">できることを見る</a></div>
-  <p class="hint">↑ 見出しにカーソルを当てると、AIの「裏側」が見えます</p>
+  <p class="hint">カーソルの下は、ぜんぶコード。 — The world is made of code.</p>
  </div>
  
- <div class="back" aria-hidden="true">
-  <p class="eb">// ai_mania.policy — same words, other side</p>
-  <p class="code"><b>stay</b>.hungry();<br><b>stay</b>.mania<i>(∞)</i>;<span class="c"></span></p>
-  <p class="jp">&gt; ai.most_curious_company = true</p>
-  <svg class="att" viewBox="0 0 1440 700" preserveAspectRatio="none"><g fill="none" stroke="#7CCBEE" stroke-opacity=".35" stroke-width="1"><path d="M430 250 C 600 150, 840 150, 1010 250"/><path d="M500 400 C 700 330, 860 330, 1020 400"/><path d="M430 250 C 600 380, 800 420, 1000 420"/></g></svg>
-  <span class="tok" style="left:22%;top:23%">token: "Stay" <em>p=0.98</em></span>
-  <span class="tok" style="left:70%;top:20%">token: "hungry" <em>p=0.91</em></span>
-  <span class="tok" style="left:71%;top:50%">token: "mania" <em>p=1.00</em></span>
-  <span class="tok" style="left:15%;top:52%">model: always_latest</span>
- </div>
- <span class="ring" aria-hidden="true"><span>AI side</span></span>
+
 <div class="stage" aria-hidden="true">
   <div class="floor"></div>
   <div class="mac"><div class="bd"><div class="sc"><p class="t">hello, mania.<br>今日のAIは何をする？<br><span class="cur"></span></p></div></div><span class="rbw rbm"></span><span class="slot"></span></div>
@@ -342,7 +428,6 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
   <div class="poem rv">
    <p>新しいAIが出たら、<br>説明書より先に、さわってみる人たち。</p>
    <p>うまくいかなかった夜も、<br>「次はこう試そう」とメモを残す人たち。</p>
-   <p>むずかしい言葉を使わずに、<br>わかる言葉で、となりの人に手渡す人たち。</p>
    <p>私たちは、そういうマニアでいたい。<br>そして、あなたの会社にも、<br>ひとり目のマニアを。</p>
    <p class="sig">Stay hungry, Stay mania.</p>
   </div>
@@ -352,7 +437,7 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
 <section class="ten">
  <div class="w"><p class="stg rv">STAGE 02 ／ 10 WORDS</p></div>
  <div class="w hh"><h2 class="rv">Working with<br><em>10 words.</em></h2>
-  <p class="rv">私たちがAIと仕事をするときの、10のことば。<br>表はクラシックに、裏はAIのことばで。ちょっと笑えて、でもわりと本気です。</p>
+  <p class="rv px" style="font-size:13px">FLIP THE CARD ▶ 表はクラシック、裏はAI。</p>
  </div>
  <div class="cards" id="cards">
   <article class="wd"><div class="in2"><div class="fc"><p class="no"><span>No.1</span><span>MORNING</span></p><span class="ic"><span class="chr rb" style="font-size:3px"></span></span><p class="en">Prompt first,<br>coffee second.</p><p class="ja">朝いちばんに、新しいAIをさわる。</p></div><div class="bk"><p class="pr">$ mania --run no1</p><p class="fn"><b>&gt;</b> prompt_first_coffee_second()</p><p class="st">status: running ●</p></div></div></article>
@@ -370,12 +455,13 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
 </section>
 
 
+<div class="band" data-d="1" aria-hidden="true"><div class="bt"><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i></div></div>
 <section class="gacha" id="gacha">
  <div class="w">
   <div>
    <p class="stg rv">STAGE 03 ／ MANIA GACHA</p>
    <h2 class="rv">Turn the knob.<small>AIでできること、ガチャで1つ。</small></h2>
-   <p class="ld rv">何から頼めばいいか分からなくても大丈夫。まわしてみて、出てきたものから話を始めましょう。</p>
+   
    <div class="res rv" id="res" aria-live="polite"><span class="rk" id="rk">READY</span><p class="k" id="rkk">PRESS START</p><p class="t" id="rt">ハンドルを、まわしてみよう</p><p class="d" id="rd">何が出るかは、お楽しみ。</p></div>
   </div>
   <div class="rv">
@@ -391,14 +477,14 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
 </section>
 <section class="do" id="do">
  <div class="w">
-  <p class="stg rv">STAGE 04 ／ SERVICES</p><div class="hh"><h2 class="rv">What we <em class="serif" style="font-style:italic">do.</em></h2><p class="rv">クリエイティブをつくるだけでなく、AIが毎日まわる仕組みづくりまで。会社の「AIでできること」を、3つの方向からふやします。</p></div>
+  <p class="stg rv">STAGE 04 ／ SERVICES</p><div class="hh"><h2 class="rv">What we <em class="serif" style="font-style:italic">do.</em></h2><p class="rv px" style="font-size:13px">CREATE ▶ AUTOMATE ▶ GROW</p></div>
   <div class="pil">
-   <article class="rv"><div class="top"><p class="vb">つくる<small>Create.</small></p><span class="chr rb hop" style="font-size:4px"></span></div><div class="bar" style="background:var(--b)"></div><p class="ds">企画から考えて、AIで一気に形に。最後は人の手で、そのまま出せるところまで仕上げます。</p>
-    <ul><li>キャンペーン一式<span>¥200,000〜</span></li><li>LPデザイン<span>¥50,000〜</span></li><li>動画作成<span>¥80,000〜</span></li><li>ミニゲーム開発<span>¥80,000〜</span></li><li>展示会ブース・アプリ<span>お見積り</span></li></ul></article>
-   <article class="rv hl"><span class="new">NEW</span><div class="top"><p class="vb">まわす<small>Automate.</small></p><span class="chr cat hop" style="font-size:4px;--c:#FFD21F"></span></div><div class="bar" style="background:var(--y)"></div><p class="ds">毎日の投稿、くり返しの作業、数字の集計。人がやらなくていいことを、AIが毎日まわす仕組みに。</p>
-    <ul><li>SNSの自動運用<span>お見積り</span></li><li>コンテンツ生成の仕組み化<span>お見積り</span></li><li>業務の自動化・改善<span>お見積り</span></li><li>数字の集計・ダッシュボード<span>お見積り</span></li></ul></article>
-   <article class="rv"><div class="top"><p class="vb">そだてる<small>Grow.</small></p><span class="chr horn hop" style="font-size:4px;--c:#FF4B3A;--a:#FFD21F"></span></div><div class="bar" style="background:var(--r)"></div><p class="ds">AIを入れて終わりにしない。使い方を共有して、社内に「ひとり目のマニア」が生まれるまで伴走します。</p>
-    <ul><li>AI活用の伴走<span>お見積り</span></li><li>制作プロセスの共有<span>納品時</span></li><li>うまくいった型の見える化<span>お見積り</span></li></ul></article>
+   <article class="rv"><div class="top"><p class="vb">つくる<small>Create.</small></p><span class="chr rb hop" style="font-size:4px"></span></div><div class="bar" style="background:var(--b)"></div>
+    <ul><li><i class="ico"><svg><use href="#ic-campaign"/></svg></i><b>キャンペーン一式</b><span>¥200,000〜</span></li><li><i class="ico"><svg><use href="#ic-lp"/></svg></i><b>LPデザイン</b><span>¥50,000〜</span></li><li><i class="ico"><svg><use href="#ic-video"/></svg></i><b>動画作成</b><span>¥80,000〜</span></li><li><i class="ico"><svg><use href="#ic-game"/></svg></i><b>ミニゲーム開発</b><span>¥80,000〜</span></li><li><i class="ico"><svg><use href="#ic-booth"/></svg></i><b>展示会ブース・アプリ</b><span>お見積り</span></li></ul></article>
+   <article class="rv hl"><span class="new">NEW</span><div class="top"><p class="vb">まわす<small>Automate.</small></p><span class="chr cat hop" style="font-size:4px;--c:#FFD21F"></span></div><div class="bar" style="background:var(--y)"></div>
+    <ul><li><i class="ico"><svg><use href="#ic-sns"/></svg></i><b>SNSの自動運用</b><span>お見積り</span></li><li><i class="ico"><svg><use href="#ic-content"/></svg></i><b>コンテンツ生成の仕組み化</b><span>お見積り</span></li><li><i class="ico"><svg><use href="#ic-auto"/></svg></i><b>業務の自動化・改善</b><span>お見積り</span></li><li><i class="ico"><svg><use href="#ic-dash"/></svg></i><b>数字の集計・ダッシュボード</b><span>お見積り</span></li></ul></article>
+   <article class="rv"><div class="top"><p class="vb">そだてる<small>Grow.</small></p><span class="chr horn hop" style="font-size:4px;--c:#FF4B3A;--a:#FFD21F"></span></div><div class="bar" style="background:var(--r)"></div>
+    <ul><li><i class="ico"><svg><use href="#ic-buddy"/></svg></i><b>AI活用の伴走</b><span>お見積り</span></li><li><i class="ico"><svg><use href="#ic-share"/></svg></i><b>制作プロセスの共有</b><span>納品時</span></li><li><i class="ico"><svg><use href="#ic-grow"/></svg></i><b>うまくいった型の見える化</b><span>お見積り</span></li></ul></article>
   </div>
  </div>
 </section>
@@ -408,11 +494,11 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
   <div class="rv">
    <p class="stg">STAGE 05 ／ LIVE</p><p class="tag px"><i class="rbw"></i>WE EAT OUR OWN DOGFOOD</p>
    <h2>まず、自分の会社で<br>毎日まわしています。</h2>
-   <p class="ld">おすすめする仕組みは、私たちが自分の仕事で使っているものです。うまくいったやり方を、そのままお届けします。</p>
+   
    <div class="pts">
-    <div><i>01</i><p><b>SNSの投稿づくり</b><small>投稿用の画像をつくって、毎日決まった時間に投稿</small></p></div>
-    <div><i>02</i><p><b>営業の下書き</b><small>案件を探して、提案文の下書きまでをAIで</small></p></div>
-    <div><i>03</i><p><b>数字のまとめ</b><small>広告などの数字を集めて、ダッシュボードを更新</small></p></div>
+    <div><i>01</i><p><b>SNSの投稿づくり</b></p></div>
+    <div><i>02</i><p><b>営業の下書き</b></p></div>
+    <div><i>03</i><p><b>数字のまとめ</b></p></div>
    </div>
   </div>
   <div class="win rv" aria-label="自動化の動作ログのイメージ">
@@ -423,23 +509,21 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
  </div>
 </section>
 
-<section class="works" id="works">
+<section class="works" id="works" data-f="all">
  <div class="w">
-  <p class="stg rv">STAGE 06 ／ WORKS</p><div class="hh"><h2 class="rv">Selected <em class="serif" style="font-style:italic">works.</em></h2><p class="rv">企業さまとのお仕事から、一部をご紹介します。非公開の事例も、ご相談の際にお見せできます。</p></div>
-  <div class="wl">
-   <a class="rv" href="https://aimania.tech/#works"><span class="yr">2026</span><div><p class="nm">オムロン フィールドエンジニアリング株式会社 様</p><div class="ch"><span>展示会LP</span><span>課題診断</span></div></div><p class="ds">産業DX総合展 2026 夏 東京の出展LP。来場者が自分の課題に合う展示を見つけられる構成に。</p><span class="ar">→</span></a>
-   <a class="rv" href="https://aimania.tech/#works"><span class="yr">2026</span><div><p class="nm">エコリード（SHINMEI）様</p><div class="ch"><span>集客サイト</span><span>買取診断</span></div></div><p class="ds">出張買取・お片付け相談の集客サイト。10問の買取診断から、LINE・電話・メールの相談へ。</p><span class="ar">→</span></a>
-   <a class="rv" href="https://aimania.tech/#works"><span class="yr">2026</span><div><p class="nm">オヂヤセイキ株式会社 様</p><div class="ch"><span>プロモーション映像</span><span>AI映像生成</span></div></div><p class="ds">新製品の特長が短い尺で伝わるよう、AIの映像素材と編集技術を組み合わせて制作。</p><span class="ar">→</span></a>
-   <a class="rv" href="https://aimania.tech/#works"><span class="yr">2024</span><div><p class="nm">JCI東京（公益社団法人 東京青年会議所）様</p><div class="ch"><span>記念映像</span><span>周年事業</span></div></div><p class="ds">創立75周年に合わせて制作した記念映像。</p><span class="ar">→</span></a>
-  </div>
+  <p class="stg rv">STAGE 06 ／ WORKS</p>
+  <div class="hh"><h2 class="rv">All <em class="serif" style="font-style:italic">works.</em></h2><p class="rv px" style="font-size:13px">SELECT A STAGE ▶ さわって、のぞいて、遊んでみて。</p></div>
+  <div class="tabs" role="tablist"><button type="button" data-f="all" class="on">ALL<b>20</b></button><button type="button" data-f="real">WORKS<b>06</b></button><button type="button" data-f="lp">LP<b>06</b></button><button type="button" data-f="game">GAME<b>06</b></button><button type="button" data-f="video">MOVIE<b>03</b></button><button type="button" data-f="booth">3D<b>01</b></button><button type="button" data-f="auto">AUTO<b>01</b></button></div>
+  <div class="wg"><a class="wk big" data-c="real" href="https://socialsolution.omron.com/field-engineering/industrydx2026/" target="_blank" rel="noopener"><img src="img/omron-dx2026.jpg" alt="オムロン フィールドエンジニアリング 様｜展示会LP" loading="lazy" style="object-position:center top"><span class="ct">WORK 2026</span><span class="ov"><b>オムロン フィールドエンジニアリング 様｜展示会LP</b><em>↗ 見る</em></span></a><a class="wk big" data-c="real video" href="https://www.youtube.com/watch?v=guB39evxSbs" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/guB39evxSbs/hqdefault.jpg" alt="オヂヤセイキ 様｜プロモーション映像" loading="lazy" style="object-position:center"><span class="ct">WORK 2026</span><span class="ov"><b>オヂヤセイキ 様｜プロモーション映像</b><em>▶ 再生</em></span></a><a class="wk" data-c="real auto" href="#contact"><span class="vis gr"><i style="background:#FFD21F;animation-delay:0.00s"></i><i style="background:#FF8DEA;animation-delay:0.18s"></i><i style="background:#7CCBEE;animation-delay:0.36s"></i><i style="background:#19C25F;animation-delay:0.54s"></i><i style="background:#FF4B3A;animation-delay:0.72s"></i><i style="background:#2F5BEA;animation-delay:0.90s"></i><i style="background:#FF8DEA;animation-delay:1.08s"></i><i style="background:#FFD21F;animation-delay:1.26s"></i><i style="background:#19C25F;animation-delay:1.44s"></i><span class="chr rb hop" style="font-size:4px"></span><b>AUTO POST ●</b></span><span class="ct">WORK 2026</span><span class="ov"><b>GRANI 様｜Instagram自動運用</b><em>→ 聞いてみる</em></span></a><a class="wk" data-c="real" href="https://ecolead.jp/" target="_blank" rel="noopener"><img src="img/ecolead.jpg" alt="エコリード 様｜集客サイト" loading="lazy" style="object-position:center top"><span class="ct">WORK 2026</span><span class="ov"><b>エコリード 様｜集客サイト</b><em>↗ 見る</em></span></a><a class="wk" data-c="real video" href="https://www.youtube.com/watch?v=vPu_x7cImTY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/vPu_x7cImTY/hqdefault.jpg" alt="JCI東京 様｜75周年記念映像" loading="lazy" style="object-position:center"><span class="ct">WORK 2024</span><span class="ov"><b>JCI東京 様｜75周年記念映像</b><em>▶ 再生</em></span></a><a class="wk" data-c="real secret" href="#contact"><span class="vis sc4"><img src="img/confidential-web.jpg" alt="" loading="lazy"><img src="img/confidential-game.jpg" alt="" loading="lazy"><img src="img/confidential-event.jpg" alt="" loading="lazy"><img src="img/confidential-video.jpg" alt="" loading="lazy"><b>SECRET ×4 🔒</b></span><span class="ct">SECRET</span><span class="ov"><b>大手企業さまの非公開事例</b><em>🔒 見せてもらう</em></span></a><a class="wk" data-c="game" href="https://claudecreative.github.io/sanpai-quest/" target="_blank" rel="noopener"><img src="img/sanpai.jpg" alt="参拝クエスト" loading="lazy" style="object-position:center top"><span class="ct">PLAY</span><span class="ov"><b>参拝クエスト</b><em>▶ 遊ぶ</em></span></a><a class="wk big" data-c="game" href="https://aimania.tech/hayate/" target="_blank" rel="noopener"><img src="img/game3.jpg" alt="疾風忍伝" loading="lazy" style="object-position:center"><span class="ct">PLAY</span><span class="ov"><b>疾風忍伝</b><em>▶ 遊ぶ</em></span></a><a class="wk" data-c="booth" href="https://aimania.tech/booth/" target="_blank" rel="noopener"><span class="vis bo"><svg viewBox="0 0 200 140"><g fill="none" stroke="#1D1D1F" stroke-width="2"><path d="M100 20l70 32v50l-70 32-70-32V52z" fill="#fff"/><path d="M30 52l70 32 70-32M100 84v50"/><path d="M52 62v34l36 16V78z" fill="#FFD21F"/><path d="M148 62v34l-36 16V78z" fill="#7CCBEE"/></g></svg><b>3D ▶ DRAG</b></span><span class="ct">3D</span><span class="ov"><b>展示会ブース</b><em>▶ 回してみる</em></span></a><a class="wk" data-c="lp" href="https://aimania.tech/samples/salon/" target="_blank" rel="noopener"><img src="img/lp-salon.jpg" alt="美容サロンLP" loading="lazy" style="object-position:center top"><span class="ct">LP</span><span class="ov"><b>美容サロンLP</b><em>↗ 見る</em></span></a><a class="wk" data-c="lp" href="https://aimania.tech/samples/ramen/" target="_blank" rel="noopener"><img src="img/lp-ramen.jpg" alt="飲食店LP" loading="lazy" style="object-position:center top"><span class="ct">LP</span><span class="ov"><b>飲食店LP</b><em>↗ 見る</em></span></a><a class="wk" data-c="lp" href="https://aimania.tech/samples/english/" target="_blank" rel="noopener"><img src="img/lp-english.jpg" alt="オンライン講座LP" loading="lazy" style="object-position:center top"><span class="ct">LP</span><span class="ov"><b>オンライン講座LP</b><em>↗ 見る</em></span></a><a class="wk" data-c="lp" href="https://aimania.tech/samples/recruit/" target="_blank" rel="noopener"><img src="img/lp-recruit.jpg" alt="採用LP" loading="lazy" style="object-position:center top"><span class="ct">LP</span><span class="ov"><b>採用LP</b><em>↗ 見る</em></span></a><a class="wk" data-c="lp" href="https://aimania.tech/samples/kicks/" target="_blank" rel="noopener"><img src="img/lp-kicks.jpg" alt="EC商品LP" loading="lazy" style="object-position:center top"><span class="ct">LP</span><span class="ov"><b>EC商品LP</b><em>↗ 見る</em></span></a><a class="wk" data-c="lp" href="https://aimania.tech/samples/fes/" target="_blank" rel="noopener"><img src="img/lp-fes.jpg" alt="イベント告知LP" loading="lazy" style="object-position:center top"><span class="ct">LP</span><span class="ov"><b>イベント告知LP</b><em>↗ 見る</em></span></a><a class="wk" data-c="game" href="#contact"><img src="img/game4.jpg" alt="ジャンプアクション" loading="lazy" style="object-position:center top"><span class="ct">GAME</span><span class="ov"><b>ジャンプアクション</b><em>→ 相談</em></span></a><a class="wk" data-c="game" href="#contact"><img src="img/game1.jpg" alt="パズルアクション" loading="lazy" style="object-position:center top"><span class="ct">GAME</span><span class="ov"><b>パズルアクション</b><em>→ 相談</em></span></a><a class="wk" data-c="game" href="#contact"><img src="img/game2.jpg" alt="レースゲーム" loading="lazy" style="object-position:center top"><span class="ct">GAME</span><span class="ov"><b>レースゲーム</b><em>→ 相談</em></span></a><a class="wk" data-c="video" href="#contact"><img src="img/video.jpg" alt="サービス紹介動画" loading="lazy" style="object-position:center"><span class="ct">MOVIE</span><span class="ov"><b>サービス紹介動画</b><em>→ 相談</em></span></a><a class="wk" data-c="game app" href="#contact"><img src="img/app.jpg" alt="予約管理Webアプリ" loading="lazy" style="object-position:center top"><span class="ct">APP</span><span class="ov"><b>予約管理Webアプリ</b><em>→ 相談</em></span></a></div>
  </div>
 </section>
 
+<div class="band" data-d="-1" aria-hidden="true"><div class="bt"><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i><span>Stay hungry,</span><i class="chr rb" style="font-size:4px"></i><span>Stay mania.</span><i class="chr cat" style="font-size:4px;--c:#7CCBEE"></i></div></div>
 <section class="motto" id="motto">
  <div class="w">
   <p class="stg">STAGE 07 ／ MOTTO</p>
   <div class="row"><div class="rv">隠さない。</div><div class="rv">共有する。</div><div class="rv">伸ばす。</div></div>
-  <p class="s rv">使ったAIも、人が直したところも、ぜんぶ見せます。<br>AIの使い方は、まだ始まったばかり。だから、一緒に伸ばしていきます。</p>
+  
  </div>
 </section>
 
@@ -459,8 +543,9 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
 
 <footer class="ft"><div class="w">
  <div><a class="logo" href="#"><span class="chr rb" aria-hidden="true" style="font-size:2px"></span>AI mania inc.</a><p class="cp">Stay hungry, Stay mania. © AI mania inc.</p></div>
- <nav><a href="#manifesto">ポリシー</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">事例</a><a href="#contact">相談する</a></nav>
+ <nav><a href="#manifesto">ポリシー</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">実績・サンプル</a><a href="#contact">相談する</a></nav>
 </div></footer>
+<div class="scope" id="scope" aria-hidden="true"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path class="glow" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><path class="lid" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><g class="lash"><path d="M60 22l-6-12M80 14l-3-13M100 11V-2M120 14l3-13M140 22l6-12"/></g><circle class="iris" cx="100" cy="60" r="34"/><circle class="pup" cx="100" cy="60" r="14"/></svg><span>AI EYE ◉ ここはコード</span></div>
 
 <script>
 (function(){
@@ -473,11 +558,7 @@ var lg=document.getElementById('log');
 function row(i){var p=document.createElement('p');p.innerHTML='<span>'+L[i][0]+'</span>'+L[i][1]+' … '+L[i][2];if(st)p.style.animation='none',p.style.opacity=1,p.style.transform='none';lg.appendChild(p)}
 if(st){for(var i=0;i<L.length;i++)row(i)}else{var k=0;(function tick(){if(k>=L.length){setTimeout(function(){lg.innerHTML='';k=0;tick()},2600);return}row(k++);setTimeout(tick,700)})()}
 
-var h=document.getElementById('hero'),mv=0,t0=performance.now();
-function setp(x,y){h.style.setProperty('--x',x+'px');h.style.setProperty('--y',y+'px')}
-if(!st){h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();mv=performance.now();setp(e.clientX-r.left,e.clientY-r.top)});
-(function loop(n){if(n-mv>2500){var r=h.getBoundingClientRect(),k=(n-t0)/1000;setp(r.width*(.5+.24*Math.sin(k*.7)),r.height*(.3+.09*Math.sin(k*1.3)))}requestAnimationFrame(loop)})(t0);
-document.querySelectorAll('.wd').forEach(function(w){w.addEventListener('click',function(){if(matchMedia('(hover:none)').matches)w.classList.toggle('fl')})})}
+if(!st){document.querySelectorAll('.wd').forEach(function(w){w.addEventListener('click',function(){if(matchMedia('(hover:none)').matches)w.classList.toggle('fl')})})}
 
 var G=[['SR','まわす','SNSの自動運用','投稿の画像づくりから予約投稿まで、毎日まわる仕組みに。','#FFD21F'],['SR','まわす','業務の自動化・改善','くり返しの作業を洗い出して、AIにまかせられる形へ。','#19C25F'],['R','まわす','数字の集計・ダッシュボード','あちこちの数字を集めて、ひと目で見られるように。','#7CCBEE'],['SSR','つくる','キャンペーン一式','企画からLP・動画・ミニゲームまで、窓口ひとつで。','#FF4B3A'],['R','つくる','LPデザイン','構成・コピーからビジュアル、コーディングまで。','#2F5BEA'],['R','つくる','動画作成','AIの映像素材と編集技術で、一本の動画に。','#FF8DEA'],['SR','つくる','ミニゲーム開発','リンクを開くだけで遊べるブラウザゲーム。','#19C25F'],['SR','つくる','展示会ブース','3Dのブース案から、映像・ゲーム・出展LPまで。','#FFD21F'],['SSR','そだてる','AI活用の伴走','社内に「ひとり目のマニア」が生まれるまで、となりで。','#FF4B3A'],['R','そだてる','制作プロセスの共有','使ったAIと工程を1枚に。次の企画にも活かせます。','#7CCBEE']];
 var busy=0,gi=-1;function spin(){if(busy)return;busy=1;var m=document.getElementById('gm'),k=document.getElementById('knob'),d=document.getElementById('drop');var n;do{n=Math.floor(Math.random()*G.length)}while(n===gi);gi=n;var it=G[n];
@@ -485,6 +566,59 @@ m.classList.add('shake');k.style.transform='rotate('+(360*(1+Math.random()))+'de
 setTimeout(function(){d.classList.add('go')},600);setTimeout(function(){m.classList.remove('shake');var r=document.getElementById('res');document.getElementById('rk').textContent=it[0];document.getElementById('rkk').textContent='GET! ／ '+it[1];document.getElementById('rt').textContent=it[2];document.getElementById('rd').textContent=it[3];r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');busy=0;k.style.transition='none';k.style.transform='rotate(0)';void k.offsetWidth;k.style.transition=''},1350)}
 document.getElementById('spin').addEventListener('click',spin);document.getElementById('knob').addEventListener('click',spin);
 if(st){var it=G[3];document.getElementById('rk').textContent=it[0];document.getElementById('rkk').textContent='GET! ／ '+it[1];document.getElementById('rt').textContent=it[2];document.getElementById('rd').textContent=it[3];var dd=document.getElementById('drop');dd.style.opacity=1;dd.style.setProperty('--dc',it[4])}
+
+
+var wsec=document.getElementById('works');document.querySelectorAll('#works > .w .tabs button').forEach(function(b){b.addEventListener('click',function(){wsec.setAttribute('data-f',b.getAttribute('data-f'));document.querySelectorAll('#works .tabs button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-f')===b.getAttribute('data-f'))})})});
+
+/* coins & score */
+var score=0,sEl=document.getElementById('score');
+addEventListener('click',function(e){score+=100;sEl.textContent=('000000'+score).slice(-6);sEl.classList.remove('up');void sEl.offsetWidth;sEl.classList.add('up');
+ var c=document.createElement('span');c.className='cn';c.textContent='+100';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';document.body.appendChild(c);setTimeout(function(){c.remove()},820)});
+/* scroll bands */
+var bands=[].slice.call(document.querySelectorAll('.band'));
+function bandMove(){bands.forEach(function(b){var r=b.getBoundingClientRect(),d=+b.getAttribute('data-d');b.firstElementChild.style.transform='translateX('+((r.top-innerHeight)*0.6*d-(d<0?1200:0))+'px)'})}
+addEventListener('scroll',bandMove,{passive:true});bandMove();
+/* works pop on filter */
+var wg=document.querySelector('#works > .w .wg');document.querySelectorAll('#works > .w .tabs button').forEach(function(b){b.addEventListener('click',function(){wg.classList.remove('pop');void wg.offsetWidth;wg.classList.add('pop')})});
+/* ---- build code twins ---- */
+var SECS=[].slice.call(document.querySelectorAll('body > section, body > header, body > footer, body > .hud, body > .rbw, body > .band'));
+var TW=[];
+function lbl(el){var t=el.tagName.toLowerCase();
+ if(t==='a'){var h=el.getAttribute('href')||'';if(h.charAt(0)==='#')h='#'+h.slice(1);return '<a href="'+h.replace(/^https?:\/\//,'')+'">'}
+ if(t==='button'){var f=el.getAttribute('data-f');return f?'<button onclick="filter(\''+f+'\')">':(el.closest('.gbtn')?'<button onclick="gacha.spin()">':(el.classList.contains('xbtn')?'<button onclick="scope.toggle()">':'<button>'))}
+ var c=(el.getAttribute('class')||'').replace(/\b(rv|on|in2)\b/g,'').trim().split(/\s+/).filter(Boolean).slice(0,2).join('.');return '<'+t+(c?'.'+c:'')+'>'}
+SECS.forEach(function(sec){
+ var cs=getComputedStyle(sec);if(cs.position==='static')sec.style.position='relative';
+ var tw=document.createElement('div');tw.className='twin';tw.setAttribute('aria-hidden','true');
+ tw.style.padding=cs.padding;tw.style.textAlign=cs.textAlign;tw.style.display=cs.display==='flex'||cs.display==='grid'?cs.display:'block';
+ [].slice.call(sec.childNodes).forEach(function(n){if(n.nodeType===1&&(n.classList.contains('twin')))return;tw.appendChild(n.cloneNode(true))});
+ tw.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});
+ tw.querySelectorAll('.rv').forEach(function(e){e.classList.add('on')});
+ tw.querySelectorAll('*').forEach(function(e){
+  if(e.classList.contains('chr')){var k=(e.className.match(/\b(rb|cat|horn)\b/)||['bot'])[0];e.setAttribute('data-t','chr.'+k+'[12×12]');return}
+  if(e.tagName==='A'&&getComputedStyle(e).position!=='static'){e.setAttribute('data-t',lbl(e));e.classList.add('lk');return}
+  if(/^(H1|H2|H3|P|A|LI|BUTTON|ARTICLE|UL|NAV|SPAN)$/.test(e.tagName)&&!e.closest('.chr')){
+   if(e.tagName==='SPAN'&&!e.classList.contains('btn')&&!e.classList.contains('stg')&&!e.classList.contains('tag'))return;
+   var p=getComputedStyle(e).position;if(p==='static'){e.style.position='relative'}
+   if(['H1','H2','H3','ARTICLE','BUTTON','NAV','UL','A'].indexOf(e.tagName)>-1||e.classList.contains('btn')||e.classList.contains('stg')){e.setAttribute('data-t',lbl(e));if(e.tagName==='A'||e.tagName==='BUTTON')e.classList.add('lk')}
+  }});
+ var walker=document.createTreeWalker(tw,NodeFilter.SHOW_TEXT,null),ts=[],n;
+ while(n=walker.nextNode()){if(n.nodeValue.trim())ts.push(n)}
+ ts.forEach(function(t){var sp=document.createElement('span');sp.className='tx';sp.textContent=t.nodeValue.trim();t.parentNode.replaceChild(sp,t)});
+ var lg=tw.querySelector('.win .bd');if(lg){lg.innerHTML=L.map(function(x){return '<p style="opacity:1;animation:none;transform:none">log("'+x[0]+'","'+x[1]+'")</p>'}).join('')}
+ sec.appendChild(tw);TW.push([sec,tw]);
+});
+var sc=document.getElementById('scope'),mx=-999,my=-999,last=0,t1=performance.now(),R=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R'))||170;
+function place(){sc.style.transform='translate('+(mx-R*1.35)+'px,'+(my-R*.81)+'px)';
+ for(var i=0;i<TW.length;i++){var r=TW[i][0].getBoundingClientRect();if(r.bottom<my-R||r.top>my+R){TW[i][1].style.setProperty('--lx','-999px');continue}TW[i][1].style.setProperty('--lx',(mx-r.left)+'px');TW[i][1].style.setProperty('--ly',(my-r.top)+'px')}}
+addEventListener('pointermove',function(e){if(st)return;mx=e.clientX;my=e.clientY;last=performance.now();place()},{passive:true});
+addEventListener('scroll',place,{passive:true});
+document.getElementById('xbtn').addEventListener('click',function(){document.body.classList.toggle('xray');this.textContent=document.body.classList.contains('xray')?'AI SCOPE：元にもどす [X]':'AI EYE：ぜんぶ見る [X]'});
+addEventListener('keydown',function(e){if((e.key==='x'||e.key==='X')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))document.getElementById('xbtn').click()});
+function blink(){var de=document.documentElement,k=0,seq=[.6,.15,.05,.15,.6,1];(function f(){de.style.setProperty('--ey',seq[k++]);if(k<seq.length)setTimeout(f,35)})();setTimeout(blink,2500+Math.random()*3500)}
+if(!st)setTimeout(blink,2000);
+if(st){var q=location.search.match(/scope=(\d+),(\d+)/);if(/xray/.test(location.search))document.body.classList.add('xray');mx=q?+q[1]:innerWidth*.6;my=q?+q[2]:330;place()}
+else{(function wander(n){if(n-last>3000){var k=(n-t1)/1000;mx=innerWidth*(.5+.28*Math.sin(k*.55));my=innerHeight*(.45+.2*Math.sin(k*1.1));place()}requestAnimationFrame(wander)})(t1)}
 var c=document.getElementById('cards'),d=0,x=0,l=0;c.addEventListener('pointerdown',function(e){d=1;x=e.clientX;l=c.scrollLeft});addEventListener('pointerup',function(){d=0});c.addEventListener('pointermove',function(e){if(d)c.scrollLeft=l-(e.clientX-x)});
 })();
 </script>
