@@ -282,7 +282,8 @@ linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 
 :root{--R:170px}
 .twin{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;--W:calc(var(--R)*2.7);--H:calc(var(--R)*1.62*var(--ey,1));-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'><path d='M2 60 Q100 -38 198 60 Q100 158 2 60Z' fill='black'/></svg>") no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'><path d='M2 60 Q100 -38 198 60 Q100 158 2 60Z' fill='black'/></svg>") no-repeat;-webkit-mask-size:var(--W) var(--H);mask-size:var(--W) var(--H);-webkit-mask-position:calc(var(--lx,-9999px) - var(--W)/2) calc(var(--ly,-9999px) - var(--H)/2);mask-position:calc(var(--lx,-9999px) - var(--W)/2) calc(var(--ly,-9999px) - var(--H)/2);
  background:#0A0C11;background-image:linear-gradient(rgba(124,203,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,203,238,.07) 1px,transparent 1px);background-size:24px 24px}
-body.xray .twin{-webkit-mask:none;mask:none}
+.twin{display:none}
+body.xray .twin{display:block;-webkit-mask:none!important;mask:none!important}
 .twin *{color:#9FB4D3!important;background-color:transparent!important;border-color:rgba(124,203,238,.45)!important;box-shadow:none!important;text-shadow:none!important}
 .twin *:not(.chr):not(.rbw):not(.cap):not(.drop){background-image:none!important}
 .twin .rbw,.twin .rbv{opacity:.55;filter:saturate(1.4)}
@@ -299,7 +300,7 @@ body.xray .twin{-webkit-mask:none;mask:none}
 .twin .cap,.twin .drop{opacity:.6}
 .twin .cm{display:block;color:#5C6A82!important;font-size:11px;line-height:1.6;white-space:pre;position:absolute;pointer-events:none}
 .scope{position:fixed;z-index:40;left:0;top:0;width:calc(var(--R)*2.7);height:calc(var(--R)*1.62);pointer-events:none;transform:translate(-9999px,-9999px)}
-.scope svg{width:100%;height:100%;overflow:visible;transform:scaleY(var(--ey,1));transition:transform .06s}
+.scope svg{width:100%;height:100%;overflow:visible;transform:scaleY(var(--ey,1))}
 .scope .lid{fill:none;stroke:#1D1D1F;stroke-width:3;vector-effect:non-scaling-stroke}
 .scope .glow{fill:none;stroke:rgba(255,210,31,.75);stroke-width:10;vector-effect:non-scaling-stroke}
 .scope .iris{fill:none;stroke:#FFD21F;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:4 4;transform-origin:100px 60px;animation:irs 8s linear infinite}
@@ -447,6 +448,23 @@ body.eyeoff .scope,body.eyeoff .twin{display:none!important}
 body.eyeoff.xray .twin{display:block!important}
 @media (max-width:760px){.eyesw{left:10px;bottom:10px;font-size:11px}}
 
+/* retro switch */
+.codesw{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 12px;background:linear-gradient(#EFEAE0,#D9D2C3);border:2px solid #1D1D1F;border-radius:10px;box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.12),4px 4px 0 #1D1D1F;cursor:pointer;font-family:'DotGothic16',monospace;color:#1D1D1F;user-select:none}
+.codesw:active{transform:translate(2px,2px);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(0,0,0,.12),2px 2px 0 #1D1D1F}
+.codesw .lab{display:grid;line-height:1.15;text-align:left}
+.codesw .lab b{font-weight:400;font-size:13px;letter-spacing:.14em}
+.codesw .lab small{font-size:9.5px;letter-spacing:.12em;color:#6b6457}
+.codesw .led{width:10px;height:10px;border-radius:50%;background:#5a1d18;border:1.5px solid #1D1D1F;box-shadow:inset 0 -2px 0 rgba(0,0,0,.3)}
+.codesw[aria-checked="true"] .led{background:#19C25F;box-shadow:0 0 8px #19C25F,inset 0 -2px 0 rgba(0,0,0,.2)}
+.codesw .trk{position:relative;width:58px;height:30px;border:2px solid #1D1D1F;border-radius:6px;background:repeating-linear-gradient(90deg,#2a2a2e 0 2px,#1D1D1F 2px 6px);box-shadow:inset 0 3px 0 rgba(0,0,0,.4)}
+.codesw .trk::before,.codesw .trk::after{position:absolute;top:50%;transform:translateY(-50%);font-size:8px;color:#8b8475;letter-spacing:.05em}
+.codesw .knob{position:absolute;left:2px;top:2px;width:26px;height:22px;border-radius:4px;background:linear-gradient(#FFD21F,#E2B400);border:2px solid #1D1D1F;box-shadow:inset 0 2px 0 rgba(255,255,255,.6);transition:left .18s steps(3)}
+.codesw .knob::after{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:2px;margin-left:-1px;background:rgba(0,0,0,.35);box-shadow:-5px 0 0 rgba(0,0,0,.35),5px 0 0 rgba(0,0,0,.35)}
+.codesw[aria-checked="true"] .knob{left:28px;background:linear-gradient(#7CCBEE,#4fb3dd)}
+.codesw .st{font-size:11px;letter-spacing:.1em;min-width:2.2em}
+.codesw .st::before{content:"OFF"}.codesw[aria-checked="true"] .st::before{content:"ON"}
+@media (max-width:760px){.codesw{right:10px;bottom:10px;padding:8px 10px;gap:8px}.codesw .lab small{display:none}}
+
 @media (max-width:760px){
  .w{padding:0 22px}
  .hd nav{display:none}.hd .w{height:62px}.logo{font-size:20px}.hd .btn{margin-left:auto}
@@ -497,7 +515,7 @@ body.eyeoff.xray .twin{display:block!important}
   <p class="jp">AIに、いちばん夢中な会社でいよう。</p>
   <p class="lead">つくる。まわす。そだてる。ぜんぶ、AIで。</p>
   <div class="bt"><a class="btn" href="#contact">まずは話してみる <span class="ar">→</span></a><a class="btn lt" href="#do">できることを見る</a></div>
-  <p class="hint">カーソルの下は、ぜんぶコード。 — The world is made of code.</p>
+  <p class="hint">右下のスイッチで、世界はぜんぶコードに。 — The world is made of code.</p>
  </div>
  
 
@@ -653,9 +671,9 @@ body.eyeoff.xray .twin{display:block!important}
  <div><a class="logo" href="#"><span class="chr rb" aria-hidden="true" style="font-size:2px"></span>AI mania inc.</a><p class="cp">Stay hungry, Stay mania. © AI mania inc.</p></div>
  <nav><a href="#manifesto">ポリシー</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">実績・サンプル</a><a href="#contact">相談する</a></nav>
 </div></footer>
-<button type="button" class="eyesw" id="eyesw" role="switch" aria-checked="true"><svg class="ic" viewBox="0 0 200 120"><path d="M2 60 Q100 -38 198 60 Q100 158 2 60Z" fill="none" stroke="#FFD21F" stroke-width="12"/><circle cx="100" cy="60" r="26" fill="#7CCBEE"/></svg><span id="eyelb">AI EYE ON</span><i class="tg"></i></button>
-<button class="xbtn" id="xbtn" type="button">ぜんぶ見る [X]</button>
-<div class="scope" id="scope" aria-hidden="true"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><path class="glow" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><path class="lid" d="M2 60 Q100 -38 198 60 Q100 158 2 60Z"/><g class="lash"><path d="M60 22l-6-12M80 14l-3-13M100 11V-2M120 14l3-13M140 22l6-12"/></g><circle class="iris" cx="100" cy="60" r="34"/><circle class="pup" cx="100" cy="60" r="14"/></svg><i class="ring"></i><span>AI EYE ◉ ここはコード</span></div>
+<button type="button" class="codesw" id="codesw" role="switch" aria-checked="false" aria-label="ページをコードの画面に切り替える"><i class="led"></i><span class="lab"><b>CODE</b><small>THE WORLD IS CODE</small></span><span class="trk"><i class="knob"></i></span><span class="st"></span></button>
+
+
 
 <script>
 (function(){
@@ -721,14 +739,7 @@ $('form-copy').addEventListener('click',function(){var b=this;
 }
 })();
 
-/* eye switch */
-(function(){var b=document.getElementById('eyesw'),lb=document.getElementById('eyelb');if(!b)return;
- function set(on){document.body.classList.toggle('eyeoff',!on);b.setAttribute('aria-checked',on?'true':'false');lb.textContent=on?'AI EYE ON':'AI EYE OFF';try{localStorage.setItem('mania_eye',on?'1':'0')}catch(e){}}
- var on=true;try{on=localStorage.getItem('mania_eye')!=='0'}catch(e){}
- set(on);
- b.addEventListener('click',function(e){e.stopPropagation();set(document.body.classList.contains('eyeoff'))});
- addEventListener('keydown',function(e){if((e.key==='e'||e.key==='E')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))b.click()});
-})();
+
 /* coins & score */
 var score=0,sEl=document.getElementById('score')||document.createElement('b');
 addEventListener('click',function(e){score+=100;sEl.textContent=('000000'+score).slice(-6);sEl.classList.remove('up');void sEl.offsetWidth;sEl.classList.add('up');
@@ -771,17 +782,12 @@ SECS.forEach(function(sec){
 });
 /* keep both layers' animations in step */
 try{document.getAnimations().forEach(function(a){var t=a.effect&&a.effect.target;if(t&&!(t.closest&&t.closest('#op')))a.currentTime=0})}catch(e){}
-var sc=document.getElementById('scope'),mx=-999,my=-999,last=0,t1=performance.now(),R=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R'))||170;
-var heroEl=document.querySelector('.hero');function place(){var hr=heroEl.getBoundingClientRect(),inH=my<hr.bottom;sc.classList.toggle('round',!inH);sc.querySelector('span').textContent=inH?'AI EYE ◉ ここはコード':'AI SCOPE ◎ ここもコード';sc.style.transform='translate('+(mx-R*1.35)+'px,'+(my-R*.81)+'px)';
- for(var i=0;i<TW.length;i++){var r=TW[i][0].getBoundingClientRect();if(r.bottom<my-R||r.top>my+R){TW[i][1].style.setProperty('--lx','-999px');continue}TW[i][1].style.setProperty('--lx',(mx-r.left)+'px');TW[i][1].style.setProperty('--ly',(my-r.top)+'px')}}
-addEventListener('pointermove',function(e){if(st)return;mx=e.clientX;my=e.clientY;last=performance.now();place()},{passive:true});
-addEventListener('scroll',place,{passive:true});
-document.getElementById('xbtn').addEventListener('click',function(){document.body.classList.toggle('xray');this.textContent=document.body.classList.contains('xray')?'元にもどす [X]':'ぜんぶ見る [X]'});
-addEventListener('keydown',function(e){if((e.key==='x'||e.key==='X')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))document.getElementById('xbtn').click()});
-function blink(){var de=document.documentElement,k=0,seq=[.6,.15,.05,.15,.6,1];(function f(){de.style.setProperty('--ey',seq[k++]);if(k<seq.length)setTimeout(f,35)})();setTimeout(blink,2500+Math.random()*3500)}
-if(!st)setTimeout(blink,2000);
-if(st){var q=location.search.match(/scope=(\d+),(\d+)/);if(/xray/.test(location.search))document.body.classList.add('xray');mx=q?+q[1]:innerWidth*.6;my=q?+q[2]:330;place()}
-else{(function wander(n){if(n-last>3000){var k=(n-t1)/1000;mx=innerWidth*(.5+.28*Math.sin(k*.55));my=innerHeight*(.45+.2*Math.sin(k*1.1));place()}requestAnimationFrame(wander)})(t1)}
+/* retro CODE switch (bottom-right) */
+var cs=document.getElementById('codesw');
+function setCode(on){document.body.classList.toggle('xray',on);cs.setAttribute('aria-checked',on?'true':'false')}
+cs.addEventListener('click',function(e){e.stopPropagation();setCode(!document.body.classList.contains('xray'))});
+addEventListener('keydown',function(e){if((e.key==='x'||e.key==='X')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))cs.click()});
+if(st&&/xray/.test(location.search))setCode(true);
 var c=document.getElementById('cards'),d=0,x=0,l=0;c.addEventListener('pointerdown',function(e){d=1;x=e.clientX;l=c.scrollLeft});addEventListener('pointerup',function(){d=0});c.addEventListener('pointermove',function(e){if(d)c.scrollLeft=l-(e.clientX-x)});
 })();
 </script>
