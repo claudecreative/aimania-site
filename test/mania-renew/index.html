@@ -369,6 +369,44 @@ body.xray .xbtn{background:#7CCBEE}
 .scope.round svg{display:none}.scope.round .ring{display:block}
 .scope.round span{bottom:calc(50% - var(--R) - 30px)}
 
+
+/* keynote outfit for our robot */
+.jbw{position:relative;display:block;width:12em;height:12em}
+.jbw .chr{position:absolute;left:0;top:0;font-size:1em}
+.jbw .tn{position:absolute;left:2em;top:9em;width:8em;height:2em;background:#1c1c1f;background-image:repeating-linear-gradient(90deg,#2c2c31 0 .2em,transparent .2em .9em);box-shadow:0 0 0 .2em #1D1D1F}
+.jbw .tn::before{content:"";position:absolute;left:2em;right:2em;top:-.8em;height:.8em;background:#2a2a2e}
+.jbw .jn{position:absolute;top:11em;width:2.4em;height:1.2em;background:#3E5F9E;box-shadow:0 0 0 .2em #1D1D1F}
+.jbw .jn.a{left:2.6em}.jbw .jn.b{left:7em}
+.jbw .gl{position:absolute;top:4.6em;width:2.2em;height:2.2em;border-radius:50%;border:.28em solid #1D1D1F;background:rgba(255,255,255,.18)}
+.jbw .gl.a{left:3.4em}.jbw .gl.b{left:6.4em}
+.jbw .gl.a::after{content:"";position:absolute;right:-1.1em;top:.7em;width:.9em;height:.28em;background:#1D1D1F}
+.jbw.hop{animation:hop .5s steps(2) infinite}
+/* ===== OP : keynote typewriter ===== */
+#op{position:fixed;inset:0;z-index:100;background:#050506;color:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:clip-path 1s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+#op.bye{clip-path:inset(0 0 100% 0)}
+#op::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none;z-index:5}
+#op .spot{position:absolute;left:50%;top:-10%;width:70vmin;height:120vmin;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,244,214,.20),transparent 60%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:0;transition:opacity 1.2s}
+#op.lit .spot{opacity:1}
+#op .scr{position:absolute;left:50%;top:6vh;transform:translateX(-50%);width:min(72vw,980px);height:min(40vh,420px);border:2px solid #222;background:#0b0b0d;box-shadow:0 0 80px rgba(124,203,238,.08)}
+#op .scr .px{position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#2F5BEA 0 20%,#FFD21F 20% 40%,#FF4B3A 40% 60%,#19C25F 60% 80%,#FF8DEA 80%);transform-origin:left;transform:scaleX(0);transition:transform 2.6s steps(26)}
+#op.go .scr .px{transform:scaleX(1)}
+#op .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(124,203,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,203,238,.07) 1px,transparent 1px);background-size:20px 20px}
+#op .tw{position:relative;z-index:3;text-align:center;margin-top:-14vh}
+#op .tw .l{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(46px,8.4vw,120px);line-height:1.02;letter-spacing:-.03em;min-height:1.02em;white-space:nowrap}
+#op .tw .cur{display:inline-block;width:.42em;height:.78em;background:#FFD21F;vertical-align:-.06em;margin-left:.06em;animation:bl .7s steps(1) infinite}
+#op .omt{font-family:'JetBrains Mono',monospace;font-size:clamp(13px,1.3vw,16px);color:#9FB4D3;margin-top:28px;min-height:1.5em;letter-spacing:.04em}
+#op .omt b{color:#FFD21F;font-weight:400}
+#op .pod{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center}
+#op .who{position:relative;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+#op.on .who{opacity:1;transform:none}
+#op .xx{position:absolute;left:2em;top:7em;width:8em;height:3em;background:#1c1c1f;border-top:1em solid #2a2a2e;background-image:repeating-linear-gradient(90deg,#2a2a2e 0 1px,transparent 1px .5em)}
+#op .xx::before{content:"";position:absolute;left:1em;right:1em;top:-2em;height:1em;background:#2a2a2e}
+#op .stage{width:min(60vw,640px);height:14px;background:#151517;border-top:2px solid #333;margin-top:-2px}
+#op .skip{position:absolute;right:22px;bottom:18px;z-index:6;font-family:'DotGothic16';font-size:12px;color:#777;letter-spacing:.12em}
+#op .rec{position:absolute;left:22px;top:18px;z-index:6;font-family:'DotGothic16';font-size:12px;color:#FF4B3A;letter-spacing:.12em}
+#op .rec::before{content:"● "}
+@media (max-width:760px){#op .tw{margin-top:-10vh}#op .scr{top:12vh;height:30vh}}
+
 @media (max-width:760px){
  .w{padding:0 22px}
  .hd nav{display:none}.hd .w{height:62px}.logo{font-size:20px}.hd .btn{margin-left:auto}
@@ -396,6 +434,14 @@ body.xray .xbtn{background:#7CCBEE}
 </head>
 <body>
 
+<div id="op" aria-label="オープニング" role="presentation">
+ <span class="spot"></span>
+ <div class="scr"><span class="grid"></span><span class="px"></span></div>
+ <span class="rec">KEYNOTE 1987 — AI mania inc.</span>
+ <div class="tw"><p class="l" id="opl1"></p><p class="l" id="opl2"></p><p class="omt" id="opm"></p></div>
+ <div class="pod"><div class="who"><span class="jbw" style="font-size:11px"><span class="chr rb"></span><i class="tn"></i><i class="jn a"></i><i class="jn b"></i><i class="gl a"></i><i class="gl b"></i></span></div><div class="stage"></div></div>
+ <span class="skip">CLICK TO SKIP ▶▶</span>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-campaign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 10h4l8-5v14l-8-5H3z"/><path d="M7 14l1 6h3l-1-5"/><path d="M18 9c1.5 1 1.5 5 0 6"/></symbol><symbol id="ic-lp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 8h18"/><path d="M6 6h.01M8 6h.01"/><path d="M6 11h8M6 14h12M6 17h6"/></symbol><symbol id="ic-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9v6l5-3z"/></symbol><symbol id="ic-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="2" y="7" width="20" height="11" rx="3"/><path d="M7 10v5M4.5 12.5h5"/><path d="M15 11h.01M18 13h.01M16 15h.01"/></symbol><symbol id="ic-booth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M12 11l8-4M12 11L4 7M12 11v10"/></symbol><symbol id="ic-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M9 6h6M9 9h6M9 12h4"/></symbol><symbol id="ic-sns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18M15 3v18M3 15h18"/></symbol><symbol id="ic-content" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8 12h8M8 15h5"/><path d="M18 1v3M16.5 2.5h3"/></symbol><symbol id="ic-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol><symbol id="ic-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 17v-4M11 17V8M15 17v-6M19 17v-9" /></symbol><symbol id="ic-buddy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-4 2-6 5-6s4 1 4 1 1-1 4-1 5 2 5 6"/></symbol><symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/><path d="M12 13h5M12 16h4"/></symbol><symbol id="ic-grow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 20h16"/><path d="M7 20v-5M12 20V9M17 20V4"/><path d="M14 6l3-3 3 3"/></symbol></defs></svg>
 <div class="hud"><div class="w"><span>1UP <b class="sc" id="score">000000</b></span><span class="hs">HI-SCORE <b>999999</b></span><span class="sg">STAGE <b>01</b> POLICY</span><span class="hp">♥♥♥</span><button class="xbtn" id="xbtn" type="button">AI EYE：ぜんぶ見る [X]</button><span class="ic">INSERT COIN ▶ 相談する</span></div></div>
 <header class="hd"><div class="w">
@@ -418,8 +464,8 @@ body.xray .xbtn{background:#7CCBEE}
 <div class="stage" aria-hidden="true">
   <div class="floor"></div>
   <div class="mac"><div class="bd"><div class="sc"><p class="t">hello, mania.<br>今日のAIは何をする？<br><span class="cur"></span></p></div></div><span class="rbw rbm"></span><span class="slot"></span></div>
-  <span class="ch" style="left:calc(50% - 250px)"><span class="chr rb hop" style="font-size:6px"></span></span>
-  <span class="bub" style="left:calc(50% - 266px)">新しいAI、出たって！</span>
+  <span class="ch" style="left:calc(50% - 250px)"><span class="jbw hop" style="font-size:6px"><span class="chr rb"></span><i class="tn"></i><i class="jn a"></i><i class="jn b"></i><i class="gl a"></i><i class="gl b"></i></span></span>
+  <span class="bub" style="left:calc(50% - 266px)">one more thing…</span>
   <span class="ch" style="left:calc(50% + 160px)"><span class="chr cat jump" style="font-size:5px;--c:#7CCBEE"></span></span>
   <span class="ch" style="left:calc(50% + 240px)"><span class="chr horn wig" style="font-size:5px;--c:#19C25F"></span></span>
   <span class="ch" style="left:calc(50% - 380px)"><span class="chr hop" style="font-size:4px;--c:#FF8DEA;--a:#FFD21F;animation-delay:-.25s"></span></span>
@@ -576,6 +622,19 @@ if(st){var it=G[3];document.getElementById('rk').textContent=it[0];document.getE
 
 var wsec=document.getElementById('works');document.querySelectorAll('#works > .w .tabs button').forEach(function(b){b.addEventListener('click',function(){wsec.setAttribute('data-f',b.getAttribute('data-f'));document.querySelectorAll('#works .tabs button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-f')===b.getAttribute('data-f'))})})});
 
+
+/* ---- OP ---- */
+(function(){var op=document.getElementById('op');if(!op)return;
+ var seen=false;try{seen=sessionStorage.getItem('mania_op')==='1'}catch(e){}
+ if(st||seen||/[?&]noop/.test(location.search)){op.remove();return}
+ document.documentElement.style.overflow='hidden';
+ var L1=document.getElementById('opl1'),L2=document.getElementById('opl2'),M=document.getElementById('opm'),done=false,cur='<span class="cur"></span>';
+ function end(){if(done)return;done=true;try{sessionStorage.setItem('mania_op','1')}catch(e){}op.classList.add('bye');document.documentElement.style.overflow='';setTimeout(function(){op.remove()},1100)}
+ op.addEventListener('click',function(e){e.stopPropagation();end()});
+ function type(el,txt,sp,cb,keep){var i=0;(function t(){if(done)return;el.innerHTML=txt.slice(0,i)+cur;if(i++<txt.length)setTimeout(t,sp+Math.random()*sp*.8);else{if(!keep)el.innerHTML=txt;cb&&cb()}})()}
+ setTimeout(function(){op.classList.add('lit','go')},200);
+ setTimeout(function(){type(L1,'Stay hungry,',85,function(){setTimeout(function(){type(L2,'Stay mania.',95,function(){op.classList.add('on');setTimeout(function(){type(M,'&gt; one more thing...',45,function(){setTimeout(function(){M.innerHTML='&gt; one more thing... <b>AI mania inc.</b>';setTimeout(end,1300)},500)},true)},500)},true)},260)})},700);
+})();
 /* coins & score */
 var score=0,sEl=document.getElementById('score');
 addEventListener('click',function(e){score+=100;sEl.textContent=('000000'+score).slice(-6);sEl.classList.remove('up');void sEl.offsetWidth;sEl.classList.add('up');
@@ -601,6 +660,7 @@ SECS.forEach(function(sec){
  tw.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});
  tw.querySelectorAll('.rv').forEach(function(e){e.classList.add('on')});
  tw.querySelectorAll('*').forEach(function(e){
+  if(e.classList.contains('jbw')){e.setAttribute('data-t','chr.rb + outfit(turtleneck, jeans, glasses)');return}
   if(e.classList.contains('chr')){var k=(e.className.match(/\b(rb|cat|horn)\b/)||['bot'])[0];e.setAttribute('data-t','chr.'+k+'[12×12]');return}
   if(e.tagName==='A'&&getComputedStyle(e).position!=='static'){e.setAttribute('data-t',lbl(e));e.classList.add('lk');return}
   if(/^(H1|H2|H3|P|A|LI|BUTTON|ARTICLE|UL|NAV|SPAN)$/.test(e.tagName)&&!e.closest('.chr')){
