@@ -145,7 +145,17 @@
    "file": "posts/20261216_1947.jpg",
    "photo": "1093.jpg",
    "url": "https://www.instagram.com/p/DhAcGxETMIZ/",
-   "note": "漫画は直近3投稿に漫画系（hiru・共演）があるため見送り。manga/ に未投稿の lesson.jpg / static.jpg / value.jpg あり"
+   "note": "漫画は直近3投稿に漫画系（hiru・共演）があるため見送り。manga/ に未投稿の lesson.jpg / static.jpg / value.jpg あり",
+   "deleted": "2026-12-16 20:31 志田さんの依頼で削除し「髪のプロの方へ」に差し替え"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": 3,
+   "type": "salon",
+   "theme": "髪のプロの方へ（取り扱いサロン募集）",
+   "caption_head": "髪のプロの方へ。✂️",
+   "file": "posts/20261216_pro.jpg",
+   "url": "https://www.instagram.com/p/DhAgO97Ti08/"
   }
  ]
 }
