@@ -5,37 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>テストページ｜AI mania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px;background:#F4F4F2;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
-.box{width:100%;max-width:360px;background:#fff;border:1px solid #DDDDD8;border-radius:12px;padding:32px 28px 28px}
-h1{margin:0 0 6px;font-size:18px;font-weight:700}
-p.lead{margin:0 0 20px;font-size:13px;color:#666}
-label{display:block;font-size:12px;color:#666;margin-bottom:6px}
-input{width:100%;height:46px;border:1px solid #CFCFCA;border-radius:8px;padding:0 14px;font-size:16px;outline:none;transition:border-color .2s}
-input:focus{border-color:#222}
-button{width:100%;height:46px;margin-top:12px;border:0;border-radius:8px;background:#222;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-button:hover{background:#444}
-.msg{min-height:20px;margin-top:12px;font-size:13px;color:#666}
-.msg.ng{color:#D03A2B}.msg.ok{color:#1E8E4F}
-.shake{animation:shake .3s}
-@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-.note{margin:18px 0 0;font-size:11px;color:#999;text-align:center}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px;background:#F6F3EE;color:#1d1d24;font-family:"Zen Maru Gothic",-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(#1d1d24 1px,transparent 1.2px);background-size:22px 22px;opacity:.08;pointer-events:none}
+.bl{position:fixed;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;animation:fl 12s ease-in-out infinite alternate}
+.bl.a{width:360px;height:360px;background:#C9F25B;left:-90px;top:-80px}
+.bl.b{width:420px;height:420px;background:#FFB7D2;right:-120px;bottom:-140px;animation-delay:-5s}
+.bl.c{width:260px;height:260px;background:#9FD8FF;right:12%;top:8%;animation-delay:-9s;opacity:.4}
+@keyframes fl{to{transform:translate(40px,30px) scale(1.08)}}
+.stage{position:relative;width:100%;max-width:380px}
+.bot{position:relative;z-index:2;width:132px;height:112px;margin:0 auto -26px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.bot .ant{position:absolute;left:50%;top:-18px;width:3px;height:20px;margin-left:-1.5px;background:#1d1d24;border-radius:2px}
+.bot .ant::after{content:"";position:absolute;left:50%;top:-9px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#FF5C8A;border:3px solid #1d1d24;animation:pulse 2.2s infinite}
+@keyframes pulse{50%{background:#C9F25B}}
+.bot .head{position:absolute;inset:0;background:#fff;border:3px solid #1d1d24;border-radius:46px 46px 40px 40px;box-shadow:6px 6px 0 #1d1d24}
+.bot .face{position:absolute;left:18px;right:18px;top:22px;height:50px;background:#1d1d24;border-radius:24px;overflow:hidden}
+.bot .eye{position:absolute;top:14px;width:16px;height:20px;border-radius:10px;background:#C9F25B;transition:height .15s,top .15s;box-shadow:0 0 10px #C9F25B}
+.bot .eye.l{left:22px}.bot .eye.r{right:22px}
+.bot .eye i{position:absolute;left:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#1d1d24;transition:transform .08s}
+.bot .cheek{position:absolute;bottom:14px;width:16px;height:9px;border-radius:50%;background:#FFB7D2}
+.bot .cheek.l{left:10px}.bot .cheek.r{right:10px}
+.bot .mouth{position:absolute;left:50%;bottom:6px;width:22px;height:9px;margin-left:-11px;border:3px solid #1d1d24;border-top:0;border-radius:0 0 14px 14px;transition:.3s}
+.bot .hand{position:absolute;top:44px;width:34px;height:30px;background:#fff;border:3px solid #1d1d24;border-radius:16px;transition:transform .35s cubic-bezier(.3,1.5,.5,1);z-index:3}
+.bot .hand.l{left:-14px;transform:translate(0,50px) rotate(-20deg)}
+.bot .hand.r{right:-14px;transform:translate(0,50px) rotate(20deg)}
+body.peek .bot .hand.l{transform:translate(34px,-18px) rotate(10deg)}
+body.peek .bot .hand.r{transform:translate(-34px,-18px) rotate(-10deg)}
+body.blink .bot .eye{height:3px;top:22px}
+body.sad .bot .mouth{border-top:3px solid #1d1d24;border-bottom:0;border-radius:14px 14px 0 0;bottom:2px}
+body.sad .bot .eye{background:#9FD8FF;box-shadow:0 0 10px #9FD8FF}
+body.unlocked .bot{transform:translateY(-10px) rotate(-4deg)}
+body.unlocked .bot .eye{height:10px;top:20px;border-radius:10px 10px 4px 4px}
+body.unlocked .bot .eye i{display:none}
+body.unlocked .bot .mouth{width:30px;height:15px;margin-left:-15px;background:#FF5C8A}
+.box{position:relative;width:100%;background:#fff;border:3px solid #1d1d24;border-radius:28px;padding:42px 28px 24px;box-shadow:6px 6px 0 #1d1d24}
+.tag{position:absolute;right:18px;top:-15px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;background:#C9F25B;border:3px solid #1d1d24;border-radius:20px;padding:3px 12px;transform:rotate(4deg)}
+h1{margin:0 0 4px;font-size:22px;font-weight:900;letter-spacing:.04em;text-align:center}
+h1 .mark{background:linear-gradient(transparent 60%,#FFB7D2 60%)}
+p.lead{margin:0 0 20px;font-size:13px;color:#6b6b76;text-align:center}
+label{display:block;font-size:12px;font-weight:700;color:#1d1d24;margin-bottom:6px}
+input{width:100%;height:52px;border:3px solid #1d1d24;border-radius:16px;padding:0 16px;font-size:18px;font-family:"Space Grotesk",sans-serif;letter-spacing:.18em;outline:none;background:#FBFAF7;transition:box-shadow .2s,background .2s}
+input:focus{background:#fff;box-shadow:0 0 0 4px #C9F25B}
+button{width:100%;height:54px;margin-top:14px;border:3px solid #1d1d24;border-radius:16px;background:#1d1d24;color:#fff;font-size:16px;font-weight:900;font-family:inherit;letter-spacing:.1em;cursor:pointer;box-shadow:0 5px 0 #FF5C8A;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 0 #FF5C8A}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #FF5C8A}
+.msg{min-height:22px;margin-top:12px;font-size:13px;font-weight:700;color:#6b6b76;text-align:center}
+.msg.ng{color:#E0446C}.msg.ok{color:#2E9B5F}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px) rotate(-1deg)}50%{transform:translateX(6px) rotate(1deg)}75%{transform:translateX(-3px)}}
+.note{margin:16px 0 0;font-size:11px;color:#9a9aa3;text-align:center;font-family:"Space Grotesk","Zen Maru Gothic",sans-serif;letter-spacing:.04em}
+.note b{color:#1d1d24}
+.conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;animation:cf 1.6s ease-in forwards;z-index:9}
+@keyframes cf{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.9}}
 .wipe{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="box">
- <h1>テストページ</h1>
- <p class="lead">お知らせしたパスワードを入力してください。</p>
+<span class="bl a"></span><span class="bl b"></span>
+<div class="stage">
+ <div class="bot" aria-hidden="true"><span class="ant"></span><span class="head"><span class="face"><span class="eye l"><i></i></span><span class="eye r"><i></i></span></span><span class="cheek l"></span><span class="cheek r"></span><span class="mouth"></span></span><span class="hand l"></span><span class="hand r"></span></div>
+ <div class="box">
+ <span class="tag">AI mania</span>
+ <h1><span class="mark">テストページ</span></h1>
+ <p class="lead">お知らせしたパスワードを入力してください。<br>（見ないようにしておきますね）</p>
  <form id="frm" autocomplete="off">
   <label for="pin">パスワード</label>
   <input id="pin" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <button type="submit">表示する</button>
+  <button type="submit">ひらく</button>
   <div class="msg" id="msg" role="status"></div>
  </form>
- <p class="note">AI mania｜検索エンジンには表示されないページです</p>
+ <p class="note"><b>AI mania</b>｜検索エンジンには表示されないページです</p>
+ </div>
 </div>
 <div class="wipe" id="wipe"></div>
 <script>
@@ -136,6 +180,16 @@ function success(){
 }
 inp.focus();
 
+})();
+</script>
+<script>
+(function(){var B=document.body,inp=document.getElementById('pin'),msg=document.getElementById('msg'),eyes=[].slice.call(document.querySelectorAll('.bot .eye i'));
+addEventListener('pointermove',function(e){eyes.forEach(function(p){var r=p.parentNode.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;p.style.transform='translate('+(dx/d*4)+'px,'+(dy/d*5)+'px)'})});
+inp.addEventListener('focus',function(){B.classList.add('peek')});inp.addEventListener('blur',function(){B.classList.remove('peek')});
+setInterval(function(){if(B.classList.contains('peek'))return;B.classList.add('blink');setTimeout(function(){B.classList.remove('blink')},140)},3400);
+var cols=['#C9F25B','#FF5C8A','#9FD8FF','#FFB7D2','#1d1d24'],fired=false;
+new MutationObserver(function(){B.classList.toggle('sad',msg.classList.contains('ng'));if(B.classList.contains('unlocked')&&!fired){fired=true;B.classList.remove('peek');for(var k=0;k<46;k++){var c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cols[k%5];c.style.setProperty('--dx',(Math.random()*160-80)+'px');c.style.setProperty('--r',(Math.random()*720)+'deg');c.style.animationDelay=(Math.random()*.4)+'s';B.appendChild(c)}}}).observe(B,{attributes:true,attributeFilter:['class'],subtree:true,childList:false});
+new MutationObserver(function(){B.classList.toggle('sad',msg.classList.contains('ng'))}).observe(msg,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body>
