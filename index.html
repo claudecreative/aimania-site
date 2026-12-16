@@ -776,7 +776,7 @@ var heroEl=document.querySelector('.hero');function place(){var hr=heroEl.getBou
  for(var i=0;i<TW.length;i++){var r=TW[i][0].getBoundingClientRect();if(r.bottom<my-R||r.top>my+R){TW[i][1].style.setProperty('--lx','-999px');continue}TW[i][1].style.setProperty('--lx',(mx-r.left)+'px');TW[i][1].style.setProperty('--ly',(my-r.top)+'px')}}
 addEventListener('pointermove',function(e){if(st)return;mx=e.clientX;my=e.clientY;last=performance.now();place()},{passive:true});
 addEventListener('scroll',place,{passive:true});
-document.getElementById('xbtn').addEventListener('click',function(){document.body.classList.toggle('xray');this.textContent=document.body.classList.contains('xray')?'AI SCOPE：元にもどす [X]':'AI EYE：ぜんぶ見る [X]'});
+document.getElementById('xbtn').addEventListener('click',function(){document.body.classList.toggle('xray');this.textContent=document.body.classList.contains('xray')?'元にもどす [X]':'ぜんぶ見る [X]'});
 addEventListener('keydown',function(e){if((e.key==='x'||e.key==='X')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))document.getElementById('xbtn').click()});
 function blink(){var de=document.documentElement,k=0,seq=[.6,.15,.05,.15,.6,1];(function f(){de.style.setProperty('--ey',seq[k++]);if(k<seq.length)setTimeout(f,35)})();setTimeout(blink,2500+Math.random()*3500)}
 if(!st)setTimeout(blink,2000);
