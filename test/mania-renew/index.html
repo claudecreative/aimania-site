@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_mania-renew_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_mania-renew_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=29ad64f8/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_mania-renew_ok","1")}catch(e){}try{document.cookie="aim_mania-renew_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI mania inc. — Stay hungry, Stay mania.（リニューアル案）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=DotGothic16&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D1D1F;--paper:#F6F3EA;--plat:#E7E2D5;--mute:#5A5A5A;--b:#2F5BEA;--y:#FFD21F;--r:#FF4B3A;--g:#19C25F;--p:#FF8DEA;--line:#d9d3c4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.w{max-width:1120px;margin:0 auto;padding:0 40px}
+.serif{font-family:'EB Garamond',serif}
+.px{font-family:'DotGothic16',monospace;letter-spacing:.08em}
+.mc{font-family:'Shippori Mincho',serif;font-weight:500}
+.chr{--c:#fff;--a:#FF4B3A;--top:linear-gradient(var(--a) 0 0) 5em 0/2em 1em no-repeat,linear-gradient(#1D1D1F 0 0) 5em 1em/2em 1em no-repeat;--body:linear-gradient(var(--c) 0 0) 3em 3em/6em 1em no-repeat,linear-gradient(var(--c) 0 0) 2em 4em/8em 5em no-repeat;display:block;width:12em;height:12em;background:
+linear-gradient(#1D1D1F 0 0) 4em 5em/1em 2em no-repeat,linear-gradient(#1D1D1F 0 0) 7em 5em/1em 2em no-repeat,
+linear-gradient(#1D1D1F 0 0) 5em 7em/2em 1em no-repeat,var(--top),var(--body),
+linear-gradient(#1D1D1F 0 0) 3em 2em/6em 1em no-repeat,linear-gradient(#1D1D1F 0 0) 2em 3em/1em 1em no-repeat,linear-gradient(#1D1D1F 0 0) 9em 3em/1em 1em no-repeat,
+linear-gradient(#1D1D1F 0 0) 1em 4em/1em 5em no-repeat,linear-gradient(#1D1D1F 0 0) 10em 4em/1em 5em no-repeat,linear-gradient(#1D1D1F 0 0) 2em 9em/8em 1em no-repeat,
+linear-gradient(#1D1D1F 0 0) 3em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 0 0) 7em 10em/2em 1em no-repeat,linear-gradient(#1D1D1F 0 0) 2em 11em/3em 1em no-repeat,linear-gradient(#1D1D1F 0 0) 7em 11em/3em 1em no-repeat}
+.cat{--top:linear-gradient(#1D1D1F 0 0) 2em 0/2em 2em no-repeat,linear-gradient(#1D1D1F 0 0) 8em 0/2em 2em no-repeat}
+.horn{--top:linear-gradient(var(--a) 0 0) 3em 0/1em 2em no-repeat,linear-gradient(var(--a) 0 0) 8em 0/1em 2em no-repeat}
+.rb{--c:#FFD21F}
+.rbw{background:linear-gradient(90deg,#2F5BEA 0 20%,#FFD21F 20% 40%,#FF4B3A 40% 60%,#19C25F 60% 80%,#FF8DEA 80%)}
+.hop{animation:hop .5s steps(2) infinite}
+.jump{animation:jump 1.1s steps(6) infinite}
+.wig{animation:wig .6s steps(2) infinite}
+.spin{animation:spin 1s steps(4) infinite}
+.mq{display:flex;width:max-content;animation:mq 26s linear infinite}
+@keyframes walk{from{left:-90px}to{left:100%}}
+@keyframes hop{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-44px)}}
+@keyframes wig{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes spin{0%{transform:scaleX(1)}25%{transform:scaleX(.3)}50%{transform:scaleX(-1)}75%{transform:scaleX(.3)}}
+
+.rbw6{height:6px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;font-weight:700;padding:16px 30px;border-radius:999px;font-size:15px;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 0 var(--y)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 0 var(--y)}
+.btn.lt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn .ar{font-family:'EB Garamond';font-size:20px;line-height:1}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:13px}
+.tag i{width:28px;height:6px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:rgba(246,243,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;height:72px;gap:34px;max-width:1240px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'EB Garamond';font-weight:600;font-size:23px;letter-spacing:-.01em}
+.hd nav{display:flex;gap:28px;margin-left:auto;font-size:14px;font-weight:500}
+.hd nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--y)}
+.hd .btn{padding:11px 22px;font-size:14px}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:110px 0 0;overflow:hidden}
+.hero .eb{font-size:14px;color:var(--mute)}
+.hero h1{font-family:'EB Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(64px,10.5vw,150px);line-height:.98;letter-spacing:-.035em;margin-top:26px}
+.hero h1 span{display:block}
+.hero h1 .m{position:relative;display:inline-block}
+.hero h1 .m::after{content:"";position:absolute;left:2%;right:2%;bottom:.02em;height:.09em;background:linear-gradient(90deg,var(--b) 0 20%,var(--y) 20% 40%,var(--r) 40% 60%,var(--g) 60% 80%,var(--p) 80%);z-index:-1;transform-origin:left;animation:draw 1.4s 1s cubic-bezier(.7,0,.2,1) both}
+@keyframes draw{from{transform:scaleX(0)}}
+.hero .jp{font-family:'Shippori Mincho',serif;font-weight:500;font-size:clamp(20px,2.2vw,28px);letter-spacing:.14em;margin-top:40px}
+.hero .lead{max-width:34em;margin:22px auto 0;color:var(--mute);font-size:15.5px}
+.hero .bt{display:flex;gap:14px;justify-content:center;margin-top:38px}
+.hero .stage{position:relative;height:250px;margin-top:70px}
+.hero .floor{position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--plat);border-top:2px solid var(--ink)}
+.hero .ch{position:absolute;bottom:44px}
+.hero .bub{position:absolute;bottom:118px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.hero .bub::after{content:"";position:absolute;left:18px;bottom:-9px;width:12px;height:12px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.mac{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:230px}
+.mac .bd{background:var(--plat);border:2px solid var(--ink);border-radius:14px 14px 4px 4px;padding:16px 16px 34px;box-shadow:6px 6px 0 var(--ink)}
+.mac .sc{background:#fff;border:2px solid var(--ink);border-radius:6px;height:130px;display:grid;place-items:center;position:relative;overflow:hidden}
+.mac .sc .t{font-family:'DotGothic16';font-size:13px;line-height:1.6;text-align:center}
+.mac .sc .cur{display:inline-block;width:8px;height:14px;background:var(--ink);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.mac .slot{position:absolute;right:28px;bottom:14px;width:46px;height:5px;background:var(--ink);border-radius:2px}
+.mac .rbm{position:absolute;left:22px;bottom:12px;width:18px;height:10px}
+
+/* manifesto */
+.mani{background:var(--ink);color:#fff;padding:140px 0;position:relative;overflow:hidden}
+.mani .w{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.mani h2{font-family:'EB Garamond';font-style:italic;font-weight:400;font-size:84px;line-height:1;letter-spacing:-.03em}
+.mani h2 small{display:block;font-family:'DotGothic16';font-style:normal;font-size:13px;letter-spacing:.2em;color:var(--y);margin-bottom:26px}
+.mani .poem p{font-family:'Shippori Mincho',serif;font-size:20px;line-height:2.25;letter-spacing:.1em}
+.mani .poem p+p{margin-top:28px}
+.mani .poem .sig{font-family:'EB Garamond';font-style:italic;font-size:26px;margin-top:40px;letter-spacing:0}
+.mani .rbv{position:absolute;right:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--b) 0 20%,var(--y) 20% 40%,var(--r) 40% 60%,var(--g) 60% 80%,var(--p) 80%)}
+
+/* 10 words */
+.ten{padding:140px 0;overflow:hidden}
+.hh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px}
+.hh h2{font-family:'EB Garamond';font-weight:400;font-size:66px;line-height:1.02;letter-spacing:-.03em}
+.hh h2 em{font-style:italic}
+.hh p{max-width:25em;color:var(--mute);font-size:15px}
+.cards{display:flex;gap:20px;margin-top:60px;overflow-x:auto;padding:6px 40px 26px max(40px,calc((100vw - 1040px)/2));scroll-snap-type:x mandatory;scroll-padding-left:max(40px,calc((100vw - 1040px)/2));scrollbar-width:none;cursor:grab}
+.cards::-webkit-scrollbar{display:none}
+.wd{flex:0 0 300px;height:380px;scroll-snap-align:start;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:26px 26px 24px;display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s}
+.wd:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
+.wd .no{font-family:'DotGothic16';font-size:13px;display:flex;justify-content:space-between}
+.wd .en{font-family:'EB Garamond';font-weight:600;font-size:38px;line-height:1.02;letter-spacing:-.02em;margin-top:auto;text-transform:uppercase}
+.wd .ja{font-size:14px;color:var(--mute);margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);line-height:1.8}
+.wd .ic{position:absolute;right:22px;top:52px}
+.wd.k{background:var(--ink);color:#fff}.wd.k .ja{color:#c9c6bd;border-color:#444}
+.wd.y{background:var(--y)}.wd.b{background:var(--b);color:#fff}.wd.b .ja{color:#dfe6ff;border-color:#6b8af0}
+.wd.r{background:var(--r);color:#fff}.wd.r .ja{color:#ffe0dc;border-color:#ff8a7d}
+.wd.g{background:var(--g)}.wd.p{background:var(--p)}
+.drag{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--mute);margin-top:4px}
+.drag i{width:60px;height:2px;background:var(--ink)}
+
+/* what we do */
+.do{background:#fff;padding:140px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.pil{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border:2px solid var(--ink);border-radius:22px;overflow:hidden}
+.pil article{padding:40px 34px 38px;position:relative}
+.pil article+article{border-left:2px solid var(--ink)}
+.pil .top{display:flex;justify-content:space-between;align-items:flex-start}
+.pil .vb{font-family:'Shippori Mincho',serif;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:.06em}
+.pil .vb small{display:block;font-family:'EB Garamond';font-style:italic;font-weight:400;font-size:22px;letter-spacing:0;margin-top:8px}
+.pil .bar{height:8px;margin:26px 0 24px;border-radius:4px}
+.pil .ds{font-size:14.5px;color:var(--mute)}
+.pil ul{list-style:none;margin-top:24px;display:grid;gap:10px}
+.pil li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:12px 16px;font-weight:700;font-size:14.5px}
+.pil li span{font-weight:400;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.pil .new{position:absolute;right:30px;top:-1px;background:var(--r);color:#fff;font-family:'DotGothic16';font-size:12px;padding:3px 10px;border-radius:0 0 8px 8px}
+.pil article.hl{background:#FFFBE6}
+
+/* live */
+.live{padding:140px 0}
+.live .w{display:grid;grid-template-columns:1fr 560px;gap:70px;align-items:center}
+.live h2{font-family:'Shippori Mincho',serif;font-weight:500;font-size:40px;line-height:1.55;letter-spacing:.06em;margin-top:18px}
+.live .ld{color:var(--mute);margin-top:22px}
+.live .pts{margin-top:30px;display:grid;gap:14px}
+.live .pts div{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center}
+.live .pts i{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);display:grid;place-items:center;font-style:normal;font-family:'DotGothic16'}
+.live .pts b{display:block}
+.live .pts small{color:var(--mute);font-size:13.5px}
+.win{background:#fff;border:2px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.win .tb{height:34px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:10px;padding:0 12px;background:repeating-linear-gradient(var(--ink) 0 1px,transparent 1px 4px) center/calc(100% - 24px) 16px no-repeat,#fff;position:relative}
+.win .tb b{position:absolute;left:50%;transform:translateX(-50%);background:#fff;padding:0 12px;font-family:'DotGothic16';font-weight:400;font-size:13px}
+.win .tb i{width:16px;height:16px;border:2px solid var(--ink);background:#fff;position:relative;z-index:1}
+.win .bd{padding:20px 22px;font-family:'DotGothic16';font-size:14px;line-height:2;height:330px;overflow:hidden;position:relative}
+.win .bd p{white-space:nowrap;opacity:0;transform:translateY(6px);animation:ln .4s forwards}
+.win .bd p span{display:inline-block;min-width:62px;color:#8a8577}
+.win .bd .ok{color:var(--g)}.win .bd .y{background:var(--y);padding:0 4px}
+@keyframes ln{to{opacity:1;transform:none}}
+.win .ft{border-top:2px solid var(--ink);padding:10px 16px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;font-family:'DotGothic16'}
+
+/* works */
+.works{background:var(--plat);padding:120px 0;border-top:2px solid var(--ink)}
+.wl{margin-top:50px;border-top:2px solid var(--ink)}
+.wl a{display:grid;grid-template-columns:80px 1fr 1.2fr 60px;gap:24px;align-items:center;padding:26px 6px;border-bottom:1px solid #bfb8a6;transition:background .2s,padding .2s}
+.wl a:hover{background:#fff;padding-left:18px}
+.wl .yr{font-family:'DotGothic16';font-size:13px}
+.wl .nm{font-family:'Shippori Mincho',serif;font-weight:700;font-size:20px;line-height:1.5}
+.wl .ds{font-size:14px;color:var(--mute)}
+.wl .ar{font-family:'EB Garamond';font-size:30px;text-align:right}
+.wl .ch{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.wl .ch span{font-size:11.5px;border:1px solid var(--ink);border-radius:999px;padding:0 10px}
+
+/* motto */
+.motto{padding:130px 0;text-align:center}
+.motto .row{display:flex;justify-content:center;gap:16px;margin-top:40px;flex-wrap:wrap}
+.motto .row div{border:2px solid var(--ink);border-radius:999px;padding:16px 36px;font-family:'Shippori Mincho',serif;font-weight:700;font-size:28px;letter-spacing:.14em;background:#fff;position:relative}
+.motto .row div:nth-child(1){box-shadow:5px 5px 0 var(--b)}.motto .row div:nth-child(2){box-shadow:5px 5px 0 var(--y)}.motto .row div:nth-child(3){box-shadow:5px 5px 0 var(--r)}
+.motto p.s{color:var(--mute);margin-top:30px}
+
+/* cta */
+.cta{background:var(--y);border-top:2px solid var(--ink);padding:120px 0 0;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-family:'EB Garamond';font-style:italic;font-weight:400;font-size:clamp(54px,8vw,110px);line-height:1;letter-spacing:-.03em}
+.cta p{font-family:'Shippori Mincho',serif;font-size:22px;letter-spacing:.12em;margin-top:26px}
+.cta .bt{display:flex;justify-content:center;gap:14px;margin-top:36px}
+.cta .parade{position:relative;height:130px;margin-top:60px;border-top:2px solid var(--ink);background:#fff}
+.walker{position:absolute;bottom:16px;animation:walk linear infinite}
+.ft{background:var(--ink);color:#d8d4c8;padding:60px 0 36px;font-size:13px}
+.ft .w{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.ft .logo{color:#fff}
+.ft nav{display:flex;gap:22px}
+.ft .cp{margin-top:6px;font-family:'DotGothic16';font-size:12px;color:#8f8b80}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hop,.jump,.wig,.walker,.mq{animation:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== 表裏 (classic / AI) ===== */
+.hero{--x:62%;--y:36%;--rad:150px}
+.hero .face{position:relative;z-index:1}
+.hero .back{position:absolute;inset:0;z-index:2;background:#0B0D12;color:#E9F1FF;clip-path:circle(var(--rad) at var(--x) var(--y));transition:clip-path .08s linear;pointer-events:none;
+ background-image:linear-gradient(rgba(124,203,238,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(124,203,238,.08) 1px,transparent 1px);background-size:28px 28px;text-align:center;padding-top:110px}
+.hero .back .eb{font-family:'JetBrains Mono';font-size:13px;color:#7CCBEE}
+.hero .back .code{font-family:'JetBrains Mono',monospace;font-weight:300;font-size:clamp(42px,6.6vw,96px);line-height:1.22;letter-spacing:-.04em;margin-top:30px}
+.hero .back .code b{font-weight:500;color:#FFD21F}
+.hero .back .code i{font-style:normal;color:#FF8DEA}
+.hero .back .code .c{display:inline-block;width:.5em;height:.9em;background:#19C25F;vertical-align:-.08em;animation:bl 1s steps(1) infinite}
+.hero .back .jp{font-family:'JetBrains Mono','DotGothic16';font-size:clamp(14px,1.4vw,17px);letter-spacing:.06em;color:#9FB0C8;margin-top:34px}
+.hero .back .tok{position:absolute;font-family:'JetBrains Mono';font-size:11px;color:#7CCBEE;border:1px solid rgba(124,203,238,.5);padding:2px 8px;border-radius:4px;background:rgba(11,13,18,.8)}
+.hero .back .tok em{font-style:normal;color:#19C25F}
+.hero .back svg.att{position:absolute;inset:0;width:100%;height:100%}
+.hero .ring{position:absolute;z-index:3;left:var(--x);top:var(--y);width:calc(var(--rad)*2);height:calc(var(--rad)*2);transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 6px rgba(255,210,31,.55);pointer-events:none;transition:left .08s linear,top .08s linear}
+.hero .ring span{position:absolute;left:50%;top:-30px;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:'DotGothic16';font-size:11px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.hero .hint{font-family:'DotGothic16';font-size:12px;color:var(--mute);margin-top:18px}
+.wd{perspective:1200px;background:none!important;border:0;padding:0;box-shadow:none!important}
+.wd:hover{transform:none}
+.wd .in2{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.wd:hover .in2,.wd.fl .in2{transform:rotateY(180deg)}
+.wd .fc,.wd .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);border-radius:18px;padding:26px 26px 24px;display:flex;flex-direction:column;background:#fff}
+.wd.k .fc{background:var(--ink);color:#fff}.wd.y .fc{background:var(--y)}.wd.b .fc{background:var(--b);color:#fff}.wd.r .fc{background:var(--r);color:#fff}.wd.g .fc{background:var(--g)}.wd.p .fc{background:var(--p)}
+.wd .bk{transform:rotateY(180deg);background:#0B0D12;color:#E9F1FF;font-family:'JetBrains Mono',monospace;background-image:linear-gradient(rgba(124,203,238,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(124,203,238,.08) 1px,transparent 1px);background-size:22px 22px}
+.wd .bk .pr{font-size:12px;color:#7CCBEE}
+.wd .bk .fn{font-size:21px;line-height:1.35;margin-top:auto;word-break:break-all}
+.wd .bk .fn b{color:#FFD21F;font-weight:500}
+.wd .bk .st{font-size:11.5px;color:#19C25F;margin-top:16px;padding-top:12px;border-top:1px dashed #2b3240}
+.flipnote{display:inline-flex;align-items:center;gap:8px}
+.flipnote b{font-family:'DotGothic16';font-weight:400;border:1.5px solid var(--ink);border-radius:6px;padding:0 8px;font-size:12px}
+.wd .fc .en{margin-top:auto}
+@media (max-width:760px){.hero{--rad:96px}.hero .back{padding-top:70px}.hero .back .tok{display:none}}
+
+/* ===== retro game / gacha ===== */
+.hud{background:var(--ink);color:#fff;font-family:'DotGothic16';font-size:13px;letter-spacing:.14em}
+.hud .w{display:flex;align-items:center;gap:30px;height:34px;max-width:1240px}
+.hud b{font-weight:400;color:var(--y)}
+.hud .ic{margin-left:auto;animation:bl 1s steps(1) infinite;color:var(--p)}
+.hud .hp{color:var(--r);letter-spacing:.05em}
+.stg{display:inline-flex;align-items:center;gap:10px;font-family:'DotGothic16';font-size:12.5px;letter-spacing:.16em;background:var(--ink);color:#fff;padding:3px 12px 3px 8px;border-radius:4px;margin-bottom:22px}
+.stg::before{content:"";width:10px;height:10px;background:var(--y);box-shadow:12px 0 0 -2px transparent;clip-path:polygon(0 0,100% 50%,0 100%)}
+.gacha{background:var(--b);color:#fff;padding:130px 0;position:relative;overflow:hidden;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+ background-image:radial-gradient(rgba(255,255,255,.14) 2px,transparent 2.5px);background-size:26px 26px}
+.gacha .w{display:grid;grid-template-columns:1fr 440px;gap:80px;align-items:center}
+.gacha .stg{background:#fff;color:var(--ink)}
+.gacha h2{font-family:'EB Garamond';font-style:italic;font-weight:400;font-size:80px;line-height:1;letter-spacing:-.03em}
+.gacha h2 small{display:block;font-family:'Shippori Mincho',serif;font-style:normal;font-size:24px;letter-spacing:.12em;margin-top:22px}
+.gacha .ld{margin-top:22px;color:#dfe6ff;max-width:26em}
+.gacha .res{margin-top:34px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:22px 26px;min-height:150px;position:relative}
+.gacha .res .rk{position:absolute;right:18px;top:-14px;font-family:'DotGothic16';font-size:12px;background:var(--r);color:#fff;padding:2px 10px;border-radius:4px}
+.gacha .res .k{font-family:'DotGothic16';font-size:12px;color:var(--mute);letter-spacing:.14em}
+.gacha .res .t{font-family:'Shippori Mincho',serif;font-weight:700;font-size:26px;margin-top:4px}
+.gacha .res .d{font-size:14px;color:var(--mute);margin-top:6px}
+.gacha .res.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.gm{position:relative;width:360px;margin:0 auto}
+.gm .dome{position:relative;width:360px;height:300px;border:3px solid var(--ink);border-radius:180px 180px 16px 16px;background:rgba(255,255,255,.88);overflow:hidden;box-shadow:inset -18px -10px 0 rgba(0,0,0,.05)}
+.gm .dome::after{content:"";position:absolute;left:44px;top:34px;width:40px;height:90px;border-radius:40px;background:rgba(255,255,255,.9);transform:rotate(24deg)}
+.gm .cap{position:absolute;width:62px;height:62px;border-radius:50%;border:3px solid var(--ink);background:linear-gradient(var(--cc) 0 50%,#fff 50%);transition:transform .4s}
+.gm.shake .cap{animation:jig .12s steps(2) 6}
+@keyframes jig{50%{transform:translate(3px,-4px) rotate(8deg)}}
+.gm .body{position:relative;height:200px;background:var(--r);border:3px solid var(--ink);border-top:0;border-radius:0 0 22px 22px;margin:0 18px}
+.gm .lbl{position:absolute;left:22px;top:18px;background:var(--y);color:var(--ink);border:2px solid var(--ink);font-family:'DotGothic16';font-size:13px;padding:2px 10px;border-radius:4px}
+.gm .knob{position:absolute;left:50%;top:56px;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:pointer;transition:transform .7s cubic-bezier(.4,1.5,.5,1)}
+.gm .knob::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:18px;margin-left:-9px;background:var(--ink);border-radius:8px}
+.gm .slot{position:absolute;right:24px;bottom:22px;width:84px;height:64px;background:var(--ink);border-radius:10px 10px 4px 4px}
+.gm .coin{position:absolute;right:30px;top:24px;width:12px;height:44px;background:var(--ink);border-radius:6px}
+.gm .drop{position:absolute;right:36px;bottom:30px;width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:linear-gradient(var(--dc,#FFD21F) 0 50%,#fff 50%);opacity:0}
+.gm .drop.go{animation:drop .7s cubic-bezier(.5,0,.6,1.4) forwards}
+@keyframes drop{0%{opacity:1;transform:translateY(-90px) rotate(-90deg)}100%{opacity:1;transform:none}}
+.gm .leg{display:flex;justify-content:space-between;margin:0 40px}
+.gm .leg i{width:36px;height:18px;background:var(--ink);border-radius:0 0 6px 6px}
+.gbtn{display:flex;justify-content:center;margin-top:26px}
+.gbtn button{font:inherit;font-family:'DotGothic16';font-size:18px;letter-spacing:.14em;background:var(--y);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:14px 34px;box-shadow:0 6px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.gbtn button:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+.gm .chr{position:absolute}
+@media (max-width:760px){
+ .hud .w{gap:14px;font-size:11px;white-space:nowrap;overflow:hidden}.hud .hs,.hud .hp,.hud .sg{display:none}
+ .gacha{padding:90px 0}.gacha .w{grid-template-columns:1fr;gap:50px}.gacha h2{font-size:52px}.gacha h2 small{font-size:18px}
+ .gm{transform:scale(.84);transform-origin:top center;margin-bottom:-80px}
+}
+
+@media (max-width:760px){
+ .w{padding:0 22px}
+ .hd nav{display:none}.hd .w{height:62px}.logo{font-size:20px}.hd .btn{margin-left:auto}
+ .hero{padding-top:70px}
+ .hero .lead{font-size:14px}
+ .hero .bt{flex-direction:column;align-items:center}
+ .hero .stage{height:220px;margin-top:50px}
+ .mac{width:190px}.mac .sc{height:104px}.mac .sc .t{font-size:11px}
+ .hero .bub{display:none}
+ .mani{padding:90px 0}.mani .w{grid-template-columns:1fr;gap:40px}.mani h2{font-size:54px}.mani .poem p{font-size:16px}
+ .ten,.do,.live{padding:90px 0}
+ .hh{flex-direction:column;align-items:flex-start;gap:16px}.hh h2{font-size:44px}
+ .cards{padding-left:22px;scroll-padding-left:22px}
+ .wd{flex-basis:260px;height:340px}.wd .en{font-size:32px}
+ .pil{grid-template-columns:1fr}.pil article+article{border-left:0;border-top:2px solid var(--ink)}.pil .vb{font-size:36px}
+ .live .w{grid-template-columns:1fr;gap:44px}.live h2{font-size:27px}
+ .win .bd{font-size:12px;height:300px;padding:16px}.win .bd p span{min-width:50px}
+ .works{padding:90px 0}
+ .wl a{grid-template-columns:1fr 30px;gap:6px 12px}.wl .yr{grid-column:1/-1}.wl .ds{grid-column:1/2}.wl .ar{grid-row:2/4;grid-column:2}
+ .motto{padding:90px 0}.motto .row div{font-size:20px;padding:12px 26px}
+ .cta{padding-top:90px}.cta p{font-size:17px}.cta .bt{flex-direction:column;align-items:center}
+ .ft .w{flex-direction:column;align-items:flex-start}.ft nav{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="hud" aria-hidden="true"><div class="w"><span>1UP <b>004210</b></span><span class="hs">HI-SCORE <b>999999</b></span><span class="sg">STAGE <b>01</b> POLICY</span><span class="hp">♥♥♥</span><span class="ic">INSERT COIN ▶ 相談する</span></div></div>
+<header class="hd"><div class="w">
+ <a class="logo" href="#"><span class="chr rb" aria-hidden="true" style="font-size:2px"></span>AI mania inc.</a>
+ <nav><a href="#manifesto">ポリシー</a><a href="#gacha">ガチャ</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">事例</a><a href="#motto">モットー</a></nav>
+ <a class="btn" href="#contact">相談する</a>
+</div></header>
+
+<section class="hero" id="hero">
+ <div class="w face">
+  <p class="eb px">AI mania inc. ／ OUR POLICY</p>
+  <h1><span>Stay hungry,</span><span>Stay <span class="m">mania.</span></span></h1>
+  <p class="jp">AIに、いちばん夢中な会社でいよう。</p>
+  <p class="lead">新しいAIが出たら、その日のうちにさわってみる。<br>つくるのも、まわすのも、そだてるのも。<br>あなたの会社の「AIでできること」を、となりで一緒にふやしていきます。</p>
+  <div class="bt"><a class="btn" href="#contact">まずは話してみる <span class="ar">→</span></a><a class="btn lt" href="#do">できることを見る</a></div>
+  <p class="hint">↑ 見出しにカーソルを当てると、AIの「裏側」が見えます</p>
+ </div>
+ 
+ <div class="back" aria-hidden="true">
+  <p class="eb">// ai_mania.policy — same words, other side</p>
+  <p class="code"><b>stay</b>.hungry();<br><b>stay</b>.mania<i>(∞)</i>;<span class="c"></span></p>
+  <p class="jp">&gt; ai.most_curious_company = true</p>
+  <svg class="att" viewBox="0 0 1440 700" preserveAspectRatio="none"><g fill="none" stroke="#7CCBEE" stroke-opacity=".35" stroke-width="1"><path d="M430 250 C 600 150, 840 150, 1010 250"/><path d="M500 400 C 700 330, 860 330, 1020 400"/><path d="M430 250 C 600 380, 800 420, 1000 420"/></g></svg>
+  <span class="tok" style="left:22%;top:23%">token: "Stay" <em>p=0.98</em></span>
+  <span class="tok" style="left:70%;top:20%">token: "hungry" <em>p=0.91</em></span>
+  <span class="tok" style="left:71%;top:50%">token: "mania" <em>p=1.00</em></span>
+  <span class="tok" style="left:15%;top:52%">model: always_latest</span>
+ </div>
+ <span class="ring" aria-hidden="true"><span>AI side</span></span>
+<div class="stage" aria-hidden="true">
+  <div class="floor"></div>
+  <div class="mac"><div class="bd"><div class="sc"><p class="t">hello, mania.<br>今日のAIは何をする？<br><span class="cur"></span></p></div></div><span class="rbw rbm"></span><span class="slot"></span></div>
+  <span class="ch" style="left:calc(50% - 250px)"><span class="chr rb hop" style="font-size:6px"></span></span>
+  <span class="bub" style="left:calc(50% - 266px)">新しいAI、出たって！</span>
+  <span class="ch" style="left:calc(50% + 160px)"><span class="chr cat jump" style="font-size:5px;--c:#7CCBEE"></span></span>
+  <span class="ch" style="left:calc(50% + 240px)"><span class="chr horn wig" style="font-size:5px;--c:#19C25F"></span></span>
+  <span class="ch" style="left:calc(50% - 380px)"><span class="chr hop" style="font-size:4px;--c:#FF8DEA;--a:#FFD21F;animation-delay:-.25s"></span></span>
+ </div>
+</section>
+<div class="rbw rbw6" aria-hidden="true"></div>
+
+<section class="mani" id="manifesto">
+ <span class="rbv" aria-hidden="true"></span>
+ <div class="w">
+  <h2 class="rv"><small>MANIFESTO.TXT</small>Here’s to<br>the manias.</h2>
+  <div class="poem rv">
+   <p>新しいAIが出たら、<br>説明書より先に、さわってみる人たち。</p>
+   <p>うまくいかなかった夜も、<br>「次はこう試そう」とメモを残す人たち。</p>
+   <p>むずかしい言葉を使わずに、<br>わかる言葉で、となりの人に手渡す人たち。</p>
+   <p>私たちは、そういうマニアでいたい。<br>そして、あなたの会社にも、<br>ひとり目のマニアを。</p>
+   <p class="sig">Stay hungry, Stay mania.</p>
+  </div>
+ </div>
+</section>
+
+<section class="ten">
+ <div class="w"><p class="stg rv">STAGE 02 ／ 10 WORDS</p></div>
+ <div class="w hh"><h2 class="rv">Working with<br><em>10 words.</em></h2>
+  <p class="rv">私たちがAIと仕事をするときの、10のことば。<br>表はクラシックに、裏はAIのことばで。ちょっと笑えて、でもわりと本気です。</p>
+ </div>
+ <div class="cards" id="cards">
+  <article class="wd"><div class="in2"><div class="fc"><p class="no"><span>No.1</span><span>MORNING</span></p><span class="ic"><span class="chr rb" style="font-size:3px"></span></span><p class="en">Prompt first,<br>coffee second.</p><p class="ja">朝いちばんに、新しいAIをさわる。</p></div><div class="bk"><p class="pr">$ mania --run no1</p><p class="fn"><b>&gt;</b> prompt_first_coffee_second()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd y"><div class="in2"><div class="fc"><p class="no"><span>No.2</span><span>BUILD</span></p><p class="en">Tool not found?<br>Make it.</p><p class="ja">見つからない道具は、つくってしまう。</p></div><div class="bk"><p class="pr">$ mania --run no2</p><p class="fn"><b>&gt;</b> tool_not_found_make_it()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd k"><div class="in2"><div class="fc"><p class="no"><span>No.3</span><span>CRAFT</span></p><p class="en">Human<br>in the loop.</p><p class="ja">AIの出力は、最後に人の目で仕上げる。</p></div><div class="bk"><p class="pr">$ mania --run no3</p><p class="fn"><b>&gt;</b> human_in_the_loop()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd b"><div class="in2"><div class="fc"><p class="no"><span>No.4</span><span>OPEN</span></p><p class="en">Show<br>the recipe.</p><p class="ja">使ったAIと工程は、ぜんぶ見せる。</p></div><div class="bk"><p class="pr">$ mania --run no4</p><p class="fn"><b>&gt;</b> show_the_recipe()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd"><div class="in2"><div class="fc"><p class="no"><span>No.5</span><span>AUTOMATE</span></p><span class="ic"><span class="chr cat wig" style="font-size:3px;--c:#FFD21F"></span></span><p class="en">Boring first,<br>to the AI.</p><p class="ja">退屈な作業から、先にAIへまかせる。</p></div><div class="bk"><p class="pr">$ mania --run no5</p><p class="fn"><b>&gt;</b> boring_first_to_the_ai()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd r"><div class="in2"><div class="fc"><p class="no"><span>No.6</span><span>SPEED</span></p><p class="en">First draft<br>in a week.</p><p class="ja">初回アップは、1週間以内に。</p></div><div class="bk"><p class="pr">$ mania --run no6</p><p class="fn"><b>&gt;</b> first_draft_in_a_week()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd g"><div class="in2"><div class="fc"><p class="no"><span>No.7</span><span>UPDATE</span></p><p class="en">Yesterday’s<br>best is old.</p><p class="ja">昨日の正解も、今日アップデートする。</p></div><div class="bk"><p class="pr">$ mania --run no7</p><p class="fn"><b>&gt;</b> yesterdays_best_is_old()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd p"><div class="in2"><div class="fc"><p class="no"><span>No.8</span><span>PLAY</span></p><p class="en">Play is<br>a feature.</p><p class="ja">遊び心は、仕様のひとつ。</p></div><div class="bk"><p class="pr">$ mania --run no8</p><p class="fn"><b>&gt;</b> play_is_a_feature()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd"><div class="in2"><div class="fc"><p class="no"><span>No.9</span><span>TOGETHER</span></p><span class="ic"><span class="chr horn hop" style="font-size:3px;--c:#19C25F"></span></span><p class="en">Mania is<br>contagious.</p><p class="ja">夢中は、となりの人にうつる。</p></div><div class="bk"><p class="pr">$ mania --run no9</p><p class="fn"><b>&gt;</b> mania_is_contagious()</p><p class="st">status: running ●</p></div></div></article>
+  <article class="wd k"><div class="in2"><div class="fc"><p class="no"><span>No.10</span><span>POLICY</span></p><p class="en">Stay hungry,<br>Stay mania.</p><p class="ja">ずっと、夢中で。</p></div><div class="bk"><p class="pr">$ mania --run no10</p><p class="fn"><b>&gt;</b> stay_hungry_stay_mania()</p><p class="st">status: running ●</p></div></div></article>
+ </div>
+ <div class="w"><p class="drag"><i></i>横にスクロール・ドラッグで動かせます　<span class="flipnote"><b>HOVER</b>カードを裏返すと、AI側のことばに</span></p></div>
+</section>
+
+
+<section class="gacha" id="gacha">
+ <div class="w">
+  <div>
+   <p class="stg rv">STAGE 03 ／ MANIA GACHA</p>
+   <h2 class="rv">Turn the knob.<small>AIでできること、ガチャで1つ。</small></h2>
+   <p class="ld rv">何から頼めばいいか分からなくても大丈夫。まわしてみて、出てきたものから話を始めましょう。</p>
+   <div class="res rv" id="res" aria-live="polite"><span class="rk" id="rk">READY</span><p class="k" id="rkk">PRESS START</p><p class="t" id="rt">ハンドルを、まわしてみよう</p><p class="d" id="rd">何が出るかは、お楽しみ。</p></div>
+  </div>
+  <div class="rv">
+   <div class="gm" id="gm">
+    <div class="dome"><span class="cap" style="--cc:#FFD21F;left:40px;top:150px;transform:rotate(0deg)"></span><span class="cap" style="--cc:#FF4B3A;left:110px;top:190px;transform:rotate(37deg)"></span><span class="cap" style="--cc:#19C25F;left:190px;top:160px;transform:rotate(74deg)"></span><span class="cap" style="--cc:#FF8DEA;left:260px;top:200px;transform:rotate(111deg)"></span><span class="cap" style="--cc:#2F5BEA;left:80px;top:230px;transform:rotate(148deg)"></span><span class="cap" style="--cc:#7CCBEE;left:160px;top:232px;transform:rotate(5deg)"></span><span class="cap" style="--cc:#FFD21F;left:240px;top:240px;transform:rotate(42deg)"></span><span class="cap" style="--cc:#FF4B3A;left:30px;top:240px;transform:rotate(79deg)"></span><span class="cap" style="--cc:#19C25F;left:290px;top:130px;transform:rotate(116deg)"></span><span class="cap" style="--cc:#FF8DEA;left:140px;top:110px;transform:rotate(153deg)"></span><span class="cap" style="--cc:#2F5BEA;left:210px;top:95px;transform:rotate(10deg)"></span><span class="cap" style="--cc:#7CCBEE;left:60px;top:80px;transform:rotate(47deg)"></span></div>
+    <div class="body"><span class="lbl">AI MANIA ¥0</span><span class="coin"></span><span class="knob" id="knob" role="button" aria-label="ガチャをまわす"></span><span class="slot"></span><span class="drop" id="drop"></span>
+     <span class="chr rb hop" style="font-size:3px;left:-50px;bottom:6px"></span></div>
+    <div class="leg"><i></i><i></i></div>
+   </div>
+   <div class="gbtn"><button type="button" id="spin">▶ ガチャをまわす</button></div>
+  </div>
+ </div>
+</section>
+<section class="do" id="do">
+ <div class="w">
+  <p class="stg rv">STAGE 04 ／ SERVICES</p><div class="hh"><h2 class="rv">What we <em class="serif" style="font-style:italic">do.</em></h2><p class="rv">クリエイティブをつくるだけでなく、AIが毎日まわる仕組みづくりまで。会社の「AIでできること」を、3つの方向からふやします。</p></div>
+  <div class="pil">
+   <article class="rv"><div class="top"><p class="vb">つくる<small>Create.</small></p><span class="chr rb hop" style="font-size:4px"></span></div><div class="bar" style="background:var(--b)"></div><p class="ds">企画から考えて、AIで一気に形に。最後は人の手で、そのまま出せるところまで仕上げます。</p>
+    <ul><li>キャンペーン一式<span>¥200,000〜</span></li><li>LPデザイン<span>¥50,000〜</span></li><li>動画作成<span>¥80,000〜</span></li><li>ミニゲーム開発<span>¥80,000〜</span></li><li>展示会ブース・アプリ<span>お見積り</span></li></ul></article>
+   <article class="rv hl"><span class="new">NEW</span><div class="top"><p class="vb">まわす<small>Automate.</small></p><span class="chr cat hop" style="font-size:4px;--c:#FFD21F"></span></div><div class="bar" style="background:var(--y)"></div><p class="ds">毎日の投稿、くり返しの作業、数字の集計。人がやらなくていいことを、AIが毎日まわす仕組みに。</p>
+    <ul><li>SNSの自動運用<span>お見積り</span></li><li>コンテンツ生成の仕組み化<span>お見積り</span></li><li>業務の自動化・改善<span>お見積り</span></li><li>数字の集計・ダッシュボード<span>お見積り</span></li></ul></article>
+   <article class="rv"><div class="top"><p class="vb">そだてる<small>Grow.</small></p><span class="chr horn hop" style="font-size:4px;--c:#FF4B3A;--a:#FFD21F"></span></div><div class="bar" style="background:var(--r)"></div><p class="ds">AIを入れて終わりにしない。使い方を共有して、社内に「ひとり目のマニア」が生まれるまで伴走します。</p>
+    <ul><li>AI活用の伴走<span>お見積り</span></li><li>制作プロセスの共有<span>納品時</span></li><li>うまくいった型の見える化<span>お見積り</span></li></ul></article>
+  </div>
+ </div>
+</section>
+
+<section class="live" id="live">
+ <div class="w">
+  <div class="rv">
+   <p class="stg">STAGE 05 ／ LIVE</p><p class="tag px"><i class="rbw"></i>WE EAT OUR OWN DOGFOOD</p>
+   <h2>まず、自分の会社で<br>毎日まわしています。</h2>
+   <p class="ld">おすすめする仕組みは、私たちが自分の仕事で使っているものです。うまくいったやり方を、そのままお届けします。</p>
+   <div class="pts">
+    <div><i>01</i><p><b>SNSの投稿づくり</b><small>投稿用の画像をつくって、毎日決まった時間に投稿</small></p></div>
+    <div><i>02</i><p><b>営業の下書き</b><small>案件を探して、提案文の下書きまでをAIで</small></p></div>
+    <div><i>03</i><p><b>数字のまとめ</b><small>広告などの数字を集めて、ダッシュボードを更新</small></p></div>
+   </div>
+  </div>
+  <div class="win rv" aria-label="自動化の動作ログのイメージ">
+   <div class="tb"><i></i><b>mania_daily.log</b></div>
+   <div class="bd" id="log"></div>
+   <div class="ft"><span>画面はイメージです</span><span>● running</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="works" id="works">
+ <div class="w">
+  <p class="stg rv">STAGE 06 ／ WORKS</p><div class="hh"><h2 class="rv">Selected <em class="serif" style="font-style:italic">works.</em></h2><p class="rv">企業さまとのお仕事から、一部をご紹介します。非公開の事例も、ご相談の際にお見せできます。</p></div>
+  <div class="wl">
+   <a class="rv" href="https://aimania.tech/#works"><span class="yr">2026</span><div><p class="nm">オムロン フィールドエンジニアリング株式会社 様</p><div class="ch"><span>展示会LP</span><span>課題診断</span></div></div><p class="ds">産業DX総合展 2026 夏 東京の出展LP。来場者が自分の課題に合う展示を見つけられる構成に。</p><span class="ar">→</span></a>
+   <a class="rv" href="https://aimania.tech/#works"><span class="yr">2026</span><div><p class="nm">エコリード（SHINMEI）様</p><div class="ch"><span>集客サイト</span><span>買取診断</span></div></div><p class="ds">出張買取・お片付け相談の集客サイト。10問の買取診断から、LINE・電話・メールの相談へ。</p><span class="ar">→</span></a>
+   <a class="rv" href="https://aimania.tech/#works"><span class="yr">2026</span><div><p class="nm">オヂヤセイキ株式会社 様</p><div class="ch"><span>プロモーション映像</span><span>AI映像生成</span></div></div><p class="ds">新製品の特長が短い尺で伝わるよう、AIの映像素材と編集技術を組み合わせて制作。</p><span class="ar">→</span></a>
+   <a class="rv" href="https://aimania.tech/#works"><span class="yr">2024</span><div><p class="nm">JCI東京（公益社団法人 東京青年会議所）様</p><div class="ch"><span>記念映像</span><span>周年事業</span></div></div><p class="ds">創立75周年に合わせて制作した記念映像。</p><span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="motto" id="motto">
+ <div class="w">
+  <p class="stg">STAGE 07 ／ MOTTO</p>
+  <div class="row"><div class="rv">隠さない。</div><div class="rv">共有する。</div><div class="rv">伸ばす。</div></div>
+  <p class="s rv">使ったAIも、人が直したところも、ぜんぶ見せます。<br>AIの使い方は、まだ始まったばかり。だから、一緒に伸ばしていきます。</p>
+ </div>
+</section>
+
+<section class="cta" id="contact">
+ <div class="w">
+  <h2>Stay hungry,<br>Stay mania.</h2>
+  <p>まずは、AIの話をしよう。</p>
+  <div class="bt"><a class="btn" href="https://aimania.tech/#contact">相談する（無料） <span class="ar">→</span></a><a class="btn lt" href="mailto:info@aimania.tech">info@aimania.tech</a></div>
+ </div>
+ <div class="parade" aria-hidden="true">
+  <span class="walker" style="animation-duration:14s"><span class="chr rb hop" style="font-size:5px"></span></span>
+  <span class="walker" style="animation-duration:14s;animation-delay:-1.3s"><span class="chr cat hop" style="font-size:4px;--c:#7CCBEE"></span></span>
+  <span class="walker" style="animation-duration:14s;animation-delay:-2.5s"><span class="chr horn hop" style="font-size:4px;--c:#19C25F"></span></span>
+  <span class="walker" style="animation-duration:14s;animation-delay:-7s"><span class="chr hop" style="font-size:4px;--c:#FF8DEA;--a:#FFD21F"></span></span>
+ </div>
+</section>
+
+<footer class="ft"><div class="w">
+ <div><a class="logo" href="#"><span class="chr rb" aria-hidden="true" style="font-size:2px"></span>AI mania inc.</a><p class="cp">Stay hungry, Stay mania. © AI mania inc.</p></div>
+ <nav><a href="#manifesto">ポリシー</a><a href="#do">できること</a><a href="#live">動いている仕組み</a><a href="#works">事例</a><a href="#contact">相談する</a></nav>
+</div></footer>
+
+<script>
+(function(){
+var st=/[?&]static/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches;
+var els=document.querySelectorAll('.rv');
+if(st||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+var L=[['07:00','新しいAIのニュースを確認','<span class="ok">ok</span>'],['07:10','SNS用の画像を作成','<span class="ok">3 files</span>'],['07:12','投稿を予約','<span class="ok">done</span>'],['09:00','新着案件をチェック','<span class="ok">ok</span>'],['09:05','提案文の下書きを作成','<span class="y">要確認</span>'],['12:00','広告の数字を集計','<span class="ok">ok</span>'],['12:02','ダッシュボードを更新','<span class="ok">done</span>'],['18:00','今日のまとめを作成','<span class="ok">sent</span>'],['18:01','明日の準備','<span class="ok">ready</span>'],['--:--','Stay hungry, Stay mania.','']];
+var lg=document.getElementById('log');
+function row(i){var p=document.createElement('p');p.innerHTML='<span>'+L[i][0]+'</span>'+L[i][1]+' … '+L[i][2];if(st)p.style.animation='none',p.style.opacity=1,p.style.transform='none';lg.appendChild(p)}
+if(st){for(var i=0;i<L.length;i++)row(i)}else{var k=0;(function tick(){if(k>=L.length){setTimeout(function(){lg.innerHTML='';k=0;tick()},2600);return}row(k++);setTimeout(tick,700)})()}
+
+var h=document.getElementById('hero'),mv=0,t0=performance.now();
+function setp(x,y){h.style.setProperty('--x',x+'px');h.style.setProperty('--y',y+'px')}
+if(!st){h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();mv=performance.now();setp(e.clientX-r.left,e.clientY-r.top)});
+(function loop(n){if(n-mv>2500){var r=h.getBoundingClientRect(),k=(n-t0)/1000;setp(r.width*(.5+.24*Math.sin(k*.7)),r.height*(.3+.09*Math.sin(k*1.3)))}requestAnimationFrame(loop)})(t0);
+document.querySelectorAll('.wd').forEach(function(w){w.addEventListener('click',function(){if(matchMedia('(hover:none)').matches)w.classList.toggle('fl')})})}
+
+var G=[['SR','まわす','SNSの自動運用','投稿の画像づくりから予約投稿まで、毎日まわる仕組みに。','#FFD21F'],['SR','まわす','業務の自動化・改善','くり返しの作業を洗い出して、AIにまかせられる形へ。','#19C25F'],['R','まわす','数字の集計・ダッシュボード','あちこちの数字を集めて、ひと目で見られるように。','#7CCBEE'],['SSR','つくる','キャンペーン一式','企画からLP・動画・ミニゲームまで、窓口ひとつで。','#FF4B3A'],['R','つくる','LPデザイン','構成・コピーからビジュアル、コーディングまで。','#2F5BEA'],['R','つくる','動画作成','AIの映像素材と編集技術で、一本の動画に。','#FF8DEA'],['SR','つくる','ミニゲーム開発','リンクを開くだけで遊べるブラウザゲーム。','#19C25F'],['SR','つくる','展示会ブース','3Dのブース案から、映像・ゲーム・出展LPまで。','#FFD21F'],['SSR','そだてる','AI活用の伴走','社内に「ひとり目のマニア」が生まれるまで、となりで。','#FF4B3A'],['R','そだてる','制作プロセスの共有','使ったAIと工程を1枚に。次の企画にも活かせます。','#7CCBEE']];
+var busy=0,gi=-1;function spin(){if(busy)return;busy=1;var m=document.getElementById('gm'),k=document.getElementById('knob'),d=document.getElementById('drop');var n;do{n=Math.floor(Math.random()*G.length)}while(n===gi);gi=n;var it=G[n];
+m.classList.add('shake');k.style.transform='rotate('+(360*(1+Math.random()))+'deg)';d.classList.remove('go');void d.offsetWidth;d.style.setProperty('--dc',it[4]);
+setTimeout(function(){d.classList.add('go')},600);setTimeout(function(){m.classList.remove('shake');var r=document.getElementById('res');document.getElementById('rk').textContent=it[0];document.getElementById('rkk').textContent='GET! ／ '+it[1];document.getElementById('rt').textContent=it[2];document.getElementById('rd').textContent=it[3];r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop');busy=0;k.style.transition='none';k.style.transform='rotate(0)';void k.offsetWidth;k.style.transition=''},1350)}
+document.getElementById('spin').addEventListener('click',spin);document.getElementById('knob').addEventListener('click',spin);
+if(st){var it=G[3];document.getElementById('rk').textContent=it[0];document.getElementById('rkk').textContent='GET! ／ '+it[1];document.getElementById('rt').textContent=it[2];document.getElementById('rd').textContent=it[3];var dd=document.getElementById('drop');dd.style.opacity=1;dd.style.setProperty('--dc',it[4])}
+var c=document.getElementById('cards'),d=0,x=0,l=0;c.addEventListener('pointerdown',function(e){d=1;x=e.clientX;l=c.scrollLeft});addEventListener('pointerup',function(){d=0});c.addEventListener('pointermove',function(e){if(d)c.scrollLeft=l-(e.clientX-x)});
+})();
+</script>
+</body>
+</html>
