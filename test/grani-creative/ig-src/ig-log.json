@@ -167,6 +167,16 @@
    "photo": "1316.jpg",
    "url": "https://www.instagram.com/p/DhB1MYjzAqg/",
    "note": "直近3投稿に漫画系（model_manga）があるため漫画は見送り。未投稿漫画 lesson/static/value あり"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": 2,
+   "type": "illustration",
+   "theme": "漫画「冬の静電気とGRANI」（帽子でパチッ→乾燥が原因？→夜のケア→次の日は広がりにくい）",
+   "caption_head": "冬の静電気とGRANI⚡ 帽子を脱いだら、髪がパチッ…",
+   "file": "manga/static.jpg",
+   "url": "https://www.instagram.com/p/DhCYBbczf_R/",
+   "note": "定期実行が遅れて13:58 JSTごろ投稿。未投稿漫画 lesson/value あり"
   }
  ]
 }
