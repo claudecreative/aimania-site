@@ -54,8 +54,8 @@
 .gcp-p s{font-size:13px;font-weight:700;color:rgba(255,255,255,.55);margin-right:8px}
 .gcp a{display:inline-flex;align-items:center;height:42px;padding:0 22px;border-radius:99px;background:#fff;color:#17161A;font-weight:900;font-size:13px;text-decoration:none;white-space:nowrap}
 @media (max-width:720px){.gcp-in{justify-content:flex-start;padding:16px 20px}.gcp a{width:100%;justify-content:center}}
-.gip{margin:0 0 14px}
-.gip-tag{display:inline-block;font-size:11px;font-weight:900;color:#17161A;background:#E8FF2E;border-radius:4px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.gip{margin:0 0 22px!important}.gip .gsp-in{padding:24px 26px!important;gap:10px 22px!important}.gip .gsp-p{padding-top:14px!important}
+i.gip-tag{display:inline-block!important;font-style:normal!important;font-size:11px!important;font-weight:900!important;color:#17161A!important;background:#E8FF2E!important;border:0!important;border-radius:4px!important;padding:2px 8px!important;margin:6px 0 0!important;width:auto!important;height:auto!important;box-shadow:none!important;position:static!important}
 /* sticky bar */
 .gbar{position:fixed;z-index:95;right:20px;bottom:20px;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:99px;background:rgba(23,22,26,.94);color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.25);transform:translateY(140%);opacity:0;transition:transform .35s,opacity .35s;backdrop-filter:blur(8px)}
 .gbar.on{transform:none;opacity:1}
@@ -77,7 +77,7 @@ if(!GB.on)return;
 var buy=document.querySelector('.buy');if(!buy)return;
 var bd=GB.band();bd.classList.add('sm');bd.classList.add('gip');buy.insertBefore(bd,buy.firstChild);
 var pb=buy.querySelector('.price b');if(pb)pb.innerHTML='<s style="font-size:.5em;opacity:.5;margin-right:8px">\u00a53,960</s>\u00a52,772';
-buy.querySelectorAll('.pt label').forEach(function(l){if(/1\u56de\u8cfc\u5165/.test(l.textContent)){var em=l.querySelector('em');if(em)em.innerHTML='<s style="opacity:.5;margin-right:6px">\u00a53,960</s>\u00a52,772<small>\u7a0e\u8fbc</small><span class="gip-tag">\u516c\u5f0f\u9650\u5b9a 30%OFF</span>';}});
+buy.querySelectorAll('.pt label').forEach(function(l){if(/1\u56de\u8cfc\u5165/.test(l.textContent)){var em=l.querySelector('em');if(em)em.innerHTML='<s style="opacity:.5;margin-right:6px">\u00a53,960</s>\u00a52,772<small>\u7a0e\u8fbc</small><br><i class="gip-tag">\u516c\u5f0f\u9650\u5b9a 30%OFF</i>';}});
 document.querySelectorAll('dl.sp dd').forEach(function(d){if(/^3,960\u5186/.test(d.textContent.trim()))d.innerHTML='2,772\u5186\uff08\u7a0e\u8fbc\uff09<small style="margin-left:6px;color:#80798B">\u901a\u5e38 3,960\u5186\u30fb12.23\u301c1.12 \u516c\u5f0f\u9650\u5b9a30%OFF</small>';});
 var x=document.querySelector('section.hx, .hx, main > section');
 })();
