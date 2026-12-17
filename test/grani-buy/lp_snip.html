@@ -65,6 +65,23 @@ i.gip-tag{display:inline-block!important;font-style:normal!important;font-size:1
 .gbar a{display:flex;align-items:center;height:46px;padding:0 24px;border-radius:99px;background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .gbar .cpt{display:inline-block;font-size:10px;font-weight:900;color:#17161A;background:#E8FF2E;border-radius:4px;padding:1px 6px;margin-bottom:3px}
 @media (max-width:720px){.gbar{left:10px;right:10px;bottom:10px;justify-content:space-between}}
+/* campaign sticky bar */
+@keyframes gb-glow{0%,100%{box-shadow:0 0 0 3px #FF2D8F,0 12px 34px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 3px #FF2D8F,0 0 0 9px rgba(255,45,143,.3),0 12px 34px rgba(0,0,0,.3)}}
+@keyframes gb-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes gb-btn{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.gbar.cp,#lpbar.gcpb .in{gap:12px;padding:8px 8px 8px 10px;background:#17161A;animation:gb-glow 2.4s ease-in-out infinite}
+.gb-o{flex:none;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#FF7A00,#FF3D5A 50%,#FF2D8F);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:var(--en,Montserrat,Arial,sans-serif);font-weight:900;line-height:.9;transform:rotate(-10deg);box-shadow:0 4px 14px rgba(255,45,143,.5)}
+.gb-o b{font-size:21px;letter-spacing:-.04em;color:#fff}.gb-o small{font-size:11px;letter-spacing:.08em;margin-top:2px}
+.gb-lim{display:inline-block;font-size:12px;font-weight:900;line-height:1.5;color:#17161A;background:#E8FF2E;border-radius:5px;padding:1px 8px;margin-bottom:4px;white-space:nowrap;transform-origin:left center;animation:gb-pop 1.6s ease-in-out infinite;font-family:inherit}
+.gbar.cp p{color:#fff}
+.gbar.cp p b,#lpbar.gcpb .gb-pp{display:block;font-family:var(--en,Montserrat,Arial,sans-serif);font-size:26px;font-weight:900;color:#E8FF2E;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.gbar.cp p b s,#lpbar.gcpb .gb-pp s{font-size:13px;color:rgba(255,255,255,.5);margin-right:6px;font-weight:700}
+.gbar.cp p b small,#lpbar.gcpb .gb-pp small{font-family:var(--jp,inherit);font-size:11px;font-weight:500;color:rgba(255,255,255,.75);margin-left:4px;letter-spacing:0}
+#lpbar.gcpb .p{font-size:inherit;line-height:1.1}
+.gbar.cp a,#lpbar.gcpb a{height:54px;display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:16px;font-weight:900;position:relative;overflow:hidden;animation:gb-btn 2.4s ease-in-out infinite}
+.gbar.cp a:after,#lpbar.gcpb a:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-100%);animation:gsp-s 2.4s ease-in-out infinite}
+@media (max-width:720px){.gbar.cp,#lpbar.gcpb .in{gap:8px;padding:6px 6px 6px 8px}.gb-o{width:50px;height:50px}.gb-o b{font-size:17px}.gb-o small{font-size:9px}.gbar.cp p b,#lpbar.gcpb .gb-pp{font-size:22px}.gb-lim{font-size:11px;padding:1px 6px}.gbar.cp a,#lpbar.gcpb a{padding:0 14px;font-size:14px;height:48px}}
+@media (prefers-reduced-motion:reduce){.gbar.cp,#lpbar.gcpb .in,.gb-lim,.gbar.cp a,#lpbar.gcpb a,.gbar.cp a:after,#lpbar.gcpb a:after{animation:none}}
 </style>
 <script id="gbuy-js">
 var GB={st:Date.UTC(2026,11,16,15,0),en:Date.UTC(2027,0,12,15,0),reg:'\u00a53,960',cp:'\u00a52,772'};
@@ -84,7 +101,7 @@ if(one){one.classList.add('rec');var em=one.querySelector('em');if(em)em.innerHT
  one.parentNode.insertBefore(one,one.parentNode.firstChild);
  var w=one.parentNode,bd2=GB.band();bd2.classList.add('sm');w.parentNode.insertBefore(bd2,w);var mw=getComputedStyle(w).maxWidth;bd2.style.maxWidth=(mw&&mw!='none')?mw:'780px';w.style.marginTop='28px';}
 document.querySelectorAll('#buy .price b, .bo-p b').forEach(function(b){b.innerHTML='<s style="font-size:.5em;opacity:.55;margin-right:8px">\u00a53,960</s>\u00a52,772';});
-var bar=document.querySelector('#lpbar .p');if(bar)bar.innerHTML='\u00a52,772<small>\u516c\u5f0f\u9650\u5b9a\u30fb30%OFF\u30fb\u7a0e\u8fbc</small>';
+var lb=document.getElementById('lpbar'),bar=lb&&lb.querySelector('.p');if(bar){lb.classList.add('gcpb');bar.innerHTML='<span class="gb-lim">\u671f\u9593\u9650\u5b9a\uff011.12\uff08\u706b\uff09\u307e\u3067</span><span class="gb-pp"><s>\u00a53,960</s>\u00a52,772<small>\u7a0e\u8fbc\u30fb\u516c\u5f0f\u9650\u5b9a</small></span>';var o=document.createElement('span');o.className='gb-o';o.innerHTML='<b>30%</b><small>OFF</small>';bar.parentNode.insertBefore(o,bar);var la=lb.querySelector('a');if(la)la.textContent='\u4eca\u3059\u3050\u8cfc\u5165';}
 })();
 </script>
 <!-- GBUY end -->
