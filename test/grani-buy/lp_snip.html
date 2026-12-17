@@ -54,18 +54,18 @@
 <script id="gbuy-js">
 var GB={st:Date.UTC(2026,11,22,15,0),en:Date.UTC(2027,0,12,15,0),reg:'\u00a53,960',cp:'\u00a52,772'};
 GB.on=(function(){try{if(/[?&]cp=1/.test(location.search))return true;}catch(e){}var n=Date.now();return n>=GB.st&&n<GB.en;})();
-GB.band=function(){var d=document.createElement('div');d.className='gsp';d.innerHTML='<div class="gsp-in"><div class="gsp-off">30<small>%</small>OFF</div><div><p class="gsp-k">WINTER SPECIAL</p><p class="gsp-t"><span style="white-space:nowrap">\u5e74\u672b\u5e74\u59cb\u9650\u5b9a</span>\u3000<span style="white-space:nowrap">\u30b9\u30da\u30b7\u30e3\u30eb\u30d7\u30e9\u30a4\u30b9</span></p><p class="gsp-d"><span style="white-space:nowrap">12.23\uff08\u6c34\uff09\u301c 1.12\uff08\u706b\uff09</span>\u3000<span style="white-space:nowrap">1\u56de\u8cfc\u5165\u304c\u5bfe\u8c61</span></p></div><p class="gsp-p"><i>\u901a\u5e38\u4fa1\u683c <s>\u00a53,960</s></i><b>\u00a52,772</b><small>\u7a0e\u8fbc</small></p></div>';return d;};
+GB.band=function(){var d=document.createElement('div');d.className='gsp';d.innerHTML='<div class="gsp-in"><div class="gsp-off">30<small>%</small>OFF</div><div><p class="gsp-k">WINTER SPECIAL</p><p class="gsp-t"><span style="white-space:nowrap">\u5e74\u672b\u5e74\u59cb\u9650\u5b9a</span>\u3000<span style="white-space:nowrap">\u30b9\u30da\u30b7\u30e3\u30eb\u30d7\u30e9\u30a4\u30b9</span></p><p class="gsp-d"><span style="white-space:nowrap">12.23\uff08\u6c34\uff09\u301c 1.12\uff08\u706b\uff09</span>\u3000<span style="white-space:nowrap">\u516c\u5f0f\u30aa\u30f3\u30e9\u30a4\u30f3\u30b7\u30e7\u30c3\u30d7\u9650\u5b9a\u30fb1\u56de\u8cfc\u5165</span></p></div><p class="gsp-p"><i>\u901a\u5e38\u4fa1\u683c <s>\u00a53,960</s></i><b>\u00a52,772</b><small>\u7a0e\u8fbc</small></p></div>';return d;};
 
 (function(){
 if(!GB.on)return;
 var one=document.querySelector('.buy2 [data-shop="one"]');
 if(one){one.classList.add('rec');var em=one.querySelector('em');if(em)em.innerHTML='<s style="font-size:.5em;opacity:.55;margin-right:6px">\u00a53,960</s>\u00a52,772<small>\u7a0e\u8fbc</small>';
- var bd=one.querySelector('.bdg');if(!bd){bd=document.createElement('i');bd.className='bdg';one.insertBefore(bd,one.firstChild);}bd.textContent='\u5e74\u672b\u5e74\u59cb\u9650\u5b9a\u30fb30%OFF';
+ var bd=one.querySelector('.bdg');if(!bd){bd=document.createElement('i');bd.className='bdg';one.insertBefore(bd,one.firstChild);}bd.textContent='\u516c\u5f0f\u9650\u5b9a\u30fb30%OFF';
  var sub=document.querySelector('.buy2 [data-shop="sub"]');if(sub){sub.classList.remove('rec');var sb=sub.querySelector('.bdg');if(sb)sb.textContent='\u6bce\u56de24%OFF';}
  one.parentNode.insertBefore(one,one.parentNode.firstChild);
  var w=one.parentNode,bd2=GB.band();bd2.classList.add('sm');w.parentNode.insertBefore(bd2,w);var mw=getComputedStyle(w).maxWidth;bd2.style.maxWidth=(mw&&mw!='none')?mw:'780px';w.style.marginTop='28px';}
 document.querySelectorAll('#buy .price b, .bo-p b').forEach(function(b){b.innerHTML='<s style="font-size:.5em;opacity:.55;margin-right:8px">\u00a53,960</s>\u00a52,772';});
-var bar=document.querySelector('#lpbar .p');if(bar)bar.innerHTML='\u00a52,772<small>\u5e74\u672b\u5e74\u59cb\u9650\u5b9a\u30fb30%OFF\u30fb\u7a0e\u8fbc</small>';
+var bar=document.querySelector('#lpbar .p');if(bar)bar.innerHTML='\u00a52,772<small>\u516c\u5f0f\u9650\u5b9a\u30fb30%OFF\u30fb\u7a0e\u8fbc</small>';
 })();
 </script>
 <!-- GBUY end -->
