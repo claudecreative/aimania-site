@@ -41,6 +41,21 @@
 .gs-card.cp .t{background:#17161A;color:#E8FF2E}
 .gs-card.cp em{background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gsp.sm .gsp-in{grid-template-columns:auto 1fr;text-align:left}.gsp.sm .gsp-off{font-size:clamp(46px,6vw,64px)}.gsp.sm .gsp-p{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}.gsp.sm .gsp-p i{display:inline}
+
+.gcp{background:#17161A;color:#fff;position:relative;overflow:hidden;padding:0}
+.gcp:before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(255,122,0,.35),rgba(255,45,143,.35) 50%,rgba(232,255,46,.18));opacity:.9}
+.gcp:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);transform:translateX(-100%);animation:gsp-s 4s ease-in-out infinite}
+.gcp-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:18px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 22px;text-align:left}
+.gcp-k{font-family:var(--en,Montserrat,Arial,sans-serif);font-weight:900;font-size:11px;letter-spacing:.3em;color:#E8FF2E}
+.gcp-o{font-family:var(--en,Montserrat,Arial,sans-serif);font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.03em;background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,45,143,.35))}
+.gcp-t{font-weight:900;font-size:14px;line-height:1.5}
+.gcp-t small{display:block;font-weight:500;font-size:11px;color:rgba(255,255,255,.7)}
+.gcp-p{font-family:var(--en,Montserrat,Arial,sans-serif);font-weight:900;font-size:24px;white-space:nowrap}
+.gcp-p s{font-size:13px;font-weight:700;color:rgba(255,255,255,.55);margin-right:8px}
+.gcp a{display:inline-flex;align-items:center;height:42px;padding:0 22px;border-radius:99px;background:#fff;color:#17161A;font-weight:900;font-size:13px;text-decoration:none;white-space:nowrap}
+@media (max-width:720px){.gcp-in{justify-content:flex-start;padding:16px 20px}.gcp a{width:100%;justify-content:center}}
+.gip{margin:0 0 14px}
+.gip-tag{display:inline-block;font-size:11px;font-weight:900;color:#17161A;background:#E8FF2E;border-radius:4px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 /* sticky bar */
 .gbar{position:fixed;z-index:95;right:20px;bottom:20px;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:99px;background:rgba(23,22,26,.94);color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.25);transform:translateY(140%);opacity:0;transition:transform .35s,opacity .35s;backdrop-filter:blur(8px)}
 .gbar.on{transform:none;opacity:1}
@@ -54,10 +69,12 @@
 <script id="gbuy-js">
 var GB={st:Date.UTC(2026,11,22,15,0),en:Date.UTC(2027,0,12,15,0),reg:'\u00a53,960',cp:'\u00a52,772'};
 GB.on=(function(){try{if(/[?&]cp=1/.test(location.search))return true;}catch(e){}var n=Date.now();return n>=GB.st&&n<GB.en;})();
+GB.strip=function(href){var d=document.createElement('section');d.className='gcp';d.innerHTML='<div class="gcp-in"><span class="gcp-k">WINTER SPECIAL</span><b class="gcp-o">30%OFF</b><span class="gcp-t">\u516c\u5f0f\u30aa\u30f3\u30e9\u30a4\u30f3\u30b7\u30e7\u30c3\u30d7\u9650\u5b9a<small>\u5e74\u672b\u5e74\u59cb\u30b9\u30da\u30b7\u30e3\u30eb\u30d7\u30e9\u30a4\u30b9\u300012.23\uff08\u6c34\uff09\u301c 1.12\uff08\u706b\uff09</small></span><span class="gcp-p"><s>\u00a53,960</s>\u00a52,772</span><a href="'+href+'">\u4eca\u3059\u3050\u8cfc\u5165\u3059\u308b\u3000\u2192</a></div>';return d;};
 GB.band=function(){var d=document.createElement('div');d.className='gsp';d.innerHTML='<div class="gsp-in"><div class="gsp-off">30<small>%</small>OFF</div><div><p class="gsp-k">WINTER SPECIAL</p><p class="gsp-t"><span style="white-space:nowrap">\u5e74\u672b\u5e74\u59cb\u9650\u5b9a</span>\u3000<span style="white-space:nowrap">\u30b9\u30da\u30b7\u30e3\u30eb\u30d7\u30e9\u30a4\u30b9</span></p><p class="gsp-d"><span style="white-space:nowrap">12.23\uff08\u6c34\uff09\u301c 1.12\uff08\u706b\uff09</span>\u3000<span style="white-space:nowrap">\u516c\u5f0f\u30aa\u30f3\u30e9\u30a4\u30f3\u30b7\u30e7\u30c3\u30d7\u9650\u5b9a\u30fb1\u56de\u8cfc\u5165</span></p></div><p class="gsp-p"><i>\u901a\u5e38\u4fa1\u683c <s>\u00a53,960</s></i><b>\u00a52,772</b><small>\u7a0e\u8fbc</small></p></div>';return d;};
 
 (function(){
 if(!GB.on)return;
+var hx=document.querySelector('section.hx');if(hx)hx.parentNode.insertBefore(GB.strip('#order'),hx.nextSibling);
 var one=document.querySelector('.buy2 [data-shop="one"]');
 if(one){one.classList.add('rec');var em=one.querySelector('em');if(em)em.innerHTML='<s style="font-size:.5em;opacity:.55;margin-right:6px">\u00a53,960</s>\u00a52,772<small>\u7a0e\u8fbc</small>';
  var bd=one.querySelector('.bdg');if(!bd){bd=document.createElement('i');bd.className='bdg';one.insertBefore(bd,one.firstChild);}bd.textContent='\u516c\u5f0f\u9650\u5b9a\u30fb30%OFF';
