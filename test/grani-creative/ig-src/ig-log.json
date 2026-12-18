@@ -238,6 +238,16 @@
    "caption_head": "1週間、おつかれさま。🍷",
    "file": "posts/20261218_2200_friday.jpg",
    "note": "志田さん指定。21:25に手動投稿（背景はAI生成の静物写真・人物なし、商品は実物の切り抜き）"
+  },
+  {
+   "date": "2026-12-19",
+   "slot": 1,
+   "type": "illustration",
+   "theme": "漫画「GRANIの使い方レッスン」（①タオルドライ→②量の目安→③中間〜毛先に→④ドライヤー）",
+   "caption_head": "GRANIの使い方レッスン🎀 量とつけ方、これでOK。",
+   "file": "manga/lesson.jpg",
+   "url": "https://www.instagram.com/p/DhG3c_Hzd7u/",
+   "note": "使い方の内容を含む。未投稿漫画は value のみ"
   }
  ]
 }
