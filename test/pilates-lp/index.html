@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_pilates-lp_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_pilates-lp_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=8629ffba/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_pilates-lp_ok","1")}catch(e){}try{document.cookie="aim_pilates-lp_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>はじめてのピラティス 体験レッスン｜PILATES STUDIO（デザイン案）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F3;--be:#E9DFD1;--sand:#C9B59B;--ink:#4A4038;--mute:#7d7268;--tc:#B9735A;--line:#e2d7c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:15px;line-height:2;letter-spacing:.06em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.mc{font-family:'Shippori Mincho',serif;font-weight:500}
+.it{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;letter-spacing:.04em}
+.wrap{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:0 28px}
+.sec{position:relative;padding:110px 0}
+.eb{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--sand);letter-spacing:.06em}
+.h2{font-family:'Shippori Mincho',serif;font-weight:500;font-size:25px;line-height:1.75;letter-spacing:.12em;margin-top:10px}
+.lead{color:var(--mute);margin-top:22px;font-size:14.5px;line-height:2.15}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--tc);color:#fff;font-family:'Shippori Mincho',serif;font-weight:500;font-size:16px;letter-spacing:.16em;padding:18px 36px;border-radius:999px;transition:background .3s,transform .3s}
+.btn::after{content:"";width:22px;height:1px;background:rgba(255,255,255,.8);transition:width .3s}
+.btn:hover{background:#a8654d}.btn:hover::after{width:32px}
+/* photos */
+.ph{position:relative;overflow:hidden;background:var(--be)}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 4s cubic-bezier(.25,.1,.25,1)}
+.ph.in img{transform:scale(1.07)}
+.arch{border-radius:999px 999px 18px 18px}
+.rr{border-radius:28px}
+/* reveal */
+.fx{opacity:0;transform:translateY(16px);transition:opacity 1.4s ease,transform 1.4s ease}
+.fx.in{opacity:1;transform:none}
+/* breathing line */
+#breath{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+#breath path{fill:none;stroke:var(--sand);stroke-width:1.4;stroke-linecap:round}
+#breath .ghost{stroke:var(--be);stroke-width:1}
+
+/* header */
+.hd{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px 24px}
+.logo{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:15px;letter-spacing:.42em;color:#fff;text-shadow:0 1px 12px rgba(60,40,20,.25)}
+.hd .btn{display:none;padding:12px 24px;font-size:13.5px}
+
+/* 1 FV */
+.fv{position:relative;height:100svh;min-height:640px;max-height:900px;color:#fff;overflow:hidden}
+.fv .ph{position:absolute;inset:0;border-radius:0}
+.fv .ph img{object-position:58% 30%}
+.fv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,64,56,.28),rgba(74,64,56,0) 30%,rgba(74,64,56,0) 55%,rgba(74,64,56,.55));z-index:1}
+.fv .tate{white-space:nowrap;position:absolute;z-index:2;right:30px;top:96px;writing-mode:vertical-rl;font-family:'Shippori Mincho',serif;font-weight:500;font-size:28px;line-height:1.9;letter-spacing:.24em;text-shadow:0 2px 22px rgba(60,40,20,.35)}
+.fv .bt{position:absolute;z-index:2;left:24px;right:24px;bottom:96px}
+.fv .sub{font-size:13px;letter-spacing:.22em;display:flex;align-items:center;gap:12px}
+.fv .sub::before{content:"";width:28px;height:1px;background:#fff}
+.fv .it{display:block;font-size:22px;margin-top:4px;opacity:.95}
+.fv .btn{margin-top:22px}
+.fv .scr{position:absolute;z-index:2;left:50%;bottom:20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:.2em;transform:translateX(-50%);opacity:.85}
+
+/* 2 worries */
+.wr{text-align:center}
+.wr ul{list-style:none;margin-top:46px;display:grid;gap:34px}
+.wr li{font-family:'Shippori Mincho',serif;font-size:16.5px;letter-spacing:.08em;line-height:1.8;white-space:nowrap}
+.wr li:nth-child(odd){transform:translateX(-14px)}.wr li:nth-child(even){transform:translateX(14px)}
+.wr li span{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--sand);letter-spacing:.08em}
+.wr .after{margin-top:50px;font-size:14.5px;color:var(--mute)}
+
+/* 3 concept */
+.cp .ph{height:360px;margin:44px -28px 0 18%}
+.cp .h2{font-size:27px}
+
+/* 4 features */
+.ft{background:linear-gradient(180deg,var(--bg),#F5EFE6 30%,#F5EFE6 70%,var(--bg))}
+.fl{display:grid;gap:56px;margin-top:50px}
+.fl article{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center}
+.fl svg{width:120px;height:150px}
+.fl svg .b{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.fl svg .s{fill:none;stroke:var(--tc);stroke-width:1.3;stroke-linecap:round;stroke-dasharray:3 4}
+.fl svg .a{fill:rgba(201,181,155,.28);stroke:none}
+.fl h3{font-family:'Shippori Mincho',serif;font-weight:500;font-size:21px;letter-spacing:.16em}
+.fl h3 .it{font-size:15px;color:var(--sand);margin-left:10px}
+.fl p{font-size:14px;color:var(--mute);margin-top:6px;line-height:2}
+
+/* 5 reasons */
+.rs .item{position:relative;margin-top:70px}
+.rs .num{position:relative;z-index:2;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:96px;line-height:1;color:var(--sand);letter-spacing:0}
+.rs .ph{height:300px;margin-top:-30px}
+.rs .item:nth-child(odd) .ph{margin-left:22%;margin-right:-28px}
+.rs .item:nth-child(even) .ph{margin-right:22%;margin-left:-28px}
+.rs .item:nth-child(even) .num{text-align:right}
+.rs h3{font-family:'Shippori Mincho',serif;font-weight:500;font-size:20px;letter-spacing:.12em;margin-top:26px}
+.rs p{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* 6 lessons */
+.ls .cards{display:grid;gap:22px;margin-top:44px}
+.ls .card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(120,100,80,.08)}
+.ls .card .ph{height:220px;border-radius:0}
+.ls .card .bd{padding:24px 26px 28px}
+.ls .card .it{font-size:16px;color:var(--sand)}
+.ls .card h3{font-family:'Shippori Mincho',serif;font-weight:500;font-size:20px;letter-spacing:.14em}
+.ls .card p{font-size:13.5px;color:var(--mute);margin-top:8px;line-height:1.95}
+.ls .card .tg{display:inline-block;margin-top:14px;font-size:11.5px;border:1px solid var(--sand);color:var(--ink);border-radius:999px;padding:2px 12px}
+
+/* 7 instructor */
+.ins .grid{display:grid;gap:30px;margin-top:40px}
+.ins .ph{height:420px}
+.ins .ph.s{height:200px;width:60%;margin:-90px 0 0 auto;border:8px solid var(--bg)}
+.ins .nm{display:flex;align-items:baseline;gap:14px;font-family:'Shippori Mincho',serif;font-size:15px}
+.ins .nm b{font-weight:500;font-size:22px;letter-spacing:.2em}
+.ins blockquote{font-family:'Shippori Mincho',serif;font-size:19px;line-height:2;letter-spacing:.1em;margin-top:18px;border-left:1px solid var(--sand);padding-left:18px}
+.ins p{font-size:14px;color:var(--mute);margin-top:16px}
+
+/* 8 voices */
+.vc .cards{display:grid;gap:16px;margin-top:40px}
+.vc .card{border:1px solid var(--line);border-radius:24px;padding:26px 24px;background:rgba(255,255,255,.6);display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center}
+.vc .card i{width:54px;height:54px;border-radius:50%;background:var(--be);display:grid;place-items:center;font-style:normal}
+.vc .card i svg{width:26px;height:26px}
+.vc .card .it{font-size:14px;color:var(--sand);display:block}
+.vc .card b{font-family:'Shippori Mincho',serif;font-weight:500;font-size:17px;letter-spacing:.12em}
+.vc .note{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
+
+/* 9 price */
+.pr .cols{display:grid;gap:16px;margin-top:40px}
+.pr .col{background:#fff;border-radius:24px;padding:30px 26px;text-align:center;position:relative}
+.pr .col.hl{background:var(--ink);color:#fff}
+.pr .col .it{font-size:16px;color:var(--sand)}
+.pr .col h3{font-family:'Shippori Mincho',serif;font-weight:500;font-size:19px;letter-spacing:.14em}
+.pr .col .pv{font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1.2;margin:14px 0 6px}
+.pr .col .pv small{font-family:'Noto Sans JP';font-size:12px;margin-left:4px}
+.pr .col p{font-size:12.5px;color:var(--mute)}
+.pr .col.hl p{color:#d8cfc4}
+.pr .col.hl .tg{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:var(--tc);color:#fff;font-size:11px;padding:2px 14px;border-radius:999px;letter-spacing:.14em}
+.pr .note{margin-top:20px;font-size:12.5px;color:var(--mute);text-align:center}
+
+/* 10 flow */
+.fw .steps{position:relative;margin-top:48px;display:grid;gap:44px;padding-left:46px}
+.fw .steps::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--sand),var(--be))}
+.fw .st{position:relative}
+.fw .st::before{content:"";position:absolute;left:-39px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1.4px solid var(--tc)}
+.fw .st .it{font-size:15px;color:var(--sand)}
+.fw .st h3{font-family:'Shippori Mincho',serif;font-weight:500;font-size:19px;letter-spacing:.14em}
+.fw .st p{font-size:13.5px;color:var(--mute);margin-top:4px}
+
+/* 11 faq */
+.fq dl{margin-top:40px;border-top:1px solid var(--line)}
+.fq dt{font-family:'Shippori Mincho',serif;font-size:16.5px;letter-spacing:.1em;padding:24px 0 8px;display:flex;gap:14px}
+.fq dt::before{content:"Q";font-family:'Cormorant Garamond';font-style:italic;font-size:22px;color:var(--sand);line-height:1.1}
+.fq dd{font-size:14px;color:var(--mute);padding:0 0 24px 26px;border-bottom:1px solid var(--line);line-height:2}
+
+/* 12 cta */
+.cta{position:relative;min-height:560px;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;margin:40px 14px 0;border-radius:200px 200px 28px 28px}
+.cta .ph{position:absolute;inset:0;border-radius:0}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,64,56,.15),rgba(74,64,56,.55));z-index:1}
+.cta .in2{position:relative;z-index:2;padding:0 24px}
+.cta .it{font-size:20px}
+.cta h2{font-family:'Shippori Mincho',serif;font-weight:500;font-size:26px;line-height:1.8;letter-spacing:.16em;margin:12px 0 30px}
+.ft2{padding:70px 0 120px;text-align:center;color:var(--mute);font-size:12px}
+.ft2 .logo{color:var(--ink);text-shadow:none;font-size:14px}
+.ft2 p{margin-top:12px}
+/* sticky SP */
+.stick{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;transform:translateY(140%);transition:transform .5s ease}
+.stick.on{transform:none}
+.stick .btn{width:100%;box-shadow:0 12px 30px rgba(120,80,60,.3)}
+
+.sp{display:inline}
+body.static .stick{display:none}
+/* ===== PC ===== */
+@media (min-width:900px){
+ body{font-size:16px}
+ .wrap{padding:0 60px}
+ .sec{padding:170px 0}
+ .h2{font-size:34px}
+ .hd{padding:34px 56px}.logo{font-size:17px}.hd .btn{display:inline-flex}
+ .fv{height:100vh;max-height:none;min-height:760px}
+ .fv .ph img{object-position:center 40%}
+ .fv::after{background:linear-gradient(90deg,rgba(74,64,56,.38),rgba(74,64,56,0) 50%),linear-gradient(180deg,rgba(74,64,56,.25),rgba(74,64,56,0) 25%)}
+ .fv .tate{left:150px;right:auto;top:130px;transform:none;font-size:40px;line-height:1.85}
+ .fv .bt{left:auto;right:auto;left:150px;bottom:110px}
+ .fv .scr{bottom:34px}
+ .wr ul{grid-template-columns:repeat(2,1fr);gap:56px 80px;max-width:900px;margin:60px auto 0}
+ .wr li{font-size:22px}
+ .cp .lay{display:grid;grid-template-columns:380px 1fr;gap:90px;align-items:center}
+ .cp .ph{height:560px;margin:0 -60px 0 0}
+ .cp .h2{font-size:38px}
+ .fl{grid-template-columns:repeat(3,1fr);gap:60px}
+ .fl article{grid-template-columns:1fr;text-align:center;justify-items:center}
+ .fl svg{width:180px;height:220px}
+ .rs .items{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:40px}
+ .rs .item{margin-top:0}
+ .rs .item:nth-child(2){margin-top:120px}
+ .rs .item .ph,.rs .item:nth-child(odd) .ph,.rs .item:nth-child(even) .ph{margin:-40px 0 0;height:420px}
+ .rs .item:nth-child(even) .num{text-align:left}
+ .rs .num{position:relative;z-index:2;font-size:140px}
+ .ls .cards{grid-template-columns:repeat(3,1fr);gap:30px}
+ .ls .card .ph{height:300px}
+ .ls .card:nth-child(2){transform:translateY(50px)}
+ .ins .grid{grid-template-columns:1fr 1.05fr;gap:100px;align-items:center}
+ .ins .ph{height:600px}
+ .ins blockquote{font-size:24px}
+ .vc .cards{grid-template-columns:repeat(3,1fr);gap:24px}
+ .vc .card{grid-template-columns:1fr;text-align:center;justify-items:center;padding:40px 28px}
+ .pr .cols{grid-template-columns:repeat(3,1fr);gap:24px;align-items:center}
+ .pr .col{padding:46px 30px}.pr .col.hl{padding:62px 30px}
+ .fw .steps{grid-template-columns:repeat(4,1fr);padding-left:0;padding-top:46px;gap:30px}
+ .fw .steps::before{left:6%;right:6%;top:14px;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,var(--sand),var(--be))}
+ .fw .st{text-align:center}
+ .fw .st::before{left:50%;top:-39px;transform:translateX(-50%)}
+ .fq .lay{display:grid;grid-template-columns:320px 1fr;gap:90px}
+ .fq dl{margin-top:0}
+ .cta{min-height:680px;margin:60px 60px 0;border-radius:340px 340px 40px 40px}
+ .cta h2{font-size:40px}
+ .stick{display:none}
+ .sp{display:none}
+ .wr li{font-size:22px;letter-spacing:.14em}
+}
+@media (prefers-reduced-motion:reduce){.ph img{transition:none}.fx{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg id="breath" aria-hidden="true"><path class="ghost" id="bg"/><path id="bl"/></svg>
+
+<header class="hd"><a class="logo" href="#">PILATES STUDIO</a><a class="btn" href="#reserve">体験レッスンを予約する</a></header>
+
+<!-- 1 FV -->
+<section class="fv" data-b="0.72">
+ <div class="ph in"><picture><source media="(min-width:900px)" srcset="img/fv_pc.jpg"><img src="img/fv_sp.jpg" alt="朝の光が入るスタジオで、背筋を伸ばす女性"></picture></div>
+ <h1 class="tate fx">からだが硬い人ほど、<br>はじめやすい。</h1>
+ <div class="bt fx">
+  <p class="sub">はじめてのピラティス 体験レッスン</p>
+  <span class="it">Breathe out, in the morning light.</span>
+  <a class="btn" href="#reserve">体験レッスンを予約する</a>
+ </div>
+ <span class="scr">scroll</span>
+</section>
+
+<!-- 2 worries -->
+<section class="sec wr" data-b="0.2">
+ <div class="wrap">
+  <span class="eb fx">Perhaps, you too.</span>
+  <h2 class="h2 fx">こんなこと、<br class="sp">ありませんか。</h2>
+  <ul>
+   <li class="fx"><span>posture</span>気づくと、猫背になっている</li>
+   <li class="fx"><span>habit</span>運動は、いつも続かなかった</li>
+   <li class="fx"><span>mirror</span>鏡に映る姿勢が気になる</li>
+   <li class="fx"><span>worry</span>ひとりだけできなかったら恥ずかしい</li>
+  </ul>
+  <p class="after fx">どれかひとつでも当てはまるなら、<br>ピラティスは、ちょうどいい始まりかもしれません。</p>
+ </div>
+</section>
+
+<!-- 3 concept -->
+<section class="sec cp" data-b="0.85">
+ <div class="wrap lay">
+  <div>
+   <span class="eb fx">Our concept</span>
+   <h2 class="h2 fx">がんばる前に、<br>まず息を吐く。</h2>
+   <p class="lead fx">ここでは、たくさん動くことより、ゆっくり整えることを大切にしています。<br>深く息を吐いて、背骨をひとつずつ感じる。からだの声に耳をすます時間から、はじめましょう。</p>
+  </div>
+  <div class="ph arch fx"><img src="img/studio.jpg" alt="朝の光が入る、リフォーマーの並んだスタジオ"></div>
+ </div>
+</section>
+
+<!-- 4 features -->
+<section class="sec ft" data-b="0.5">
+ <div class="wrap">
+  <div style="text-align:center"><span class="eb fx">What is Pilates</span><h2 class="h2 fx">ピラティスで、<br class="sp">意識する3つのこと。</h2></div>
+  <div class="fl">
+   <article class="fx">
+    <svg viewBox="0 0 120 150"><ellipse class="a" cx="60" cy="74" rx="30" ry="34"/><path class="b" d="M60 14a10 10 0 1 1 0 .1M60 26v14M44 44c-10 10-12 40-4 62M76 44c10 10 12 40 4 62M40 106h40M48 120l-4 22M72 120l4 22"/><path class="s" d="M60 46c-8 14 8 24 0 38s8 22 0 34"/></svg>
+    <div><h3>呼吸<span class="it">Breath</span></h3><p>胸のまわりに空気を入れて、ゆっくり吐き切る。呼吸に合わせて動くことが、すべての基本です。</p></div>
+   </article>
+   <article class="fx">
+    <svg viewBox="0 0 120 150"><path class="b" d="M62 12a9 9 0 1 1 0 .1M62 23c-6 12 6 22 0 36s6 24 0 38M62 97l-10 44M62 97l10 44M62 40l-22 22M62 40l22 22"/><path class="s" d="M30 10v132M94 10v132" opacity=".5"/><path class="s" d="M62 23c-6 12 6 22 0 36s6 24 0 38"/></svg>
+    <div><h3>姿勢<span class="it">Posture</span></h3><p>背骨のゆるやかなS字を感じながら、頭から足先まで、からだの並びをていねいに意識します。</p></div>
+   </article>
+   <article class="fx">
+    <svg viewBox="0 0 120 150"><path class="b" d="M22 118h76M30 118c6-26 20-40 34-46M64 72c10-4 20-2 28 6M28 64a9 9 0 1 1 0 .1M36 70c8 4 18 4 28 2"/><ellipse class="a" cx="60" cy="90" rx="22" ry="12"/><path class="s" d="M30 104c12-10 30-14 54-6"/></svg>
+    <div><h3>体幹<span class="it">Core</span></h3><p>おなかの奥の深い筋肉を、呼吸と一緒にやさしく使っていきます。無理な力は入れません。</p></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- 5 reasons -->
+<section class="sec rs" data-b="0.15">
+ <div class="wrap">
+  <span class="eb fx">Why us</span>
+  <h2 class="h2 fx">はじめての方が、<br>続けやすい理由。</h2>
+  <div class="items">
+   <div class="item fx"><p class="num">01</p><div class="ph rr"><img src="img/guide.jpg" alt="インストラクターが肩甲骨のあたりに手を添えて、動きを伝えている"></div><h3>はじめての方に合わせた進め方</h3><p>からだの状態やお悩みをうかがってから、無理のないペースでご案内します。</p></div>
+   <div class="item fx"><p class="num">02</p><div class="ph arch"><img src="img/seated.jpg" alt="朝の光の中、マットの上で座って呼吸を整える女性"></div><h3>落ち着いて動ける空間</h3><p>自然光の入る、白と木の静かなスタジオ。周りを気にせず、自分のからだに集中できます。</p></div>
+   <div class="item fx"><p class="num">03</p><div class="ph rr"><img src="img/mat.jpg" alt="マットの上で、ゆったりと動く2人の女性"></div><h3>続けやすい雰囲気</h3><p>できる・できないを比べない、穏やかな時間。また来たくなる場所でありたいと考えています。</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 lessons -->
+<section class="sec ls" data-b="0.8">
+ <div class="wrap">
+  <div style="text-align:center"><span class="eb fx">Lessons</span><h2 class="h2 fx">レッスンのご案内</h2></div>
+  <div class="cards">
+   <article class="card fx"><div class="ph"><img src="img/breath.jpg" alt="マットに横になり、呼吸を感じる女性"></div><div class="bd"><span class="it">Mat</span><h3>マット</h3><p>床の上で、自分の体重を使って行うレッスン。呼吸と姿勢の基本をていねいに身につけます。</p><span class="tg">道具を使わない</span></div></article>
+   <article class="card fx"><div class="ph"><img src="img/machine.jpg" alt="リフォーマーの上で、足を使ったエクササイズをする女性"></div><div class="bd"><span class="it">Machine</span><h3>マシン</h3><p>リフォーマーのばねの力が、動きをやさしく支えてくれます。からだの使い方を感じやすいレッスンです。</p><span class="tg">リフォーマー</span></div></article>
+   <article class="card fx"><div class="ph"><img src="img/catcow.jpg" alt="マットの上で、背中をゆっくり動かす女性"></div><div class="bd"><span class="it">For beginners</span><h3>はじめてクラス</h3><p>ピラティスがはじめての方のためのクラス。呼吸の仕方から、ひとつずつご案内します。</p><span class="tg">はじめての方に</span></div></article>
+  </div>
+ </div>
+</section>
+
+<!-- 7 instructor -->
+<section class="sec ins" data-b="0.18">
+ <div class="wrap grid">
+  <div class="fx"><div class="ph arch"><img src="img/towel.jpg" alt="窓辺でタオルをたたむインストラクターの後ろ姿"></div><div class="ph rr s"><img src="img/hands_bar.jpg" alt="リフォーマーのバーに添えた手元"></div></div>
+  <div>
+   <span class="eb fx">Instructor</span>
+   <h2 class="h2 fx">インストラクター</h2>
+   <p class="nm fx"><b>—</b><span class="it">instructor</span></p>
+   <blockquote class="fx">「できたか」より、<br>「心地よいか」を大切に。</blockquote>
+   <p class="fx">レッスンでは、ひとりひとりのからだの硬さやクセに合わせて、言葉と手で動きをお伝えします。はじめての方ほど、ゆっくり、ていねいに。わからないことは、いつでも声をかけてください。</p>
+  </div>
+ </div>
+</section>
+
+<!-- 8 voices -->
+<section class="sec vc" data-b="0.82">
+ <div class="wrap">
+  <div style="text-align:center"><span class="eb fx">Voices</span><h2 class="h2 fx">お客様の声</h2></div>
+  <div class="cards">
+   <div class="card fx"><i><svg viewBox="0 0 24 24" fill="none" stroke="#4A4038" stroke-width="1.2"><path d="M4 20c0-6 4-10 8-10s8 4 8 10M12 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/></svg></i><p><span class="it">theme 01</span><b>通いはじめたきっかけ</b></p></div>
+   <div class="card fx"><i><svg viewBox="0 0 24 24" fill="none" stroke="#4A4038" stroke-width="1.2"><path d="M3 12c3-4 6-4 9 0s6 4 9 0M3 17c3-4 6-4 9 0s6 4 9 0M3 7c3-4 6-4 9 0s6 4 9 0"/></svg></i><p><span class="it">theme 02</span><b>レッスンの雰囲気</b></p></div>
+   <div class="card fx"><i><svg viewBox="0 0 24 24" fill="none" stroke="#4A4038" stroke-width="1.2"><path d="M12 21V9M12 9c0-3 2-6 6-6 0 4-3 6-6 6zM12 13c0-3-2-5-6-5 0 4 3 5 6 5z"/></svg></i><p><span class="it">theme 03</span><b>続けて感じたこと</b></p></div>
+  </div>
+  <p class="note fx">実際にいただいた声を、テーマごとに掲載します。</p>
+ </div>
+</section>
+
+<!-- 9 price -->
+<section class="sec pr" data-b="0.25">
+ <div class="wrap">
+  <div style="text-align:center"><span class="eb fx">Price</span><h2 class="h2 fx">料金プラン</h2></div>
+  <div class="cols">
+   <div class="col hl fx"><span class="tg">はじめての方</span><span class="it">Trial</span><h3>体験レッスン</h3><p class="pv">—<small>円</small></p><p>はじめての方に、1回</p></div>
+   <div class="col fx"><span class="it">Monthly</span><h3>月のプラン</h3><p class="pv">—<small>円</small></p><p>回数はご相談ください</p></div>
+   <div class="col fx"><span class="it">Drop in</span><h3>都度</h3><p class="pv">—<small>円</small></p><p>1回ごとのご利用</p></div>
+  </div>
+  <p class="note fx">※掲載内容はご支給の情報に差し替えます</p>
+ </div>
+</section>
+
+<!-- 10 flow -->
+<section class="sec fw" data-b="0.5">
+ <div class="wrap">
+  <div style="text-align:center"><span class="eb fx">Flow</span><h2 class="h2 fx">体験レッスンの流れ</h2></div>
+  <div class="steps">
+   <div class="st fx"><span class="it">01</span><h3>ご予約</h3><p>ご都合のよい日時を<br>お選びください。</p></div>
+   <div class="st fx"><span class="it">02</span><h3>カウンセリング</h3><p>からだの状態やお悩みを<br>おうかがいします。</p></div>
+   <div class="st fx"><span class="it">03</span><h3>レッスン</h3><p>呼吸から、ゆっくり<br>はじめます。</p></div>
+   <div class="st fx"><span class="it">04</span><h3>ふりかえり</h3><p>感じたことを一緒に<br>ふりかえります。</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 faq -->
+<section class="sec fq" data-b="0.2">
+ <div class="wrap lay">
+  <div><span class="eb fx">Q&amp;A</span><h2 class="h2 fx">よくあるご質問</h2></div>
+  <dl class="fx">
+   <dt>運動経験がなくても大丈夫ですか</dt><dd>はい、大丈夫です。はじめての方に合わせて、呼吸の仕方や基本の動きからご案内します。</dd>
+   <dt>身体が硬くても参加できますか</dt><dd>参加いただけます。からだの硬さに合わせて動きを調整しますので、無理なく取り組めます。</dd>
+   <dt>服装は何を用意すればいいですか</dt><dd>からだを動かしやすく、ラインが分かりやすい服装がおすすめです。詳しくはご予約の際にご案内します。</dd>
+  </dl>
+ </div>
+</section>
+
+<!-- 12 CTA -->
+<section class="cta" id="reserve" data-b="0.5">
+ <div class="ph"><img src="img/evening.jpg" alt="夕方の光が入る、静かなスタジオ"></div>
+ <div class="in2">
+  <span class="it fx">Take a deep breath.</span>
+  <h2 class="fx">まずは一度、<br>深呼吸をしに。</h2>
+  <a class="btn fx" href="#reserve">体験レッスンを予約する</a>
+ </div>
+</section>
+<footer class="ft2"><p class="logo">PILATES STUDIO</p><p>はじめてのピラティス 体験レッスン</p></footer>
+
+<div class="stick" id="stick"><a class="btn" href="#reserve">体験レッスンを予約する</a></div>
+
+<script>
+(function(){
+var st=/[?&]static/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches;if(/[?&]static/.test(location.search))document.body.classList.add('static');
+/* reveal + slow zoom */
+var els=[].slice.call(document.querySelectorAll('.fx,.ph'));
+if(st){els.forEach(function(e){e.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}
+/* breathing line: one continuous S-curve through every section */
+var svg=document.getElementById('breath'),pl=document.getElementById('bl'),pg=document.getElementById('bg'),len=0;
+function build(){var H=document.documentElement.scrollHeight,W=document.documentElement.clientWidth;svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
+ var pts=[];[].forEach.call(document.querySelectorAll('[data-b]'),function(s){var r=s.getBoundingClientRect(),y=r.top+scrollY;pts.push([W*parseFloat(s.dataset.b),y+r.height*.5])});
+ var first=document.querySelector('.fv').getBoundingClientRect();pts.unshift([W*.5,first.top+scrollY+first.height*.86]);
+ var d='M'+pts[0][0]+' '+pts[0][1];for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2;d+=' C '+a[0]+' '+my+', '+b[0]+' '+my+', '+b[0]+' '+b[1]}
+ pl.setAttribute('d',d);pg.setAttribute('d',d);len=pl.getTotalLength();pl.style.strokeDasharray=len;draw()}
+function draw(){if(st){pl.style.strokeDashoffset=0;return}var p=Math.min(1,(scrollY+innerHeight*.75)/document.documentElement.scrollHeight);pl.style.strokeDashoffset=len*(1-p)}
+addEventListener('load',build);addEventListener('resize',function(){clearTimeout(window._rb);window._rb=setTimeout(build,200)});addEventListener('scroll',draw,{passive:true});
+if(document.fonts)document.fonts.ready.then(build);build();
+/* sticky SP button: hide on FV and over final CTA */
+var sk=document.getElementById('stick'),fv=document.querySelector('.fv'),cta=document.getElementById('reserve');
+function sticky(){var a=fv.getBoundingClientRect().bottom<0,b=cta.getBoundingClientRect().top<innerHeight*.8;sk.classList.toggle('on',a&&!b)}
+addEventListener('scroll',sticky,{passive:true});sticky();
+})();
+</script>
+</body>
+</html>
