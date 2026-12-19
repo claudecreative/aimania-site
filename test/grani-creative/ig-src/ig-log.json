@@ -259,6 +259,18 @@
    "photo": "3155.jpg",
    "url": "https://www.instagram.com/p/DhHTA36T3tG/",
    "note": "漫画は直近（12/19 slot1）にあるため見送り。未投稿漫画は value のみ"
+  },
+  {
+   "date": "2026-12-19",
+   "slot": 3,
+   "type": "product_review",
+   "theme": "シンプル投稿：ラベンダー背景にミルクのテクスチャーと商品1本（SILKY MOIST／髪に、やわらかなミルク。）",
+   "caption_head": "髪に、やわらかなミルク。🤍",
+   "file": "posts/20261220_0550.jpg",
+   "simple": true,
+   "photo": "3050.jpg",
+   "url": "https://www.instagram.com/p/DhJOdavzrjO/",
+   "note": "12/19 19:47枠の定期実行が遅れ、12/20 05:50 JSTに投稿。直前の05:42に記録外の手動投稿「毎日、髪を乾かす。ヘアアイロンで整える。」（https://www.instagram.com/p/DhJNktmziKz/）あり。未投稿漫画は value のみ"
   }
  ]
 }
