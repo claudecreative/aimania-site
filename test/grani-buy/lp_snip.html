@@ -146,6 +146,7 @@ hx.parentNode.insertBefore(sec,hx);
 (function(){
 try{if(/[?&]full=1/.test(location.search))return;}catch(e){}
 ['pin-heat','pin-ba'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
+var tst=document.createElement('style');tst.textContent='section.hx .b2{border:0!important;box-shadow:none!important}';document.head.appendChild(tst);
 try{window.dispatchEvent(new Event('resize'));}catch(e){}
 })();
 </script>
