@@ -109,33 +109,37 @@ try{var q=location.search;var xm=/[?&]xm=1/.test(q)||(GB.on&&Date.now()<Date.UTC
 var mn=document.querySelector('main');var hx=mn&&mn.firstElementChild;if(!hx)return;
 var IMG='https://aimania.tech/test/grani-buy/';
 var st=document.createElement('style');
-st.textContent='.gxm{position:relative;height:100svh;min-height:620px;max-height:960px;overflow:hidden;background:#f3dade;color:#7A4452;text-align:center}'+
-'.gxm .bg{position:absolute;inset:0;background:url('+IMG+'xmas_lp.jpg) center 72%/cover no-repeat}'+
-'.gxm .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,242,.75) 0%,rgba(255,240,242,.35) 30%,rgba(255,240,242,0) 48%,rgba(255,240,242,0) 72%,rgba(255,236,238,.55) 100%)}'+
-'.gxm .tx{position:absolute;left:0;right:0;top:clamp(84px,13svh,130px);z-index:2;padding:0 20px}'+
-'.gxm .gxk{font-family:Montserrat,Arial,sans-serif;font-size:12px;letter-spacing:.5em;color:#B8915A;margin:0 0 14px;padding-left:.5em}'+
-'.gxm h2{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500;font-size:clamp(27px,7.6vw,44px);line-height:1.5;letter-spacing:.06em;margin:0;color:#6E3B48;text-shadow:0 2px 16px rgba(255,255,255,.7)}'+
-'.gxm .sub{font-size:13px;letter-spacing:.08em;margin:12px 0 0;color:#7A4452}'+
-'.gxm .pr{display:inline-flex;align-items:baseline;gap:10px;margin-top:16px;background:rgba(255,255,255,.8);border-radius:99px;padding:8px 20px;font-size:12px;font-weight:700;box-shadow:0 6px 20px rgba(160,90,100,.15)}'+
-'.gxm .pr s{opacity:.5;font-family:Montserrat,Arial,sans-serif}.gxm .pr b{font-family:Montserrat,Arial,sans-serif;font-size:22px;color:#B8915A}'+
-'.gxm .cta{position:absolute;left:0;right:0;bottom:clamp(28px,6svh,60px);z-index:2}'+
-'.gxm .cta a{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 34px;border-radius:99px;background:linear-gradient(100deg,#C99A6B,#E7B9A6 50%,#C9907E);color:#fff;font-weight:800;font-size:16px;letter-spacing:.06em;text-decoration:none;box-shadow:0 10px 26px rgba(150,80,90,.3);position:relative;overflow:hidden}'+
-'.gxm .cta a:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-100%);animation:gxs 3s ease-in-out infinite}'+
+st.textContent='.gxm{position:relative;height:100svh;min-height:620px;max-height:960px;overflow:hidden;background:#1a1416;color:#17161A}'+
+'.gxm .bg{position:absolute;inset:0;background:url('+IMG+'xmas_lp.jpg) center 70%/cover no-repeat}'+
+'.gxm .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,22,26,.0) 55%,rgba(23,22,26,.45) 100%)}'+
+'.gxm .tx{position:absolute;left:24px;right:24px;top:clamp(88px,12svh,120px);z-index:2}'+
+'.gxm .gxk{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:.24em;color:#FF2D8F;margin:0 0 14px;display:flex;align-items:center;gap:10px}'+
+'.gxm .gxk:before{content:"";width:28px;height:2px;background:#FF2D8F}'+
+'.gxm h2{margin:0;font-weight:900;font-size:clamp(28px,8.2vw,52px);line-height:1;letter-spacing:-.01em}'+
+'.gxm h2 span{display:inline-block;background:#fff;padding:.22em .32em;margin-bottom:.16em}'+
+'.gxm .sub{display:inline-block;margin:10px 0 0;font-size:13px;font-weight:700;letter-spacing:.04em;background:#17161A;color:#fff;padding:6px 10px}'+
+'.gxm .cta{position:absolute;left:24px;right:24px;bottom:clamp(24px,5svh,56px);z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap}'+
+'.gxm .pr{display:flex;flex-direction:column;line-height:1.05;color:#fff}'+
+'.gxm .pr small{font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.9}'+
+'.gxm .pr b{font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:30px;color:#E8FF2E;letter-spacing:-.02em}'+
+'.gxm .pr b s{font-size:13px;color:rgba(255,255,255,.6);margin-right:6px;font-weight:700}'+
+'.gxm .cta a{margin-left:auto;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;background:#FF2D8F;color:#fff;font-weight:900;font-size:15px;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(255,45,143,.35)}'+
+'.gxm .cta a:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-100%);animation:gxs 3s ease-in-out infinite}'+
 '@keyframes gxs{0%,40%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}'+
-'.gxm .cta small{display:block;margin-top:10px;font-size:11px;color:#7A4452;opacity:.85}'+
+'.gxm .cta em{flex-basis:100%;font-style:normal;font-size:10.5px;color:rgba(255,255,255,.85)}'+
 '.gxm i.sp{position:absolute;z-index:1;width:var(--s);height:var(--s);background:radial-gradient(circle,#fff 0,rgba(255,240,210,.9) 20%,rgba(255,220,180,0) 70%);animation:gxt var(--d) ease-in-out infinite;animation-delay:var(--l);opacity:0}'+
 '.gxm i.sp:before,.gxm i.sp:after{content:"";position:absolute;left:50%;top:50%;width:260%;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%)}.gxm i.sp:after{transform:translate(-50%,-50%) rotate(90deg)}'+
 '@keyframes gxt{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}'+
-'@media (min-width:900px){.gxm{height:640px;min-height:0;text-align:left;background:linear-gradient(110deg,#fbe9ea 0%,#f6dcdf 45%,#f3d2d6 100%)}'+
-'.gxm .bg{left:48%;background-image:url('+IMG+'xmas_lp_pc.jpg);background-position:center 60%}.gxm .bg:after{background:linear-gradient(90deg,#f6dcdf 0%,rgba(246,220,223,0) 22%)}'+
-'.gxm .tx{left:7%;right:auto;width:44%;top:130px;padding:0}.gxm .gxk{padding-left:0}.gxm h2{font-size:46px}.gxm .sub{font-size:15px}'+
-'.gxm .cta{left:7%;right:auto;top:452px;bottom:auto}}'+
+'@media (min-width:900px){.gxm{height:680px;min-height:0}.gxm .bg{background-image:url('+IMG+'xmas_lp_pc.jpg);left:40%;background-position:center 58%}'+
+'.gxm .bg:after{background:linear-gradient(90deg,#f4dfe2 0%,rgba(244,223,226,0) 30%)}.gxm{background:#f4dfe2}'+
+'.gxm .tx{left:7%;right:auto;width:46%;top:150px}.gxm h2{font-size:56px}.gxm .sub{font-size:15px}'+
+'.gxm .cta{left:7%;right:auto;bottom:auto;top:470px;width:44%}.gxm .pr{color:#17161A}.gxm .pr b{color:#17161A}.gxm .pr b s{color:rgba(23,22,26,.45)}.gxm .cta a{margin-left:0}.gxm .cta em{color:#17161A;opacity:.7}}'+
 '@media (prefers-reduced-motion:reduce){.gxm i.sp,.gxm .cta a:after{animation:none}}';
 document.head.appendChild(st);
 var sec=document.createElement('section');sec.className='gxm';sec.setAttribute('aria-label','\u30af\u30ea\u30b9\u30de\u30b9\u9650\u5b9a');
-var sp='';[[12,18,14,3.2,0],[84,22,18,2.6,.8],[22,46,10,2.2,1.4],[76,40,22,3.6,.4],[8,62,12,2.8,1.9],[90,66,14,3,1.1],[30,12,10,2.4,2.2],[66,10,12,3.4,1.6]].forEach(function(a){sp+='<i class="sp" style="left:'+a[0]+'%;top:'+a[1]+'%;--s:'+a[2]+'px;--d:'+a[3]+'s;--l:'+a[4]+'s"></i>';});
-sec.innerHTML='<div class="bg"></div>'+sp+'<div class="tx"><p class="gxk">MERRY CHRISTMAS</p><h2>\u30af\u30ea\u30b9\u30de\u30b9\u3092<br>\u7f8e\u9aea\u3067\u904e\u3054\u305d\u3046\u3002</h2><p class="sub">\u4e7e\u304b\u3059\u305f\u3073\u3001\u6574\u3048\u308b\u305f\u3073\u3001\u9aea\u3092\u88dc\u4fee\u3002</p><p class="pr"><span>\u516c\u5f0f\u9650\u5b9a 30%OFF</span><s>\u00a53,960</s><b>\u00a52,772</b></p></div>'+
-'<div class="cta"><a href="#order">\u00a52,772\u3067\u8cfc\u5165\u3059\u308b\u3000\u2192</a><small>12/25\uff08\u91d1\uff09\u307e\u3067\u306e\u30af\u30ea\u30b9\u30de\u30b9\u7279\u96c6\uff5c30%OFF\u306f1/12\uff08\u706b\uff0923:59\u307e\u3067</small></div>';
+var sp='';[[14,20,12,3.2,0],[84,24,16,2.6,.8],[70,44,20,3.6,.4],[90,60,12,3,1.1],[30,14,10,2.4,2.2],[60,12,12,3.4,1.6]].forEach(function(a){sp+='<i class="sp" style="left:'+a[0]+'%;top:'+a[1]+'%;--s:'+a[2]+'px;--d:'+a[3]+'s;--l:'+a[4]+'s"></i>';});
+sec.innerHTML='<div class="bg"></div>'+sp+'<div class="tx"><p class="gxk">MERRY CHRISTMAS</p><h2><span>\u30af\u30ea\u30b9\u30de\u30b9\u3092\u3001</span><br><span>\u7f8e\u9aea\u3067\u904e\u3054\u305d\u3046\u3002</span></h2><p class="sub">\u4e7e\u304b\u3059\u305f\u3073\u3001\u6574\u3048\u308b\u305f\u3073\u3001\u9aea\u3092\u88dc\u4fee\u3002</p></div>'+
+'<div class="cta"><p class="pr"><small>\u516c\u5f0f\u9650\u5b9a 30%OFF</small><b><s>\u00a53,960</s>\u00a52,772</b></p><a href="#order">\u4eca\u3059\u3050\u8cfc\u5165\u3000\u2192</a><em>\u30af\u30ea\u30b9\u30de\u30b9\u7279\u96c6\u306f12/25\uff08\u91d1\uff09\u307e\u3067\uff5c30%OFF\u306f1/12\uff08\u706b\uff0923:59\u307e\u3067</em></div>';
 hx.parentNode.insertBefore(sec,hx);
 })();
 
