@@ -338,5 +338,10 @@
   "title": "寿司こまち サンプルLP",
   "path": "/test/sushi-komachi/",
   "date": "12/21"
+ },
+ {
+  "title": "食品の定期便 サンプルLP",
+  "path": "/test/teiki-lp/",
+  "date": "12/21"
  }
 ]
