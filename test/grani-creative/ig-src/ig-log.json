@@ -283,6 +283,16 @@
    "photo": "3054.jpg",
    "url": "https://www.instagram.com/p/DhOl_QITIiY/",
    "note": "12/20〜12/21にログ外の投稿3本（ヘアアイロンのモデル、Merry Christmas、チューブを持つモデル）あり。未投稿漫画は value のみ（直近3投稿に漫画なし、昼・夜枠で可）"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": 1,
+   "type": "worldview",
+   "theme": "シンプル投稿：1834（黄色背景・横顔）写真のみ（手動投稿。7:47の定期投稿「朝は、乾かすだけ。」と同じ朝に2本目）",
+   "caption_head": "光をまとう、朝の髪。",
+   "file": "posts/20261222_0810_1834.jpg",
+   "simple": true,
+   "note": "志田さん指定"
   }
  ]
 }
