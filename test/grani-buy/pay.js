@@ -1,0 +1,102 @@
+/* GRANI: Amazon Pay を主役に、公式の通常購入をサブに、モール3店を目立たせる。動きは控えめ。 */
+(function(){
+if(window.__gpay)return;window.__gpay=1;
+var D=document;
+var MALL=[
+ {k:'rk',n:'楽天市場',s:'GRANI 楽天市場店',u:'https://item.rakuten.co.jp/grani-beauty/grani-hm-001/'},
+ {k:'az',n:'Amazon',s:'GRANI 公式ストア',u:'https://www.amazon.co.jp/dp/B0HCKTNK8C'},
+ {k:'qo',n:'Qoo10',s:'GRANI 公式 Qoo10店',u:'https://www.qoo10.jp/g/1207680147'}
+];
+var css=''+
+/* 動きを止める（見やすさ優先） */
+'.gsp{animation:none!important;background:#FF2D8F!important}'+
+'.gsp-in:after,.gcp:after,.gbar.cp a:after,#lpbar.gcpb a:after,.gxm .cta a:after{display:none!important}'+
+'.gbar.cp,#lpbar.gcpb .in,.gb-lim,.gbar.cp a,#lpbar.gcpb a{animation:none!important}'+
+'.gbar.cp,#lpbar.gcpb .in{box-shadow:0 0 0 2px #FF2D8F,0 10px 28px rgba(0,0,0,.25)!important}'+
+'.gxm i.sp{display:none!important}.gs-card:hover{transform:none!important}'+
+'.gsp-d,.gcp-t small{font-size:13px!important}.gbar p{font-size:12px!important}'+
+/* Amazon Pay ボタン（カード内） */
+'.gp-btn{display:flex!important;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:12px;background:#FFD814;color:#0F1111!important;font-weight:900;font-size:16px;text-decoration:none!important;border:1px solid #F2C200;margin-top:14px;letter-spacing:.02em}'+
+'.gp-btn:hover{background:#F7CA00}'+
+'.gp-btn .ap{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:17px;letter-spacing:0}'+
+'.gp-btn .ar{font-weight:700}'+
+'.gp-sub{display:block!important;margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:#17161A!important;text-decoration:underline!important;text-underline-offset:3px}'+
+'.gp-why{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:#5E5B66;text-align:center}'+
+/* Amazon Pay 案内（商品ページ） */
+'.gp-note{display:flex;align-items:flex-start;gap:12px;margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#FFF8D6;border:1px solid #F2D45C;color:#17161A;font-size:14px;line-height:1.6}'+
+'.gp-note b{display:block;font-size:15px}.gp-note .tg{flex:none;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:13px;background:#FFD814;border-radius:6px;padding:3px 8px;margin-top:2px}'+
+/* モール */
+'.gm{margin-top:28px}.gm-h{margin:0;font-weight:900;font-size:clamp(18px,2.2vw,22px);line-height:1.4}'+
+'.gm-d{margin:6px 0 0;font-size:13px;color:inherit;opacity:.75}'+
+'.gm-l{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}'+
+'.gm-l a{display:flex;flex-direction:column;justify-content:center;min-height:76px;padding:14px 18px;border-radius:14px;background:#fff;color:#17161A!important;text-decoration:none!important;border:1px solid #E4E2E8;position:relative}'+
+'.gm-l a:hover{border-color:#17161A}'+
+'.gm-l a b{font-size:18px;font-weight:900;line-height:1.2}'+
+'.gm-l a span{font-size:12.5px;color:#5E5B66;margin-top:3px}'+
+'.gm-l a:after{content:"\\2192";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700;font-size:18px}'+
+'.gm-l a.rk b{color:#BF0000}.gm-l a.az b{color:#0F1111}.gm-l a.qo b{color:#E5326C}'+
+'.gm-n{margin:10px 0 0;font-size:12px;opacity:.7}'+
+'@media (max-width:720px){.gm-l{grid-template-columns:1fr}.gm-l a{min-height:64px}}'+
+'.gm.dk .gm-l a{border-color:transparent}';
+var st=D.createElement('style');st.id='gpay-css';st.textContent=css;D.head.appendChild(st);
+
+function malls(dark){var d=D.createElement('div');d.className='gm'+(dark?' dk':'');
+ d.innerHTML='<p class="gm-h">楽天市場・Amazon・Qoo10でも購入できます</p><p class="gm-d">いつも使っているストアのポイントで、お買い物いただけます。</p><div class="gm-l">'+
+ MALL.map(function(m){return '<a class="'+m.k+'" href="'+m.u+'" target="_blank" rel="noopener"><b>'+m.n+'</b><span>'+m.s+'</span></a>';}).join('')+
+ '</div><p class="gm-n">※30%OFFの特別価格は、公式オンラインショップ限定です。</p>';return d;}
+function addq(h,v){try{var u=new URL(h,location.href);u.searchParams.set('gp',v);return u.toString();}catch(e){return h;}}
+function apBtn(href){var a=D.createElement('a');a.className='gp-btn';a.href=addq(href,'ap');a.innerHTML='<span class="ap">amazon pay</span><span>で購入する</span><span class="ar">\u2192</span>';return a;}
+function subLink(href,t){var a=D.createElement('a');a.className='gp-sub';a.href=addq(href,'cc');a.textContent=t||'クレジットカード・PayPay・後払いで購入する';return a;}
+function why(){var p=D.createElement('p');p.className='gp-why';p.textContent='Amazonのアカウントでログインするだけ。住所やカード番号の入力はいりません。';return p;}
+
+/* LP（#order） */
+var ord=D.getElementById('order');
+if(ord){
+ var h=ord.querySelector('p.h2');if(h)h.innerHTML='公式ショップで、<br>お支払いは Amazon Pay で。';
+ var one=ord.querySelector('.buy2 a.b2.rec')||ord.querySelector('.buy2 a.b2');
+ if(one){
+  /* カード全体がリンクなので、ボタン群はカードの直後に置く */
+  var box=D.createElement('div');box.className='gp-box';box.style.cssText='grid-column:1/-1';
+  box.appendChild(apBtn(one.href));box.appendChild(why());box.appendChild(subLink(one.href));
+  var buy=one.parentNode;buy.parentNode.insertBefore(box,buy.nextSibling);
+  var mw=getComputedStyle(buy).maxWidth;box.style.maxWidth=(mw&&mw!='none')?mw:'780px';box.style.margin='18px auto 0';
+  var s1=one.querySelector('strong');if(s1)s1.textContent='1本購入する';
+ }
+ var nt=ord.querySelector('.b2-nt');if(nt)nt.textContent='どのボタンも、公式オンラインショップ（grani-beauty.com）の商品ページに移動します。カートで「Amazon Pay」を選ぶと、Amazonに登録済みの住所・お支払い方法でそのまま購入できます。';
+ var w=ord.querySelector('.w')||ord;var m=malls(true);var mw2=box?box.style.maxWidth:'780px';m.style.maxWidth=mw2;m.style.margin='36px auto 0';w.appendChild(m);
+ var lb=D.querySelector('#lpbar a');if(lb)lb.textContent='購入する';
+}
+
+/* 商品ページ（a.atb） */
+var atb=D.querySelector('a.atb');
+if(atb){
+ var row=atb.closest('.row')||atb.parentNode;
+ var n=D.createElement('div');n.className='gp-note';
+ n.innerHTML='<span class="tg">amazon pay</span><span><b>Amazon Pay でお支払いできます</b>カートに入れたあと「Amazon Pay」ボタンを押すと、Amazonに登録済みの住所・お支払い方法でそのまま購入できます。</span>';
+ row.parentNode.insertBefore(n,row.nextSibling);
+ n.parentNode.insertBefore(malls(false),n.nextSibling);
+ try{if(/[?&]gp=ap/.test(location.search))n.style.boxShadow='0 0 0 2px #F2C200';}catch(e){}
+}
+
+/* トップ（#shop の gs-card） */
+var shop=D.getElementById('shop');
+if(shop&&!ord){
+ var c1=shop.querySelector('.gs-card.one')||shop.querySelector('.gs-card');
+ if(c1){var gc=c1.parentNode;var bx=D.createElement('div');bx.style.cssText='max-width:560px;margin:18px auto 0';
+  bx.appendChild(apBtn(c1.href));var y=why();y.style.color='rgba(255,255,255,.78)';bx.appendChild(y);var sl=subLink(c1.href);sl.style.color='#fff';sl.style.setProperty('color','#fff','important');bx.appendChild(sl);
+  gc.parentNode.insertBefore(bx,gc.nextSibling);
+  var mm=malls(true);mm.style.maxWidth='1080px';mm.style.margin='40px auto 0';
+  var pt=shop.querySelector('.gs-pt');(pt||bx).parentNode.insertBefore(mm,(pt||bx).nextSibling);}
+}
+
+/* カート：Amazon Pay を上に、通常の手続きを下に */
+if(/\/view\/cart/.test(location.pathname)){
+ var tries=0;(function mv(){var ap=D.querySelector('#AmazonPayButton,[id*="AmazonPay"],[class*="amazon-pay"],[class*="amazonpay"]');var go=[].slice.call(D.querySelectorAll('a,button,input')).find(function(e){return /お支払いへ進む/.test(e.innerText||e.value||'');});
+  if(!ap||!go){if(++tries<20)setTimeout(mv,300);return;}
+  var wrap=ap.closest('div')||ap;go.parentNode.insertBefore(wrap,go);
+  var t=D.createElement('p');t.className='gp-why';t.style.margin='10px 0 18px';t.textContent='Amazonのアカウントで、住所・カード番号の入力なしで購入できます。';wrap.parentNode.insertBefore(t,go);
+  if(go.tagName==='INPUT')go.value='クレジットカード・その他で購入';else go.textContent='クレジットカード・その他で購入';
+  go.style.background='#fff';go.style.color='#17161A';go.style.border='1px solid #17161A';
+ })();
+}
+})();
