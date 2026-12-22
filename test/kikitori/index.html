@@ -418,9 +418,16 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
       <div class="card deep emblem">
         <button class="recbtn" id="startBtn" aria-label="録音を開始"><span class="lbl">録音開始<small>同意の確認後にタップ</small></span></button>
         <ul class="setup" id="setupList"></ul>
-        <div class="row" style="justify-content:center"><button class="btn btn-o btn-s" id="demoBtn">デモ会話で試す</button><button class="btn btn-o btn-s" id="importBtn">録音済みの音声を取り込む</button></div>
+        <div class="row" style="justify-content:center"><button class="btn btn-o btn-s" id="demoBtn">デモ会話で試す</button><button class="btn btn-o btn-s" id="importBtn">録音済みの音声を取り込む</button><button class="btn btn-o btn-s" id="pasteBtn">文字起こしを貼り付ける</button></div>
         <input type="file" id="importFile" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.webm,.ogg" hidden>
       </div>
+    </div>
+
+    <div class="card" id="pasteCard" hidden style="margin-top:var(--s4)">
+      <div class="ch"><h3>文字起こしを貼り付ける</h3><span class="meta">Zoom・録音アプリ・ICレコーダーなどの文字起こしをそのまま貼れます</span></div>
+      <textarea class="in" id="pasteText" style="min-height:220px" placeholder="例）&#10;00:00:12 山田: 来期は海外展開を強化する方針です&#10;00:00:20 佐藤: どの地域をお考えですか？" aria-label="文字起こしの本文"></textarea>
+      <label class="f" for="pasteSales">営業側の話者名（カンマ区切り・任意。ここに無い話者は来場者として扱います）</label><input class="in" id="pasteSales" autocomplete="off">
+      <div class="row" style="margin-top:var(--s4)"><button class="btn btn-o" id="pasteCancel">やめる</button><button class="btn btn-g push" id="pasteGo">この内容で確認へ進む</button></div>
     </div>
 
     <!-- 02-03 録音中 -->
@@ -484,6 +491,7 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
         <input class="in" id="rvNext">
         <div class="row" style="margin-top:var(--s5)">
           <button class="btn btn-o" id="backLiveBtn">録音に戻る</button>
+          <button class="btn btn-o" id="pasteHere">文字起こしを貼り付ける</button>
           <button class="btn btn-o" id="laterBtn">あとで生成（次の来場者へ）</button>
           <button class="btn btn-g push" id="genBtn">この内容で生成する</button>
         </div>
@@ -573,10 +581,10 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
           <div class="ch"><h3>文字起こしとAI</h3></div>
           <label class="f" for="sStt">文字起こしの方法</label>
           <select class="in" id="sStt">
-            <option value="auto">自動（Geminiが使えればGemini）</option>
+            <option value="auto">自動（Geminiを接続していればGemini、なければ録音のみ）</option>
             <option value="gemini">Gemini（話の区切りごと・話者を自動判別）</option>
             <option value="after">録音優先：止めてから録音全体を文字にする（Zoomの録音に近い方式）</option>
-            <option value="browser">ブラウザの音声認識（PCのChrome向け）</option>
+            <option value="browser">ブラウザの音声認識（不安定・PCのChromeのみ）</option>
             <option value="off">しない（録音と手入力のみ）</option>
           </select>
           <label class="f" for="sGemVia">Geminiへのつなぎ方</label>
@@ -911,9 +919,8 @@ function sttMode(){
   const w = settings.stt;
   if (w === 'after') return gemReady() ? 'after' : 'off';
   if ((w === 'auto' || w === 'gemini') && gemReady()) return 'gemini';
-  if (w === 'off' || w === 'gemini' || !SR) return 'off';
-  if (isMobile && settings.audio !== '0') return 'reconly';   // スマホ・タブレットは録音と音声認識がマイクを取り合うため、録音を優先
-  return 'browser';
+  if (w === 'browser' && SR) return (isMobile && settings.audio !== '0') ? 'reconly' : 'browser';   // ブラウザ内蔵の音声認識は不安定なので、明示的に選んだときだけ使う
+  return 'off';
 }
 function genMode(){
   const w = settings.gen;
@@ -923,7 +930,7 @@ function genMode(){
   if ((w === 'auto' || w === 'claude') && settings.key && !framed) return 'claude';
   return 'local';
 }
-const STT_LABEL = {after:'録音優先・終了後にまとめて（Gemini）', gemini:'Gemini（話者を自動判別）', browser:'ブラウザの音声認識', reconly:'録音のみ（文字起こしはGemini設定後）', off:'なし（手入力）'};
+const STT_LABEL = {after:'録音優先・終了後にまとめて（Gemini）', gemini:'Gemini（話者を自動判別）', browser:'ブラウザの音声認識', reconly:'録音のみ（文字起こしはGemini設定後）', off:'録音のみ（文字はあとで取り込み）'};
 const GEN_LABEL = {gemini:'Gemini', claude:'Claude', sample:'Claude', local:'アプリ内ルール'};
 
 /* ================= 端末内の保存（IndexedDB） ================= */
@@ -1053,9 +1060,9 @@ function framedSettings(){
   ['sGemVia', 'sGemKey', 'sGemStt', 'sGemGen', 'sKey', 'sModel', 'sRelayUrl', 'sRelayToken'].forEach(id => { $('#' + id).hidden = true; const l = document.querySelector('label[for="' + id + '"]'); if (l) l.hidden = true; });
   $('#gemTest').parentElement.hidden = true; $('#relayTest').parentElement.hidden = true; document.querySelector('details.how').hidden = true;
   $$('#v-set .hint').forEach(h => { if (/APIキー/.test(h.textContent)) h.hidden = true; });
-  $('#sStt').innerHTML = '<option value="auto">ブラウザの音声認識（PCのChrome）</option><option value="off">しない（録音と手入力のみ）</option>';
+  $('#sStt').innerHTML = '<option value="auto">録音のみ（文字起こしはあとで貼り付け）</option><option value="browser">ブラウザの音声認識（不安定・PCのChromeのみ）</option>';
   $('#sGen').innerHTML = '<option value="auto">Claude</option><option value="local">アプリ内ルールのみ（外部に送らない）</option>';
-  $('#sStt').value = settings.stt === 'off' ? 'off' : 'auto'; $('#sGen').value = settings.gen === 'local' ? 'local' : 'auto';
+  $('#sStt').value = settings.stt === 'browser' ? 'browser' : 'auto'; $('#sGen').value = settings.gen === 'local' ? 'local' : 'auto';
   $('#sRelayUrl').closest('.card').querySelector('.lede').textContent = '商談ごとのフォルダ（マイドライブの「KIKITORI」の中）に、音声・文字起こし・商談記録を保存します。初回に許可を求められます。';
 }
 async function storeInfo(){
@@ -1181,7 +1188,7 @@ function resetReg(){
   clearInterval(cdTimer); S = null;
   ['#fCompany', '#fPerson', '#fCard'].forEach(i => $(i).value = ''); $('#fConsent').checked = false;
   const prev = $('#cardPrev'); prev.hidden = true; prev.removeAttribute('src'); delete prev.dataset.d;
-  renderSetup(); showPanel('reg', 1);
+  $('#pasteCard').hidden = true; renderSetup(); showPanel('reg', 1);
 }
 
 /* ================= 録音：マイクは1本だけ開き、録音と文字起こしの両方に使う ================= */
@@ -1324,7 +1331,7 @@ function renderChips(){
     else if (L.mode === 'after') c.push(['ok', '終了後に文字起こし']);
     else if (L.mode === 'browser') c.push(srOn ? ['ok', 'ブラウザ音声認識'] : ['warn', '音声認識 停止中']);
     else if (L.mode === 'reconly') c.push(['warn', '録音のみ']);
-    else c.push(['', '文字起こしなし']);
+    else c.push(['', '録音のみ']);
     if (settings.audio === '0' && L.mode !== 'after') c.push(['', '音声は残さない']);
     else if (Mic.saveErr) c.push(['bad', '端末保存に失敗']);
     else if (Mic.savedSec) c.push(['ok', '端末に保存済 ' + fmt(Mic.savedSec)]);
@@ -1332,7 +1339,7 @@ function renderChips(){
   }
   const html = c.map(([k, t]) => `<span class="chip ${k}"><i></i>${esc(t)}</span>`).join('');
   const box = $('#liveChips'); if (box._h !== html) { box.innerHTML = html; box._h = html; }
-  $('#sttState').textContent = L.demo ? (demoDone ? 'デモ完了 → 「終了」をタップ' : 'デモ再生中') : L.mode === 'after' ? '終了後に録音からまとめて文字にします' : L.mode === 'gemini' ? 'Gemini・話者を自動判別' : L.mode === 'browser' ? 'ブラウザ音声認識' : L.mode === 'reconly' ? '録音のみ・手入力できます' : '手入力できます';
+  $('#sttState').textContent = L.demo ? (demoDone ? 'デモ完了 → 「終了」をタップ' : 'デモ再生中') : L.mode === 'after' ? '終了後に録音からまとめて文字にします' : L.mode === 'gemini' ? 'Gemini・話者を自動判別' : L.mode === 'browser' ? 'ブラウザ音声認識' : '録音のみ・手入力できます';
   $('#spkLbl').textContent = L.mode === 'gemini' ? '判別できない時' : '話している人';
 }
 
@@ -1638,8 +1645,8 @@ function renderReview(){
     ITEMS.map(it => `<label class="k" for="rv-${it.id}">${it.name}</label><input class="in rv-it" id="rv-${it.id}" data-id="${it.id}" value="${esc(S.items[it.id] || '')}" placeholder="未確認（わかれば入力）">`).join('');
   $('#rvPoints').value = S.points; $('#rvNext').value = S.next;
   const bytes = S.takes.reduce((a, t) => a + (t.bytes || 0), 0);
-  $('#rvSaved').textContent = S.demo ? 'デモ（音声なし）' : S.imported ? '取り込んだ音声 ' + fmt(S.dur) + '・' + mb(S.takes.reduce((a, t) => a + (t.bytes || 0), 0)) : S.hasAudio ? '音声 ' + fmt(S.dur) + '・' + mb(bytes) + ' を端末に保存済' : '音声なし（文字のみ）';
-  $('#backLiveBtn').hidden = S.dur >= MAX_SEC || !!S.imported;
+  $('#rvSaved').textContent = S.demo ? 'デモ（音声なし）' : S.pasted && !S.hasAudio ? '貼り付けた文字起こし ' + S.lines.length + '件' : S.imported ? '取り込んだ音声 ' + fmt(S.dur) + '・' + mb(S.takes.reduce((a, t) => a + (t.bytes || 0), 0)) : S.hasAudio ? '音声 ' + fmt(S.dur) + '・' + mb(bytes) + ' を端末に保存済' : '音声なし（文字のみ）';
+  $('#backLiveBtn').hidden = S.dur >= MAX_SEC || !!S.imported || !!S.pasted;
   const g = genMode(); $('#genBtn').textContent = 'この内容で生成する' + (g === 'local' ? '' : '（' + GEN_LABEL[g] + '）');
 }
 function readReview(){
@@ -1936,6 +1943,48 @@ async function retranscribe(s){
   } catch (e) { toast('やり直せませんでした（' + e.message + '）', 5000); }
   b.disabled = false; b.textContent = '録音から文字起こしをやり直す';
 }
+
+/* 別の道具（Zoom・録音アプリなど）で作った文字起こしの貼り付け */
+function parsePasted(text, salesNames){
+  const sales = salesNames.map(x => x.trim()).filter(Boolean), out = []; let t = null, last = 0, spk = null;
+  const sec = m => m[3] != null ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) : (+m[1]) * 60 + (+m[2]);
+  const isSales = n => !!n && (/営業|自社|当社|弊社|sales|host/i.test(n) || sales.some(x => n.includes(x) || x.includes(n)));
+  for (let line of String(text).replace(/\r/g, '').split('\n')) {
+    line = line.replace(/<[^>]+>/g, '').trim();
+    if (!line || /^WEBVTT/i.test(line) || /^\d+$/.test(line) || /^NOTE\b/.test(line)) continue;
+    let m = line.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:[.,]\d+)?\s*-->/); if (m) { t = sec(m); continue; }
+    m = line.match(/^[\[(（]?(\d{1,2}):(\d{2})(?::(\d{2}))?(?:[.,]\d+)?[\])）]?\s*(.*)$/); if (m) { t = sec(m); line = m[4].trim(); if (!line) continue; }
+    m = line.match(/^(.{1,24}?)\s+(\d{1,2}):(\d{2})(?::(\d{2}))?$/); if (m) { spk = m[1].trim(); t = sec([0, m[2], m[3], m[4]]); continue; }   // 「山田 00:12」の行のあとに本文が来る形式
+    let who = null; m = line.match(/^([^：:「」。、]{1,24})[：:]\s*(.+)$/);
+    if (m && !/^https?$/i.test(m[1])) { spk = m[1].trim(); line = m[2].trim(); }
+    who = spk ? (/来場|顧客|お客|客様|visitor|guest/i.test(spk) ? 'v' : isSales(spk) ? 's' : 'v') : 'v';
+    const at = t != null ? t : last; out.push({t:+at.toFixed(2), who, txt:line, memo:false});
+    last = at + Math.max(1.5, line.length * 0.18); t = null;
+  }
+  return out;
+}
+let pasteTarget = null;
+function openPaste(target){
+  if (L.on) return;
+  pasteTarget = target; $('#pasteText').value = ''; $('#pasteSales').value = (target && target.sales) || $('#fSales').value || '';
+  const card = $('#pasteCard'); card.hidden = false; ['reg', 'review'].forEach(p => { if (!$('#p-' + p).hidden) $('#p-' + p).after(card); });
+  card.scrollIntoView({behavior:'smooth', block:'center'}); $('#pasteText').focus();
+}
+$('#pasteBtn').onclick = () => openPaste(null);
+$('#pasteHere').onclick = () => openPaste(S);
+$('#pasteCancel').onclick = () => { $('#pasteCard').hidden = true; };
+$('#pasteGo').onclick = async () => {
+  const lines = parsePasted($('#pasteText').value, $('#pasteSales').value.split(/[,、，]/));
+  if (!lines.length) { toast('文字起こしを貼り付けてください'); return; }
+  let s = pasteTarget;
+  if (!s) {
+    s = newSession(); S = s; s.company = $('#fCompany').value.trim() || '（会社名未入力）'; s.person = $('#fPerson').value.trim(); s.sales = $('#fSales').value; s.card = $('#cardPrev').dataset.d || null;
+    s.status = 'review'; s.pasted = true; s.end = Date.now(); s.dur = +(lines[lines.length - 1].t + 5).toFixed(1); s.start = Date.now() - Math.round(s.dur * 1000);
+  }
+  applyLines(s, lines); const pt = localPoints(s); s.points = pt.points.join('\n'); s.next = pt.next;
+  await saveLead(s); $('#pasteCard').hidden = true;
+  renderReview(); showPanel('review', 4); startCountdown(); toast(lines.length + '件の発言を取り込みました');
+};
 
 /* 別の機器・アプリで録った音声の取り込み */
 $('#importBtn').onclick = () => {
