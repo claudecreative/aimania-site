@@ -13,11 +13,12 @@ var css=''+
 '.gsp-in:after,.gcp:after,.gbar.cp a:after,#lpbar.gcpb a:after,.gxm .cta a:after{display:none!important}'+
 '.gbar.cp,#lpbar.gcpb .in,.gb-lim,.gbar.cp a,#lpbar.gcpb a{animation:none!important}'+
 '.gbar.cp,#lpbar.gcpb .in{box-shadow:0 0 0 2px #FF2D8F,0 10px 28px rgba(0,0,0,.25)!important}'+
+'.rv{opacity:1!important;transform:none!important;transition:none!important}'+
 '.gxm i.sp{display:none!important}.gs-card:hover{transform:none!important}'+
 '.gsp-d,.gcp-t small{font-size:13px!important}.gbar p{font-size:12px!important}'+
 /* Amazon Pay ボタン（カード内） */
 '.gp-in{background:#FFD814!important;color:#0F1111!important;border:1px solid #F2C200!important;box-shadow:none!important}'+
-'.gp-in .ap,.gp-btn .ap{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:0;margin-right:6px}'+
+'.gp-in .ap,.gp-btn .ap{font-family:Arial,Helvetica,sans-serif;font-weight:800;color:#0F1111;font-size:1.05em;letter-spacing:0;margin-right:6px}'+
 '.gp-box{margin-top:12px;text-align:center}'+
 '.gp-btn{display:flex!important;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:12px;background:#FFD814;color:#0F1111!important;font-weight:900;font-size:16px;text-decoration:none!important;border:1px solid #F2C200;margin-top:14px;letter-spacing:.02em}'+
 '.gp-btn:hover{background:#F7CA00}'+
@@ -65,7 +66,7 @@ if(ord){
   buy.parentNode.insertBefore(box,buy.nextSibling);
  }
  var nt=ord.querySelector('.b2-nt');if(nt)nt.textContent='どのボタンも、公式オンラインショップ（grani-beauty.com）の商品ページに移動します。カートで「Amazon Pay」を選ぶと、Amazonに登録済みの住所・お支払い方法でそのまま購入できます。';
- var m=malls(true);m.style.marginTop='40px';(nt||buy).parentNode.insertBefore(m,(nt||buy).nextSibling);
+ var m=malls(true);m.style.marginTop='40px';if(buy&&buy.offsetWidth)m.style.maxWidth=buy.offsetWidth+'px';(nt||buy).parentNode.insertBefore(m,(nt||buy).nextSibling);
  var lb=D.querySelector('#lpbar a');if(lb)lb.textContent='購入する';
 }
 
