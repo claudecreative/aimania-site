@@ -41,6 +41,8 @@ var css=''+
 '.gm-l a.rk b{color:#BF0000}.gm-l a.az b{color:#0F1111}.gm-l a.qo b{color:#E5326C}'+
 '.gm-n{margin:10px 0 0;font-size:12px;opacity:.7}'+
 '@media (max-width:720px){.gm-l{grid-template-columns:1fr}.gm-l a{min-height:64px}}'+
+'.gp-note{margin:14px 0 0!important;padding:14px 16px!important}.gp-note>span{display:block!important;margin:0!important}.gp-note .tg{padding:3px 8px!important;margin:2px 0 0!important}'+
+'.gm.pd{margin:22px 0 6px!important}.gm.pd .gm-l{grid-template-columns:1fr!important;gap:8px!important}.gm.pd .gm-l a{min-height:58px!important;padding:12px 44px 12px 16px!important;flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:12px}.gm.pd .gm-l a span{margin:0!important}.gm.pd .gm-h{font-size:17px!important}'+
 '.gm.dk .gm-l a{border-color:transparent}.gs .gm-h,.gs .gm-d,.gs .gm-n{color:#fff}';
 var st=D.createElement('style');st.id='gpay-css';st.textContent=css;D.head.appendChild(st);
 
@@ -77,7 +79,7 @@ if(atb){
  var n=D.createElement('div');n.className='gp-note';
  n.innerHTML='<span class="tg">amazon pay</span><span><b>Amazon Pay でお支払いできます</b>カートに入れたあと「Amazon Pay」ボタンを押すと、Amazonに登録済みの住所・お支払い方法でそのまま購入できます。</span>';
  row.parentNode.insertBefore(n,row.nextSibling);
- n.parentNode.insertBefore(malls(false),n.nextSibling);
+ var mp=malls(false);mp.className+=' pd';n.parentNode.insertBefore(mp,n.nextSibling);
  try{if(/[?&]gp=ap/.test(location.search))n.style.boxShadow='0 0 0 2px #F2C200';}catch(e){}
 }
 
