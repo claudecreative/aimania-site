@@ -508,6 +508,8 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
       <div class="card flat countdown" id="cdBox2"></div>
       <div class="card">
         <div class="ch"><span class="step">05</span><h3>生成結果</h3><span class="meta" id="genBy"></span></div>
+        <label class="f" for="oSum">要約</label>
+        <textarea class="in" id="oSum" style="min-height:104px;margin-bottom:var(--s4)"></textarea>
         <div class="tabs" id="outTabs" role="tablist">
           <button data-t="rec" class="on" role="tab">商談記録</button>
           <button data-t="prop" role="tab">企画案（最大3案）</button>
@@ -523,6 +525,7 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
       </div>
       <div class="card delight" id="delight"></div>
       <div class="card player" id="player"></div>
+      <div class="card flat" id="dbCard" hidden></div>
       <div class="card flat" id="driveCard"></div>
       <div class="card flat gate" id="gate"></div>
       <div class="actions">
@@ -918,6 +921,8 @@ function cap(name){
   return capCache[name];
 }
 let mcpGone = false;
+const NOTION = {ds:'', url:''};          // Claude上のページ用：記録先のNotionデータベース（未設定なら空）
+const dbReady = () => framed && !mcpGone && !!NOTION.ds;
 const gemReady = () => !framed && (settings.gemVia === 'relay' ? !!settings.relayUrl : !!settings.gemKey);
 const driveReady = () => framed ? !mcpGone : !!settings.relayUrl;
 function sttMode(){
@@ -1045,6 +1050,7 @@ function renderSetup(){
     ['文字起こし', STT_LABEL[stt], stt === 'gemini' || stt === 'browser' || stt === 'after'],
     ['音声', settings.audio === '0' && stt !== 'after' ? '残さない' : '端末に保存（数秒ごと）', settings.audio !== '0' || stt === 'after'],
     ['記録の作成', GEN_LABEL[gen], gen !== 'local'],
+    ...(dbReady() ? [['データベース', 'Notionに自動で記録', true]] : []),
     ['ドライブ', driveReady() ? (settings.driveAuto === '0' ? '手動で保存' : '生成後に自動保存') + (framed ? '（Claudeに接続したドライブ）' : '') : '未接続', driveReady()],
   ];
   $('#setupList').innerHTML = rows.map(([k, v, ok]) => `<li><span class="k">${k}</span><span class="v ${ok ? 'ok' : 'warn'}">${esc(v)}</span></li>`).join('');
@@ -1053,6 +1059,7 @@ function renderSetup(){
   if (stt === 'gemini' || stt === 'after' || gen === 'gemini') to.push('音声・文字をGoogleのAI（Gemini）に');
   if (gen === 'claude' || gen === 'sample') to.push('文字をAnthropicのAI（Claude）に');
   if (driveReady()) to.push('音声・文字・記録をGoogleドライブに');
+  if (dbReady()) to.push('記録をNotionに');
   const sub = to.length ? to.join('、') + '送信します。' : '音声と記録は、この端末のブラウザ内にだけ保存します。';
   $('#consentSub').textContent = sub;
   $('#cardHint').textContent = gemReady() ? '撮影すると、会社名とお名前を自動で読み取ります（空欄のみ入力）。' : '';
@@ -1068,7 +1075,7 @@ function framedSettings(){
   $('#sStt').innerHTML = '<option value="auto">録音のみ（文字起こしはあとで貼り付け）</option><option value="browser">ブラウザの音声認識（不安定・PCのChromeのみ）</option>';
   $('#sGen').innerHTML = '<option value="auto">Claude</option><option value="local">アプリ内ルールのみ（外部に送らない）</option>';
   $('#sStt').value = settings.stt === 'browser' ? 'browser' : 'auto'; $('#sGen').value = settings.gen === 'local' ? 'local' : 'auto';
-  $('#sRelayUrl').closest('.card').querySelector('.lede').textContent = '商談ごとのフォルダ（マイドライブの「KIKITORI」の中）に、音声・文字起こし・商談記録を保存します。初回に許可を求められます。';
+  $('#sRelayUrl').closest('.card').querySelector('.lede').textContent = '商談ごとのフォルダ（マイドライブの「KIKITORI」の中）に、音声・文字起こし・商談記録を保存します。' + (NOTION.ds ? '一覧は、Notionのデータベース「KIKITORI ヒアリング記録」に1件ずつ自動で記録します。' : '') + '初回に許可を求められます。';
 }
 async function storeInfo(){
   try { const e = await navigator.storage.estimate(); $('#storeInfo').textContent = '使用中 ' + mb(e.usage); } catch (e) { $('#storeInfo').textContent = ''; }
@@ -1711,7 +1718,19 @@ function localGenerate(s){
   const subj = `【${me}】${ev}ご来場の御礼`;
   const nextLine = s.tags.includes('役員面談の設定') ? 'つきましては、改めて弊社役員も交え、意見交換の場を頂戴できましたら幸いです。' : '近く、本日のお話をもとにした整理をお持ちし、改めてお時間を頂戴できましたら幸いです。';
   const mail = `${co}\n${p}\n\n平素より格別のお引き立てを賜り、厚く御礼申し上げます。\n${me}の${s.sales}でございます。\n\n先日はご多忙の中、${ev}の弊社ブースにお立ち寄りいただき、誠にありがとうございました。\n${v('plan') ? '来期の方針として「' + sv('plan') + '」と伺い、' : '来期に向けたお考えを伺い、'}弊社としても大変心強く感じております。\n${v('expect') ? 'また、弊社への期待として「' + sv('expect') + '」とのお言葉をいただき、身の引き締まる思いです。\n' : ''}${v('issue') ? 'お話しいただいた課題（' + sv('issue', 30) + '）につきましても、弊社でお役に立てることを整理いたします。\n' : ''}\n${nextLine}\n\n今後とも変わらぬご厚誼を賜りますよう、何卒よろしくお願い申し上げます。\n\n${me}　${s.sales}`;
-  return {rec, props, subj, mail, delights:localDelights(s), by:'アプリ内ルールで生成'};
+  return {sum:localSummary(s), rec, props, subj, mail, delights:localDelights(s), by:'アプリ内ルールで生成'};
+}
+function localSummary(s){
+  const v = id => (s.items[id] || '').split(' / ')[0].replace(/[。．.]$/, ''), parts = [];
+  parts.push(`${s.company}${s.person ? '（' + s.person + '）' : ''}と面談。`);
+  if (v('plan')) parts.push('方針：' + v('plan') + '。');
+  if (v('issue')) parts.push('課題：' + v('issue') + '。');
+  if (v('expect')) parts.push('当社への期待：' + v('expect') + '。');
+  if (v('global') && v('global') !== v('plan')) parts.push('海外：' + v('global') + '。');
+  if (v('next')) parts.push('次の接点：' + v('next') + '。');
+  if (parts.length === 1) parts.push(s.lines.length ? '具体的なテーマはこれから伺う段階です。' : '文字起こしが未取り込みのため、内容は未整理です。');
+  if (s.next) parts.push('次の一手：' + s.next + '。');
+  return parts.join('\n');
 }
 function localDelights(s){
   const out = [], src = s.lines.filter(l => !l.gap && (l.who === 'v' || l.memo));
@@ -1721,6 +1740,7 @@ function localDelights(s){
   return out.slice(0, 4);
 }
 function findT(s, quote){ if (!quote) return null; const q = quote.replace(/[「」『』\s。、]/g, '').slice(0, 12); const l = s.lines.find(x => x.txt.replace(/[\s。、]/g, '').includes(q)); return l ? l.t : null; }
+const recText = l => (l.out.sum ? '■ 要約\n' + l.out.sum + '\n\n' : '') + l.out.rec;
 const transcriptText = s => s.lines.map(l => `[${fmt(l.t)}] ${l.gap ? '（未変換）' : l.who === 'v' ? '来場者' : '営業'}：${l.txt}`).join('\n');
 
 /* ================= AIでの生成（Gemini／Claude） ================= */
@@ -1739,7 +1759,7 @@ function genPrompt(s){
 文字起こし：\n${transcriptText(s)}
 
 出力形式（日本語、敬語、事実にないことは書かない。不明点は「要確認」）:
-{"record":"VIP対話記録（見出し付きのプレーンテキスト。日時・お客様・ご出席者・テーマごとの内容・要点・次の一手）","proposals":[{"title":"短い案名","body":"経営視点での狙い・自社の役割・進め方を3〜4行"}],"subject":"御礼メール件名","mail":"経営層宛ての御礼メール本文（宛名から署名まで。売り込み色は抑え、次の意見交換の場を丁寧に打診）","delights":[{"title":"短い提案名","reason":"なぜ喜ばれそうか1〜2文","quote":"根拠になった来場者の発言をそのまま短く"}]}
+{"summary":"3〜5行の要約（誰と何を話し、何がわかり、次に何をするか。箇条書きにせず短い文で）","record":"VIP対話記録（見出し付きのプレーンテキスト。日時・お客様・ご出席者・テーマごとの内容・要点・次の一手）","proposals":[{"title":"短い案名","body":"経営視点での狙い・自社の役割・進め方を3〜4行"}],"subject":"御礼メール件名","mail":"経営層宛ての御礼メール本文（宛名から署名まで。売り込み色は抑え、次の意見交換の場を丁寧に打診）","delights":[{"title":"短い提案名","reason":"なぜ喜ばれそうか1〜2文","quote":"根拠になった来場者の発言をそのまま短く"}]}
 proposalsは最大3案。delightsは、この経営層に喜ばれそうな提案のヒントを最大4つ（経営判断に役立つ視点で）。`;
 }
 async function aiGenerate(s, mode){
@@ -1759,7 +1779,7 @@ async function aiGenerate(s, mode){
   if (!o.record || !o.mail) throw new Error('応答に必要な項目がありません');
   const str = x => typeof x === 'string' ? x : JSON.stringify(x, null, 1);
   const dls = (o.delights || []).slice(0, 4).map(d => ({icon:'案', title:str(d.title), reason:str(d.reason), quote:str(d.quote || ''), t:findT(s, d.quote)}));
-  return {rec:str(o.record), props:(o.proposals || []).slice(0, 3).map(p => ({title:str(p.title), body:str(p.body)})), subj:str(o.subject || ''), mail:str(o.mail), delights:dls.length ? dls : localDelights(s), by:GEN_LABEL[mode] + 'で生成'};
+  return {sum:str(o.summary || '') || localSummary(s), rec:str(o.record), props:(o.proposals || []).slice(0, 3).map(p => ({title:str(p.title), body:str(p.body)})), subj:str(o.subject || ''), mail:str(o.mail), delights:dls.length ? dls : localDelights(s), by:GEN_LABEL[mode] + 'で生成'};
 }
 
 /* ================= 生成（05） ================= */
@@ -1778,6 +1798,7 @@ $('#genBtn').onclick = async () => {
   s.out = out; if (!s.genAt) s.genAt = Date.now(); s.status = 'draft'; s.approvedAt = 0;
   await saveLead(s);
   if (driveReady() && settings.driveAuto !== '0') driveEnqueue(s);
+  if (dbReady() && settings.driveAuto !== '0') dbEnqueue(s);
   if (S !== s) return;
   renderOut(); showPanel('out', 5); startCountdown();
 };
@@ -1789,8 +1810,9 @@ function renderDelight(){
   $$('#delight .ev').forEach(b => b.onclick = () => { if (b.dataset.t !== '') seek(+b.dataset.t); });
 }
 function renderOut(){
-  const o = S.out; renderDelight(); renderPlayer(); renderDrive();
-  $('#oRec').value = o.rec; $('#oSubj').value = o.subj; $('#oMail').value = o.mail; $('#genBy').textContent = o.by;
+  const o = S.out; renderDelight(); renderPlayer(); renderDrive(); renderDb();
+  if (!o.sum) o.sum = localSummary(S);
+  $('#oSum').value = o.sum; $('#oRec').value = o.rec; $('#oSubj').value = o.subj; $('#oMail').value = o.mail; $('#genBy').textContent = o.by;
   $('#out-prop').innerHTML = o.props.map((p, i) => `<div class="prop"><div class="pt"><span class="pn">案${i + 1}</span><span>${esc(p.title)}</span></div><textarea class="in prop-ta" data-i="${i}" aria-label="案${i + 1}の内容">${esc(p.body)}</textarea></div>`).join('') || '<p class="muted">企画案はありません。</p>';
   renderGate(); $('#delConfirm').hidden = true;
 }
@@ -1803,21 +1825,22 @@ function renderGate(){
   $$('#stepper li').forEach(d => { const s = +d.dataset.s, step = ok ? 6 : 5; d.className = s < step ? 'done' : s === step ? 'on' : ''; });
 }
 $$('#outTabs button').forEach(b => b.onclick = () => { $$('#outTabs button').forEach(x => x.classList.toggle('on', x === b)); ['rec', 'prop', 'mail'].forEach(t => $('#out-' + t).hidden = t !== b.dataset.t); });
-function collectEdits(){ S.out.rec = $('#oRec').value; S.out.subj = $('#oSubj').value; S.out.mail = $('#oMail').value; $$('.prop-ta').forEach(t => { if (S.out.props[+t.dataset.i]) S.out.props[+t.dataset.i].body = t.value; }); }
+function collectEdits(){ S.out.sum = $('#oSum').value; S.out.rec = $('#oRec').value; S.out.subj = $('#oSubj').value; S.out.mail = $('#oMail').value; $$('.prop-ta').forEach(t => { if (S.out.props[+t.dataset.i]) S.out.props[+t.dataset.i].body = t.value; }); }
 async function approve(){
   collectEdits(); S.status = 'approved'; S.approvedAt = Date.now(); await saveLead(S); renderGate(); clearInterval(cdTimer);
   toast('承認しました。コピー・CSV出力ができます');
   if (driveReady() && settings.driveAuto !== '0') driveEnqueue(S);
+  if (dbReady() && settings.driveAuto !== '0') dbEnqueue(S);
 }
 $('#p-out').addEventListener('input', e => {
-  if (!S || !S.out || !e.target.matches('#oRec,#oSubj,#oMail,.prop-ta')) return;
+  if (!S || !S.out || !e.target.matches('#oSum,#oRec,#oSubj,#oMail,.prop-ta')) return;
   collectEdits();
   if (S.status === 'approved') { S.status = 'draft'; renderGate(); toast('内容が変わったので、もう一度承認してください'); }
   saveSoon(S);
 });
 async function copy(t){ try { await navigator.clipboard.writeText(t); toast('コピーしました'); return true; } catch (e) { toast('コピーできませんでした。テキストを選択してコピーしてください'); return false; } }
 $('#cpMail').onclick = () => copy('件名：' + S.out.subj + '\n\n' + S.out.mail);
-$('#cpRec').onclick = () => copy(S.out.rec + '\n\n■ 企画案\n' + S.out.props.map((p, i) => `案${i + 1} ${p.title}\n${p.body}`).join('\n\n'));
+$('#cpRec').onclick = () => copy('■ 要約\n' + (S.out.sum || '') + '\n\n' + S.out.rec + '\n\n■ 企画案\n' + S.out.props.map((p, i) => `案${i + 1} ${p.title}\n${p.body}`).join('\n\n'));
 $('#dlCsv').onclick = () => dlCSV([S]);
 $('#newBtn').onclick = () => { if (S && S.out) { collectEdits(); saveLead(S); } const un = S && S.status !== 'approved'; resetReg(); if (un) toast('未承認のままリードに保存しました'); };
 $('#delLead').onclick = () => $('#delConfirm').hidden = false;
@@ -2042,16 +2065,70 @@ async function driveSave(l){ return framed ? driveSaveMcp(l) : driveSaveRelay(l)
 
 /* Claudeに接続したGoogleドライブへ保存（Claude上のページで開いたとき） */
 const GD = 'Google Drive'; let gdFileArgs = null;
-async function gdCall(tool, input){
+async function mcpCall(server, label, tool, input){
   const mcp = await cap('mcp');
-  if (!mcp) { mcpGone = true; throw Object.assign(new Error('この画面ではGoogleドライブ接続を使えません。Claudeにログインし、Googleドライブを接続した状態で開いてください。'), {gone:true}); }
-  try { const r = await mcp.callTool(GD, tool, input, {cache:false}); let p = r && r.payload; if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = {}; } } return p || {}; }
+  if (!mcp) { mcpGone = true; throw Object.assign(new Error('この画面では' + label + '接続を使えません。Claudeにログインし、' + label + 'を接続した状態で開いてください。'), {gone:true}); }
+  try { const r = await mcp.callTool(server, tool, input, {cache:false}); let p = r && r.payload; if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = {}; } } return p || {}; }
   catch (e) {
     const k = e && e.code, gone = ['capability_disabled', 'capability_removed', 'not_in_manifest', 'blocked_by_policy', 'self_only'].includes(k);
-    const er = new Error(k === 'server_not_connected' || k === 'server_not_found' ? 'ClaudeにGoogleドライブが接続されていません。Claudeの設定で接続してから、もう一度保存してください。' : k === 'needs_reauth' ? 'Googleドライブの再接続が必要です。Claudeの設定で接続し直してください。' : k === 'not_granted' || k === 'consent_required' || k === 'approval_required' ? 'Googleドライブへの保存が許可されませんでした。' : gone ? 'この画面ではGoogleドライブ保存を使えません。' : k === 'rate_limited' ? '混み合っています。少し待ってからもう一度保存してください。' : (e && e.message) || 'Googleドライブでエラーが起きました');
-    if (gone) { mcpGone = true; er.gone = true; } throw er;
+    const er = new Error(k === 'server_not_connected' || k === 'server_not_found' ? 'Claudeに' + label + 'が接続されていません。Claudeの設定で接続してから、もう一度保存してください。' : k === 'needs_reauth' ? label + 'の再接続が必要です。Claudeの設定で接続し直してください。' : k === 'not_granted' || k === 'consent_required' || k === 'approval_required' ? label + 'への保存が許可されませんでした。' : gone ? 'この画面では' + label + 'への保存を使えません。' : k === 'rate_limited' ? '混み合っています。少し待ってからもう一度保存してください。' : (e && e.message) || label + 'でエラーが起きました');
+    if (gone) { er.gone = true; if (k !== 'not_in_manifest') mcpGone = true; } throw er;
   }
 }
+const gdCall = (tool, input) => mcpCall(GD, 'Googleドライブ', tool, input);
+
+/* データベース（Notion）への自動記録：商談1件＝1行。生成時に追加し、承認時に更新する */
+const mdEsc = s => String(s ?? '').replace(/([\\<$*_`\[\]|~])/g, '\\$1');
+const mdLines = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean).map(x => /^■\s*/.test(x) ? '### ' + mdEsc(x.replace(/^■\s*/, '')) : /^[・\-]\s*/.test(x) ? '- ' + mdEsc(x.replace(/^[・\-]\s*/, '')) : mdEsc(x)).join('\n\n');
+function isoLocal(d){ const o = -d.getTimezoneOffset(), z = (o >= 0 ? '+' : '-') + pad(Math.floor(Math.abs(o) / 60)) + ':' + pad(Math.abs(o) % 60); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00${z}`; }
+function ntProps(l){
+  const p = {'会社名':l.company || '（会社名未入力）', 'ご担当者':l.person || '', '営業担当':l.sales || '', 'date:日時:start':isoLocal(new Date(l.start)), 'date:日時:is_datetime':1,
+    '商機スコア':l.heat || 0, '商機':l.heat >= 65 ? '大' : l.heat >= 35 ? '中' : '小', 'ステータス':l.status === 'approved' ? '承認済' : l.out ? '未承認' : '未生成',
+    '要約':String((l.out && l.out.sum) || '').slice(0, 1900), '次アクション':String(l.next || '').slice(0, 1900), 'タグ':JSON.stringify(l.tags.filter(t => QUICK.includes(t))),
+    '録音時間':l.hasAudio ? fmt(l.dur) : '', '展示会':settings.event || '', '記録ID':l.id};
+  ITEMS.forEach(it => { p[it.name] = String(l.items[it.id] || '').slice(0, 1900); });
+  if (l.drive && /^https:\/\//.test(l.drive.url || '')) p['ドライブ'] = l.drive.url;
+  return p;
+}
+function ntContent(l){
+  const o = l.out || {}, out = [];
+  if (o.sum) out.push('## 要約', mdLines(o.sum));
+  if (o.rec) out.push('## 商談記録', mdLines(o.rec));
+  if (o.props && o.props.length) { out.push('## 企画案'); o.props.forEach((p, i) => out.push('### 案' + (i + 1) + ' ' + mdEsc(p.title), mdLines(p.body))); }
+  if (o.mail) out.push('## フォローメール', '件名：' + mdEsc(o.subj || ''), mdLines(o.mail));
+  if (l.lines.length) out.push('## 文字起こし', l.lines.slice(0, 600).map(x => '- ' + mdEsc(`[${fmt(x.t)}] ${x.gap ? '（未変換）' : x.who === 'v' ? '来場者' : '営業'}：${x.txt}`)).join('\n'));
+  return out.join('\n\n').slice(0, 90000);
+}
+async function dbSave(l){
+  l.db = Object.assign({}, l.db, {state:'saving', err:''}); refreshDriveUI();
+  try {
+    if (!l.db.pageId) {
+      const r = await mcpCall('Notion', 'Notion', 'notion-create-pages', {parent:{type:'data_source_id', data_source_id:NOTION.ds}, allow_async:false, pages:[{properties:ntProps(l), content:ntContent(l)}]});
+      const pg = r && Array.isArray(r.pages) && r.pages[0]; if (!pg || !pg.id) throw new Error('Notionに行を追加できませんでした');
+      l.db.pageId = pg.id; l.db.url = /^https:\/\//.test(pg.url || '') ? pg.url : '';
+    } else {
+      await mcpCall('Notion', 'Notion', 'notion-update-page', {page_id:l.db.pageId, command:'update_properties', properties:ntProps(l), allow_async:false});
+      await mcpCall('Notion', 'Notion', 'notion-update-page', {page_id:l.db.pageId, command:'replace_content', new_str:ntContent(l), allow_async:false});
+    }
+    Object.assign(l.db, {state:'done', at:Date.now(), err:''});
+  } catch (e) { if (e.gone && !l.db.pageId) delete l.db; else Object.assign(l.db, {state:'error', err:e.message}); }
+  await saveLead(l);
+}
+const dbQueued = new Set();
+function dbEnqueue(l){
+  if (!dbReady() || dbQueued.has(l.id)) return;
+  dbQueued.add(l.id); l.db = Object.assign({}, l.db, {state:'pending', err:''}); refreshDriveUI();
+  driveChain = driveChain.then(() => dbSave(l)).catch(() => {}).then(() => { dbQueued.delete(l.id); refreshDriveUI(); });      // ドライブ保存のあとに実行し、フォルダのURLも入れる
+}
+function renderDb(){
+  const el = $('#dbCard'); el.hidden = !dbReady(); if (el.hidden || !S) return;
+  const d = S.db, state = !d ? ['', 'まだ記録していません'] : d.state === 'done' ? ['ok', '記録済み ' + new Date(d.at).toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'})] : d.state === 'error' ? ['bad', '記録できませんでした'] : ['warn busy', '記録中…'];
+  el.innerHTML = `<div class="drivebox"><div class="grow"><b style="color:var(--ink)">データベース（Notion）</b> <span class="chip ${state[0]}" style="margin-left:6px"><i></i>${state[1]}</span><div class="muted" id="dbMsg"></div></div><span id="dbLink"></span><button class="btn btn-o btn-s" id="dbBtn">${d && d.pageId ? '記録を更新' : 'データベースに記録'}</button></div>`;
+  $('#dbMsg').textContent = d && d.err ? d.err : '会社・担当・要約・テーマ・次アクションを「KIKITORI ヒアリング記録」に1行で記録します（生成時に追加、承認時に更新）。';
+  const href = (d && d.url) || NOTION.url; if (/^https:\/\//.test(href || '')) { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = d && d.url ? 'この行を開く' : 'データベースを開く'; $('#dbLink').appendChild(a); }
+  const b = $('#dbBtn'); b.disabled = dbQueued.has(S.id); b.onclick = () => { if (S.out) collectEdits(); dbEnqueue(S); };
+}
+
 async function gdRoot(){
   let id = LS.get('gdRoot', ''); if (id) return id;
   const r = await gdCall('search_files', {query:"title = 'KIKITORI' and mimeType = 'application/vnd.google-apps.folder' and owner = 'me'", excludeContentSnippets:true, pageSize:5});
@@ -2091,7 +2168,7 @@ async function driveSaveMcp(l){
     }
     await gdDoc(l, '文字起こし', '.txt', transcriptText(l));
     if (l.out) {
-      await gdDoc(l, '商談記録', '.txt', l.out.rec);
+      await gdDoc(l, '商談記録', '.txt', recText(l));
       await gdDoc(l, '企画案', '.txt', l.out.props.map((p, i) => `案${i + 1} ${p.title}\n${p.body}`).join('\n\n'));
       await gdDoc(l, 'フォローメール', '.txt', '件名：' + l.out.subj + '\n\n' + l.out.mail);
     }
@@ -2116,7 +2193,7 @@ async function driveSaveRelay(l){
   try {
     let r = await put('文字起こし.txt', 'text/plain', {text:transcriptText(l)});
     if (l.out) {
-      await put('商談記録.txt', 'text/plain', {text:l.out.rec});
+      await put('商談記録.txt', 'text/plain', {text:recText(l)});
       await put('企画案.txt', 'text/plain', {text:l.out.props.map((p, i) => `案${i + 1} ${p.title}\n${p.body}`).join('\n\n')});
       await put('フォローメール.txt', 'text/plain', {text:'件名：' + l.out.subj + '\n\n' + l.out.mail});
     }
@@ -2137,14 +2214,14 @@ async function driveSaveRelay(l){
   } catch (e) { Object.assign(l.drive, {state:'error', err:e.message}); }
   await saveLead(l);
 }
-function retryDrive(){ if (!driveReady()) return; if (mcpGone) return; leads.filter(l => l.drive && ['pending', 'saving', 'error'].includes(l.drive.state)).forEach(driveEnqueue); }
+function retryDrive(){ if (mcpGone) return; if (driveReady()) leads.filter(l => l.drive && ['pending', 'saving', 'error'].includes(l.drive.state)).forEach(driveEnqueue); if (dbReady()) leads.filter(l => l.db && ['pending', 'saving', 'error'].includes(l.db.state)).forEach(dbEnqueue); }
 window.addEventListener('online', () => { if (!framed) setTimeout(retryDrive, 1500); });
 function refreshDriveUI(){
-  const n = leads.filter(l => l.drive && l.drive.state === 'error').length, busy = driveQueued.size;
+  const n = leads.filter(l => (l.drive && l.drive.state === 'error') || (l.db && l.db.state === 'error')).length, busy = driveQueued.size + dbQueued.size;
   $('#navDot').hidden = !n;
   const q = $('#driveQueue'); q.hidden = !(n || busy);
-  if (!q.hidden) { q.innerHTML = '<span class="grow">' + (busy ? 'Googleドライブに保存中です（残り' + busy + '件）。' : 'Googleドライブに保存できていない記録が' + n + '件あります。') + '</span>'; if (!busy) { const b = document.createElement('button'); b.className = 'btn btn-o'; b.textContent = 'もう一度送る'; b.onclick = retryDrive; q.appendChild(b); } }
-  if (S && panel === 'out') renderDrive();
+  if (!q.hidden) { q.innerHTML = '<span class="grow">' + (busy ? '保存中です（残り' + busy + '件）。' : 'ドライブ・データベースに保存できていない記録が' + n + '件あります。') + '</span>'; if (!busy) { const b = document.createElement('button'); b.className = 'btn btn-o'; b.textContent = 'もう一度送る'; b.onclick = retryDrive; q.appendChild(b); } }
+  if (S && panel === 'out') { renderDrive(); renderDb(); }
   if ($('#v-leads').classList.contains('on')) drawLeads(true);
 }
 function renderDrive(){
