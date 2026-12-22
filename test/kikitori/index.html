@@ -170,6 +170,16 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:
 .recbtn.live::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(207,91,63,.6);animation:pulse 2.2s ease-out infinite}
 @keyframes pulse{from{transform:scale(1);opacity:1}to{transform:scale(1.16);opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
+.easy{width:min(100%,440px);display:grid;gap:var(--s4)}
+.easy-t{font-family:var(--f-display);font-weight:800;font-size:20px;letter-spacing:.14em;color:var(--gold-l)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3);text-align:left}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3);align-items:start;padding:var(--s3) 0;border-top:1px solid var(--c-line2)}
+.steps li:first-child{border-top:0}
+.steps li>b{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--f-num);font-size:18px;color:var(--gold-l)}
+.steps li>div{display:grid;gap:10px;justify-items:start;font-size:15px;line-height:1.6;padding-top:3px}
+#otherWays{width:100%}
+#otherWays summary{cursor:pointer;font-size:13.5px;color:var(--c-mute);min-height:36px;list-style-position:inside}
+.other-in{display:flex;flex-direction:column;align-items:center;gap:var(--s4);padding-top:var(--s3)}
 .setup{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:min(100%,360px);text-align:left;font-size:13.5px}
 .setup li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--c-line2)}
 .setup li:first-child{border-top:0}
@@ -421,17 +431,30 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
         <label class="consent"><input type="checkbox" id="fConsent"><span><span id="consentMain">ご来場者様から<b>録音・文字起こし</b>の同意をいただきました。記録は商談のフォローにのみ使い、メールなどは営業の承認なしに送りません。</span><small id="consentSub"></small></span></label>
       </div>
       <div class="card deep emblem">
-        <button class="recbtn" id="startBtn" aria-label="録音を開始"><span class="lbl">録音開始<small>同意の確認後にタップ</small></span></button>
-        <ul class="setup" id="setupList"></ul>
-        <div class="row" style="justify-content:center"><button class="btn btn-o btn-s" id="demoBtn">デモ会話で試す</button><button class="btn btn-o btn-s" id="importBtn">録音済みの音声を取り込む</button><button class="btn btn-o btn-s" id="pasteBtn">文字起こしを貼り付ける</button></div>
-        <button class="btn btn-g" id="gdImportBtn" hidden>Google Meetのメモを取り込む</button>
-        <input type="file" id="importFile" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.webm,.ogg" hidden>
+        <div id="easy" class="easy" hidden>
+          <div class="easy-t">かんたん3ステップ</div>
+          <ol class="steps">
+            <li><b>1</b><div><span>左に、会社名などを入力する</span></div></li>
+            <li><b>2</b><div><span>Google Meetで「メモを取る」を押し、商談を記録する</span><a class="btn btn-o btn-s" href="https://meet.google.com/" target="_blank" rel="noopener">Google Meetを開く</a></div></li>
+            <li><b>3</b><div><span>終わったら、できたメモを取り込む</span><button class="btn btn-g" id="gdImportBtn">Google Meetのメモを取り込む</button></div></li>
+          </ol>
+          <p class="hint" style="text-align:left">取り込むと、要約と記録を作り、Notionのデータベースとドライブに自動で保存します。</p>
+        </div>
+        <details id="otherWays" open>
+          <summary id="otherSum" hidden>ほかの方法（この画面で録音・貼り付け・デモ）</summary>
+          <div class="other-in">
+            <button class="recbtn" id="startBtn" aria-label="録音を開始"><span class="lbl">録音開始<small>同意の確認後にタップ</small></span></button>
+            <ul class="setup" id="setupList"></ul>
+            <div class="row" style="justify-content:center"><button class="btn btn-o btn-s" id="demoBtn">デモ会話で試す</button><button class="btn btn-o btn-s" id="importBtn">録音済みの音声を取り込む</button><button class="btn btn-o btn-s" id="pasteBtn">文字起こしを貼り付ける</button></div>
+            <input type="file" id="importFile" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.webm,.ogg" hidden>
+          </div>
+        </details>
       </div>
     </div>
 
     <div class="card" id="pickCard" hidden style="margin-top:var(--s4)">
       <div class="ch"><h3>Googleドライブから取り込む</h3><span class="meta">最近更新されたドキュメント</span></div>
-      <p class="lede">Google Meetの「メモを取る」で作られたメモや文字起こしを選ぶと、そのまま確認へ進みます。</p>
+      <p class="lede">Google Meetの「メモを取る」で作られたメモや文字起こしを選ぶと、そのまま要約と記録を作ります。</p>
       <div id="pickList" style="display:grid;gap:8px"></div>
       <div class="row" style="margin-top:var(--s4)"><button class="btn btn-o" id="pickCancel">やめる</button><button class="btn btn-o" id="pickReload">一覧を更新</button></div>
     </div>
@@ -2034,7 +2057,7 @@ $('#pasteGo').onclick = async () => {
 };
 
 /* Google Meet などが作ったメモ・文字起こし（Googleドキュメント）を、接続済みのドライブから取り込む（Claude上のページ） */
-$('#gdImportBtn').hidden = !framed;
+if (framed) { $('#easy').hidden = false; $('#otherSum').hidden = false; $('#otherWays').open = false; }
 async function loadPick(){
   const list = $('#pickList'); list.textContent = '読み込み中…';
   try {
@@ -2054,7 +2077,9 @@ async function loadPick(){
           const doc = await gdCall('read_file_content', {fileId:f.id});
           const lines = parsePasted(String(doc.fileContent || ''), ($('#fSales').value || '').split(/[,、，]/)).filter(l => l.txt.length > 8);
           if (!lines.length) throw new Error('このドキュメントから発言を読み取れませんでした');
+          const fresh = !pickTarget;
           await startFromLines(lines, pickTarget, {title:String(f.title || ''), url:/^https:\/\//.test(f.viewUrl || '') ? f.viewUrl : ''});
+          if (fresh) $('#genBtn').click();            // かんたん手順：取り込んだらそのまま要約・記録を作る
         } catch (e) { b.disabled = false; m.textContent = '取り込めませんでした'; toast(e.message, 4500); }
       };
       list.appendChild(b);
