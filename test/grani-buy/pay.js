@@ -24,7 +24,8 @@ var css=''+
 '.gap li{font-size:13px;font-weight:700;background:#fff;border-radius:99px;padding:5px 12px;border:1px solid #EAD27A}'+
 '.gap li:before{content:"\\2713";margin-right:6px;color:#1A7F37;font-weight:900}'+
 '.gap a{margin-left:auto;flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:99px;background:#17161A;color:#fff!important;font-weight:900;font-size:14px;text-decoration:none!important}'+
-'.gap.in-pd{border:1px solid #F2D45C;border-radius:14px;margin:0 0 16px}.gap.in-pd .gap-in{padding:14px 16px;gap:10px 12px}.gap.in-pd h3{font-size:16px}'+
+'.gap.in-pd{border:1px solid #F2D45C!important;border-radius:14px!important;margin:0 0 16px!important;padding:0!important}.gap.in-pd .gap-in{display:flex!important;flex-wrap:wrap!important;align-items:center!important;padding:14px 16px!important;gap:8px 12px!important}.gap.in-pd h3{font-size:16px!important;margin:0!important}'+
+'.gap .pl{padding:6px 12px!important;border-radius:8px!important;margin:0!important;display:inline-block!important}.gap ul{display:flex!important;flex-wrap:wrap!important;gap:6px 8px!important;margin:6px 0 0!important;padding:0!important}.gap li{padding:5px 12px!important;border-radius:99px!important;margin:0!important}'+
 '@media (max-width:720px){.gap-in{padding:16px 18px}.gap a{margin-left:0;width:100%;justify-content:center}}'+
 '.gb-ap{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:11px;color:#0F1111;background:#FFD814;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}'+
 /* Amazon Pay ボタン（カード内） */
@@ -94,7 +95,7 @@ if(ord){
 var atb=D.querySelector('a.atb');
 if(atb){
  var row=atb.closest('.row')||atb.parentNode;
- var bz=atb.closest('.buy');if(bz)bz.insertBefore(apBand(null,true),bz.firstChild);
+ var bz=atb.closest('.buy');if(bz){var gp0=bz.querySelector('.gip');var bd0=apBand(null,true);if(gp0)gp0.parentNode.insertBefore(bd0,gp0.nextSibling);else bz.insertBefore(bd0,bz.firstChild);}
  var n=D.createElement('div');n.className='gp-note';
  n.innerHTML='<span class="tg">amazon pay</span><span><b>Amazon Pay でお支払いできます</b>カートに入れたあと「Amazon Pay」ボタンを押すと、Amazonに登録済みの住所・お支払い方法でそのまま購入できます。</span>';
  row.parentNode.insertBefore(n,row.nextSibling);
