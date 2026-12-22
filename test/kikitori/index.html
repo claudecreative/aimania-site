@@ -424,10 +424,17 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
         <button class="recbtn" id="startBtn" aria-label="録音を開始"><span class="lbl">録音開始<small>同意の確認後にタップ</small></span></button>
         <ul class="setup" id="setupList"></ul>
         <div class="row" style="justify-content:center"><button class="btn btn-o btn-s" id="demoBtn">デモ会話で試す</button><button class="btn btn-o btn-s" id="importBtn">録音済みの音声を取り込む</button><button class="btn btn-o btn-s" id="pasteBtn">文字起こしを貼り付ける</button></div>
+        <button class="btn btn-g" id="gdImportBtn" hidden>Google Meetのメモを取り込む</button>
         <input type="file" id="importFile" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.webm,.ogg" hidden>
       </div>
     </div>
 
+    <div class="card" id="pickCard" hidden style="margin-top:var(--s4)">
+      <div class="ch"><h3>Googleドライブから取り込む</h3><span class="meta">最近更新されたドキュメント</span></div>
+      <p class="lede">Google Meetの「メモを取る」で作られたメモや文字起こしを選ぶと、そのまま確認へ進みます。</p>
+      <div id="pickList" style="display:grid;gap:8px"></div>
+      <div class="row" style="margin-top:var(--s4)"><button class="btn btn-o" id="pickCancel">やめる</button><button class="btn btn-o" id="pickReload">一覧を更新</button></div>
+    </div>
     <div class="card" id="pasteCard" hidden style="margin-top:var(--s4)">
       <div class="ch"><h3>文字起こしを貼り付ける</h3><span class="meta">Zoom・録音アプリ・ICレコーダーなどの文字起こしをそのまま貼れます</span></div>
       <textarea class="in" id="pasteText" style="min-height:220px" placeholder="例）&#10;00:00:12 山田: 来期は海外展開を強化する方針です&#10;00:00:20 佐藤: どの地域をお考えですか？" aria-label="文字起こしの本文"></textarea>
@@ -1200,7 +1207,7 @@ function resetReg(){
   clearInterval(cdTimer); S = null;
   ['#fCompany', '#fPerson', '#fCard'].forEach(i => $(i).value = ''); $('#fConsent').checked = false;
   const prev = $('#cardPrev'); prev.hidden = true; prev.removeAttribute('src'); delete prev.dataset.d;
-  $('#pasteCard').hidden = true; renderSetup(); showPanel('reg', 1);
+  $('#pasteCard').hidden = true; $('#pickCard').hidden = true; renderSetup(); showPanel('reg', 1);
 }
 
 /* ================= 録音：マイクは1本だけ開き、録音と文字起こしの両方に使う ================= */
@@ -2009,18 +2016,56 @@ function openPaste(target){
 $('#pasteBtn').onclick = () => openPaste(null);
 $('#pasteHere').onclick = () => openPaste(S);
 $('#pasteCancel').onclick = () => { $('#pasteCard').hidden = true; };
-$('#pasteGo').onclick = async () => {
-  const lines = parsePasted($('#pasteText').value, $('#pasteSales').value.split(/[,、，]/));
-  if (!lines.length) { toast('文字起こしを貼り付けてください'); return; }
-  let s = pasteTarget;
+async function startFromLines(lines, target, src){
+  let s = target;
   if (!s) {
     s = newSession(); S = s; s.company = $('#fCompany').value.trim() || '（会社名未入力）'; s.person = $('#fPerson').value.trim(); s.sales = $('#fSales').value; s.card = $('#cardPrev').dataset.d || null;
     s.status = 'review'; s.pasted = true; s.end = Date.now(); s.dur = +(lines[lines.length - 1].t + 5).toFixed(1); s.start = Date.now() - Math.round(s.dur * 1000);
   }
+  if (src) s.source = src;
   applyLines(s, lines); const pt = localPoints(s); s.points = pt.points.join('\n'); s.next = pt.next;
-  await saveLead(s); $('#pasteCard').hidden = true;
+  await saveLead(s); $('#pasteCard').hidden = true; $('#pickCard').hidden = true;
   renderReview(); showPanel('review', 4); startCountdown(); toast(lines.length + '件の発言を取り込みました');
+}
+$('#pasteGo').onclick = async () => {
+  const lines = parsePasted($('#pasteText').value, $('#pasteSales').value.split(/[,、，]/));
+  if (!lines.length) { toast('文字起こしを貼り付けてください'); return; }
+  await startFromLines(lines, pasteTarget, null);
 };
+
+/* Google Meet などが作ったメモ・文字起こし（Googleドキュメント）を、接続済みのドライブから取り込む（Claude上のページ） */
+$('#gdImportBtn').hidden = !framed;
+async function loadPick(){
+  const list = $('#pickList'); list.textContent = '読み込み中…';
+  try {
+    const since = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 19) + 'Z';
+    const r = await gdCall('search_files', {query:"mimeType = 'application/vnd.google-apps.document' and modifiedTime > '" + since + "'", orderBy:'modifiedTime desc', excludeContentSnippets:true, pageSize:15});
+    const files = (Array.isArray(r.files) ? r.files : []).filter(f => f && f.id && !f.trashed);
+    list.textContent = '';
+    if (!files.length) { list.textContent = 'この2週間に更新されたドキュメントが見つかりません。Google Meetでメモを取ったあとに、もう一度お試しください。'; return; }
+    files.forEach(f => {
+      const b = document.createElement('button'); b.className = 'card lead'; b.style.gridTemplateColumns = 'minmax(0,1fr) auto'; b.style.boxShadow = 'none';
+      const t = document.createElement('span'); t.className = 'nm'; t.style.fontSize = '16px'; t.textContent = f.title || '（無題）';
+      const m = document.createElement('span'); m.className = 'sub'; const d = new Date(f.modifiedTime || Date.now()); m.textContent = `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      b.appendChild(t); b.appendChild(m);
+      b.onclick = async () => {
+        b.disabled = true; m.textContent = '読み込み中…';
+        try {
+          const doc = await gdCall('read_file_content', {fileId:f.id});
+          const lines = parsePasted(String(doc.fileContent || ''), ($('#fSales').value || '').split(/[,、，]/)).filter(l => l.txt.length > 8);
+          if (!lines.length) throw new Error('このドキュメントから発言を読み取れませんでした');
+          await startFromLines(lines, pickTarget, {title:String(f.title || ''), url:/^https:\/\//.test(f.viewUrl || '') ? f.viewUrl : ''});
+        } catch (e) { b.disabled = false; m.textContent = '取り込めませんでした'; toast(e.message, 4500); }
+      };
+      list.appendChild(b);
+    });
+  } catch (e) { list.textContent = e.message; }
+}
+let pickTarget = null;
+function openPick(target){ if (L.on) return; pickTarget = target; const card = $('#pickCard'); card.hidden = false; ['reg', 'review'].forEach(p => { if (!$('#p-' + p).hidden) $('#p-' + p).after(card); }); card.scrollIntoView({behavior:'smooth', block:'center'}); loadPick(); }
+$('#gdImportBtn').onclick = () => openPick(null);
+$('#pickCancel').onclick = () => { $('#pickCard').hidden = true; };
+$('#pickReload').onclick = loadPick;
 
 /* 別の機器・アプリで録った音声の取り込み */
 $('#importBtn').onclick = () => {
