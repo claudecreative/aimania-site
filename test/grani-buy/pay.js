@@ -69,7 +69,7 @@ function why(){var p=D.createElement('p');p.className='gp-why';p.textContent='Am
 
 
 function apBand(href,pd){var d=D.createElement('section');d.className='gap'+(pd?' in-pd':'');
- d.innerHTML='<div class="gap-in"><span class="pl">amazon pay</span><div><h3>公式ショップは、Amazon Payでかんたんにお買い物。</h3><ul><li>住所の入力いらず</li><li>カード番号の入力いらず</li><li>いつものAmazonアカウントで</li></ul></div>'+(href?'<a href="'+href+'">購入方法を見る \u2192</a>':'')+'</div>';return d;}
+ d.innerHTML='<div class="gap-in"><b class="pl">amazon pay</b><div><h3>公式ショップは、Amazon Payでかんたんにお買い物。</h3><ul><li>住所の入力いらず</li><li>カード番号の入力いらず</li><li>いつものAmazonアカウントで</li></ul></div>'+(href?'<a href="'+href+'">購入方法を見る \u2192</a>':'')+'</div>';return d;}
 function barChip(){[].forEach.call(D.querySelectorAll('#lpbar .p .gb-pp, .gbar p b'),function(b){if(b.querySelector('.gb-ap'))return;var c=D.createElement('span');c.className='gb-ap';c.textContent='amazon pay';b.appendChild(c);});}
 
 /* LP（#order） */
