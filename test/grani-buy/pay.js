@@ -22,7 +22,7 @@ var css=''+
 '.gap h3{margin:0;font-weight:900;font-size:clamp(17px,2.1vw,21px);line-height:1.45}'+
 '.gap ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0}'+
 '.gap li{font-size:13px;font-weight:700;background:#fff;border-radius:99px;padding:5px 12px;border:1px solid #EAD27A}'+
-'.gap li:before{content:"\2713";margin-right:6px;color:#1A7F37;font-weight:900}'+
+'.gap li:before{content:"\\2713";margin-right:6px;color:#1A7F37;font-weight:900}'+
 '.gap a{margin-left:auto;flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:99px;background:#17161A;color:#fff!important;font-weight:900;font-size:14px;text-decoration:none!important}'+
 '.gap.in-pd{border:1px solid #F2D45C;border-radius:14px;margin:0 0 16px}.gap.in-pd .gap-in{padding:14px 16px;gap:10px 12px}.gap.in-pd h3{font-size:16px}'+
 '@media (max-width:720px){.gap-in{padding:16px 18px}.gap a{margin-left:0;width:100%;justify-content:center}}'+
