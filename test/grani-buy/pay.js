@@ -13,6 +13,7 @@ var css=''+
 '.gsp-in:after,.gcp:after,.gbar.cp a:after,#lpbar.gcpb a:after,.gxm .cta a:after{display:none!important}'+
 '.gbar.cp,#lpbar.gcpb .in,.gb-lim,.gbar.cp a,#lpbar.gcpb a{animation:none!important}'+
 '.gbar.cp,#lpbar.gcpb .in{box-shadow:0 0 0 2px #FF2D8F,0 10px 28px rgba(0,0,0,.25)!important}'+
+'@media (max-width:899px){h1.hx-big .b2{padding-left:0!important;left:0!important;margin-left:0!important}}'+
 '.rv{opacity:1!important;transform:none!important;transition:none!important}'+
 '.gxm i.sp{display:none!important}.gs-card:hover{transform:none!important}'+
 '.gsp-d,.gcp-t small{font-size:13px!important}.gbar p{font-size:12px!important}'+
@@ -71,6 +72,10 @@ function why(){var p=D.createElement('p');p.className='gp-why';p.textContent='Am
 function apBand(href,pd){var d=D.createElement('section');d.className='gap'+(pd?' in-pd':'');
  d.innerHTML='<div class="gap-in"><b class="pl">amazon pay</b><div><h3>公式ショップは、Amazon Payでかんたんにお買い物。</h3><ul><li>住所の入力いらず</li><li>カード番号の入力いらず</li><li>いつものAmazonアカウントで</li></ul></div>'+(href?'<a href="'+href+'">購入方法を見る \u2192</a>':'')+'</div>';return d;}
 function barChip(){[].forEach.call(D.querySelectorAll('#lpbar .p .gb-pp, .gbar p b'),function(b){if(b.querySelector('.gb-ap'))return;var c=D.createElement('span');c.className='gb-ap';c.textContent='amazon pay';b.appendChild(c);});}
+
+
+/* 文字化け修正：トステア?? → トステア® */
+(function(){var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT,null);var n,a=[];while(n=w.nextNode()){if(n.nodeValue.indexOf('トステア??')>=0)a.push(n);}a.forEach(function(t){t.nodeValue=t.nodeValue.split('トステア??').join('トステア\u00ae');});})();
 
 /* LP（#order） */
 var ord=D.getElementById('order');
