@@ -185,6 +185,11 @@ textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:
   .liveg .col{display:contents}
   .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}
 }
+.liveg.simple{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
+.liveg.simple .col{display:contents}
+.liveg.simple #whisper,.liveg.simple .o4,.liveg.simple .o5{display:none}
+.liveg.simple .o1{order:1}.liveg.simple .o6{order:2}.liveg.simple .o3{order:3}
+.liveg.simple .transcript{height:clamp(110px,22vh,240px)}
 .rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4) var(--s5);align-items:center;padding:var(--s5)}
 .rec .recbtn{width:132px;height:132px;margin:10px}
 .rec .recbtn .lbl{font-size:19px}.rec .recbtn .lbl small{font-size:11px}
@@ -447,10 +452,10 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
           </div>
         </div>
         <div class="card o3">
-          <div class="ch"><span class="step">02</span><h3>文字起こし</h3><span class="meta" id="sttState"></span></div>
+          <div class="ch"><span class="step">02</span><h3 id="trTitle">文字起こし</h3><span class="meta" id="sttState"></span></div>
           <div class="transcript" id="transcript" aria-live="polite"></div>
           <input class="in" id="memoIn" placeholder="聞き取れなかった内容を手入力（Enterで追加）" style="margin-top:8px" autocomplete="off">
-          <p class="hint">話者のラベルをタップすると、営業と来場者を入れ替えられます。</p>
+          <p class="hint" id="trHint">話者のラベルをタップすると、営業と来場者を入れ替えられます。</p>
         </div>
       </div>
       <div class="col">
@@ -1216,11 +1221,19 @@ async function goLive(){
   renderLiveAll(); showView('hear'); showPanel('live', 2);
   $('#recPill').hidden = false; $('header').classList.add('recording'); $('#stopBtn').disabled = false;
   clearInterval(L.tick); L.tick = setInterval(timerTick, 500); holdWake(); clearInterval(cdTimer);
-  if (L.demo) { L.mode = 'demo'; fakeWave(); runDemo(); renderChips(); return; }
+  if (L.demo) { L.mode = 'demo'; liveLayout(); fakeWave(); runDemo(); renderChips(); return; }
   await startCapture();
 }
+function liveLayout(){                              // 録音だけのときは、録音・ワンタップ記録・メモだけの簡素な画面にする
+  const simple = !['demo', 'gemini', 'browser'].includes(L.mode);
+  $('#p-live').classList.toggle('simple', simple);
+  $('#trTitle').textContent = simple ? 'メモ' : '文字起こし';
+  $('#memoIn').placeholder = simple ? '気づいたことをメモ（Enterで追加）' : '聞き取れなかった内容を手入力（Enterで追加）';
+  $('#trHint').hidden = simple; $('#spk').hidden = simple;
+  const e = $('#transcript .empty-tr'); if (e) e.textContent = simple ? '録音しています。文字起こしは終わってから取り込みます。気づいたことは下の欄にメモできます。' : '話し始めると、ここに発言が並びます。';
+}
 async function startCapture(){
-  $('#micWarn').hidden = true; Mic.failed = false; L.mode = sttMode();
+  $('#micWarn').hidden = true; Mic.failed = false; L.mode = sttMode(); liveLayout();
   const needMic = settings.audio !== '0' || L.mode === 'gemini' || L.mode === 'after';
   if (needMic) { try { await micStart(); } catch (e) { micFail(e); } }
   if (L.mode === 'browser') startSR();
