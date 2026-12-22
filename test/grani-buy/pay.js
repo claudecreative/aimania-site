@@ -94,14 +94,17 @@ if(shop&&!ord){
   var mm=malls(true);mm.style.marginTop='44px';var pt=shop.querySelector('.gs-pt');(pt||bx).parentNode.insertBefore(mm,(pt||bx).nextSibling);}
 }
 
-/* カート：Amazon Pay を上に、通常の手続きを下に */
+/* カート：Amazon Pay を上に大きく、通常の手続きを下に */
 if(/\/view\/cart/.test(location.pathname)){
- var tries=0;(function mv(){var ap=D.querySelector('#AmazonPayButton,[id*="AmazonPay"],[class*="amazon-pay"],[class*="amazonpay"]');var go=[].slice.call(D.querySelectorAll('a,button,input')).find(function(e){return /お支払いへ進む/.test(e.innerText||e.value||'');});
-  if(!ap||!go){if(++tries<20)setTimeout(mv,300);return;}
-  var wrap=ap.closest('div')||ap;go.parentNode.insertBefore(wrap,go);
-  var t=D.createElement('p');t.className='gp-why';t.style.margin='10px 0 18px';t.textContent='Amazonのアカウントで、住所・カード番号の入力なしで購入できます。';wrap.parentNode.insertBefore(t,go);
-  if(go.tagName==='INPUT')go.value='クレジットカード・その他で購入';else go.textContent='クレジットカード・その他で購入';
-  go.style.background='#fff';go.style.color='#17161A';go.style.border='1px solid #17161A';
+ var tries=0;(function mv(){var ap=D.querySelector('[id^="amazonpay-button"]');var go=D.querySelector('a.checkout-btn')||[].slice.call(D.querySelectorAll('a,button,input')).find(function(e){return /お支払いへ進む/.test(e.innerText||e.value||'');});
+  if(!ap||!go){if(++tries<25)setTimeout(mv,300);return;}
+  var wrap=ap.parentElement;if(wrap.contains(go))wrap=ap;
+  go.parentNode.insertBefore(wrap,go);
+  wrap.style.setProperty('width','100%','important');wrap.style.setProperty('display','flex','important');wrap.style.setProperty('flex-direction','column','important');wrap.style.setProperty('align-items','center','important');
+  ap.style.setProperty('width','100%','important');ap.style.setProperty('max-width','560px','important');ap.style.setProperty('height','56px','important');
+  var t=D.createElement('p');t.className='gp-why';t.style.margin='12px 0 22px';t.textContent='Amazonのアカウントで、住所・カード番号の入力なしで購入できます。';wrap.parentNode.insertBefore(t,go);
+  go.textContent='クレジットカード・その他のお支払いで購入';
+  [['background','#fff'],['color','#17161A'],['border','1px solid #17161A'],['max-width','560px'],['margin-left','auto'],['margin-right','auto']].forEach(function(k){go.style.setProperty(k[0],k[1],'important');});
  })();
 }
 })();
