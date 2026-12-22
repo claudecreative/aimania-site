@@ -16,6 +16,17 @@ var css=''+
 '.rv{opacity:1!important;transform:none!important;transition:none!important}'+
 '.gxm i.sp{display:none!important}.gs-card:hover{transform:none!important}'+
 '.gsp-d,.gcp-t small{font-size:13px!important}.gbar p{font-size:12px!important}'+
+'.gap{background:#FFF4C2;color:#17161A;border-top:1px solid #F2D45C;border-bottom:1px solid #F2D45C}'+
+'.gap-in{max-width:1080px;margin:0 auto;padding:18px clamp(16px,4vw,40px);display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}'+
+'.gap .pl{flex:none;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:15px;background:#FFD814;border:1px solid #E5B800;border-radius:8px;padding:6px 12px}'+
+'.gap h3{margin:0;font-weight:900;font-size:clamp(17px,2.1vw,21px);line-height:1.45}'+
+'.gap ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0}'+
+'.gap li{font-size:13px;font-weight:700;background:#fff;border-radius:99px;padding:5px 12px;border:1px solid #EAD27A}'+
+'.gap li:before{content:"\2713";margin-right:6px;color:#1A7F37;font-weight:900}'+
+'.gap a{margin-left:auto;flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:99px;background:#17161A;color:#fff!important;font-weight:900;font-size:14px;text-decoration:none!important}'+
+'.gap.in-pd{border:1px solid #F2D45C;border-radius:14px;margin:0 0 16px}.gap.in-pd .gap-in{padding:14px 16px;gap:10px 12px}.gap.in-pd h3{font-size:16px}'+
+'@media (max-width:720px){.gap-in{padding:16px 18px}.gap a{margin-left:0;width:100%;justify-content:center}}'+
+'.gb-ap{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:11px;color:#0F1111;background:#FFD814;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}'+
 /* Amazon Pay ボタン（カード内） */
 '.gp-in{background:#FFD814!important;color:#0F1111!important;border:1px solid #F2C200!important;box-shadow:none!important}'+
 '.gp-in .ap,.gp-btn .ap{font-family:Arial,Helvetica,sans-serif;font-weight:800;color:#0F1111;font-size:1.05em;letter-spacing:0;margin-right:6px}'+
@@ -55,6 +66,11 @@ function apBtn(href){var a=D.createElement('a');a.className='gp-btn';a.href=addq
 function subLink(href,t){var a=D.createElement('a');a.className='gp-sub';a.href=addq(href,'cc');a.textContent=t||'クレジットカード・PayPay・後払いで購入する';return a;}
 function why(){var p=D.createElement('p');p.className='gp-why';p.textContent='Amazonのアカウントでログインするだけ。住所やカード番号の入力はいりません。';return p;}
 
+
+function apBand(href,pd){var d=D.createElement('section');d.className='gap'+(pd?' in-pd':'');
+ d.innerHTML='<div class="gap-in"><span class="pl">amazon pay</span><div><h3>公式ショップは、Amazon Payでかんたんにお買い物。</h3><ul><li>住所の入力いらず</li><li>カード番号の入力いらず</li><li>いつものAmazonアカウントで</li></ul></div>'+(href?'<a href="'+href+'">購入方法を見る \u2192</a>':'')+'</div>';return d;}
+function barChip(){[].forEach.call(D.querySelectorAll('#lpbar .p .gb-pp, .gbar p b'),function(b){if(b.querySelector('.gb-ap'))return;var c=D.createElement('span');c.className='gb-ap';c.textContent='amazon pay';b.appendChild(c);});}
+
 /* LP（#order） */
 var ord=D.getElementById('order');
 if(ord){
@@ -70,12 +86,15 @@ if(ord){
  var nt=ord.querySelector('.b2-nt');if(nt)nt.textContent='どのボタンも、公式オンラインショップ（grani-beauty.com）の商品ページに移動します。カートで「Amazon Pay」を選ぶと、Amazonに登録済みの住所・お支払い方法でそのまま購入できます。';
  var m=malls(true);m.style.marginTop='40px';if(buy&&buy.offsetWidth)m.style.maxWidth=buy.offsetWidth+'px';(nt||buy).parentNode.insertBefore(m,(nt||buy).nextSibling);
  var lb=D.querySelector('#lpbar a');if(lb)lb.textContent='購入する';
+ var anc=D.querySelector('main section.gcp')||D.querySelector('section.hx');if(anc)anc.parentNode.insertBefore(apBand('#order'),anc.nextSibling);
+ setTimeout(barChip,300);
 }
 
 /* 商品ページ（a.atb） */
 var atb=D.querySelector('a.atb');
 if(atb){
  var row=atb.closest('.row')||atb.parentNode;
+ var bz=atb.closest('.buy');if(bz)bz.insertBefore(apBand(null,true),bz.firstChild);
  var n=D.createElement('div');n.className='gp-note';
  n.innerHTML='<span class="tg">amazon pay</span><span><b>Amazon Pay でお支払いできます</b>カートに入れたあと「Amazon Pay」ボタンを押すと、Amazonに登録済みの住所・お支払い方法でそのまま購入できます。</span>';
  row.parentNode.insertBefore(n,row.nextSibling);
@@ -86,6 +105,8 @@ if(atb){
 /* トップ（#shop の gs-card） */
 var shop=D.getElementById('shop');
 if(shop&&!ord){
+ var hs=D.querySelector('main section.gcp')||(D.querySelector('main')&&D.querySelector('main').firstElementChild);if(hs&&hs!==shop)hs.parentNode.insertBefore(apBand('#shop'),hs.nextSibling);
+ setTimeout(barChip,300);
  var c1=shop.querySelector('.gs-card.one')||shop.querySelector('.gs-card');
  if(c1){var b0=c1.href;c1.href=addq(b0,'ap');var g=c1.querySelector('.go');if(g){g.className+=' gp-in';g.innerHTML='<span class="ap">amazon pay</span>で購入する';}
   var gc=c1.parentNode;var bx=D.createElement('div');bx.className='gp-box';
