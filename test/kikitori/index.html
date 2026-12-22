@@ -303,6 +303,25 @@ mark{color:#6b4f12;border-bottom:1px solid var(--gold);background:rgba(240,214,1
 .prop .pn{font-family:var(--f-body);border:1px solid var(--gold);color:var(--gold-ink);border-radius:4px;padding:0 8px;font-size:13px;white-space:nowrap}
 .prop textarea{margin-top:8px;min-height:110px;background:#fff}
 textarea.out-ta{min-height:340px;font-size:15.5px}
+.ohead{display:flex;gap:var(--s4) var(--s5);align-items:center;flex-wrap:wrap}
+.oh-eyebrow{font-size:12.5px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.oh-co{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,3.2vw,30px);letter-spacing:.06em;color:#fff;line-height:1.4;text-wrap:balance}
+.oh-sub{font-size:14px;color:var(--c-mute);margin-top:2px}
+.oh-heat{margin-left:auto;display:flex;align-items:center;gap:12px}
+.oh-heat .num{font-size:52px;color:var(--gold-l);line-height:1}
+.oh-heat .badge{background:rgba(255,255,255,.94)}
+.sumcard{background:linear-gradient(160deg,#fbf3dc,#f3e8cc);border-color:var(--gold)}
+.in.sum-ta{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:2;letter-spacing:.02em;background:transparent;border:0;border-left:3px solid var(--gold);border-radius:0;padding:2px 0 2px 18px;min-height:0;resize:none;color:var(--ink);overflow:hidden;display:block}
+.in.sum-ta:focus{background:rgba(255,255,255,.6);box-shadow:none}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:var(--s5)}
+@media(max-width:760px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.themes{grid-template-columns:minmax(0,1fr)}}
+.theme{border:1px solid var(--c-line2);border-radius:var(--r-s);padding:10px 12px;background:rgba(255,255,255,.55)}
+.theme b{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-mute);font-weight:700}
+.theme b i{width:8px;height:8px;border-radius:50%;background:#cfc6b0;flex:none}
+.theme.ok b{color:var(--ok)}.theme.ok b i{background:var(--ok)}
+.theme p{margin:4px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.theme:not(.ok) p{color:var(--ink-mute)}
 .delight{background:linear-gradient(160deg,#fbf3dc,#f3e8cc);border-color:var(--gold)}
 .delight .ch h3{color:var(--gold-ink)}
 .dl{display:flex;gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--c-line2)}
@@ -536,10 +555,14 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
     <!-- 05-06 生成結果 -->
     <div id="p-out" class="stack" hidden>
       <div class="card flat countdown" id="cdBox2"></div>
+      <div class="card deep ohead" id="outHead"></div>
+      <div class="card sumcard">
+        <div class="ch"><h3>要約</h3><span class="meta" id="genBy"></span></div>
+        <textarea class="in sum-ta" id="oSum" aria-label="要約" rows="4"></textarea>
+        <div class="themes" id="outThemes"></div>
+      </div>
       <div class="card">
-        <div class="ch"><span class="step">05</span><h3>生成結果</h3><span class="meta" id="genBy"></span></div>
-        <label class="f" for="oSum">要約</label>
-        <textarea class="in" id="oSum" style="min-height:104px;margin-bottom:var(--s4)"></textarea>
+        <div class="ch"><span class="step">05</span><h3>記録・企画案・メール</h3></div>
         <div class="tabs" id="outTabs" role="tablist">
           <button data-t="rec" class="on" role="tab">商談記録</button>
           <button data-t="prop" role="tab">企画案（最大3案）</button>
@@ -553,11 +576,11 @@ details.how code{font-size:12.5px;background:rgba(20,54,31,.08);padding:1px 6px;
         </div>
         <div class="row" style="margin-top:var(--s4)"><button class="btn btn-o btn-s" id="reReviewBtn">確認に戻って作り直す</button></div>
       </div>
-      <div class="card delight" id="delight"></div>
-      <div class="card player" id="player"></div>
+      <div class="card flat gate" id="gate"></div>
       <div class="card flat" id="dbCard" hidden></div>
       <div class="card flat" id="driveCard"></div>
-      <div class="card flat gate" id="gate"></div>
+      <div class="card delight" id="delight"></div>
+      <div class="card player" id="player"></div>
       <div class="actions">
         <button class="btn btn-g" id="cpMail">メールをコピー</button>
         <button class="btn btn-o" id="cpRec">商談記録をコピー</button>
@@ -1715,6 +1738,7 @@ function startCountdown(){
       : `<svg class="ring" viewBox="0 0 36 36" style="transform:rotate(-90deg)" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(176,141,63,.22)" stroke-width="3.5"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="${left > 120 ? '#b08d3f' : '#cf5b3f'}" stroke-width="3.5" stroke-dasharray="${pct * 100} 100" stroke-linecap="round"/></svg>
          <div><div class="muted">${left > 0 ? '次の提案まで 残り' : '商談終了から'}</div><div class="cd-num num">${left > 0 ? fmt(left) : '10分経過'}</div></div><div class="muted push" style="max-width:190px;text-align:right">${left > 0 ? '記憶が新しいうちに確認して生成しましょう' : 'できるだけ早めに生成しましょう'}</div>`;
     $('#cdBox1').innerHTML = html; $('#cdBox2').innerHTML = html;
+    const noClock = !!(S.pasted || S.imported); $('#cdBox1').hidden = noClock; $('#cdBox2').hidden = noClock;      // 取り込みの場合は「商談終了からの時間」を出さない
   };
   draw(); cdTimer = setInterval(draw, 1000);
 }
@@ -1835,16 +1859,29 @@ $('#genBtn').onclick = async () => {
 $('#reReviewBtn').onclick = () => { if (!S) return; if (!S.points) { const pt = localPoints(S); S.points = pt.points.join('\n'); S.next = S.next || pt.next; } renderReview(); showPanel('review', 4); };
 function renderDelight(){
   const d = S.out.delights || localDelights(S);
-  $('#delight').innerHTML = `<div class="ch"><h3>こんな提案が喜ばれるかもしれません</h3></div><p class="lede">会話の中の発言から見つけました。根拠をタップすると、その場面の録音を再生します。</p>` +
+  $('#delight').innerHTML = `<div class="ch"><h3>こんな提案が喜ばれるかもしれません</h3></div><p class="lede">会話の中の発言から見つけました。${S.hasAudio ? '根拠をタップすると、その場面の録音を再生します。' : '根拠をタップすると、文字起こしの該当箇所を表示します。'}</p>` +
     d.map(x => `<div class="dl"><div class="ic">${esc(x.icon || '案')}</div><div class="grow"><div class="tt">${esc(x.title)}</div><div class="rs">${esc(x.reason)}</div>${x.quote ? `<button class="ev" data-t="${x.t ?? ''}">${x.t != null ? `<b>${fmt(x.t)}</b>` : ''}<span>根拠：「${esc(String(x.quote).slice(0, 60))}」</span></button>` : ''}</div></div>`).join('');
   $$('#delight .ev').forEach(b => b.onclick = () => { if (b.dataset.t !== '') seek(+b.dataset.t); });
 }
 function renderOut(){
-  const o = S.out; renderDelight(); renderPlayer(); renderDrive(); renderDb();
+  const o = S.out; renderHead(); renderDelight(); renderPlayer(); renderDrive(); renderDb();
   if (!o.sum) o.sum = localSummary(S);
-  $('#oSum').value = o.sum; $('#oRec').value = o.rec; $('#oSubj').value = o.subj; $('#oMail').value = o.mail; $('#genBy').textContent = o.by;
+  $('#oSum').value = o.sum; fitSum(); $('#oRec').value = o.rec; $('#oSubj').value = o.subj; $('#oMail').value = o.mail; $('#genBy').textContent = o.by;
   $('#out-prop').innerHTML = o.props.map((p, i) => `<div class="prop"><div class="pt"><span class="pn">案${i + 1}</span><span>${esc(p.title)}</span></div><textarea class="in prop-ta" data-i="${i}" aria-label="案${i + 1}の内容">${esc(p.body)}</textarea></div>`).join('') || '<p class="muted">企画案はありません。</p>';
   renderGate(); $('#delConfirm').hidden = true;
+}
+function fitSum(){ const t = $('#oSum'); t.style.height = 'auto'; t.style.height = Math.max(72, t.scrollHeight + 2) + 'px'; }
+$('#oSum').addEventListener('input', fitSum); window.addEventListener('resize', () => { if (panel === 'out') fitSum(); });
+function renderHead(){
+  const s = S, d = new Date(s.start), [lb, cls] = heatLabel(s.heat || 0), el = $('#outHead'); el.innerHTML = '';
+  const main = document.createElement('div'); main.className = 'grow';
+  const ey = document.createElement('div'); ey.className = 'oh-eyebrow'; ey.textContent = (settings.event || 'SMT 2027') + '　ヒアリング記録';
+  const co = document.createElement('div'); co.className = 'oh-co'; co.textContent = s.company;
+  const sub = document.createElement('div'); sub.className = 'oh-sub'; sub.textContent = [s.person, s.sales ? '営業：' + s.sales : '', `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`, s.source && s.source.title ? '取り込み元：' + s.source.title : ''].filter(Boolean).join('　・　');
+  main.append(ey, co, sub);
+  const heat = document.createElement('div'); heat.className = 'oh-heat'; heat.innerHTML = `<span class="num">${s.heat || 0}</span><span class="badge ${cls}">${lb}</span>`;
+  el.append(main, heat);
+  $('#outThemes').innerHTML = ITEMS.map(it => { const v = s.items[it.id]; return `<div class="theme ${v ? 'ok' : ''}"><b><i></i>${it.name}</b><p>${v ? esc(v) : '未確認'}</p></div>`; }).join('');
 }
 function renderGate(){
   const ok = S.status === 'approved';
@@ -1913,7 +1950,11 @@ async function renderPlayer(){
   const bytes = takes.reduce((a, t) => a + t.blob.size, 0);
   $('#plMeta').textContent = takes.length ? '音声 ' + fmt(s.dur) + '・' + mb(bytes) : '音声なし（文字のみ）';
   if (s.hasAudio !== !!takes.length) { s.hasAudio = !!takes.length; }
-  if (!takes.length) return;
+  if (!takes.length) {
+    el.querySelector('h3').textContent = '文字起こし'; $('#plMeta').textContent = s.lines.length + '件の発言';
+    if (s.source && s.source.url) { const a = document.createElement('a'); a.href = s.source.url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn btn-o btn-s'; a.textContent = '元のメモを開く'; $('#plBtns').appendChild(a); }
+    return;
+  }
   $('#audWrap').innerHTML = '<audio id="aud" controls preload="metadata"></audio>' + (takes.length > 1 ? `<p class="hint" style="margin:-6px 0 12px">録音は${takes.length}本に分かれています（再開のたびに1本）。続けて再生します。</p>` : '');
   const a = $('#aud');
   a.ontimeupdate = () => { if (P.loaded < 0 || a.currentTime > 1e6) return; const abs = P.takes[P.loaded].at + a.currentTime; let cur = null; $$('#ptr .ln').forEach(x => { if (+x.dataset.t <= abs + 0.5) cur = x; x.classList.remove('now'); }); if (cur) cur.classList.add('now'); };
@@ -1933,7 +1974,7 @@ function seek(t){
   const el = [...$$('#ptr .ln')].reverse().find(x => +x.dataset.t <= t + 0.1);
   if (el) { el.scrollIntoView({block:'nearest', behavior:'smooth'}); $$('#ptr .ln').forEach(x => x.classList.toggle('now', x === el)); }
   if ($('#aud') && P.takes.length) { let i = 0; P.takes.forEach((tk, k) => { if (tk.at <= t + 0.1) i = k; }); setTake(i, t - P.takes[i].at - 1, true); }
-  else toast('この記録には音声がありません（文字起こしの該当箇所を表示）');
+
   $('#player').scrollIntoView({behavior:'smooth', block:'start'});
 }
 const fileBase = s => { const d = new Date(s.start); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}_${String(s.company || '').replace(/[\\/:*?"<>|#%&{}$!'@+`=（）()\s]+/g, '').slice(0, 30) || 'kikitori'}`; };
@@ -2057,7 +2098,11 @@ $('#pasteGo').onclick = async () => {
 };
 
 /* Google Meet などが作ったメモ・文字起こし（Googleドキュメント）を、接続済みのドライブから取り込む（Claude上のページ） */
-if (framed) { $('#easy').hidden = false; $('#otherSum').hidden = false; $('#otherWays').open = false; }
+if (framed) {
+  $('#easy').hidden = false; $('#otherSum').hidden = false; $('#otherWays').open = false;
+  ['お客様情報', 'Meetで記録', 'メモを取り込む', '内容の確認', '要約・記録', '承認・保存'].forEach((t, i) => { const li = $$('#stepper li')[i]; if (li) li.lastChild.textContent = t; });
+  $('#p-reg .ch h3').textContent = 'お客様情報';
+}
 async function loadPick(){
   const list = $('#pickList'); list.textContent = '読み込み中…';
   try {
@@ -2366,7 +2411,7 @@ $('#dlAll').onclick = () => dlCSV(leads);
   cut = cut.filter(l => !blank.includes(l)); $('#hdrCount').textContent = leads.length + '件';
   for (const l of cut) { l.status = 'review'; if (!l.end) l.end = l.updatedAt || Date.now(); const pt = localPoints(l); l.points = pt.points.join('\n'); l.next = pt.next; l.heat = calcHeat(l).h; await saveLead(l); }
   if (cut.length) { const l = cut[0]; banner('recover', '', `前回、録音の途中で画面が閉じられた記録があります：<b>${esc(l.company)}</b>（${fmt(l.dur)}）${cut.length > 1 ? ' ほか' + (cut.length - 1) + '件' : ''}。ここまでの音声と文字は残っています。`, [['確認して生成', () => { banner('recover'); openLead(l); }, 'btn-g'], ['あとで', () => banner('recover')]]); }
-  if (framed) banner('env', '', '録音・Claudeによる記録作成・Googleドライブ保存は、Claudeにログインして開いたときに使えます（初回に許可を求められます）。<b>「デモ会話で試す」</b>はどなたでも動きます。', [['閉じる', () => banner('env')]]);
+  if (framed) banner('env', '', 'メモの取り込み・要約・保存は、Claudeにログインして開いたときに使えます。初回だけ、Claude・Googleドライブ・Notionの許可を求められます。', [['閉じる', () => banner('env')]]);
   else if (!window.isSecureContext) banner('env', 'bad', 'マイクは https のページでのみ使えます。このページを https のURLで開いてください（デモ会話と手入力は使えます）。');
   else if (!window.MediaRecorder && !SR) banner('env', 'bad', 'このブラウザは録音に対応していません。Chrome または Safari の最新版で開いてください。');
   refreshDriveUI();
