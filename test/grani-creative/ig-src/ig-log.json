@@ -303,6 +303,17 @@
       "file": "queue/20261222_slot2_1.jpg",
       "url": "https://www.instagram.com/p/DhPBRswkrZB/",
       "note": "志田さん指定（3枚カルーセル・元の比率）"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": 3,
+      "type": "product_review",
+      "theme": "シンプル投稿：3024 商品だけのカット・左に余白",
+      "caption_head": "今日の熱を、あしたのまとまりに。",
+      "file": "queue/20261222_slot3_night.jpg",
+      "simple": true,
+      "url": "https://www.instagram.com/p/DhP4PK_zL7G/",
+      "note": "志田さん指定"
     }
   ]
 }
