@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_office-nail_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_office-nail_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=266a1a3a/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_office-nail_ok","1")}catch(e){}try{document.cookie="aim_office-nail_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
-
 <meta charset="utf-8">
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_office-nail_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_office-nail_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=266a1a3a/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_office-nail_ok","1")}catch(e){}try{document.cookie="aim_office-nail_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新社会人のためのオフィスネイル</title>
 <meta name="description" content="職場で浮かない、きちんと可愛い指先へ。はじめての方にも安心のオフィスネイル。">
@@ -175,6 +174,39 @@ footer .cp{font-size:10px;color:#9C8B7F;margin-top:10px;letter-spacing:.14em}
  .cl .leaf{width:300px}
  footer{padding-bottom:70px}
 }
+
+/* ===== photo version ===== */
+.fv{background:var(--iv)}
+.fv .ph,.fv .ph img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fv .ph{height:66%}
+.fv .ph img{object-fit:cover;object-position:50% 100%;animation:kb 16s ease-out both}
+@keyframes kb{from{transform:scale(1.07)}to{transform:none}}
+.fv .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,247,241,.55) 0,rgba(251,247,241,0) 22%,rgba(251,247,241,0) 58%,rgba(251,247,241,.9) 84%,var(--iv) 98%)}
+.fv .tx{padding-bottom:26px}.fv .sub{color:var(--br)}.fv .scroll{margin-top:16px}.fv h1{margin:10px 0 22px}
+.gi{padding:0 0 20px;overflow:hidden}
+.gi .sw{height:auto;aspect-ratio:1;background:none;margin-bottom:16px;overflow:hidden;display:block}
+.gi .sw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gi:hover .sw img{transform:scale(1.05)}
+.gi h3,.gi p{padding:0 14px}
+.scenes{border:0;gap:20px}
+.scn{grid-template-columns:1fr;gap:0;padding:0;border:0;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 12px 30px rgba(122,96,80,.08)}
+.scn .ic{width:100%;height:auto;aspect-ratio:3/2;border-radius:0;overflow:hidden}
+.scn .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.scn>div{padding:22px 24px 26px}
+.mrow .chip{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover}
+@media (max-width:480px){.mrow{gap:12px}.mrow .chip{width:42px;height:42px;flex-basis:42px}.mrow .nm small{font-size:11.5px;letter-spacing:0}}
+.cl{background:var(--iv)}
+.cl .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.cl::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(251,247,241,.8)}
+.cl .wrap{position:relative;z-index:2}
+.cl p{color:var(--br)}
+@media (min-width:820px){
+ .fv .ph{height:100%}.fv .ph img{object-position:100% 50%}
+ .fv .ph::after{background:linear-gradient(90deg,rgba(251,247,241,.92) 0,rgba(251,247,241,.6) 38%,rgba(251,247,241,0) 62%)}
+ .fv .inner{grid-template-columns:1fr}
+ .fv .sub{font-size:15px;color:var(--br)}
+ .scn{text-align:left;justify-items:stretch}
+}
 body.static .rv{opacity:1;transform:none;transition:none}
 body.static .stk{display:none}
 body.static *{animation:none!important}
@@ -182,32 +214,6 @@ body.static *{animation:none!important}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-  <!-- nail silhouette: rounded oval tip, straight-ish sides, soft cuticle curve -->
-  <path id="nail" d="M4 30 C4 12 12 2 22 2 C32 2 40 12 40 30 L40 62 C40 66 37 68 33 67 C26 65.6 18 65.6 11 67 C7 68 4 66 4 62 Z"/>
-  <linearGradient id="gBeige" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1DFCF"/><stop offset=".55" stop-color="#E5C9B3"/><stop offset="1" stop-color="#D6B49A"/></linearGradient>
-  <linearGradient id="gPinkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98F8A"/><stop offset=".45" stop-color="#DDAFAA"/><stop offset="1" stop-color="#F6E7E2"/></linearGradient>
-  <linearGradient id="gNude" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E9E4"/><stop offset="1" stop-color="#EBCFC8"/></linearGradient>
-  <linearGradient id="gMilk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDFA"/><stop offset=".6" stop-color="#F6EFE8"/><stop offset="1" stop-color="#EADFD4"/></linearGradient>
-  <linearGradient id="gFvPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2D9D2"/><stop offset=".5" stop-color="#E2B9B0"/><stop offset="1" stop-color="#CF9D95"/></linearGradient>
-  <linearGradient id="gShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8925A"/><stop offset=".5" stop-color="#EBD4A2"/><stop offset="1" stop-color="#B8925A"/></linearGradient>
-  <radialGradient id="gNu1" cx=".3" cy=".35" r=".5"><stop offset="0" stop-color="#FFF7F0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF7F0" stop-opacity="0"/></radialGradient>
-  <radialGradient id="gNu2" cx=".7" cy=".7" r=".45"><stop offset="0" stop-color="#C9A88E" stop-opacity=".7"/><stop offset="1" stop-color="#C9A88E" stop-opacity="0"/></radialGradient>
-  <clipPath id="cNail"><use href="#nail"/></clipPath>
-  <!-- reusable finished nails (44 x 70 box) -->
-  <symbol id="nBeige" viewBox="0 0 44 70"><use href="#nail" fill="url(#gBeige)"/><path d="M12 10 C14 7 17 5.5 20 5" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M11 18 L11 46" stroke="url(#gShine)" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="nPink" viewBox="0 0 44 70"><use href="#nail" fill="url(#gPinkGrad)"/><path d="M12 10 C14 7 17 5.5 20 5" stroke="#fff" stroke-opacity=".75" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M11 18 L11 46" stroke="url(#gShine)" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="nFrench" viewBox="0 0 44 70"><use href="#nail" fill="url(#gNude)"/><g clip-path="url(#cNail)"><path d="M0 0 H44 V11 C34 8 10 8 0 11 Z" fill="#FFFDFB"/><path d="M0 11 C10 8 34 8 44 11" stroke="#E8D8CF" stroke-width=".8" fill="none"/></g><path d="M11 18 L11 46" stroke="url(#gShine)" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="nMilk" viewBox="0 0 44 70"><use href="#nail" fill="url(#gMilk)" stroke="#E7DBD0" stroke-width=".8"/><path d="M12 10 C14 7 17 5.5 20 5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M11 18 L11 46" stroke="url(#gShine)" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="nLame" viewBox="0 0 44 70"><use href="#nail" fill="url(#gNude)"/><g clip-path="url(#cNail)"><path d="M-2 52 C12 46 30 46 46 52" stroke="url(#gGold)" stroke-width="2.2" fill="none"/><g fill="#E9CF95"><circle cx="9" cy="49.5" r=".9"/><circle cx="17" cy="47" r=".7"/><circle cx="26" cy="47.2" r="1"/><circle cx="35" cy="49" r=".8"/><circle cx="14" cy="51.5" r=".6"/><circle cx="30" cy="51" r=".6"/></g></g><path d="M12 10 C14 7 17 5.5 20 5" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M11 18 L11 40" stroke="url(#gShine)" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="nNuance" viewBox="0 0 44 70"><use href="#nail" fill="#E6D2C0"/><g clip-path="url(#cNail)"><ellipse cx="14" cy="22" rx="18" ry="20" fill="url(#gNu1)"/><ellipse cx="32" cy="48" rx="18" ry="22" fill="url(#gNu2)"/><path d="M6 40 C16 34 22 44 38 30" stroke="#FFF8F2" stroke-opacity=".8" stroke-width="1.2" fill="none"/></g><path d="M12 10 C14 7 17 5.5 20 5" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
-  <symbol id="nFv" viewBox="0 0 44 70"><use href="#nail" fill="url(#gFvPink)"/><path d="M12 10 C14 7 17 5.5 20 5" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M10.5 16 L10.5 48" stroke="url(#gShine)" stroke-width="3.4" stroke-linecap="round"/></symbol>
-  <!-- botanical line -->
-  <symbol id="leaf" viewBox="0 0 200 240"><g fill="none" stroke="#C2A16B" stroke-width="1" stroke-linecap="round"><path d="M100 236 C96 180 104 120 130 60 C140 38 150 22 160 8"/><path d="M104 190 C80 180 64 160 60 136 C82 140 98 158 104 190Z"/><path d="M108 156 C132 148 148 128 152 104 C130 110 114 128 108 156Z"/><path d="M116 118 C94 108 82 88 80 66 C100 72 114 92 116 118Z"/><path d="M128 84 C148 74 158 56 160 36 C142 44 130 62 128 84Z"/><circle cx="160" cy="8" r="3"/><circle cx="60" cy="136" r="2"/></g></symbol>
- </defs>
-</svg>
 
 <header>
  <div class="lg">Office Nail<small>FOR NEW WORKERS</small></div>
@@ -216,27 +222,8 @@ body.static *{animation:none!important}
 
 <!-- 1 FV -->
 <section class="fv">
- <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
+ <picture class="ph"><source media="(min-width:820px)" srcset="img/fv_w.jpg"><img src="img/fv.jpg" alt="ベージュピンクのネイルをした手元"></picture>
  <div class="inner">
-  <div class="art rv in">
-   <svg viewBox="0 0 400 400" role="img" aria-label="ベージュピンクのネイルチップ">
-    <circle cx="200" cy="210" r="150" fill="#fff" fill-opacity=".55"/>
-    <circle cx="200" cy="210" r="150" fill="none" stroke="#C2A16B" stroke-opacity=".5" stroke-width=".8"/>
-    <circle cx="200" cy="210" r="168" fill="none" stroke="#C2A16B" stroke-opacity=".25" stroke-width=".6" stroke-dasharray="2 6"/>
-    <use href="#leaf" x="10" y="150" width="140" height="170" opacity=".9"/>
-    <use href="#leaf" x="270" y="40" width="120" height="150" transform="rotate(180 330 115)" opacity=".7"/>
-    <g class="float">
-     <g transform="translate(200 312)">
-      <g transform="rotate(-34) translate(-26 -150)"><use href="#nFv" width="52" height="84"/></g>
-      <g transform="rotate(-17) translate(-31 -176)"><use href="#nFv" width="62" height="100"/></g>
-      <g transform="rotate(0) translate(-36 -190)"><use href="#nFv" width="72" height="116"/></g>
-      <g transform="rotate(17) translate(-31 -176)"><use href="#nFv" width="62" height="100"/></g>
-      <g transform="rotate(34) translate(-26 -150)"><use href="#nFv" width="52" height="84"/></g>
-     </g>
-    </g>
-    <g fill="#E9CF95"><circle cx="300" cy="96" r="2.2"/><circle cx="314" cy="110" r="1.2"/><circle cx="92" cy="122" r="1.6"/><circle cx="330" cy="270" r="1.4"/></g>
-   </svg>
-  </div>
   <div class="tx">
    <span class="sub rv in">新社会人のためのオフィスネイル</span>
    <h1 class="rv in d1"><span class="nw">職場で浮かない、</span><br><span class="nw">きちんと可愛い</span><span class="nw">指先へ。</span></h1>
@@ -283,12 +270,12 @@ body.static *{animation:none!important}
  <div class="wrap">
   <div class="hd-sec rv"><span class="sc">Design</span><h2>人気のオフィスネイル<br>デザイン紹介</h2><span class="gl"></span></div>
   <div class="gal">
-   <div class="gi rv"><div class="sw"><svg viewBox="0 0 44 70"><use href="#nBeige"/></svg><svg viewBox="0 0 44 70"><use href="#nBeige"/></svg><svg viewBox="0 0 44 70"><use href="#nBeige"/></svg></div><h3>ワンカラー・ベージュ</h3><p>会議でも目立ちすぎない、肌になじむ定番色。</p></div>
-   <div class="gi rv d1"><div class="sw"><svg viewBox="0 0 44 70"><use href="#nPink"/></svg><svg viewBox="0 0 44 70"><use href="#nPink"/></svg><svg viewBox="0 0 44 70"><use href="#nPink"/></svg></div><h3>くすみピンクの<br>グラデーション</h3><p>先端から根元へ、やさしく色が消えていく血色感。</p></div>
-   <div class="gi rv"><div class="sw"><svg viewBox="0 0 44 70"><use href="#nFrench"/></svg><svg viewBox="0 0 44 70"><use href="#nFrench"/></svg><svg viewBox="0 0 44 70"><use href="#nFrench"/></svg></div><h3>細フレンチ</h3><p>先端に細い白をひと筋。清潔感がいちばん伝わる形。</p></div>
-   <div class="gi rv d1"><div class="sw"><svg viewBox="0 0 44 70"><use href="#nMilk"/></svg><svg viewBox="0 0 44 70"><use href="#nMilk"/></svg><svg viewBox="0 0 44 70"><use href="#nMilk"/></svg></div><h3>ミルクホワイト</h3><p>白すぎない、ミルクのようなやわらかい白。</p></div>
-   <div class="gi rv"><div class="sw"><svg viewBox="0 0 44 70"><use href="#nLame"/></svg><svg viewBox="0 0 44 70"><use href="#nLame"/></svg><svg viewBox="0 0 44 70"><use href="#nLame"/></svg></div><h3>さりげないラメライン</h3><p>根元に細いゴールドを1本。光が当たるとほのかにきらめく。</p></div>
-   <div class="gi rv d1"><div class="sw"><svg viewBox="0 0 44 70"><use href="#nNuance"/></svg><svg viewBox="0 0 44 70"><use href="#nNuance"/></svg><svg viewBox="0 0 44 70"><use href="#nNuance"/></svg></div><h3>ニュアンスベージュ</h3><p>ベージュの濃淡をにじませた、大人っぽい雰囲気。</p></div>
+   <div class="gi rv"><div class="sw"><img src="img/d1.jpg" alt="ワンカラー・ベージュのネイル"></div><h3>ワンカラー・ベージュ</h3><p>会議でも目立ちすぎない、肌になじむ定番色。</p></div>
+   <div class="gi rv d1"><div class="sw"><img src="img/d2.jpg" alt="くすみピンクのグラデーションネイル"></div><h3>くすみピンクの<br>グラデーション</h3><p>先端から根元へ、やさしく色が消えていく血色感。</p></div>
+   <div class="gi rv"><div class="sw"><img src="img/d3.jpg" alt="細フレンチのネイル"></div><h3>細フレンチ</h3><p>先端に細い白をひと筋。清潔感がいちばん伝わる形。</p></div>
+   <div class="gi rv d1"><div class="sw"><img src="img/d4.jpg" alt="ミルクホワイトのネイル"></div><h3>ミルクホワイト</h3><p>白すぎない、ミルクのようなやわらかい白。</p></div>
+   <div class="gi rv"><div class="sw"><img src="img/d5.jpg" alt="さりげないラメラインのネイル"></div><h3>さりげないラメライン</h3><p>根元に細いゴールドを1本。光が当たるとほのかにきらめく。</p></div>
+   <div class="gi rv d1"><div class="sw"><img src="img/d6.jpg" alt="ニュアンスベージュのネイル"></div><h3>ニュアンスベージュ</h3><p>ベージュの濃淡をにじませた、大人っぽい雰囲気。</p></div>
   </div>
  </div>
 </section>
@@ -298,9 +285,9 @@ body.static *{animation:none!important}
  <div class="wrap">
   <div class="hd-sec rv"><span class="sc">Scenes</span><h2>シーン別の見え方</h2><span class="gl"></span></div>
   <div class="scenes">
-   <div class="scn rv"><span class="ic"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="18" rx="1.5"/><path d="M12 18l5-5 4 3 7-7M20 24v6M14 34h12"/></svg></span><div><h3>会議・プレゼン</h3><p>資料を指さす手元も、落ち着いた色なら話の邪魔をしません。きちんとした印象のまま、さりげなく整った指先に。</p></div></div>
-   <div class="scn rv d1"><span class="ic"><svg viewBox="0 0 40 40"><path d="M8 26h24M10 26c0-6 4-10 10-10s10 4 10 10"/><path d="M20 16v-3M17 13h6"/><path d="M6 30h28"/></svg></span><div><h3>来客対応</h3><p>お茶を出すとき、名刺を渡すとき。相手の目に入る瞬間も、清潔感のある上品な手元でいられます。</p></div></div>
-   <div class="scn rv d2"><span class="ic"><svg viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="16" rx="1.5"/><path d="M4 30h32l-3-6H7Z"/><path d="M17 27h6"/></svg></span><div><h3>パソコン作業</h3><p>キーボードの上でふと目に入る指先が、気分を上げてくれます。長さは控えめで、タイピングもしやすく。</p></div></div>
+   <div class="scn rv"><span class="ic"><img src="img/s1.jpg" alt="資料を指さす手元"></span><div><h3>会議・プレゼン</h3><p>資料を指さす手元も、落ち着いた色なら話の邪魔をしません。きちんとした印象のまま、さりげなく整った指先に。</p></div></div>
+   <div class="scn rv d1"><span class="ic"><img src="img/s2.jpg" alt="お茶をお出しする手元"></span><div><h3>来客対応</h3><p>お茶を出すとき、名刺を渡すとき。相手の目に入る瞬間も、清潔感のある上品な手元でいられます。</p></div></div>
+   <div class="scn rv d2"><span class="ic"><img src="img/s3.jpg" alt="パソコンを打つ手元"></span><div><h3>パソコン作業</h3><p>キーボードの上でふと目に入る指先が、気分を上げてくれます。長さは控えめで、タイピングもしやすく。</p></div></div>
   </div>
  </div>
 </section>
@@ -310,10 +297,10 @@ body.static *{animation:none!important}
  <div class="wrap">
   <div class="hd-sec rv"><span class="sc">Menu</span><h2>メニューと料金</h2><span class="gl"></span></div>
   <div class="mcard rv">
-   <div class="mrow"><svg class="chip" viewBox="0 0 44 70"><use href="#nBeige"/></svg><div class="nm"><b>ワンカラー</b><small>1色で仕上げるシンプルなネイル</small></div><div class="pr">—<span>円</span></div></div>
-   <div class="mrow"><svg class="chip" viewBox="0 0 44 70"><use href="#nPink"/></svg><div class="nm"><b>グラデーション</b><small>色をやさしくぼかすデザイン</small></div><div class="pr">—<span>円</span></div></div>
-   <div class="mrow"><svg class="chip" viewBox="0 0 44 70"><use href="#nFrench"/></svg><div class="nm"><b>フレンチ</b><small>先端だけ色を変える定番デザイン</small></div><div class="pr">—<span>円</span></div></div>
-   <div class="mrow"><svg class="chip" viewBox="0 0 44 70"><use href="#nail" fill="#F2E8E0" stroke="#D9C6B6" stroke-width="1" stroke-dasharray="3 3"/></svg><div class="nm"><b>オフのみ</b><small>今のネイルを落とすメニュー</small></div><div class="pr">—<span>円</span></div></div>
+   <div class="mrow"><img class="chip" src="img/m1.jpg" alt=""><div class="nm"><b>ワンカラー</b><small>1色で仕上げるシンプルなネイル</small></div><div class="pr">—<span>円</span></div></div>
+   <div class="mrow"><img class="chip" src="img/m2.jpg" alt=""><div class="nm"><b>グラデーション</b><small>色をやさしくぼかすデザイン</small></div><div class="pr">—<span>円</span></div></div>
+   <div class="mrow"><img class="chip" src="img/m3.jpg" alt=""><div class="nm"><b>フレンチ</b><small>先端だけ色を変える定番デザイン</small></div><div class="pr">—<span>円</span></div></div>
+   <div class="mrow"><img class="chip" src="img/m4.jpg" alt=""><div class="nm"><b>オフのみ</b><small>今のネイルを落とすメニュー</small></div><div class="pr">—<span>円</span></div></div>
   </div>
   <p class="mnote rv">※料金は（税込）表記です</p>
  </div>
@@ -348,10 +335,8 @@ body.static *{animation:none!important}
 
 <!-- 9 closing -->
 <section class="cl" id="reserve">
- <svg class="leaf l" viewBox="0 0 200 240" aria-hidden="true"><use href="#leaf"/></svg>
- <svg class="leaf r" viewBox="0 0 200 240" aria-hidden="true"><use href="#leaf"/></svg>
+ <img class="bgp" src="img/close.jpg" alt="ネイルサロンでお手入れを受ける手元">
  <div class="wrap">
-  <div class="mini rv"><svg viewBox="0 0 44 70"><use href="#nBeige"/></svg><svg viewBox="0 0 44 70"><use href="#nPink"/></svg><svg viewBox="0 0 44 70"><use href="#nFrench"/></svg><svg viewBox="0 0 44 70"><use href="#nMilk"/></svg><svg viewBox="0 0 44 70"><use href="#nLame"/></svg><svg viewBox="0 0 44 70"><use href="#nNuance"/></svg></div>
   <span class="sc rv">Reservation</span>
   <h2 class="rv">新しい毎日を、<br>きれいな指先で。</h2>
   <p class="rv">はじめての方も、どうぞお気軽に。<br>職場になじむデザインを一緒に選びましょう。</p>
