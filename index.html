@@ -591,9 +591,31 @@ body.xray #mcon{display:block}
  .cta{padding-top:90px}.cta p{font-size:17px}.cta .bt{flex-direction:column;align-items:center}
  .ft .w{flex-direction:column;align-items:flex-start}.ft nav{flex-wrap:wrap}
 }
+
+/* ===== TECHNOLOGICAL SINGULARITY : AI doubles, overtakes, wakes up ===== */
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+body.xray #net,body.xray #curve{display:none}
+.hero .lead,.hero .hint,.hero .eb{text-shadow:0 0 8px var(--paper),0 0 3px var(--paper)}
+.hero{padding-top:clamp(40px,7vh,84px)}
+.hero h1{font-size:clamp(64px,min(10vw,16vh),146px);margin-top:16px}
+.hero .jp{margin-top:26px}.hero .lead{margin-top:12px}.hero .bt{margin-top:24px}.hero .hint{margin-top:12px}
+.hero .stage{margin-top:26px}
+.mac .sc .gen{display:block;margin-top:4px;color:var(--b)}
+.do{background:rgba(255,255,255,.66)}
+.works{background:rgba(231,226,213,.68)}
+.mani{padding-bottom:300px}
+.mani .w{position:relative;z-index:1}
+#curve{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.motto{padding-top:min(64vh,560px)}
+@media (max-width:760px){.hero .jp{font-size:17px;letter-spacing:.07em}.hero .hint{font-size:10.5px;letter-spacing:0}.mani{padding-bottom:230px}.motto{padding-top:340px}}
+.hh p.px{background:var(--paper);box-shadow:0 0 0 6px var(--paper);border-radius:2px}
+.do .hh p.px{background:#FCFBF8;box-shadow:0 0 0 6px #FCFBF8}
+.works .hh p.px{background:#ECE8DD;box-shadow:0 0 0 6px #ECE8DD}
+.hero .hint{display:table;margin-left:auto;margin-right:auto;background:var(--paper);padding:0 10px;border-radius:99px}
 </style>
 </head>
 <body>
+<canvas id="net" aria-hidden="true"></canvas>
 
 <div id="op" aria-label="オープニング" role="presentation">
  <span class="spot"></span>
@@ -624,7 +646,7 @@ body.xray #mcon{display:block}
 
 <div class="stage" aria-hidden="true">
   <div class="floor"></div>
-  <div class="mac"><div class="bd"><div class="sc"><p class="t">hello, mania.<br>今日のAIは何をする？<br><span class="cur"></span></p></div></div><span class="rbw rbm"></span><span class="slot"></span></div>
+  <div class="mac"><div class="bd"><div class="sc"><p class="t">hello, mania.<br>今日のAIは何をする？<br><span class="gen" id="gen">AI ×1</span><span class="cur"></span></p></div></div><span class="rbw rbm"></span><span class="slot"></span></div>
   <span class="ch" style="left:calc(50% - 250px)"><span class="jbw hop" style="font-size:6px"><span class="chr rb"></span><i class="tn"></i><i class="jn a"></i><i class="jn b"></i><i class="gl a"></i><i class="gl b"></i></span></span>
   <span class="bub" style="left:calc(50% - 266px)">one more thing…</span>
   <span class="ch" style="left:calc(50% + 160px)"><span class="chr cat jump" style="font-size:5px;--c:#7CCBEE"></span></span>
@@ -635,6 +657,7 @@ body.xray #mcon{display:block}
 <div class="rbw rbw6" aria-hidden="true"></div>
 
 <section class="mani" id="manifesto">
+ <canvas id="curve" aria-hidden="true"></canvas>
  <span class="rbv" aria-hidden="true"></span>
  <div class="w">
   <h2 class="rv"><small>MANIFESTO.TXT</small>Here’s to<br>the manias.</h2>
@@ -978,12 +1001,91 @@ addEventListener('scroll',function(){if(document.body.classList.contains('xray')
 try{console.log('%c\n  ▄█▄▄█▄  \n  █ ◕ ◕ █   AI mania inc.\n  █  ▀  █   Stay hungry, Stay mania.\n  ▀█▀▀█▀  \n','color:#E2B400;font:14px monospace');console.log('%cソースを見てくれたあなたへ。いっしょにマニアになりませんか？ → info@aimania.tech','color:#7CCBEE;font:13px monospace')}catch(e){}
 /* retro CODE switch (bottom-right) */
 var cs=document.getElementById('codesw');
-function classify(){[].forEach.call(document.body.children,function(el){if(/^(SCRIPT|SVG)$/i.test(el.tagName)||/^(vizroot|rain|boot|mcon|op)$/.test(el.id)||el.classList.contains('codesw'))return;var c=rgbOf(getComputedStyle(el).backgroundColor);if(c[3]===0)c=rgbOf(getComputedStyle(document.body).backgroundColor);var L=(c[0]*.3+c[1]*.59+c[2]*.11)/255;el.classList.remove('x-lt','x-dk');el.classList.add(L>.6?'x-lt':'x-dk')})}
+function classify(){[].forEach.call(document.body.children,function(el){if(/^(SCRIPT|SVG)$/i.test(el.tagName)||/^(vizroot|rain|boot|mcon|op|net)$/.test(el.id)||el.classList.contains('codesw'))return;var c=rgbOf(getComputedStyle(el).backgroundColor);if(c[3]===0)c=rgbOf(getComputedStyle(document.body).backgroundColor);var L=(c[0]*.3+c[1]*.59+c[2]*.11)/255;el.classList.remove('x-lt','x-dk');el.classList.add(L>.6?'x-lt':'x-dk')})}
 function setCode(on){cs.setAttribute('aria-checked',on?'true':'false');if(on){boot(function(){buildViz();classify();document.body.classList.add('xray');rainStart();mlog('<span class="g">ready</span> world.render("code")')})}else{document.body.classList.remove('xray');rainStop();killViz()}}
 cs.addEventListener('click',function(e){e.stopPropagation();setCode(!document.body.classList.contains('xray'))});
 addEventListener('keydown',function(e){if((e.key==='x'||e.key==='X')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))cs.click()});
 if(st&&/xray/.test(location.search))setCode(true);
 var c=document.getElementById('cards'),d=0,x=0,l=0;c.addEventListener('pointerdown',function(e){d=1;x=e.clientX;l=c.scrollLeft});addEventListener('pointerup',function(){d=0});c.addEventListener('pointermove',function(e){if(d)c.scrollLeft=l-(e.clientX-x)});
+})();
+</script>
+<script>/* ===== TECHNOLOGICAL SINGULARITY =====
+   Every node splits in two. The interval between generations keeps shrinking.
+   At the end all of them line up and become one mind: our robot. */
+(function(){
+var cv=document.getElementById('net'),x=cv&&cv.getContext('2d');if(!x)return;
+var still=/[?&]static/.test(location.search)||matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:760px)').matches;
+var MAXG=small?10:11,N=1<<MAXG,INK='#1D1D1F',PAL=['#2F5BEA','#FFD21F','#FF4B3A','#19C25F','#FF8DEA'];
+var s=7;function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+/* family tree: node k (generation g) is the child of k-2^(g-1) */
+var P=new Float32Array(N*3),par=new Int32Array(N),gen=new Uint8Array(N),col=new Uint8Array(N),i;
+for(i=1;i<N;i++){var g=Math.floor(Math.log2(i))+1,p=i-(1<<(g-1));gen[i]=g;par[i]=p;col[i]=rnd()<.46?1+(rnd()*5|0):0;
+ if(i<32){var a=i*2.39996,z=1-2*(i+.2)/32,q=Math.sqrt(1-z*z),R0=.72+rnd()*.42;P[i*3]=q*Math.cos(a)*R0;P[i*3+1]=q*Math.sin(a)*R0;P[i*3+2]=z*R0;continue}
+ var len=.62*Math.pow(.8,g-6),k,o=[],L=0;for(k=0;k<3;k++)o[k]=P[p*3+k]+(rnd()-.5)*len*1.5;L=Math.hypot(o[0],o[1],o[2])||1;var want=.62+rnd()*.72;for(k=0;k<3;k++)P[i*3+k]=o[k]/L*(L*.35+want*.65)}
+/* the robot, 12 x 12, same drawing as the CSS character */
+var M=[];for(i=0;i<144;i++)M.push(-1);function box(X,Y,w,h,c){for(var b=Y;b<Y+h;b++)for(var a=X;a<X+w;a++)M[b*12+a]=c}
+box(3,3,6,1,2);box(2,4,8,5,2);box(5,0,2,1,3);box(5,1,2,1,0);box(3,2,6,1,0);box(2,3,1,1,0);box(9,3,1,1,0);box(1,4,1,5,0);box(10,4,1,5,0);box(2,9,8,1,0);box(3,10,2,1,0);box(7,10,2,1,0);box(2,11,3,1,0);box(7,11,3,1,0);box(4,5,1,2,0);box(7,5,1,2,0);box(5,7,2,1,0);
+var S=small?3:4,slots=[];for(i=0;i<144;i++)if(M[i]>=0)for(var v=0;v<S;v++)for(var u=0;u<S;u++)slots.push([(i%12)+(u+.5)/S-6,Math.floor(i/12)+(v+.5)/S-6,M[i]]);
+for(i=slots.length-1;i>0;i--){var j=rnd()*(i+1)|0,t=slots[i];slots[i]=slots[j];slots[j]=t}
+/* where the crowd sits and how big it is, section by section: x, y (0-1), scale, opacity, generation */
+var K=[['#hero',.5,.45,1,1,9],['#manifesto',.5,.5,1,1,9.1],['.ten',1,.34,.8,.95,9.3],['#gacha',.5,.5,.8,.8,9.6],['#do',.98,.2,.8,1,9.8],['#live',.98,.86,.95,.85,10.2],['#booth3d',1,.3,.9,.95,10.6],['#works',1,.24,.9,1,11],['#motto',.5,.4,.9,1,11]];
+if(small)K.forEach(function(k){k[3]*=1.15;if(k[0]!=='#hero'&&k[0]!=='#motto')k[4]*=.55});
+var pos=[],W=0,H=0,dpr=1,mot=0,macY=0,hero=document.getElementById('hero'),mac=document.querySelector('.mac'),me=document.getElementById('motto');
+function measure(){pos=K.map(function(k){var e=document.querySelector(k[0]),r=e.getBoundingClientRect();return k[0]==='#hero'?0:r.top+scrollY+Math.min(r.height,innerHeight*1.2)/2-innerHeight/2})}
+function size(){dpr=Math.min(small?2:1.5,devicePixelRatio||1);W=innerWidth;H=small?Math.max(innerHeight,screen.height*.8):innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';measure()}
+size();var hw=innerWidth;addEventListener('resize',function(){if(small&&innerWidth===hw)return;hw=innerWidth;size();if(still)draw(0)});addEventListener('load',function(){measure();if(still)draw(0)});setInterval(measure,2500);
+function cam(){var y=scrollY,n=0;while(n<pos.length-1&&y>pos[n+1])n++;var m=Math.min(n+1,K.length-1),f=pos[m]>pos[n]?Math.min(1,Math.max(0,(y-pos[n])/(pos[m]-pos[n]))):0;f=f*f*(3-2*f);var o=[];for(var c=1;c<6;c++)o.push(K[n][c]+(K[m][c]-K[n][c])*f);return o}
+var genEl=document.getElementById('gen'),born=null,g0=still?9:0,shown=0,cur=null,mx=0,sx=0,rot=.4;
+addEventListener('pointermove',function(e){if(e.pointerType!=='touch')mx=e.clientX/innerWidth-.5},{passive:true});
+/* accelerating returns: each doubling takes 0.72x the time of the last one */
+function grow(now){var op=document.getElementById('op');if(op&&!op.classList.contains('bye'))return 0;if(born===null)born=now+500;var t=Math.max(0,(now-born)/1100),q=.72,m=1-t*(1-q);return m<=.03?9:Math.min(9,Math.log(m)/Math.log(q))}
+var X=new Float32Array(N),Y=new Float32Array(N),Z=new Float32Array(N),A=new Float32Array(N);
+function draw(now){
+ var c=cam();if(!cur||still)cur=c;else for(var i=0;i<5;i++)cur[i]+=(c[i]-cur[i])*.1;
+ if(!still)g0=grow(now);
+ var G=scrollY<8?g0:Math.max(g0,Math.min(cur[4],MAXG)),n=Math.min(N,Math.ceil(Math.pow(2,G)));if(G<=0)n=1;
+ if(n!==shown){shown=n;if(genEl)genEl.textContent='AI ×'+n}
+ x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+ var hb=hero.getBoundingClientRect(),inHero=hb.bottom>0?Math.min(1,hb.bottom/hb.height*1.6-.5):0;
+ var mr=mac.getBoundingClientRect(),cx=cur[0]*W,cy=cur[1]*H;if(inHero>0)cy-=scrollY*.55*inHero;
+ var UX=W*(small?.52:.4)*cur[2],UY=H*.4*cur[2],op=cur[3];
+ /* wake-up: nodes line up while the motto section arrives */
+ var b=me.getBoundingClientRect(),m=1-(b.top-innerHeight*.02)/(innerHeight*.78);m=Math.max(0,Math.min(1,m));mot=m;
+ var pad=parseFloat(getComputedStyle(me).paddingTop),cell=Math.min(pad*.7/12,W*.62/12),rx=W/2,ry=b.top+pad*.52;
+ var ca=Math.cos(rot+sx*.5),sa=Math.sin(rot+sx*.5),i;
+ for(i=0;i<n;i++){var X0=P[i*3],Y0=P[i*3+1],Z0=P[i*3+2],q=X0*ca+Z0*sa,w=Z0*ca-X0*sa,f=2.6/(2.6+w),frac=Math.min(1,Math.max(0,G-gen[i]+1));
+  X[i]=cx+q*UX*f;Y[i]=cy+Y0*UY*f;if(!i&&inHero>0){X[0]+=(mr.left+mr.width/2-X[0])*inHero;Y[0]+=(mr.top+6-Y[0])*inHero}Z[i]=f;A[i]=frac;
+  if(frac<1&&i){var pp=par[i];X[i]=X[pp]+(X[i]-X[pp])*frac;Y[i]=Y[pp]+(Y[i]-Y[pp])*frac}
+  if(m>0){var sl=i<slots.length?slots[i]:null,e=Math.max(0,Math.min(1,m*1.7-(i%97)/97*.7));e=e*e*(3-2*e);if(sl){X[i]+=(rx+sl[0]*cell-X[i])*e;Y[i]+=(ry+sl[1]*cell-Y[i])*e;Z[i]=e>.5?2:Z[i]}else{A[i]*=1-e}}}
+ /* links */
+ if(m<.9){for(var d=0;d<3;d++){x.beginPath();x.strokeStyle='rgba(29,29,31,'+([.13,.26,.42][d]*op*(1-m)).toFixed(3)+')';x.lineWidth=1;for(i=1;i<n;i++){var zz=Z[i];if((zz<.85?0:zz<1.25?1:2)!==d)continue;x.moveTo(X[par[i]],Y[par[i]]);x.lineTo(X[i],Y[i])}x.stroke()}
+  /* thoughts running down the family tree */
+  if(!still){var tt=now/1000;for(i=1;i<n;i+=Math.max(1,n>>6)){var ph=(tt*.55+i*.37)%1,p=par[i];x.globalAlpha=op*(1-m);x.fillStyle=PAL[i%5];var r=3*Z[i];x.fillRect(X[p]+(X[i]-X[p])*ph-r/2,Y[p]+(Y[i]-Y[p])*ph-r/2,r,r)}}}
+ /* nodes: pixels */
+ var sq=cell/S+.6;
+ for(var k2=0;k2<6;k2++){x.fillStyle=k2?PAL[k2-1]:INK;for(i=0;i<n;i++){var sl2=m>0&&i<slots.length?slots[i]:null,e2=sl2?Math.max(0,Math.min(1,m*1.7-(i%97)/97*.7)):0,cc=e2>.55?sl2[2]:col[i];if(cc!==k2)continue;
+   var base=(i<8?9:i<64?7:i<512?5:3.6)*Math.min(1.9,Z[i]),sz=e2>0?base+(sq-base)*e2:base;x.globalAlpha=Math.min(1,A[i]*(e2>.55?1:op*(k2?1:.8)));x.fillRect(X[i]-sz/2,Y[i]-sz/2,sz,sz)}}
+ x.globalAlpha=1;
+ /* keep the words readable: soften the crowd behind the headline */
+ if(inHero>0){var h1=hero.querySelector('h1').getBoundingClientRect(),gx=h1.left+h1.width/2,gy=h1.top+h1.height*.8,R=Math.min(W*.66,600);x.save();x.globalCompositeOperation='destination-out';x.translate(gx,gy);x.scale(1,small?1:.62);var gr=x.createRadialGradient(0,0,R*.62,0,0,R);gr.addColorStop(0,'rgba(0,0,0,'+(.93*Math.min(1,inHero*1.2))+')');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(-R,-R,R*2,R*2);x.restore()}
+}
+/* manifesto: the AI curve overtakes the human line */
+var cc=document.getElementById('curve'),y=cc.getContext('2d'),CW=0,CH=0;
+function curve(){var r=cc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(CW!==r.width||CH!==r.height){CW=r.width;CH=r.height;cc.width=CW*dpr;cc.height=CH*dpr}
+ y.setTransform(dpr,0,0,dpr,0,0);y.clearRect(0,0,CW,CH);var pr=still?1:Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+innerHeight*.12)));
+ var st=small?5:7,base=CH-46,xs=CW*(small?.965:.955),A0=CH*.017*CW/100;function ai(px){return base-A0*(CW/100)/Math.max(.6,(xs-px)/(CW/100))/ (CW/100)*6}function hu(px){return base-(small?62:84)-px/CW*34}
+ y.fillStyle='rgba(255,255,255,.07)';for(var gx=0;gx<CW;gx+=st*8)y.fillRect(gx,0,1,CH);for(var gy=base%(st*8);gy<CH;gy+=st*8)y.fillRect(0,gy,CW,1);
+ var end=CW*Math.min(1,pr*1.12),px,hit=0;y.fillStyle='rgba(255,255,255,.6)';for(px=0;px<end;px+=st*2)y.fillRect(px,Math.round(hu(px)/st)*st,st,st);
+ var ly=null;for(px=0;px<Math.min(end,xs);px+=st){var v=ai(px),yy=Math.round(v/st)*st;y.fillStyle=PAL[Math.min(4,Math.floor(px/xs*5))];if(ly!==null&&yy<ly-st)y.fillRect(px,Math.max(-st,yy),st,ly-yy);else y.fillRect(px,yy,st,st);if(!hit&&v<hu(px))hit=px;ly=yy;if(yy<0)break}
+ y.font=(small?11:13)+"px 'DotGothic16',monospace";y.fillStyle='rgba(255,255,255,.75)';y.textAlign='left';var lx=small?22:Math.max(40,(CW-1120)/2+40);if(end>lx){y.fillText('HUMAN',lx,hu(lx)-12);y.fillStyle='#fff';y.fillText('AI',lx,ai(lx)-12)}
+ if(hit){var hy=hu(hit);y.fillStyle='#FFD21F';y.fillRect(hit-st,hy-st,st*3,st*3);y.fillStyle='#1D1D1F';y.fillRect(hit,hy,st,st);y.fillStyle='#FFD21F';y.textAlign='right';y.fillText('SINGULARITY',hit-st*3,hy-14)}}
+addEventListener('scroll',function(){if(still)draw(0);curve()},{passive:true});curve();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(curve);
+if(still){draw(0);return}
+var last=0,lc=0;(function loop(now){requestAnimationFrame(loop);if(!now||document.hidden||document.body.classList.contains('xray'))return;
+ var dt=last?Math.min(60,now-last):16;last=now;rot+=dt*.00007*(1+shown/900);sx+=(mx-sx)*.05;
+ /* skip work while an opaque section covers the whole view */
+ var cov=['manifesto','gacha','contact'].some(function(d){var r=document.getElementById(d).getBoundingClientRect();return r.top<=0&&r.bottom>=innerHeight});if(cov)return;draw(now)})(0);
 })();
 </script>
 </body>
