@@ -337,6 +337,18 @@
       "photo": "3136.jpg",
       "url": "https://www.instagram.com/p/DhRmLNvzaMg/",
       "note": "切り抜き元の比率。manga/ の6作はすべて投稿済み（hiru は12/16手動投稿）"
+    },
+    {
+      "date": "2026-12-23",
+      "slot": 3,
+      "type": "worldview",
+      "theme": "シンプル投稿：1093（グレー背景・髪がなびくモデル）全面写真、明朝の見出し1行＋EVENING HAIRラベル（夜の髪）",
+      "caption_head": "ほどけるように、夜の髪。🌙",
+      "file": "posts/20261223_1947.jpg",
+      "simple": true,
+      "photo": "1093.jpg",
+      "url": "https://www.instagram.com/p/DhSdJG2zYyp/",
+      "note": "切り抜き元の比率。manga/ に未投稿の漫画なし"
     }
   ]
 }
