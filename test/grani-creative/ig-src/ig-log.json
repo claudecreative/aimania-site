@@ -1,390 +1,403 @@
 {
-  "note": "Daily Instagram posts for @grani.beauty. 3 posts per day = 1 grid row; each row has exactly one explainer post (product effect). Append one entry per post.",
-  "posts": [
-    {
-      "date": "2026-12-11",
-      "slot": 2,
-      "type": "explainer",
-      "theme": "朝のスタイリング／夜のケアに1本（AM/PM 使い分け図解）",
-      "caption_head": "朝も、夜も、GRANI 1本で。",
-      "file": "posts/20261211_1147.jpg",
-      "photo": "tube_cut.png"
-    },
-    {
-      "date": "2026-12-12",
-      "slot": 3,
-      "type": "product_review",
-      "theme": "@cosme 平均5.7/7・187件＋口コミ「熱を当てるとまとまりやすい」（公式サイト掲載の要約）",
-      "caption_head": "＠cosme 平均5.7／7、187件のクチコミ。",
-      "file": "posts/20261212_1947.jpg",
-      "photo": "3155.jpg",
-      "note": "19:47枠の遅延実行（実投稿 01:5x JST）"
-    },
-    {
-      "date": "2026-12-12",
-      "slot": 1,
-      "type": "worldview",
-      "theme": "風に、ほどける髪（白背景・髪がなびくモデル／SILKY MOIST）",
-      "caption_head": "風に、ほどける髪。",
-      "file": "posts/20261212_0747.jpg",
-      "photo": "1316.jpg",
-      "note": "7:47枠の遅延実行（実投稿 08:4x JST）"
-    },
-    {
-      "date": "2026-12-12",
-      "slot": 2,
-      "type": "explainer",
-      "theme": "熱で働くW成分の図解（トステア®＝内側／γ-ドコサラクトン＝表面＋使用量の目安）",
-      "caption_head": "ドライヤーの熱で、はたらくW成分。",
-      "file": "posts/20261212_1147.jpg",
-      "photo": "tube_cut.png"
-    },
-    {
-      "date": "2026-12-13",
-      "slot": 1,
-      "type": "illustration",
-      "theme": "漫画「GRANIのある朝」（寝ぐせ→毛先にヘアミルク→ドライヤーでさらさら→駅で褒められる）",
-      "caption_head": "GRANIのある朝☀️ 寝ぐせの日も、乾かすだけでさらさらに。",
-      "file": "manga/asa.jpg",
-      "url": "https://www.instagram.com/p/Dg3a4OJz_Ei/",
-      "note": "12/12 19:47 の yoru は未投稿（ログ・プロフィールとも無し）。asa を先に投稿"
-    },
-    {
-      "date": "2026-12-13",
-      "slot": 2,
-      "type": "explainer",
-      "theme": "使い方3ステップ（タオルドライ→毛先中心→乾かすだけ＋ベタつかない/重くならない）",
-      "caption_head": "濡れ髪に、これだけ。乾かすだけの3ステップ🌸",
-      "file": "posts/20261213_1147.jpg",
-      "photo": "2491.jpg",
-      "url": "https://www.instagram.com/p/Dg32TKkTomh/",
-      "note": "hiru漫画は直近6投稿にillustration（12/13 asa）があるため見送り"
-    },
-    {
-      "date": "2026-12-14",
-      "slot": 3,
-      "type": "illustration",
-      "theme": "漫画「GRANIのある夜」（帰宅→毛先にヘアミルク→ドライヤーでさらさら→明日の朝が楽しみ）",
-      "caption_head": "GRANIのある夜🌙",
-      "file": "manga/yoru.jpg",
-      "note": "定期タスクが利用上限で止まっていたため、志田さんの指示で手動投稿（23:15 JST）"
-    },
-    {
-      "date": "2026-12-15",
-      "slot": 1,
-      "type": "worldview",
-      "theme": "朝の世界観：チューブで片目を隠すモデル（MORNING RITUAL／まなざしまで、整う朝）",
-      "caption_head": "まなざしまで、整う朝。",
-      "file": "posts/20261215_0747.jpg",
-      "photo": "0921.jpg",
-      "url": "https://www.instagram.com/p/Dg8kUeUzY4O/"
-    },
-    {
-      "date": "2026-12-15",
-      "slot": 3,
-      "type": "ingredient",
-      "theme": "熱で働く2成分のCG風図解（温風が、スイッチ。WET→WARM AIR→DRYの3段階＋トステア®／γ-ドコサラクトン）",
-      "caption_head": "温風が、スイッチ。ドライヤーの熱ではたらく2つの成分🔥",
-      "file": "posts/20261215_1147.jpg",
-      "photo": "tube_cut.png",
-      "url": "https://www.instagram.com/p/Dg92phHz9i2/",
-      "note": "11:47枠でChrome未接続のため未投稿だった画像を19:47枠で投稿"
-    },
-    {
-      "date": "2026-12-15",
-      "slot": 2,
-      "type": "howto",
-      "theme": "夜のタイムライン（22:30タオルドライ→22:32毛先にヘアミルク→22:35熱でケア→7:00まとまったまま朝）月と星の夜ビジュアル。11:47未投稿分を20:37に手動で補填",
-      "caption_head": "今夜の5分が、明日の美髪になる🌙",
-      "file": "posts/20261215_2037.jpg"
-    },
-    {
-      "date": "2026-12-16",
-      "slot": 1,
-      "type": "product_review",
-      "theme": "使った人の、声。公式サイト掲載レビュー3件（購入品30代★7／購入品40代★6／モニター40代★6）＋@cosme 平均5.7/7・187件。商品写真（ガラスキューブ）",
-      "caption_head": "使った人の、声。＠cosme 平均5.7／7・187件🌸",
-      "file": "posts/20261216_0747.jpg",
-      "photo": "3042.jpg",
-      "url": "https://www.instagram.com/p/Dg_JtG6TNHo/"
-    },
-    {
-      "date": "2026-12-16",
-      "slot": "manual",
-      "type": "manga",
-      "theme": "GRANIのある昼（4コマ：オフィス→ふわっと香る→朝つけたヘアミルク→夕方までさらさら）",
-      "caption_head": "GRANIのある昼☀️",
-      "file": "posts/20261216_1035.jpg",
-      "url": "https://www.instagram.com/p/Dg_b0zEzmHF/"
-    },
-    {
-      "date": "2026-12-16",
-      "slot": "manual",
-      "type": "model_manga",
-      "theme": "モデル×漫画キャラ共演（熱を、味方に。／わたしも使ってる！）ChatGPTで12/12作成の画像",
-      "caption_head": "熱を、味方に。🔥",
-      "file": "posts/20261216_kyoen.jpg",
-      "url": "https://www.instagram.com/p/Dg_cJWDTFs1/"
-    },
-    {
-      "date": "2026-12-16",
-      "slot": 2,
-      "type": "ingredient",
-      "theme": "髪1本のマクロCG（キューティクル模様の髪＋温風の粒子＋断面窓。表面＝γ-ドコサラクトン／内側＝トステア®）",
-      "caption_head": "髪1本で、見てみると。ドライヤーの熱ではたらく2つの成分🔍",
-      "file": "posts/20261216_1147.jpg",
-      "photo": "なし（SVG/CSSで描画）",
-      "url": "https://www.instagram.com/p/Dg_kocJzRmw/"
-    },
-    {
-      "date": "2026-12-16",
-      "slot": 3,
-      "type": "worldview",
-      "theme": "夜の世界観：髪がなびくモデル＋夜のトーン・月・光の粒子（NIGHT RITUAL／ほどいて、ととのう夜。）",
-      "caption_head": "ほどいて、ととのう夜。🌙",
-      "file": "posts/20261216_1947.jpg",
-      "photo": "1093.jpg",
-      "url": "https://www.instagram.com/p/DhAcGxETMIZ/",
-      "note": "漫画は直近3投稿に漫画系（hiru・共演）があるため見送り。manga/ に未投稿の lesson.jpg / static.jpg / value.jpg あり",
-      "deleted": "2026-12-16 20:31 志田さんの依頼で削除し「髪のプロの方へ」に差し替え"
-    },
-    {
-      "date": "2026-12-16",
-      "slot": 3,
-      "type": "salon",
-      "theme": "髪のプロの方へ（取り扱いサロン募集）",
-      "caption_head": "髪のプロの方へ。✂️",
-      "file": "posts/20261216_pro.jpg",
-      "url": "https://www.instagram.com/p/DhAgO97Ti08/"
-    },
-    {
-      "date": "2026-12-17",
-      "slot": 1,
-      "type": "howto",
-      "theme": "朝の寝ぐせ・広がりに（MORNING HOW TO 7:00）毛先を湿らせる→少量を毛先中心に→温風で乾かし冷風で仕上げ＋ベタつかない/重くならない/ふわっと香る",
-      "caption_head": "寝ぐせの朝も、ドライヤーで整う。☀️",
-      "file": "posts/20261217_0747.jpg",
-      "photo": "1316.jpg",
-      "url": "https://www.instagram.com/p/DhB1MYjzAqg/",
-      "note": "直近3投稿に漫画系（model_manga）があるため漫画は見送り。未投稿漫画 lesson/static/value あり"
-    },
-    {
-      "date": "2026-12-17",
-      "slot": 2,
-      "type": "illustration",
-      "theme": "漫画「冬の静電気とGRANI」（帽子でパチッ→乾燥が原因？→夜のケア→次の日は広がりにくい）",
-      "caption_head": "冬の静電気とGRANI⚡ 帽子を脱いだら、髪がパチッ…",
-      "file": "manga/static.jpg",
-      "url": "https://www.instagram.com/p/DhCYBbczf_R/",
-      "note": "定期実行が遅れて13:58 JSTごろ投稿。未投稿漫画 lesson/value あり"
-    },
-    {
-      "date": "2026-12-17",
-      "slot": 3,
-      "type": "ingredient",
-      "theme": "夜のラボ風CG：商品チューブを軌道リング・光の粒子・温風ラインで包み、01 トステア®（内側）／02 γ-ドコサラクトン（表面）を解説（乾かす時間が、ケアの時間。）",
-      "caption_head": "乾かす時間が、ケアの時間。🌙 GRANIの夜は、ドライヤーの熱を味方に。",
-      "file": "posts/20261217_1947.jpg",
-      "photo": "tube_cut.png",
-      "url": "https://www.instagram.com/p/DhDAS2hzRGt/",
-      "note": "直近に漫画（static）があるため漫画は見送り。未投稿漫画 lesson/value あり"
-    },
-    {
-      "date": "2026-12-18",
-      "slot": 1,
-      "type": "worldview",
-      "theme": "朝の世界観：濡れ髪のモデル（黄色背景）＋朝の光の粒子、下段クリーム地に明朝コピー（MORNING 7:00／しずくの髪に、ひとすじのミルク。）",
-      "caption_head": "しずくの髪に、ひとすじのミルク。☀️",
-      "file": "posts/20261218_0747.jpg",
-      "photo": "2491.jpg",
-      "url": "https://www.instagram.com/p/DhEStzPTETk/",
-      "note": "直近3投稿に漫画（static）があるため漫画は見送り。未投稿漫画 lesson/value あり。本日中に成分 or 使い方を1本入れること"
-    },
-    {
-      "date": "2026-12-17",
-      "slot": "extra",
-      "type": "illustration",
-      "theme": "キャンペーン告知漫画「GRANIのある年末」（昼の同僚が登場・30%OFF告知）",
-      "caption_head": "GRANIのある年末",
-      "file": "posts/20261217_manga_nenmatsu.jpg",
-      "url": "https://www.instagram.com/p/DhC23YHT_4l/",
-      "note": "志田さんの依頼で18:28に手動投稿。12/23開始版の告知投稿は削除済み。キャンペーンは12/17開始〜1/12"
-    },
-    {
-      "date": "2026-12-18",
-      "slot": 2,
-      "type": "product_review",
-      "theme": "サイズ比較CG（並べると、この差。GRANIは200ml）",
-      "caption_head": "並べると、この差。📏",
-      "file": "queue/20261218_slot2_size.jpg",
-      "url": "https://www.instagram.com/p/DhEuHtxz0Gc/",
-      "note": "志田さん指定"
-    },
-    {
-      "date": "2026-12-18",
-      "slot": 3,
-      "type": "howto",
-      "theme": "冬の静電気（パチッ、から髪を守る。ニット×髪のモデル写真）",
-      "caption_head": "パチッ、から髪を守る。⚡",
-      "file": "queue/20261218_slot3_static.jpg",
-      "url": "https://www.instagram.com/p/DhFlHdeTzed/",
-      "note": "志田さん指定"
-    },
-    {
-      "date": "2026-12-18",
-      "slot": "extra",
-      "type": "worldview",
-      "theme": "金曜の夜（夜景・ワイン・キャンドル・ドライヤーの静物＋実物チューブ合成、FRIDAY NIGHT — 22:00／1週間、おつかれさま。）",
-      "caption_head": "1週間、おつかれさま。🍷",
-      "file": "posts/20261218_2200_friday.jpg",
-      "note": "志田さん指定。21:25に手動投稿（背景はAI生成の静物写真・人物なし、商品は実物の切り抜き）"
-    },
-    {
-      "date": "2026-12-19",
-      "slot": 1,
-      "type": "illustration",
-      "theme": "漫画「GRANIの使い方レッスン」（①タオルドライ→②量の目安→③中間〜毛先に→④ドライヤー）",
-      "caption_head": "GRANIの使い方レッスン🎀 量とつけ方、これでOK。",
-      "file": "manga/lesson.jpg",
-      "url": "https://www.instagram.com/p/DhG3c_Hzd7u/",
-      "note": "使い方の内容を含む。未投稿漫画は value のみ"
-    },
-    {
-      "date": "2026-12-19",
-      "slot": 2,
-      "type": "ingredient",
-      "theme": "傾いた商品写真（ピンク×グレー）＋温風の光の粒子＋「なじませる→温風→まとまり」の曲線図解（WARM AIR CARE／あたためて、まとめる。）。トステア®＝内側／γ-ドコサラクトン＝表面",
-      "caption_head": "あたためて、まとめる。🔥",
-      "file": "posts/20261219_1147.jpg",
-      "photo": "3155.jpg",
-      "url": "https://www.instagram.com/p/DhHTA36T3tG/",
-      "note": "漫画は直近（12/19 slot1）にあるため見送り。未投稿漫画は value のみ"
-    },
-    {
-      "date": "2026-12-19",
-      "slot": 3,
-      "type": "product_review",
-      "theme": "シンプル投稿：ラベンダー背景にミルクのテクスチャーと商品1本（SILKY MOIST／髪に、やわらかなミルク。）",
-      "caption_head": "髪に、やわらかなミルク。🤍",
-      "file": "posts/20261220_0550.jpg",
-      "simple": true,
-      "photo": "3050.jpg",
-      "url": "https://www.instagram.com/p/DhJOdavzrjO/",
-      "note": "12/19 19:47枠の定期実行が遅れ、12/20 05:50 JSTに投稿。直前の05:42に記録外の手動投稿「毎日、髪を乾かす。ヘアアイロンで整える。」（https://www.instagram.com/p/DhJNktmziKz/）あり。未投稿漫画は value のみ"
-    },
-    {
-      "date": "2026-12-22",
-      "slot": 1,
-      "type": "howto",
-      "theme": "朝の使い方：ラベンダー背景に3本のチューブと朝の光・影、明朝見出し＋01タオルドライ/02毛先になじませる/03ドライヤーの小さな3ステップ（MORNING ROUTINE）",
-      "caption_head": "朝は、乾かすだけ。☀️",
-      "file": "posts/20261222_0747.jpg",
-      "simple": false,
-      "photo": "3054.jpg",
-      "url": "https://www.instagram.com/p/DhOl_QITIiY/",
-      "note": "12/20〜12/21にログ外の投稿3本（ヘアアイロンのモデル、Merry Christmas、チューブを持つモデル）あり。未投稿漫画は value のみ（直近3投稿に漫画なし、昼・夜枠で可）"
-    },
-    {
-      "date": "2026-12-22",
-      "slot": 1,
-      "type": "worldview",
-      "theme": "シンプル投稿：1834（黄色背景・横顔）写真のみ（手動投稿。7:47の定期投稿「朝は、乾かすだけ。」と同じ朝に2本目）",
-      "caption_head": "光をまとう、朝の髪。",
-      "file": "posts/20261222_0810_1834.jpg",
-      "simple": true,
-      "note": "志田さん指定"
-    },
-    {
-      "date": "2026-12-22",
-      "slot": 2,
-      "type": "ingredient",
-      "theme": "3枚組：なぜ、熱で髪は補修※されるの？（ミルク質感の表紙／成分2つ／2779濡れ髪）",
-      "caption_head": "なぜ、熱で髪は補修※されるの？",
-      "file": "queue/20261222_slot2_1.jpg",
-      "url": "https://www.instagram.com/p/DhPBRswkrZB/",
-      "note": "志田さん指定（3枚カルーセル・元の比率）"
-    },
-    {
-      "date": "2026-12-22",
-      "slot": 3,
-      "type": "product_review",
-      "theme": "シンプル投稿：3024 商品だけのカット・左に余白",
-      "caption_head": "今日の熱を、あしたのまとまりに。",
-      "file": "queue/20261222_slot3_night.jpg",
-      "simple": true,
-      "url": "https://www.instagram.com/p/DhP4PK_zL7G/",
-      "note": "志田さん指定"
-    },
-    {
-      "date": "2026-12-23",
-      "slot": 1,
-      "type": "illustration",
-      "theme": "漫画「200mlって、どのくらい？」（ちょっと高い？→たっぷり200ml・約3か月→1日あたり約44円→毎日のこだわり）",
-      "caption_head": "漫画「200mlって、どのくらい？」☕️ 毎日のケアだから、量もたいせつ。",
-      "file": "manga/value.jpg",
-      "simple": false,
-      "url": "https://www.instagram.com/p/DhRKqZyzWMJ/",
-      "note": "切り抜き4:5"
-    },
-    {
-      "date": "2026-12-23",
-      "slot": 2,
-      "type": "howto",
-      "theme": "アイロンの日の使い方：3136（ピンク背景・3本のチューブ）、縦書き明朝見出し＋01乾いた髪に/02少量を毛先へ/03アイロンで整える（IRON DAY）",
-      "caption_head": "アイロンの日は、少しだけ。✨",
-      "file": "posts/20261223_1147.jpg",
-      "simple": false,
-      "photo": "3136.jpg",
-      "url": "https://www.instagram.com/p/DhRmLNvzaMg/",
-      "note": "切り抜き元の比率。manga/ の6作はすべて投稿済み（hiru は12/16手動投稿）"
-    },
-    {
-      "date": "2026-12-23",
-      "slot": 3,
-      "type": "worldview",
-      "theme": "シンプル投稿：1093（グレー背景・髪がなびくモデル）全面写真、明朝の見出し1行＋EVENING HAIRラベル（夜の髪）",
-      "caption_head": "ほどけるように、夜の髪。🌙",
-      "file": "posts/20261223_1947.jpg",
-      "simple": true,
-      "photo": "1093.jpg",
-      "url": "https://www.instagram.com/p/DhSdJG2zYyp/",
-      "note": "切り抜き元の比率。manga/ に未投稿の漫画なし"
-    },
-    {
-      "date": "2026-12-24",
-      "slot": 1,
-      "type": "ingredient",
-      "theme": "2999（白背景・商品1本）を右に、明朝見出し「熱で、はたらく。」＋HEAT ACTIVEラベル、細いピンク罫線でSURFACE γ-ドコサラクトン 表面に／INSIDE トステア® 内側に",
-      "caption_head": "熱で、はたらく。🔥",
-      "file": "posts/20261224_0747.jpg",
-      "simple": false,
-      "photo": "2999.jpg",
-      "url": "https://www.instagram.com/p/DhTvkaxzy4z/",
-      "note": "切り抜き元の比率。manga/ に未投稿の漫画なし"
-    },
-    {
-      "date": "2026-12-24",
-      "slot": 2,
-      "type": "video",
-      "layout": "video",
-      "theme": "動画（リール）：広告動画B「ドライヤーの熱を、味方に。」15秒・9:16・音つき",
-      "caption_head": "ドライヤーの熱を、味方に。🔥",
-      "file": "queue/20261224_slot2_B.mp4",
-      "url": "https://www.instagram.com/grani.beauty/reel/DhUK5VqTj5n/",
-      "simple": false,
-      "note": "志田さん指定"
-    },
-    {
-      "date": "2026-12-24",
-      "slot": 3,
-      "type": "howto",
-      "layout": "model_crop",
-      "theme": "シンプル投稿：2906（濡れ髪・チューブを口元に）を大胆に寄りでトリミング、右の余白に縦書き明朝「濡れた髪に、なじませて。」のみ",
-      "caption_head": "濡れた髪に、なじませて。🌙",
-      "file": "queue/20261224_slot3_night.jpg",
-      "url": "https://www.instagram.com/grani.beauty/p/DhVB0XJTvkI/",
-      "simple": true,
-      "note": "志田さん指定"
-    }
-  ]
+ "note": "Daily Instagram posts for @grani.beauty. 3 posts per day = 1 grid row; each row has exactly one explainer post (product effect). Append one entry per post.",
+ "posts": [
+  {
+   "date": "2026-12-11",
+   "slot": 2,
+   "type": "explainer",
+   "theme": "朝のスタイリング／夜のケアに1本（AM/PM 使い分け図解）",
+   "caption_head": "朝も、夜も、GRANI 1本で。",
+   "file": "posts/20261211_1147.jpg",
+   "photo": "tube_cut.png"
+  },
+  {
+   "date": "2026-12-12",
+   "slot": 3,
+   "type": "product_review",
+   "theme": "@cosme 平均5.7/7・187件＋口コミ「熱を当てるとまとまりやすい」（公式サイト掲載の要約）",
+   "caption_head": "＠cosme 平均5.7／7、187件のクチコミ。",
+   "file": "posts/20261212_1947.jpg",
+   "photo": "3155.jpg",
+   "note": "19:47枠の遅延実行（実投稿 01:5x JST）"
+  },
+  {
+   "date": "2026-12-12",
+   "slot": 1,
+   "type": "worldview",
+   "theme": "風に、ほどける髪（白背景・髪がなびくモデル／SILKY MOIST）",
+   "caption_head": "風に、ほどける髪。",
+   "file": "posts/20261212_0747.jpg",
+   "photo": "1316.jpg",
+   "note": "7:47枠の遅延実行（実投稿 08:4x JST）"
+  },
+  {
+   "date": "2026-12-12",
+   "slot": 2,
+   "type": "explainer",
+   "theme": "熱で働くW成分の図解（トステア®＝内側／γ-ドコサラクトン＝表面＋使用量の目安）",
+   "caption_head": "ドライヤーの熱で、はたらくW成分。",
+   "file": "posts/20261212_1147.jpg",
+   "photo": "tube_cut.png"
+  },
+  {
+   "date": "2026-12-13",
+   "slot": 1,
+   "type": "illustration",
+   "theme": "漫画「GRANIのある朝」（寝ぐせ→毛先にヘアミルク→ドライヤーでさらさら→駅で褒められる）",
+   "caption_head": "GRANIのある朝☀️ 寝ぐせの日も、乾かすだけでさらさらに。",
+   "file": "manga/asa.jpg",
+   "url": "https://www.instagram.com/p/Dg3a4OJz_Ei/",
+   "note": "12/12 19:47 の yoru は未投稿（ログ・プロフィールとも無し）。asa を先に投稿"
+  },
+  {
+   "date": "2026-12-13",
+   "slot": 2,
+   "type": "explainer",
+   "theme": "使い方3ステップ（タオルドライ→毛先中心→乾かすだけ＋ベタつかない/重くならない）",
+   "caption_head": "濡れ髪に、これだけ。乾かすだけの3ステップ🌸",
+   "file": "posts/20261213_1147.jpg",
+   "photo": "2491.jpg",
+   "url": "https://www.instagram.com/p/Dg32TKkTomh/",
+   "note": "hiru漫画は直近6投稿にillustration（12/13 asa）があるため見送り"
+  },
+  {
+   "date": "2026-12-14",
+   "slot": 3,
+   "type": "illustration",
+   "theme": "漫画「GRANIのある夜」（帰宅→毛先にヘアミルク→ドライヤーでさらさら→明日の朝が楽しみ）",
+   "caption_head": "GRANIのある夜🌙",
+   "file": "manga/yoru.jpg",
+   "note": "定期タスクが利用上限で止まっていたため、志田さんの指示で手動投稿（23:15 JST）"
+  },
+  {
+   "date": "2026-12-15",
+   "slot": 1,
+   "type": "worldview",
+   "theme": "朝の世界観：チューブで片目を隠すモデル（MORNING RITUAL／まなざしまで、整う朝）",
+   "caption_head": "まなざしまで、整う朝。",
+   "file": "posts/20261215_0747.jpg",
+   "photo": "0921.jpg",
+   "url": "https://www.instagram.com/p/Dg8kUeUzY4O/"
+  },
+  {
+   "date": "2026-12-15",
+   "slot": 3,
+   "type": "ingredient",
+   "theme": "熱で働く2成分のCG風図解（温風が、スイッチ。WET→WARM AIR→DRYの3段階＋トステア®／γ-ドコサラクトン）",
+   "caption_head": "温風が、スイッチ。ドライヤーの熱ではたらく2つの成分🔥",
+   "file": "posts/20261215_1147.jpg",
+   "photo": "tube_cut.png",
+   "url": "https://www.instagram.com/p/Dg92phHz9i2/",
+   "note": "11:47枠でChrome未接続のため未投稿だった画像を19:47枠で投稿"
+  },
+  {
+   "date": "2026-12-15",
+   "slot": 2,
+   "type": "howto",
+   "theme": "夜のタイムライン（22:30タオルドライ→22:32毛先にヘアミルク→22:35熱でケア→7:00まとまったまま朝）月と星の夜ビジュアル。11:47未投稿分を20:37に手動で補填",
+   "caption_head": "今夜の5分が、明日の美髪になる🌙",
+   "file": "posts/20261215_2037.jpg"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": 1,
+   "type": "product_review",
+   "theme": "使った人の、声。公式サイト掲載レビュー3件（購入品30代★7／購入品40代★6／モニター40代★6）＋@cosme 平均5.7/7・187件。商品写真（ガラスキューブ）",
+   "caption_head": "使った人の、声。＠cosme 平均5.7／7・187件🌸",
+   "file": "posts/20261216_0747.jpg",
+   "photo": "3042.jpg",
+   "url": "https://www.instagram.com/p/Dg_JtG6TNHo/"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "manual",
+   "type": "manga",
+   "theme": "GRANIのある昼（4コマ：オフィス→ふわっと香る→朝つけたヘアミルク→夕方までさらさら）",
+   "caption_head": "GRANIのある昼☀️",
+   "file": "posts/20261216_1035.jpg",
+   "url": "https://www.instagram.com/p/Dg_b0zEzmHF/"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": "manual",
+   "type": "model_manga",
+   "theme": "モデル×漫画キャラ共演（熱を、味方に。／わたしも使ってる！）ChatGPTで12/12作成の画像",
+   "caption_head": "熱を、味方に。🔥",
+   "file": "posts/20261216_kyoen.jpg",
+   "url": "https://www.instagram.com/p/Dg_cJWDTFs1/"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": 2,
+   "type": "ingredient",
+   "theme": "髪1本のマクロCG（キューティクル模様の髪＋温風の粒子＋断面窓。表面＝γ-ドコサラクトン／内側＝トステア®）",
+   "caption_head": "髪1本で、見てみると。ドライヤーの熱ではたらく2つの成分🔍",
+   "file": "posts/20261216_1147.jpg",
+   "photo": "なし（SVG/CSSで描画）",
+   "url": "https://www.instagram.com/p/Dg_kocJzRmw/"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": 3,
+   "type": "worldview",
+   "theme": "夜の世界観：髪がなびくモデル＋夜のトーン・月・光の粒子（NIGHT RITUAL／ほどいて、ととのう夜。）",
+   "caption_head": "ほどいて、ととのう夜。🌙",
+   "file": "posts/20261216_1947.jpg",
+   "photo": "1093.jpg",
+   "url": "https://www.instagram.com/p/DhAcGxETMIZ/",
+   "note": "漫画は直近3投稿に漫画系（hiru・共演）があるため見送り。manga/ に未投稿の lesson.jpg / static.jpg / value.jpg あり",
+   "deleted": "2026-12-16 20:31 志田さんの依頼で削除し「髪のプロの方へ」に差し替え"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": 3,
+   "type": "salon",
+   "theme": "髪のプロの方へ（取り扱いサロン募集）",
+   "caption_head": "髪のプロの方へ。✂️",
+   "file": "posts/20261216_pro.jpg",
+   "url": "https://www.instagram.com/p/DhAgO97Ti08/"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": 1,
+   "type": "howto",
+   "theme": "朝の寝ぐせ・広がりに（MORNING HOW TO 7:00）毛先を湿らせる→少量を毛先中心に→温風で乾かし冷風で仕上げ＋ベタつかない/重くならない/ふわっと香る",
+   "caption_head": "寝ぐせの朝も、ドライヤーで整う。☀️",
+   "file": "posts/20261217_0747.jpg",
+   "photo": "1316.jpg",
+   "url": "https://www.instagram.com/p/DhB1MYjzAqg/",
+   "note": "直近3投稿に漫画系（model_manga）があるため漫画は見送り。未投稿漫画 lesson/static/value あり"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": 2,
+   "type": "illustration",
+   "theme": "漫画「冬の静電気とGRANI」（帽子でパチッ→乾燥が原因？→夜のケア→次の日は広がりにくい）",
+   "caption_head": "冬の静電気とGRANI⚡ 帽子を脱いだら、髪がパチッ…",
+   "file": "manga/static.jpg",
+   "url": "https://www.instagram.com/p/DhCYBbczf_R/",
+   "note": "定期実行が遅れて13:58 JSTごろ投稿。未投稿漫画 lesson/value あり"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": 3,
+   "type": "ingredient",
+   "theme": "夜のラボ風CG：商品チューブを軌道リング・光の粒子・温風ラインで包み、01 トステア®（内側）／02 γ-ドコサラクトン（表面）を解説（乾かす時間が、ケアの時間。）",
+   "caption_head": "乾かす時間が、ケアの時間。🌙 GRANIの夜は、ドライヤーの熱を味方に。",
+   "file": "posts/20261217_1947.jpg",
+   "photo": "tube_cut.png",
+   "url": "https://www.instagram.com/p/DhDAS2hzRGt/",
+   "note": "直近に漫画（static）があるため漫画は見送り。未投稿漫画 lesson/value あり"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": 1,
+   "type": "worldview",
+   "theme": "朝の世界観：濡れ髪のモデル（黄色背景）＋朝の光の粒子、下段クリーム地に明朝コピー（MORNING 7:00／しずくの髪に、ひとすじのミルク。）",
+   "caption_head": "しずくの髪に、ひとすじのミルク。☀️",
+   "file": "posts/20261218_0747.jpg",
+   "photo": "2491.jpg",
+   "url": "https://www.instagram.com/p/DhEStzPTETk/",
+   "note": "直近3投稿に漫画（static）があるため漫画は見送り。未投稿漫画 lesson/value あり。本日中に成分 or 使い方を1本入れること"
+  },
+  {
+   "date": "2026-12-17",
+   "slot": "extra",
+   "type": "illustration",
+   "theme": "キャンペーン告知漫画「GRANIのある年末」（昼の同僚が登場・30%OFF告知）",
+   "caption_head": "GRANIのある年末",
+   "file": "posts/20261217_manga_nenmatsu.jpg",
+   "url": "https://www.instagram.com/p/DhC23YHT_4l/",
+   "note": "志田さんの依頼で18:28に手動投稿。12/23開始版の告知投稿は削除済み。キャンペーンは12/17開始〜1/12"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": 2,
+   "type": "product_review",
+   "theme": "サイズ比較CG（並べると、この差。GRANIは200ml）",
+   "caption_head": "並べると、この差。📏",
+   "file": "queue/20261218_slot2_size.jpg",
+   "url": "https://www.instagram.com/p/DhEuHtxz0Gc/",
+   "note": "志田さん指定"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": 3,
+   "type": "howto",
+   "theme": "冬の静電気（パチッ、から髪を守る。ニット×髪のモデル写真）",
+   "caption_head": "パチッ、から髪を守る。⚡",
+   "file": "queue/20261218_slot3_static.jpg",
+   "url": "https://www.instagram.com/p/DhFlHdeTzed/",
+   "note": "志田さん指定"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": "extra",
+   "type": "worldview",
+   "theme": "金曜の夜（夜景・ワイン・キャンドル・ドライヤーの静物＋実物チューブ合成、FRIDAY NIGHT — 22:00／1週間、おつかれさま。）",
+   "caption_head": "1週間、おつかれさま。🍷",
+   "file": "posts/20261218_2200_friday.jpg",
+   "note": "志田さん指定。21:25に手動投稿（背景はAI生成の静物写真・人物なし、商品は実物の切り抜き）"
+  },
+  {
+   "date": "2026-12-19",
+   "slot": 1,
+   "type": "illustration",
+   "theme": "漫画「GRANIの使い方レッスン」（①タオルドライ→②量の目安→③中間〜毛先に→④ドライヤー）",
+   "caption_head": "GRANIの使い方レッスン🎀 量とつけ方、これでOK。",
+   "file": "manga/lesson.jpg",
+   "url": "https://www.instagram.com/p/DhG3c_Hzd7u/",
+   "note": "使い方の内容を含む。未投稿漫画は value のみ"
+  },
+  {
+   "date": "2026-12-19",
+   "slot": 2,
+   "type": "ingredient",
+   "theme": "傾いた商品写真（ピンク×グレー）＋温風の光の粒子＋「なじませる→温風→まとまり」の曲線図解（WARM AIR CARE／あたためて、まとめる。）。トステア®＝内側／γ-ドコサラクトン＝表面",
+   "caption_head": "あたためて、まとめる。🔥",
+   "file": "posts/20261219_1147.jpg",
+   "photo": "3155.jpg",
+   "url": "https://www.instagram.com/p/DhHTA36T3tG/",
+   "note": "漫画は直近（12/19 slot1）にあるため見送り。未投稿漫画は value のみ"
+  },
+  {
+   "date": "2026-12-19",
+   "slot": 3,
+   "type": "product_review",
+   "theme": "シンプル投稿：ラベンダー背景にミルクのテクスチャーと商品1本（SILKY MOIST／髪に、やわらかなミルク。）",
+   "caption_head": "髪に、やわらかなミルク。🤍",
+   "file": "posts/20261220_0550.jpg",
+   "simple": true,
+   "photo": "3050.jpg",
+   "url": "https://www.instagram.com/p/DhJOdavzrjO/",
+   "note": "12/19 19:47枠の定期実行が遅れ、12/20 05:50 JSTに投稿。直前の05:42に記録外の手動投稿「毎日、髪を乾かす。ヘアアイロンで整える。」（https://www.instagram.com/p/DhJNktmziKz/）あり。未投稿漫画は value のみ"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": 1,
+   "type": "howto",
+   "theme": "朝の使い方：ラベンダー背景に3本のチューブと朝の光・影、明朝見出し＋01タオルドライ/02毛先になじませる/03ドライヤーの小さな3ステップ（MORNING ROUTINE）",
+   "caption_head": "朝は、乾かすだけ。☀️",
+   "file": "posts/20261222_0747.jpg",
+   "simple": false,
+   "photo": "3054.jpg",
+   "url": "https://www.instagram.com/p/DhOl_QITIiY/",
+   "note": "12/20〜12/21にログ外の投稿3本（ヘアアイロンのモデル、Merry Christmas、チューブを持つモデル）あり。未投稿漫画は value のみ（直近3投稿に漫画なし、昼・夜枠で可）"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": 1,
+   "type": "worldview",
+   "theme": "シンプル投稿：1834（黄色背景・横顔）写真のみ（手動投稿。7:47の定期投稿「朝は、乾かすだけ。」と同じ朝に2本目）",
+   "caption_head": "光をまとう、朝の髪。",
+   "file": "posts/20261222_0810_1834.jpg",
+   "simple": true,
+   "note": "志田さん指定"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": 2,
+   "type": "ingredient",
+   "theme": "3枚組：なぜ、熱で髪は補修※されるの？（ミルク質感の表紙／成分2つ／2779濡れ髪）",
+   "caption_head": "なぜ、熱で髪は補修※されるの？",
+   "file": "queue/20261222_slot2_1.jpg",
+   "url": "https://www.instagram.com/p/DhPBRswkrZB/",
+   "note": "志田さん指定（3枚カルーセル・元の比率）"
+  },
+  {
+   "date": "2026-12-22",
+   "slot": 3,
+   "type": "product_review",
+   "theme": "シンプル投稿：3024 商品だけのカット・左に余白",
+   "caption_head": "今日の熱を、あしたのまとまりに。",
+   "file": "queue/20261222_slot3_night.jpg",
+   "simple": true,
+   "url": "https://www.instagram.com/p/DhP4PK_zL7G/",
+   "note": "志田さん指定"
+  },
+  {
+   "date": "2026-12-23",
+   "slot": 1,
+   "type": "illustration",
+   "theme": "漫画「200mlって、どのくらい？」（ちょっと高い？→たっぷり200ml・約3か月→1日あたり約44円→毎日のこだわり）",
+   "caption_head": "漫画「200mlって、どのくらい？」☕️ 毎日のケアだから、量もたいせつ。",
+   "file": "manga/value.jpg",
+   "simple": false,
+   "url": "https://www.instagram.com/p/DhRKqZyzWMJ/",
+   "note": "切り抜き4:5"
+  },
+  {
+   "date": "2026-12-23",
+   "slot": 2,
+   "type": "howto",
+   "theme": "アイロンの日の使い方：3136（ピンク背景・3本のチューブ）、縦書き明朝見出し＋01乾いた髪に/02少量を毛先へ/03アイロンで整える（IRON DAY）",
+   "caption_head": "アイロンの日は、少しだけ。✨",
+   "file": "posts/20261223_1147.jpg",
+   "simple": false,
+   "photo": "3136.jpg",
+   "url": "https://www.instagram.com/p/DhRmLNvzaMg/",
+   "note": "切り抜き元の比率。manga/ の6作はすべて投稿済み（hiru は12/16手動投稿）"
+  },
+  {
+   "date": "2026-12-23",
+   "slot": 3,
+   "type": "worldview",
+   "theme": "シンプル投稿：1093（グレー背景・髪がなびくモデル）全面写真、明朝の見出し1行＋EVENING HAIRラベル（夜の髪）",
+   "caption_head": "ほどけるように、夜の髪。🌙",
+   "file": "posts/20261223_1947.jpg",
+   "simple": true,
+   "photo": "1093.jpg",
+   "url": "https://www.instagram.com/p/DhSdJG2zYyp/",
+   "note": "切り抜き元の比率。manga/ に未投稿の漫画なし"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": 1,
+   "type": "ingredient",
+   "theme": "2999（白背景・商品1本）を右に、明朝見出し「熱で、はたらく。」＋HEAT ACTIVEラベル、細いピンク罫線でSURFACE γ-ドコサラクトン 表面に／INSIDE トステア® 内側に",
+   "caption_head": "熱で、はたらく。🔥",
+   "file": "posts/20261224_0747.jpg",
+   "simple": false,
+   "photo": "2999.jpg",
+   "url": "https://www.instagram.com/p/DhTvkaxzy4z/",
+   "note": "切り抜き元の比率。manga/ に未投稿の漫画なし"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": 2,
+   "type": "video",
+   "layout": "video",
+   "theme": "動画（リール）：広告動画B「ドライヤーの熱を、味方に。」15秒・9:16・音つき",
+   "caption_head": "ドライヤーの熱を、味方に。🔥",
+   "file": "queue/20261224_slot2_B.mp4",
+   "url": "https://www.instagram.com/grani.beauty/reel/DhUK5VqTj5n/",
+   "simple": false,
+   "note": "志田さん指定"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": 3,
+   "type": "howto",
+   "layout": "model_crop",
+   "theme": "シンプル投稿：2906（濡れ髪・チューブを口元に）を大胆に寄りでトリミング、右の余白に縦書き明朝「濡れた髪に、なじませて。」のみ",
+   "caption_head": "濡れた髪に、なじませて。🌙",
+   "file": "queue/20261224_slot3_night.jpg",
+   "url": "https://www.instagram.com/grani.beauty/p/DhVB0XJTvkI/",
+   "simple": true,
+   "note": "志田さん指定"
+  },
+  {
+   "date": "2026-12-25",
+   "slot": 1,
+   "type": "ingredient",
+   "layout": "split",
+   "theme": "左右分割：左に1316（髪がなびくモデル・寄り）、右に未使用カット3157（ピンク背景・商品1本）。縦書き明朝「熱が、合図。」＋INSIDE トステア®／SURFACE γ-ドコサラクトンの小さな表記のみ（英字ラベル・GRANI—HAIR MILKなし）",
+   "caption_head": "熱が、合図。🔥",
+   "file": "posts/20261225_0747.jpg",
+   "photo": "1316.jpg,3157.jpg",
+   "simple": false,
+   "url": "https://www.instagram.com/grani.beauty/p/DhWUYpUzlRp/",
+   "note": "切り抜き元の比率。manga/ に未投稿の漫画なし"
+  }
+ ]
 }
