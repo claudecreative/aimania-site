@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_michikusa-utsuwa_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_michikusa-utsuwa_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=bd85f02b/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_michikusa-utsuwa_ok","1")}catch(e){}try{document.cookie="aim_michikusa-utsuwa_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みちくさ器店｜毎日使う器と、暮らしの道具</title>
+<meta name="description" content="街の角にある、器と暮らしの道具の小さな店です。作り手に会いに行き、自分たちが毎日使いたいと思えたものだけを並べています。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F8F5;--pl:#ECEDE7;--ink:#2B2F33;--sub:#5F656A;--ai:#2F4660;--sage:#7E8F7B;--clay:#A8785A;--ln:#D3D5CD}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;font-size:16px;line-height:2.05;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ai);outline-offset:4px}
+h1,h2,h3,.m{font-family:"Zen Old Mincho",serif;font-weight:500}
+h2{font-size:38px;line-height:1.6;letter-spacing:.1em}
+h3{font-size:21px;line-height:1.65;letter-spacing:.06em}
+.w{width:min(1200px,100% - 96px);margin:0 auto}
+section{padding:140px 0}
+.nw{display:inline-block}
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s,box-shadow .4s}
+.hd .in{display:flex;align-items:center;justify-content:space-between;padding:26px 48px;transition:padding .4s}
+.hd.on{background:rgba(248,248,245,.96);box-shadow:0 1px 0 var(--ln)}
+.hd.on .in{padding:14px 48px}
+.logo{display:flex;align-items:center;gap:14px;font-family:"Zen Old Mincho",serif;font-weight:600;font-size:23px;letter-spacing:.14em}
+.logo svg{width:38px;height:38px;flex:none}
+.nav{display:flex;align-items:center;gap:36px;font-size:15px}
+.nav a:not(.shop){position:relative;padding:6px 0}
+.nav a:not(.shop)::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav a:not(.shop):hover::after,.nav a.cur::after{transform:none}
+.shop{display:inline-flex;align-items:center;gap:10px;background:var(--ai);color:#fff;border-radius:4px;padding:8px 20px;transition:background .3s}
+.shop:hover{background:#1E3148}
+.shop svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.5}
+.bg{display:none}
+/* hero */
+.fv{padding:0;height:100vh;min-height:720px;position:relative;overflow:hidden}
+.fv picture img{position:absolute;inset:0;object-position:50% 60%}
+.fv h1{position:absolute;left:29.5%;top:clamp(130px,19vh,200px);font-size:50px;line-height:1.62;letter-spacing:.12em}
+.fv .ld{position:absolute;left:29.7%;top:calc(clamp(130px,19vh,200px) + 178px);font-size:16px;letter-spacing:.14em;color:#2F3438}.fv .ld br{display:none}.fv::after{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(rgba(248,248,245,.62),rgba(248,248,245,0));pointer-events:none}
+.fv h1,.fv .ld,.fv .scr,.fv .today{z-index:1}
+.scr{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:rgba(248,248,245,.9);display:grid;place-items:center;transition:background .3s}
+.scr:hover{background:#fff}
+.scr svg{width:16px;height:22px;stroke:var(--ai);fill:none;stroke-width:1.5;animation:dn 2.2s ease-in-out infinite}
+@keyframes dn{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.today{position:absolute;right:48px;bottom:32px;background:rgba(248,248,245,.94);border-radius:4px;padding:12px 22px;font-size:14px;line-height:1.7;display:flex;gap:14px;align-items:center}
+.today i{width:9px;height:9px;border-radius:50%;background:var(--sage);flex:none}
+.today.off i{background:var(--clay)}
+/* about */
+.ab .g{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:center}
+.ab .ph{aspect-ratio:4/5}
+.ab p{margin-top:28px}
+.ab .sig{margin-top:36px;display:flex;align-items:center;gap:16px;font-size:14px;color:var(--sub)}
+.tx{display:inline-flex;align-items:center;gap:12px;margin-top:40px;border-bottom:1px solid var(--ink);padding-bottom:4px;transition:color .3s,border-color .3s}
+.tx svg{width:20px;height:8px;stroke:currentColor;fill:none;transition:transform .35s}
+.tx:hover{color:var(--ai);border-color:var(--ai)}.tx:hover svg{transform:translateX(6px)}
+/* items */
+.it{background:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.top p{max-width:430px;color:var(--sub);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 28px}
+.c .im{position:relative;aspect-ratio:1;overflow:hidden;background:var(--pl)}
+.c img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.c .im span{position:absolute;left:0;right:0;bottom:0;background:rgba(47,70,96,.94);color:#fff;font-size:14px;line-height:1.8;padding:14px 18px;transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.c:hover img,.c:focus-visible img,.c.hv img{transform:scale(1.05)}
+.c:hover .im span,.c:focus-visible .im span,.c.hv .im span{transform:none}
+.c h3{font-size:18px;margin-top:18px}
+.c dl{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--sub);line-height:1.8;margin-top:4px}
+.c dd:last-child{color:var(--ink);font-weight:500;white-space:nowrap}
+.mid{text-align:center;margin-top:72px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-width:300px;border:1px solid var(--ai);color:var(--ai);border-radius:4px;padding:16px 34px;font-weight:500;transition:background .3s,color .3s}
+.bt svg{width:20px;height:8px;stroke:currentColor;fill:none;transition:transform .35s}
+.bt:hover,.bt.hv{background:var(--ai);color:#fff}.bt:hover svg,.bt.hv svg{transform:translateX(6px)}
+/* room */
+.room{padding:0;position:relative;height:640px;overflow:hidden}
+.room img{height:120%}
+/* makers */
+.mk .r{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:center}
+.mk .r+.r{margin-top:96px}
+.mk .r:nth-of-type(even){grid-template-columns:5fr 7fr}
+.mk .r:nth-of-type(even) .ph{order:2}
+.mk .ph{aspect-ratio:3/2;overflow:hidden}
+.mk .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.mk .r:hover .ph img{transform:scale(1.03)}
+.mk .kd{font-size:14px;color:var(--clay);font-weight:500}
+.mk h3{font-size:26px;margin:6px 0 16px}
+.mk .top{margin-bottom:72px}
+/* news */
+.nws{background:var(--pl)}
+.nws .g{display:grid;grid-template-columns:1fr 2.2fr;gap:80px}
+.nws li{list-style:none;border-bottom:1px solid #CDD0C6}
+.nws li:first-child{border-top:1px solid #CDD0C6}
+.nws li a{display:grid;grid-template-columns:120px 110px 1fr 24px;align-items:center;gap:18px;padding:24px 6px;transition:background .3s,padding .3s}
+.nws li a:hover{background:#F8F8F5;padding-left:20px;padding-right:20px}
+.nws time{font-size:15px;color:var(--sub)}
+.nws em{font-style:normal;font-size:13px;line-height:1.5;border:1px solid var(--sage);color:#566653;border-radius:3px;text-align:center;padding:4px 0}
+.nws li svg{width:20px;height:8px;stroke:var(--ink);fill:none}
+/* shop info */
+.inf .g{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.inf .ph{aspect-ratio:3/2;margin-bottom:36px}
+.inf dl.t{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--ln)}
+.inf .t dt,.inf .t dd{padding:18px 0;border-bottom:1px solid var(--ln);line-height:1.9}
+.inf .t dt{font-weight:700}
+.cal{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:32px 34px}
+.cal h3{text-align:center;margin-bottom:16px}
+.cal table{width:100%;border-collapse:collapse;text-align:center;font-size:16px;table-layout:fixed}
+.cal th{font-weight:500;font-size:14px;color:var(--sub);padding:6px 0}
+.cal td{height:46px}
+.cal td b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font-weight:500}
+.cal td.x b{background:#EBDDD2;color:#7F5539}
+.cal td.e b{background:var(--ai);color:#fff}
+.cal .lg{display:flex;gap:26px;justify-content:center;font-size:14px;margin-top:14px;color:var(--sub)}
+.cal .lg i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.map{margin-top:36px;border-radius:6px;overflow:hidden;border:1px solid var(--ln);aspect-ratio:16/10}
+.map svg{display:block;width:100%;height:100%}
+/* footer */
+.ft{background:var(--ai);color:#E9EDF0;padding:80px 0 36px}
+.ft .g{display:flex;justify-content:space-between;gap:60px}
+.ft .logo{color:#fff}
+.ft p{font-size:15px;margin-top:18px}
+.ft nav{display:grid;grid-template-columns:repeat(2,auto);gap:8px 64px;font-size:15px}
+.ft nav a{opacity:.88}.ft nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.ft .cp{margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;display:flex;justify-content:space-between}
+/* menu */
+.mn{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding:104px 30px 40px;visibility:hidden;opacity:0;transform:translateY(-14px);transition:.35s;overflow:auto}
+.mn a.l{font-family:"Zen Old Mincho",serif;font-size:21px;letter-spacing:.1em;padding:15px 2px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center}
+.mn a.l svg{width:20px;height:8px;stroke:var(--ai);fill:none}
+.mn .shop{justify-content:center;padding:15px;margin-top:30px;font-size:16px}
+.mn p{font-size:15px;margin-top:26px;color:var(--sub);line-height:1.9}
+body.op .mn{visibility:visible;opacity:1;transform:none}
+body.op{overflow:hidden}
+@media (min-width:901px){.mn{display:none}}
+@media (max-width:900px){
+ body{line-height:1.95}
+ h2{font-size:27px;letter-spacing:.07em}
+ .w{width:calc(100% - 44px)}
+ section{padding:84px 0}
+ .hd{z-index:40}.hd .in,.hd.on .in{padding:14px 22px}
+ body.op .hd{background:none;box-shadow:none}
+ .logo{font-size:19px;gap:10px}.logo svg{width:32px;height:32px}
+ .nav{display:none}
+ .bg{display:block;width:46px;height:46px;border:0;background:var(--ai);border-radius:4px;position:relative;cursor:pointer}
+ .bg i{position:absolute;left:12px;right:12px;height:1.5px;background:#fff;transition:.3s}
+ .bg i:nth-child(1){top:16px}.bg i:nth-child(2){top:22.5px}.bg i:nth-child(3){top:29px}
+ body.op .bg i:nth-child(1){top:22.5px;transform:rotate(45deg)}body.op .bg i:nth-child(2){opacity:0}body.op .bg i:nth-child(3){top:22.5px;transform:rotate(-45deg)}
+ .fv{height:100svh;min-height:680px}
+ .fv h1{left:auto;right:24px;top:98px;writing-mode:vertical-rl;font-size:28px;line-height:1.8;letter-spacing:.14em}
+ .fv .ld{left:auto;right:140px;top:102px;writing-mode:vertical-rl;font-size:15px;line-height:2.1}.fv .ld br{display:inline}
+ .today{right:auto;left:22px;bottom:26px;padding:10px 14px;font-size:13px;gap:10px;letter-spacing:.01em}
+ .scr{left:auto;right:22px;transform:none}
+ .ab .g,.nws .g,.inf .g{grid-template-columns:1fr;gap:40px}
+ .top{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:36px}
+ .gal{grid-template-columns:1fr 1fr;gap:34px 14px}
+ .c h3{font-size:16px;margin-top:12px}.c dl{flex-direction:column;gap:0}
+ .c .im span{display:none}
+ .mid{margin-top:48px}.bt{width:100%;min-width:0}
+ .room{height:300px}
+ .mk .top{margin-bottom:40px}
+ .mk .r,.mk .r:nth-of-type(even){grid-template-columns:1fr;gap:22px}.mk .r:nth-of-type(even) .ph{order:0}
+ .mk .r+.r{margin-top:56px}.mk h3{font-size:22px;margin-bottom:10px}
+ .nws li a{grid-template-columns:auto auto 1fr;gap:6px 14px;padding:18px 0}.nws li a:hover{padding:18px 0;background:none}
+ .nws em{padding:2px 12px}.nws li b{grid-column:1/-1}.nws li svg{display:none}
+ .inf .t{grid-template-columns:86px 1fr!important}
+ .cal{padding:24px 14px}
+ .ft .g{flex-direction:column;gap:40px}.ft nav{gap:6px 30px;justify-content:start}
+ .ft .cp{flex-direction:column;gap:2px;margin-top:44px}
+}
+.nws b{font-weight:500;line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.shot .fv{height:810px;min-height:0}body.shot .fv h1{top:150px}body.shot .fv .ld{top:328px}
+@media (max-width:900px){body.shot .fv{height:760px}body.shot .fv h1{top:98px}body.shot .fv .ld{top:102px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ar" viewBox="0 0 20 8"><path d="M0 4h18M14.5.8 18 4l-3.500 3.200"/></symbol>
+<symbol id="lg" viewBox="0 0 40 40"><path d="M5 18h30c0 9-6 15-15 15S5 27 5 18Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 33v3h10v-3M20 18c0-6 2-10 7-13M20 13c-2-3-5-4-8-4 1 3 4 5 8 4ZM23 9c3 1 6 0 8-3-3-1-6 0-8 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="bag" viewBox="0 0 18 18"><path d="M3 6h12l1 10H2L3 6ZM6 8V5a3 3 0 0 1 6 0v3"/></symbol>
+</defs></svg>
+
+<header class="hd" id="hd"><div class="in">
+ <a class="logo" href="#top"><svg><use href="#lg"/></svg>みちくさ器店</a>
+ <nav class="nav" aria-label="メイン"><a href="#about">お店について</a><a href="#items">商品</a><a href="#makers">作り手</a><a href="#news">お知らせ</a><a href="#shop">店舗案内</a><a class="shop" href="#items"><svg><use href="#bag"/></svg>オンラインストア</a></nav>
+ <button class="bg" id="bg" aria-label="メニューを開く" aria-expanded="false" aria-controls="mn"><i></i><i></i><i></i></button>
+</div></header>
+<div class="mn" id="mn">
+ <a class="l" href="#about">お店について<svg><use href="#ar"/></svg></a><a class="l" href="#items">商品<svg><use href="#ar"/></svg></a><a class="l" href="#makers">作り手<svg><use href="#ar"/></svg></a><a class="l" href="#news">お知らせ<svg><use href="#ar"/></svg></a><a class="l" href="#shop">店舗案内<svg><use href="#ar"/></svg></a>
+ <a class="shop" href="#items"><svg><use href="#bag"/></svg>オンラインストア</a>
+ <p>営業時間　11:00〜18:00<br>定休日　水曜・木曜</p>
+</div>
+
+<main id="top">
+<section class="fv">
+ <picture><source media="(max-width:900px)" srcset="img/hero_sp.jpg"><img src="img/hero.jpg" alt="窓辺の木のテーブルに並んだ器と花入れ"></picture>
+ <h1>毎日使うものほど、<br>好きなものを。</h1>
+ <p class="ld">器と暮らしの道具の、<br>小さな店です。</p>
+ <a class="scr" href="#about" aria-label="下へ進む"><svg viewBox="0 0 16 22"><path d="M8 1v19M2 14l6 6 6-6"/></svg></a>
+ <div class="today" id="today"><i></i><span>本日は営業しています　11:00〜18:00</span></div>
+</section>
+
+<section class="ab" id="about"><div class="w g">
+ <div class="ph"><img src="img/wrap.jpg" alt="器を紙で包む店主の手元"></div>
+ <div>
+  <h2>朝の一杯から、<br>気分が変わる道具を。</h2>
+  <p>街の角にある小さな店です。作り手に会いに行き、自分たちが毎日使いたいと思えたものだけを並べています。</p>
+  <p>飯碗は、手のひらにのせたときの重さで選びます。急須は、最後の一滴まで切れのいいものを。棚に並ぶまでに、店の台所で少なくともひと月は使い、洗い、しまってみます。</p>
+  <p>特別な日のためではなく、寝坊した朝にも手がのびる。そんな道具が見つかったら、うれしく思います。</p>
+  <a class="tx" href="#makers">作り手を訪ねた話を読む<svg><use href="#ar"/></svg></a>
+ </div>
+</div></section>
+
+<section class="it" id="items"><div class="w">
+ <div class="top"><h2><span class="nw">いま、店に</span><span class="nw">並んでいるもの</span></h2><p>すべて手仕事のため、色や大きさが少しずつ違います。写真の品がなくなり次第、次の窯出しまでお待ちいただくことがあります。</p></div>
+ <div class="gal">
+  <a class="c" href="#items"><div class="im"><img src="img/p1.jpg" alt="白い貫入の飯碗"><span>使ううちに貫入に色が入り、景色が育ちます。</span></div><h3>粉引の飯碗</h3><dl><dd>径12cm／陶器</dd><dd>3,520円</dd></dl></a>
+  <a class="c" id="hvc" href="#items"><div class="im"><img src="img/p2.jpg" alt="藍色の平皿"><span>焼き魚にも、トーストにも。迷ったらこの一枚です。</span></div><h3>藍の七寸皿</h3><dl><dd>径21cm／磁器</dd><dd>4,180円</dd></dl></a>
+  <a class="c" href="#items"><div class="im"><img src="img/p3.jpg" alt="灰釉のマグカップ"><span>指が三本入る持ち手。なみなみ注いでも安心です。</span></div><h3>灰釉のマグ</h3><dl><dd>260ml／陶器</dd><dd>3,850円</dd></dl></a>
+  <a class="c" href="#items"><div class="im"><img src="img/p4.jpg" alt="桜の木のスプーン3本"><span>口あたりがやわらかく、器を傷つけません。</span></div><h3>山桜の匙　三本組</h3><dl><dd>長さ18cm／山桜</dd><dd>5,940円</dd></dl></a>
+  <a class="c" href="#items"><div class="im"><img src="img/p5.jpg" alt="竹で編んだかご"><span>洗った器の水切りにも、パンをのせる籠にも。</span></div><h3>真竹の盛りかご</h3><dl><dd>径27cm／真竹</dd><dd>7,700円</dd></dl></a>
+  <a class="c" href="#items"><div class="im"><img src="img/p6.jpg" alt="緑灰色の一輪挿し"><span>口が細いので、道端の一輪がすっと立ちます。</span></div><h3>若葉釉の一輪挿し</h3><dl><dd>高さ14cm／陶器</dd><dd>4,400円</dd></dl></a>
+  <a class="c" href="#items"><div class="im"><img src="img/p7.jpg" alt="たたまれた麻の布巾"><span>洗うほどやわらかく。三枚あると一週間まわせます。</span></div><h3>麻の台ふきん</h3><dl><dd>45×45cm／麻100%</dd><dd>1,650円</dd></dl></a>
+  <a class="c" href="#items"><div class="im"><img src="img/p8.jpg" alt="小ぶりの鉄瓶"><span>白湯がまるくなると評判の、二人分の大きさです。</span></div><h3>小ぶりの鉄瓶</h3><dl><dd>0.6L／鋳鉄</dd><dd>19,800円</dd></dl></a>
+ </div>
+ <div class="mid"><a class="bt" href="#items">すべての商品を見る<svg><use href="#ar"/></svg></a></div>
+</div></section>
+
+<section class="room" aria-label="店内の様子"><img src="img/room.jpg" alt="木の棚に器が並ぶ店内"></section>
+
+<section class="mk" id="makers"><div class="w">
+ <div class="top"><h2><span class="nw">会いに行った、</span><span class="nw">作り手のこと</span></h2><p>工房の空気や、手の動きまで知っていると、使うときの気持ちが変わります。お店で聞いていただければ、もっとお話しします。</p></div>
+ <article class="r"><div class="ph"><img src="img/m1.jpg" alt="ろくろで碗を挽く手"></div><div><p class="kd">陶器</p><h3>山あいの窯で、<br>ひとり挽く飯碗</h3><p>土は裏の畑のとなりから。年に四度だけ窯に火を入れ、一度に焼けるのは百五十ほどです。「少しゆがんだくらいが、手になじむ」と笑って見せてくれた碗を、そのまま分けてもらいました。</p></div></article>
+ <article class="r"><div class="ph"><img src="img/m2.jpg" alt="木の匙を削る手"></div><div><p class="kd">木工</p><h3>家具の端材から<br>生まれる匙</h3><p>椅子を作ったあとに残る山桜を、小刀で一本ずつ削ります。口に入る先だけは紙やすりを使わず、刃の跡をわずかに残すのがこの人の流儀。蜜ろうを塗り直しながら、長く使えます。</p></div></article>
+ <article class="r"><div class="ph"><img src="img/m3.jpg" alt="竹かごを編む手"></div><div><p class="kd">竹細工</p><h3>冬に切った竹だけで<br>編むかご</h3><p>水を吸わない寒い時期に竹を切り、割って、へいで、ようやく編みはじめます。目の細かい盛りかごなら、一日にひとつ。軽くて丈夫で、十年使うと飴色になります。</p></div></article>
+</div></section>
+
+<section class="nws" id="news"><div class="w g">
+ <div><h2>お知らせ</h2><a class="tx" href="#news">一覧を見る<svg><use href="#ar"/></svg></a></div>
+ <ul>
+  <li><a href="#news"><time datetime="2026-12-20">12月20日</time><em>営業</em><b>年末年始は、12月29日〜1月4日がお休みです</b><svg><use href="#ar"/></svg></a></li>
+  <li><a href="#news"><time datetime="2026-12-12">12月12日</time><em>入荷</em><b>粉引の飯碗と灰釉のマグ、冬の窯出し分が届きました</b><svg><use href="#ar"/></svg></a></li>
+  <li><a href="#news"><time datetime="2026-12-05">12月5日</time><em>催し</em><b>1月16日・17日「金継ぎをはじめる日」参加受付中です</b><svg><use href="#ar"/></svg></a></li>
+  <li><a href="#news"><time datetime="2026-11-28">11月28日</time><em>読みもの</em><b>新しい土ものの器を、長く使うための目止めの話</b><svg><use href="#ar"/></svg></a></li>
+ </ul>
+</div></section>
+
+<section class="inf" id="shop"><div class="w">
+ <div class="top"><h2>店舗案内</h2></div>
+ <div class="g">
+  <div><div class="ph"><img src="img/ext.jpg" alt="のれんのかかった店の外観"></div>
+   <dl class="t"><dt>営業時間</dt><dd>11:00〜18:00</dd><dt>定休日</dt><dd>水曜・木曜</dd><dt>場所</dt><dd>みどり町商店街のはずれ、花屋さんの角を曲がって三軒目。駅の東口から歩いて8分です。</dd><dt>駐車場</dt><dd>店の裏に2台分あります。</dd><dt>お支払い</dt><dd>現金・各種カード・交通系電子マネー</dd></dl></div>
+  <div><div class="cal"><h3>1月の営業日</h3><table id="cal"><thead><tr><th>日</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th></tr></thead><tbody></tbody></table><p class="lg"><span><i style="background:#EBDDD2"></i>お休み</span><span><i style="background:var(--ai)"></i>金継ぎの会</span></p></div>
+   <div class="map"><svg viewBox="0 0 640 400" role="img" aria-label="駅の東口から店までの地図"><rect width="640" height="400" fill="#ECEDE7"/><g fill="#E0E3D9"><rect x="150" y="28" width="150" height="104" rx="6"/><rect x="336" y="28" width="120" height="104" rx="6"/><rect x="150" y="176" width="150" height="82" rx="6"/><rect x="336" y="298" width="120" height="80" rx="6"/><rect x="150" y="298" width="150" height="80" rx="6"/><rect x="496" y="28" width="122" height="104" rx="6"/><rect x="496" y="298" width="122" height="80" rx="6"/></g><rect x="496" y="176" width="122" height="82" rx="6" fill="#C9D4C4"/><path d="M60-10v420" stroke="#A9AFB2" stroke-width="12"/><path d="M60-10v420" stroke="#fff" stroke-width="8" stroke-dasharray="16 16"/><g stroke="#fff" fill="none"><path d="M84 154h570M84 278h570" stroke-width="22"/><path d="M318-10v420M476-10v420" stroke-width="16"/></g><path d="M96 154h222v124h52" fill="none" stroke="#2F4660" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><rect x="30" y="122" width="62" height="64" rx="6" fill="#fff" stroke="#8B9296"/><g font-family="Zen Kaku Gothic New" font-size="16" fill="#2B2F33" text-anchor="middle"><text x="61" y="160">駅</text><text x="118" y="140" font-size="14">東口</text><text x="225" y="222">パン屋さん</text><text x="557" y="222">みどり公園</text><text x="396" y="222">花屋さん</text></g><circle cx="388" cy="278" r="17" fill="#2F4660"/><circle cx="388" cy="278" r="6" fill="#fff"/><text x="396" y="332" text-anchor="middle" font-family="Zen Old Mincho" font-size="20" font-weight="600" fill="#2F4660">みちくさ器店</text></svg></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="w">
+ <div class="g"><div><a class="logo" href="#top"><svg><use href="#lg"/></svg>みちくさ器店</a><p>11:00〜18:00／水曜・木曜定休<br>みどり町商店街のはずれ、花屋さんの角</p></div>
+ <nav aria-label="フッター"><a href="#about">お店について</a><a href="#news">お知らせ</a><a href="#items">商品</a><a href="#shop">店舗案内</a><a href="#makers">作り手</a><a href="#items">送料と返品について</a></nav></div>
+ <div class="cp"><span>© みちくさ器店</span><span>ギフト包装は無料で承ります</span></div>
+</div></footer>
+<script>
+(function(){
+var b=document.body,h=document.getElementById('hd'),g=document.getElementById('bg'),q=location.search;
+if(/shot/.test(q))b.classList.add('shot');if(/hover/.test(q)){document.getElementById('hvc').classList.add('hv')}
+function s(){h.classList.toggle('on',scrollY>60)}addEventListener('scroll',s,{passive:true});s();
+function t(o){b.classList.toggle('op',o);g.setAttribute('aria-expanded',o);g.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')}
+g.onclick=function(){t(!b.classList.contains('op'))};document.querySelectorAll('.mn a').forEach(function(a){a.onclick=function(){t(false)}});addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});
+if(/menu/.test(q))t(true);
+/* 2027年1月のカレンダー：水・木と年始は休み */
+var tb=document.querySelector('#cal tbody'),first=new Date(2027,0,1).getDay(),d=1-first,o='';while(d<=31){o+='<tr>';for(var i=0;i<7;i++,d++){var c=d<1||d>31?'':(d<=4||i===3||i===4)?'x':(d===16||d===17)?'e':'';o+='<td class="'+c+'">'+(d<1||d>31?'':'<b>'+d+'</b>')+'</td>'}o+='</tr>'}tb.innerHTML=o;
+/* きょう営業しているか */
+var n=new Date(),w=n.getDay(),k=(n.getMonth()+1)*100+n.getDate(),off=w===3||w===4||k>=1229||k<=104,e=document.getElementById('today');if(/shot/.test(q))off=false;
+if(off){e.classList.add('off');e.lastElementChild.textContent='本日はお休みです'}else if(!/shot/.test(q)&&n.getHours()>=18){e.classList.add('off');e.lastElementChild.textContent='本日の営業は終わりました'}
+})();
+</script>
+</body>
+</html>
