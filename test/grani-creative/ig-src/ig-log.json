@@ -361,6 +361,18 @@
       "photo": "2999.jpg",
       "url": "https://www.instagram.com/p/DhTvkaxzy4z/",
       "note": "切り抜き元の比率。manga/ に未投稿の漫画なし"
+    },
+    {
+      "date": "2026-12-24",
+      "slot": 2,
+      "type": "video",
+      "layout": "video",
+      "theme": "動画（リール）：広告動画B「ドライヤーの熱を、味方に。」15秒・9:16・音つき",
+      "caption_head": "ドライヤーの熱を、味方に。🔥",
+      "file": "queue/20261224_slot2_B.mp4",
+      "url": "https://www.instagram.com/grani.beauty/reel/DhUK5VqTj5n/",
+      "simple": false,
+      "note": "志田さん指定"
     }
   ]
 }
