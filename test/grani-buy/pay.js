@@ -104,7 +104,7 @@ if(ord){
  setTimeout(barChip,300);
  if(base){
   firstBar(null);
-  [].forEach.call(D.querySelectorAll('section.gcp a[href="#order"]'),function(a){a.href=addq(base,'ap');a.addEventListener('click',function(){try{fbq('trackCustom','LPClickToShop',{plan:'band'})}catch(e){}});});
+  [].forEach.call(D.querySelectorAll('section.gcp a[href="#order"],.gxm .cta a[href="#order"]'),function(a){a.href=addq(base,'ap');a.addEventListener('click',function(){try{fbq('trackCustom','LPClickToShop',{plan:'band'})}catch(e){}});});
  }
 }
 
