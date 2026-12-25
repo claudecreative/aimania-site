@@ -77,6 +77,14 @@ function barChip(){[].forEach.call(D.querySelectorAll('#lpbar .p .gb-pp, .gbar p
 /* 文字化け修正：トステア?? → トステア® */
 (function(){var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT,null);var n,a=[];while(n=w.nextNode()){if(n.nodeValue.indexOf('トステア??')>=0)a.push(n);}a.forEach(function(t){t.nodeValue=t.nodeValue.split('トステア??').join('トステア\u00ae');});})();
 
+/* LP：下の購入バーを最初の画面から出す（クリスマスの画面と、購入ボタンのある入り口では、そこを過ぎてから。注文欄では消す） */
+function firstBar(hero){
+ if(D.querySelector('.gxm'))return;
+ var st=D.createElement('style');st.textContent='body.jk-bar #lpbar .in{transform:none!important}@media (max-width:899px){body.jk-bar #pin-story .beat:not(.last){bottom:max(15svh,calc(120px + env(safe-area-inset-bottom)))}body.jk-bar #pin-story .st-dots{opacity:0!important}body.jk-bar #pin-story .st-sc{bottom:calc(112px + env(safe-area-inset-bottom))!important}}';D.head.appendChild(st);
+ function bar(){var r=ord.getBoundingClientRect(),inO=r.top<innerHeight*.6&&r.bottom>0,past=!hero||hero.getBoundingClientRect().bottom<innerHeight*.35;D.body.classList.toggle('jk-bar',past&&!inO);}
+ addEventListener('scroll',bar,{passive:true});bar();
+}
+
 /* LP（#order） */
 var ord=D.getElementById('order');
 if(ord){
@@ -94,6 +102,10 @@ if(ord){
  var lb=D.querySelector('#lpbar a');if(lb)lb.textContent='購入する';
  var anc=D.querySelector('main section.gcp')||D.querySelector('section.hx');if(anc)anc.parentNode.insertBefore(apBand('#order'),anc.nextSibling);
  setTimeout(barChip,300);
+ if(base){
+  firstBar(null);
+  [].forEach.call(D.querySelectorAll('section.gcp a[href="#order"]'),function(a){a.href=addq(base,'ap');a.addEventListener('click',function(){try{fbq('trackCustom','LPClickToShop',{plan:'band'})}catch(e){}});});
+ }
 }
 
 /* 商品ページ（a.atb） */
