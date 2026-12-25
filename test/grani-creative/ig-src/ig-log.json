@@ -398,6 +398,18 @@
       "simple": false,
       "url": "https://www.instagram.com/grani.beauty/p/DhWUYpUzlRp/",
       "note": "切り抜き元の比率。manga/ に未投稿の漫画なし"
+    },
+    {
+      "date": "2026-12-25",
+      "slot": 2,
+      "type": "worldview",
+      "layout": "postcard",
+      "theme": "クリスマスの絵葉書：夜明け前の雪の並木道、コーヒーを飲む横顔の女性（フィルムのスナップ風・AI生成）、アーチの金枠・切手と消印＋Merry Christmas＋「今ごろサンタも、ひと息。」",
+      "caption_head": "Merry Christmas🎄",
+      "file": "queue/20261225_slot2_postcard.jpg",
+      "url": "https://www.instagram.com/grani.beauty/p/DhWmsHUTpal/",
+      "simple": true,
+      "note": "志田さん指定。10:37に手動で前倒し投稿、AIラベルあり。この日の残りの自動投稿（11:47・19:47）は志田さんの指示で休み"
     }
   ]
 }
