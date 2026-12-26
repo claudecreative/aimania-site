@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_nuriken-plus_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_nuriken-plus_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=f99f258e/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_nuriken-plus_ok","1")}catch(e){}try{document.cookie="aim_nuriken-plus_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>更新の体験版｜株式会社ヌリケン・プラス</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="koshin.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-form" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M8 9h4M8 13h3M8 17h7"/><path d="m18.5 2.5 3 3L16 11l-3.5.5L13 8Z"/></symbol><symbol id="i-ar" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 6.5"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="m15 4 5 5L9 20H4v-5Z"/><path d="m12.5 6.5 5 5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 21h4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol></svg>
+<header class="top"><div><h1>更新を、ためす</h1><p>左のスマホで押したことが、右のトップページにすぐ映ります。<br>試した内容は、この端末の中だけに残ります。</p></div><button type="button" id="reset"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg>はじめの状態にもどす</button></header>
+<main>
+<!-- スマホの更新画面 -->
+<section class="ph" aria-label="スマホの更新画面"><div class="sc">
+<div class="bar"><button type="button" class="back" hidden aria-label="もどる"><svg class="i" aria-hidden="true"><use href="#i-ar"/></svg></button><b id="tt">ホームページの更新</b></div>
+<div class="pg on" data-p="home">
+<p class="hi">おつかれさまです。<br><b>今日は、何をしますか？</b></p>
+<div class="tl">
+<button type="button" data-go="case"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg><b>施工事例をのせる</b><small>写真を選んで、4つ押すだけ</small></button>
+<button type="button" data-go="post"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg><b>ブログを書く</b></button>
+<button type="button" data-go="news"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><b>お知らせを出す</b></button>
+<button type="button" data-go="text"><svg class="i" aria-hidden="true"><use href="#i-form"/></svg><b>文字をなおす</b></button>
+<label class="sw"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><b>臨時休業</b><input type="checkbox" id="shut"><i></i></label>
+</div>
+<div class="lg" id="lg"><p>まだ何ものせていません。<br>「施工事例をのせる」から試してみてください。</p></div>
+</div>
+<form class="pg" data-p="case"><p class="q"><i>1</i>写真を選ぶ</p><div class="pk" data-k="img"></div>
+<p class="q"><i>2</i>地域</p><div class="cp" data-k="area"><button type="button">長崎市</button><button type="button">長与町</button><button type="button">時津町</button><button type="button">諫早市・大村市ほか</button></div>
+<p class="q"><i>3</i>工事</p><div class="cp" data-k="work"><button type="button">外壁</button><button type="button">屋根</button><button type="button">屋根・外壁</button></div>
+<p class="q"><i>4</i>お客様</p><div class="cp" data-k="name"><button type="button">A様邸</button><button type="button">K様邸</button><button type="button">M様邸</button><button type="button">S様邸</button><input type="text" placeholder="例：N様邸" aria-label="お客様の呼び方"></div>
+<p class="q op">ひとこと<small>なくても大丈夫です</small></p><input class="tx" name="memo" type="text" placeholder="例：台風の前に、屋根も一緒に" maxlength="24">
+<button class="pb">公開する</button></form>
+<form class="pg" data-p="post"><p class="q"><i>1</i>写真を選ぶ</p><div class="pk" data-k="img"></div>
+<p class="q"><i>2</i>見出し</p><input class="tx" name="title" type="text" placeholder="例：雨の日に、家を見てほしい所" maxlength="30"><div class="cp sm" data-f="title"><button type="button">台風のあとに見てほしい所</button><button type="button">今日の現場から</button><button type="button">足場を外す日</button></div>
+<p class="q op">本文<small>なくても大丈夫です</small></p><textarea class="tx" name="body" rows="4" placeholder="ふだん話すように書いてください"></textarea>
+<button class="pb">公開する</button></form>
+<form class="pg" data-p="news"><p class="q"><i>1</i>お知らせの文</p><textarea class="tx" name="news" rows="3" placeholder="例：強風のため、本日の作業はお休みです" maxlength="60"></textarea><div class="cp sm" data-f="news"><button type="button">年末年始のお休みをお知らせします</button><button type="button">強風のため、本日の作業はお休みです</button><button type="button">台風のあとの点検も、無料でお受けしています</button></div>
+<p class="nt">トップページのいちばん上に、黒い帯で出ます。</p>
+<button class="pb">公開する</button><button type="button" class="dl" id="nd" hidden>いまのお知らせを消す</button></form>
+<form class="pg" data-p="text"><p class="q">大きなコピー</p><textarea class="tx big" name="catch" rows="2"></textarea><p class="q">その下の文</p><textarea class="tx" name="sub" rows="4"></textarea><p class="nt">書いているそばから、トップページの文字が変わります。</p>
+<button class="pb">公開する</button><button type="button" class="dl" id="td">もとの文にもどす</button></form>
+<div class="ok" id="ok" hidden><div><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg><b>公開しました</b><p></p><button type="button" class="pb" id="okb">トップページで見る</button><button type="button" class="dl" id="okc">つづけて更新する</button></div></div>
+</div></section>
+<!-- トップページの見え方 -->
+<section class="vw" aria-label="トップページの見え方"><div class="vb"><b>トップページ</b><span>いまの見え方</span><div role="group" aria-label="画面の大きさ"><button type="button" data-d="pc" aria-pressed="true">パソコン</button><button type="button" data-d="sp" aria-pressed="false">スマホ</button></div><button type="button" class="cl" aria-label="閉じる"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="fr" id="fr"><iframe src="index.html?pv=1" title="トップページ" id="if"></iframe></div></section>
+</main>
+<button type="button" class="see" id="see"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>トップページの見え方</button>
+<p class="ngp" id="ng" role="alert" hidden>うまく公開できませんでした。電波のよい所で、もう一度押してください。</p>
+<script src="koshin.js"></script>
+<script src="trial.js" defer></script>
+</body>
+</html>
