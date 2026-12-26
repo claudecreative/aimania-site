@@ -1,6 +1,6 @@
 @font-face{font-family:BF;src:url(fonts/np500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:BF;src:url(fonts/np700.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:BF;src:url(fonts/np900.woff2) format("woff2");font-weight:900;font-display:swap}
 /* 共通の土台。1rem = 10px（1440pxのとき）。1100px以上は全体が同じ比率で伸び縮みし、それより狭いとスマホの組み方 */
-html{font-size:calc(min(100vw,1440px)/144);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+html{color-scheme:only light;font-size:calc(min(100vw,1440px)/144);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--fs:1;--t12:calc(1.200rem*var(--fs));--t13:calc(1.300rem*var(--fs));--t14:calc(1.400rem*var(--fs));--t15:calc(1.500rem*var(--fs));--t16:calc(1.600rem*var(--fs));--t17:calc(1.700rem*var(--fs));--t18:calc(1.800rem*var(--fs))}
 html.big{--fs:1.160}

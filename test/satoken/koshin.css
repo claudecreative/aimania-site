@@ -3,6 +3,7 @@
 @font-face{font-family:BF;src:url(fonts/sk700x.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+2605}
 @font-face{font-family:BF;src:url(fonts/sk900x.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+2605}
 :root{--mc:#3E9B2F;--ink:#37342D;--tc:#FFF6D8}
+:root{color-scheme:only light}
 /* 更新画面 */
 :root{--o:var(--mc);--k:var(--ink);--c:var(--tc);--k7:rgba(42,42,42,.74);--ln:rgba(42,42,42,.16)}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{display:flex;flex-direction:column;background:var(--c);color:var(--k);font:500 16px/1.8 BF,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;letter-spacing:.02em;word-break:auto-phrase;line-break:strict;-webkit-font-smoothing:antialiased;overflow:hidden}
