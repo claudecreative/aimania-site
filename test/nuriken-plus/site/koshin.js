@@ -46,6 +46,11 @@ if(k==='text'){d.text={catch:q('catch')||BASE.catch,sub:q('sub')||BASE.sub};if(d
 /* 書いているそばから映す */
 $$('[data-p=text] textarea').forEach(t=>t.oninput=()=>send({live:1,data:{...d,text:{catch:$('[name=catch]').value||BASE.catch,sub:$('[name=sub]').value||BASE.sub}}}));
 $('#td').onclick=async()=>{delete d.text;await save();send({data:d});go('text')};$('#nd').onclick=async()=>{delete d.news;await save();send({data:d});go('home')};
+/* いまの状況：1回押すだけ。3時間で消える */
+const SB=$$('#st button'),stv=()=>d.st&&Date.now()-d.st.at<108e5?d.st.t:'',mark=()=>SB.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===stv())));mark();SB.forEach(b=>b.onclick=async()=>{if(stv()===b.textContent)delete d.st;else d.st={t:b.textContent,at:Date.now()};await save();mark();last={to:'#top',hit:'#now',gap:160};send({data:d,...last})});
+/* 季節の見出し */
+const PRE=[['梅雨の前に、\n家の健康診断を。','雨の季節に傷みやすいのは、屋根と外壁の目地。\n本格的な雨の前に、無料の診断で\nいまの状態を確かめておきませんか。'],['台風の前に、\n屋根の健康診断を。','瓦のずれ、雨どいのゆるみ。\n強い風の前に見ておきたい所を、\n無料の診断で確かめます。'],['年末の前に、\n家の健康診断を。','新しい年を、きれいな家で。\n外壁と屋根のいまの状態を、\n無料の診断でお伝えします。']];
+$$('#pre button').forEach((b,i)=>b.onclick=()=>{$('[name=catch]').value=PRE[i][0];$('[name=sub]').value=PRE[i][1];$('[name=catch]').oninput()});
 const sh=$('#shut');sh.checked=!!d.shut;sh.onchange=async()=>{d.shut=sh.checked;await save();sh.checked=!!d.shut;send({data:d,to:'#top',hit:'#now',gap:160})};
 $('#okc').onclick=()=>{$('#ok').hidden=true;go('home')};
 /* スマホで見ているとき */
@@ -55,6 +60,6 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const FIRST=$('#lg').innerHTML,list=()=>{const L=[];(d.cases||[]).forEach((c,i)=>L.push(['cases',i,c.img,(c.area==='諫早市・大村市ほか'?'':c.area+' ')+c.name,c.work+'塗装']));(d.posts||[]).forEach((p,i)=>L.push(['posts',i,p.img,p.title,'ブログ']));
 $('#lg').innerHTML=L.length?'<h2>のせたもの</h2><ul>'+L.map(x=>`<li><img src="${esc(x[2])}" alt=""><span><b>${esc(x[3])}</b><small>${esc(x[4])}</small></span><button type="button" data-x="${x[0]}:${x[1]}">取り消す</button></li>`).join('')+'</ul>':FIRST};
 $('#lg').onclick=async e=>{const b=e.target.closest('[data-x]');if(!b)return;const [k,i]=b.dataset.x.split(':');d[k].splice(+i,1);await save();send({data:d,to:k==='cases'?'#jirei':'#blog'});list()};
-const rs=$('#reset');if(rs)rs.onclick=async()=>{d={};await save();sh.checked=false;$('#ok').hidden=true;$$('form').forEach(clear);send({data:d,to:'#top',gap:200});go('home')};
+const rs=$('#reset');if(rs)rs.onclick=async()=>{d={};await save();sh.checked=false;mark();$('#ok').hidden=true;$$('form').forEach(clear);send({data:d,to:'#top',gap:200});go('home')};
 list();
 })();
