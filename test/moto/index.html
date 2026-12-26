@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="darkreader-lock"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元の色で見るボタン</title>
+<style>
+:root{color-scheme:only light;--k:#14213d;--y:#ffd33d;--b:#1769e0}
+*{box-sizing:border-box;margin:0}
+body{font:500 17px/1.85 "Hiragino Sans","Noto Sans JP","Yu Gothic Medium",sans-serif;color:var(--k);background:#fff;-webkit-font-smoothing:antialiased;word-break:auto-phrase}
+.hero{position:relative;background:linear-gradient(90deg,#fff 50%,#181a1b 50%);min-height:min(78vh,640px);display:grid;place-items:center;overflow:hidden}
+.hero::before,.hero::after{position:absolute;top:28px;font-weight:700;font-size:15px}
+.hero::before{content:"本来の色";left:28px;color:var(--k)}.hero::after{content:"暗くされた色";right:28px;color:#e8e6e3}
+.w{text-align:center;padding:90px 20px 40px}
+h1{font-size:clamp(30px,5.2vw,58px);line-height:1.25;font-weight:900;letter-spacing:-.02em;color:#fff;mix-blend-mode:difference;margin-bottom:34px}
+.bt{position:relative;display:inline-flex;align-items:center;gap:16px;background:var(--y);color:var(--k);font-weight:900;font-size:clamp(20px,2.6vw,28px);line-height:1.2;text-decoration:none;padding:24px 40px;border-radius:99px;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--k),0 26px 50px -14px rgba(0,0,0,.55);cursor:grab;transition:transform .2s}
+.bt:hover{transform:translateY(-4px) rotate(-1deg)}.bt:active{cursor:grabbing}
+.bt svg{width:34px;height:34px;flex:none}
+.up{position:relative;display:inline-block;margin-top:34px;background:#fff;color:var(--k);border-radius:12px;padding:10px 20px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+main{max-width:940px;margin:auto;padding:64px 24px 90px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:n}
+ol li{counter-increment:n;border-top:5px solid var(--k);padding-top:16px}
+ol li::before{content:counter(n);font-weight:900;font-size:44px;line-height:1;display:block;margin-bottom:8px;color:var(--b)}
+ol b{display:block;font-size:20px;font-weight:900;line-height:1.5}
+.off{margin-top:54px;background:#f1f5fb;border-radius:20px;padding:28px 32px}.off b{font-size:20px;font-weight:900}
+kbd{font:700 16px/1 inherit;font-family:inherit;background:#fff;border:2px solid var(--k);border-bottom-width:4px;border-radius:8px;padding:5px 10px;margin:0 3px;white-space:nowrap}
+#st{margin-top:22px;font-weight:700}#st i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:9px;background:#18a957}#st.ng i{background:#e0342b}
+.ks{display:flex;align-items:center;margin-top:10px}.ks i{font-style:normal;font-weight:700;width:92px;font-size:15px}
+:focus-visible{outline:4px solid var(--b);outline-offset:6px}
+@media(max-width:700px){.hero{background:linear-gradient(#fff 50%,#181a1b 50%)}.hero::after{top:auto;bottom:22px}ol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="w"><h1>元の色で見るボタン</h1>
+<a class="bt" id="bt" href="#" title="ブックマークバーへドラッグしてください"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.500"/><path d="M12 1.800v2.700M12 19.500v2.700M1.800 12h2.700M19.500 12h2.700M4.800 4.800l1.900 1.900M17.300 17.300l1.900 1.900M4.800 19.200l1.900-1.900M17.300 6.700l1.900-1.900"/></svg>元の色で見る</a><br>
+<span class="up">↑ このボタンを、ブックマークバーまでドラッグ</span></div></section>
+<main>
+<ol><li><b>バーを出す</b>バーが見えないときは、次のキーを同時に押します。<span class="ks"><i>Mac</i><kbd>⌘</kbd><kbd>⇧</kbd><kbd>B</kbd></span><span class="ks"><i>Windows</i><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd></span></li><li><b>ボタンを入れる</b>上の黄色いボタンを、バーまで引っぱって離します。最初の1回だけです。</li><li><b>暗いページで押す</b>白いはずの所が黒く見えたら、バーの「元の色で見る」を押します。すぐ元の色に戻ります。</li></ol>
+<div class="off"><b>Dark Readerそのものを止めるとき</b><p>ブラウザ右上のDark Readerのアイコンを押して「オフ」にします。次のキーでも、オンとオフが切り替わります。</p><span class="ks"><i>Mac</i><kbd>⌥</kbd><kbd>⇧</kbd><kbd>D</kbd></span><span class="ks"><i>Windows</i><kbd>Alt</kbd><kbd>Shift</kbd><kbd>D</kbd></span><p id="st"><i></i><span>このページは、本来の色で見えています。</span></p></div>
+</main>
+<script>
+const F=()=>{const d=document,e=d.documentElement;if(!d.querySelector('meta[name=darkreader-lock]')){const m=d.createElement('meta');m.name='darkreader-lock';(d.head||e).append(m)}setTimeout(()=>{d.querySelectorAll('style.darkreader,link.darkreader,.darkreader--sync').forEach(x=>x.remove());['data-darkreader-mode','data-darkreader-scheme','data-darkreader-proxy-injected'].forEach(a=>e.removeAttribute(a));e.style.colorScheme='only light'},60)};
+setTimeout(()=>{const n=getComputedStyle(document.body).backgroundColor!=='rgb(255, 255, 255)'||document.querySelector('.darkreader');if(n){const t=document.getElementById('st');t.className='ng';t.lastElementChild.textContent='このページは、まだ暗くされています。下のキーか、右上のアイコンで止めてください。'}},1500);
+const b=document.getElementById('bt');b.href='javascript:('+encodeURIComponent(F.toString())+')()';b.addEventListener('click',e=>{e.preventDefault();F();document.querySelector('.up').textContent='押すのではなく、ブックマークバーまでドラッグしてください'});
+</script>
+</body>
+</html>

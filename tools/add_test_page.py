@@ -37,7 +37,7 @@ GUARD_OWN = ('<script>(function(){{var ok=false;try{{ok=sessionStorage.getItem("
  'try{{document.cookie="aim_{s}_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}}catch(e){{}}}}'
  'if(!ok){{location.replace("/test/?next="+encodeURIComponent(location.pathname))}}}})();</script>')
 GUARD_SHARED = '<script src="/test/guard.js"></script>'
-NOINDEX = '<meta name="robots" content="noindex,nofollow">'
+NOINDEX = '<meta name="robots" content="noindex,nofollow"><meta name="darkreader-lock">'  # 2つめは、ブラウザの「暗くする」拡張機能に色を塗り替えさせない印
 MARK = "<!--aim-guard-->"
 
 def die(m): sys.exit("エラー: " + m)

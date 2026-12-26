@@ -397,26 +397,31 @@
  {
   "title": "ヌリケン・プラス様 新しいトップページ",
   "path": "/test/nuriken-plus/",
-  "date": "12/26"
+  "date": "12/26",
+  "own": true
  },
  {
   "title": "パイプワーク様 新しいトップページ",
   "path": "/test/pipework/",
-  "date": "12/26"
+  "date": "12/26",
+  "own": true
  },
  {
   "title": "ダイヤ空調設備様 新しいトップページ",
   "path": "/test/daiya-kucho/",
-  "date": "12/26"
+  "date": "12/26",
+  "own": true
  },
  {
   "title": "サトケン様 新しいトップページ",
   "path": "/test/satoken/",
-  "date": "12/26"
+  "date": "12/26",
+  "own": true
  },
  {
   "title": "ネオペック様 新しいトップページ",
   "path": "/test/neopec/",
-  "date": "12/26"
+  "date": "12/26",
+  "own": true
  }
 ]
