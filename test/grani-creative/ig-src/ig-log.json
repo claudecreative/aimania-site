@@ -422,6 +422,17 @@
       "url": "https://www.instagram.com/p/DhY4Z2aBdyF/",
       "simple": false,
       "note": "志田さん指定。7:45にビジネススイートの予約で投稿、AIラベルあり。同時刻にストーリーズにも投稿（ラベルなし）。広告と同じ動画。この日の7:47の自動投稿は休み"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": 2,
+      "type": "illustration",
+      "layout": "manga",
+      "theme": "漫画「GRANIのある昼」（オフィスで→ふわっといい香り→朝つけたヘアミルク→ランチ〜午後もさらさら）",
+      "caption_head": "漫画「GRANIのある昼」🌸 朝つけたヘアミルク、お昼もふわっと。",
+      "file": "manga/hiru.jpg",
+      "url": "https://www.instagram.com/p/DhZUxT0T7dU/",
+      "simple": false
     }
   ]
 }
