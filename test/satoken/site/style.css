@@ -121,3 +121,4 @@ p,li,dd,h3,td{text-wrap:pretty}.hx p{text-wrap:wrap}
 
 /* 改善3：スマホで押しやすく */
 @media(max-width:1099px){.tl1{min-height:4.400rem;padding-bottom:0;border-bottom:0!important;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .700rem)/100% .100rem no-repeat}}
+@media(min-width:700px) and (max-width:1099px){.fp1{height:40rem}.rf{width:72rem;height:11rem}.hc{margin-top:-6rem}.ch{top:-7.600rem;width:7.200rem}}

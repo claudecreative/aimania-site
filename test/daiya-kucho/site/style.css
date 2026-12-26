@@ -147,3 +147,4 @@ p,li,dd,h3,td{text-wrap:pretty}.hx p{text-wrap:wrap}
 
 .rs p{word-break:normal!important;text-wrap:wrap}
 @media(max-width:1099px){.fv picture{height:25rem}.fvi{display:flex;flex-direction:column}.nw{align-self:flex-start}.cb{order:3;margin-top:1.800rem}.tg{order:4;margin:1.800rem 0 0}}
+@media(min-width:700px) and (max-width:1099px){.fv picture{height:40rem}.fi1{object-position:60% 30%}}
