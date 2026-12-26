@@ -126,3 +126,24 @@ h2{font-size:4rem}.hi{padding:0 4.800rem;height:9rem}.gn>ul>li>a{font-size:1.400
 @media(max-width:1099px){.st1{padding:11rem 0 0}.st1 h2{font-size:2.450rem;line-height:1.750}.s1t{margin:1.800rem 0 2.800rem;font-size:1.500rem}.s1t p+p{margin-top:1.200rem}.i1{width:36rem;max-width:none;margin-right:-2rem;margin-left:1rem;height:22rem}.i2{width:20rem;height:15rem;margin:-4rem 0 0 -2rem;position:relative;border:.800rem solid #fff;border-left:0;box-sizing:content-box}
 .en{padding:7rem 0}.en ul{display:grid;grid-template-columns:1fr 1fr;gap:3.200rem 1.600rem}.en a{display:block;background:none}.ei{aspect-ratio:1/1.150}.en a>*{padding:0}.en h3{font-size:1.850rem;margin:1.200rem 0 .400rem}.en p{font-size:1.350rem;line-height:1.800}.en a b{font-size:1.300rem;padding-top:.900rem;margin-top:.900rem}
 .sj{background:var(--t);padding:7rem 0}.sj .rr{margin:0 0 3rem;aspect-ratio:16/11}.sj .in{gap:2.800rem}.sr h2{font-size:2.700rem}h2{font-size:2.900rem}.y4 li,.y4 li:first-child{padding:1.800rem 0;border-left:0}.y4 li:nth-child(3){padding-left:1.600rem;border-left:.100rem solid var(--ln)}.ko{padding-top:0}.mk,.ar1{padding-top:0}.h3w{padding-top:0}}
+
+/* 改善1：写真のもやをやめ、切り口のある写真に。風だけが写真から流れ出る */
+.fv::before{display:none}
+@media(min-width:1100px){
+.fv picture{left:calc(50% + 14rem);right:0;top:0;bottom:0}.fi1{position:absolute;right:0;top:0;width:calc(80rem*16/9);max-width:none;height:80rem;object-position:100% 0;transform:translateX(5.600rem)}.fv{overflow:hidden!important;padding-bottom:0}.pc1{bottom:0}
+.st1{padding:15rem 0 0}.st1 .in{height:auto;display:grid;grid-template-columns:1fr 54rem;column-gap:8rem;align-items:start}.st1 h2{font-size:4.200rem;line-height:1.650;width:auto;white-space:nowrap}.s1t{width:auto;margin-top:1rem;display:block}.i1{position:relative;left:auto;top:auto;width:100%;height:66rem;margin-top:8rem;object-position:50% 34%}
+}
+@media(max-width:1099px){.fv picture{height:30rem}.fi1{object-position:72% 0}.fvi{margin-top:0;padding-top:2.400rem}.nw{background:none}.i1{width:100%;height:26rem;margin:0}.st1{padding-bottom:0}}
+
+/* 改善2：小さい字と、1文字だけの行をなくす */
+p,li,dd,h3,td{text-wrap:pretty}.hx p{text-wrap:wrap}
+@media(max-width:1099px){.mb span,.mb{font-size:1.100rem}}
+
+.rr p,.rr dd,.r2 p{word-break:normal}
+
+/* 改善3：スマホで押しやすく */
+@media(max-width:1099px){.tg a{min-height:4.200rem;display:flex;align-items:center}.tl1{min-height:4.400rem}.rk .on1,.pw1{min-height:4.200rem}}
+@media(max-width:1099px){.pwb{min-height:4.200rem;padding:0 2rem}}
+
+.rs p{word-break:normal!important;text-wrap:wrap}
+@media(max-width:1099px){.fv picture{height:25rem}.fvi{display:flex;flex-direction:column}.nw{align-self:flex-start}.cb{order:3;margin-top:1.800rem}.tg{order:4;margin:1.800rem 0 0}}

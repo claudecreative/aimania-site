@@ -101,3 +101,11 @@ h2{font-size:2.900rem}.hx{display:block;margin-bottom:2.800rem}.hx p{margin-top:
 .ft1{padding:5rem 0 11rem}.ft1 .in{grid-template-columns:1fr;gap:3rem}.f2{grid-template-columns:1fr 1fr;gap:2.400rem 1.600rem}.cr{width:auto;margin:3rem 2rem 0;flex-wrap:wrap;gap:.600rem 1.600rem}.cr small{width:100%}.cr span{margin:0}
 .fx{left:0;right:0;bottom:0;background:#fff;padding:.800rem .800rem calc(.800rem + env(safe-area-inset-bottom));filter:none;box-shadow:0 -.100rem 0 var(--ln)}.fx .cb{flex:1;display:grid;justify-items:center;gap:0;padding:.500rem}.fx .cb small{display:block;font-size:1.050rem;font-weight:700;line-height:1.400}.fx .cb b{font-size:2.200rem}.fx .btn{padding:.400rem 1.400rem;font-size:1.400rem;gap:.500rem}.fx .btn .i{width:2rem;height:2rem}}
 @media(min-width:700px) and (max-width:1099px){.fp1{height:40rem;margin-left:16rem}h1{font-size:4.400rem;margin-left:-4rem}h1 span{padding-left:4rem}.fvi{margin:0 4rem 0}.tb1 .big1,.cv .big1{font-size:8.600rem}.fc{grid-template-columns:repeat(3,1fr)}.fc li:last-child{grid-column:auto;border-top:0;border-left:.100rem solid var(--ln);padding:0 0 0 2rem}.pt1,.ma ul{grid-template-columns:1fr 1fr}.ma li:nth-child(n){margin:0}.ma li:nth-child(n) div{margin:0}.ho{max-width:58rem;margin:auto}.vn{height:42rem}.vt{top:49rem}.ks .kt{margin:7rem 4rem 0}.ba{margin:0}.bc{grid-template-columns:repeat(3,1fr)}.bc a{display:block}.cv .in{grid-template-columns:1fr}}
+
+/* 改善2：小さい字と、1文字だけの行をなくす */
+p,li,dd,h3,td{text-wrap:pretty}.hx p{text-wrap:wrap}
+@media(max-width:1099px){.mb span,.mb{font-size:1.100rem}}
+
+/* 改善3：スマホで押しやすく */
+@media(max-width:1099px){.ch button{min-height:4.400rem}.dn1{min-height:4.200rem;right:1rem;bottom:1rem}.ht1{min-height:3.200rem;padding:.300rem 1rem}.lg{padding:.500rem 0}.tl1{min-height:4.400rem;padding-bottom:0;border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .700rem)/100% .100rem no-repeat}}
+@media(max-width:1099px){.dn1{top:1rem!important;bottom:auto!important;height:auto;right:1rem;left:auto}}

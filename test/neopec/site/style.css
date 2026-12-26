@@ -83,3 +83,14 @@ h2{font-size:2.800rem}.hx{display:block;margin-bottom:2.800rem}.hx p{width:auto;
 
 @media(min-width:1100px){.zo{right:auto!important;left:calc(50% - 22.800rem)}}
 @media(max-width:1099px){.ny h2{top:-29.500rem}.big1{font-size:4.400rem}.cv .in{grid-template-columns:minmax(0,1fr)}.cx>img{top:-2rem}}
+
+/* 改善2：小さい字と、1文字だけの行をなくす */
+p,li,dd,h3,td{text-wrap:pretty}.hx p{text-wrap:wrap}
+@media(max-width:1099px){.mb span,.mb{font-size:1.100rem}}
+:root{--o:#D45A00}.jt em,.jt small,.bc time,.jt b,.vo{color:var(--k)}
+.tb1{font-size:1.100rem}
+/* 改善3：スマホで押しやすく */
+@media(max-width:1099px){.tl1{min-height:4.400rem;padding-bottom:0;border-bottom:0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .700rem)/100% .100rem no-repeat}.tb1{font-size:1.100rem}.su small{font-size:1.100rem}.lg{padding:.500rem 0}}
+
+@media(min-width:1100px){.ny>img{left:-22%;width:122%;max-width:none;object-position:50% 66%}.ny ul{width:52rem}}
+@media(max-width:1099px){.ny>img{object-position:44% 60%}}

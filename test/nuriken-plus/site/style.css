@@ -242,3 +242,10 @@ h2{font-size:4rem;line-height:1.600}.h{margin-bottom:4.800rem}.hd{height:9.200re
 @media(max-width:1099px){.tb{padding:0 2rem}.bn .th,.bc img{border-radius:0}.nf li,.nf li:nth-child(n){margin-right:0;border-top-width:.100rem}.nf div b{top:2.050rem;font-size:2.600rem;line-height:1}.nf h3{margin-left:2.800rem}}
 /* 縦書きの見出しは、上から下へ塗る */
 @media(min-width:1100px){.js h1 span{clip-path:inset(0 -10% 100% -10%);animation-name:ptv}@keyframes ptv{to{clip-path:inset(0 -10% -4% -10%)}}.js h1 span::after{top:0;bottom:0;left:8%;right:8%;width:auto;border-radius:0;transform-origin:50% 100%;animation-name:rlv}@keyframes rlv{to{transform:scaleY(0)}}}
+
+/* 改善2：オレンジの面に白い字をのせる所は、少し深いオレンジに */
+:root{--o3:#D04A0C}.btn:not(.sub):not(.dk2):not(.w){background:var(--o3)}.btn:not(.sub):not(.dk2):hover{background:#B53E06}.cv{background:var(--o3)}.fr{color:var(--o3)}.bn [aria-selected=true] b{color:var(--k)}p,li,dd,h3{text-wrap:pretty}
+@media(max-width:1099px){.mb span{font-size:1.100rem}.bd small{font-size:1.100rem}.fd small{font-size:1rem}}
+
+/* 改善3：スマホで押しやすく */
+@media(max-width:1099px){.ln{min-height:4.400rem}.fs button{min-height:3.400rem;padding:0 1.200rem}.ub .in{height:3.800rem}}

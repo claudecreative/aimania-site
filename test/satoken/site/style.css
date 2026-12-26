@@ -35,7 +35,7 @@ details summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{d
 @media(min-width:1100px) and (max-width:1279px){p,h3,li,.btn{letter-spacing:-.005em}.btn{white-space:nowrap}}
 
 /* サトケン。：黄色い家と、やりたいことメモ */
-:root{--m:#3E9B2F;--y:#FFC800;--p:#FFF6D8;--k:#37342D;--g:#3E9B2F;--t:#FFF3C6;--ln:rgba(55,52,45,.18);--bf:BF,"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;--hf:BF,"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--nf:var(--hf);--rs:1.600rem;--hs:url(#hs)}
+:root{--m:#2F8522;--y:#FFC800;--p:#FFF6D8;--k:#37342D;--g:#2F8522;--t:#FFF3C6;--ln:rgba(55,52,45,.18);--bf:BF,"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;--hf:BF,"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--nf:var(--hf);--rs:1.600rem;--hs:url(#hs)}
 h2{font-size:4.800rem;line-height:1.400;letter-spacing:.02em}.hx{display:flex;justify-content:space-between;gap:4rem;align-items:flex-end;margin-bottom:3.600rem}.hx p{max-width:52rem;font-weight:500}.ld{font-weight:700;font-size:var(--t17);margin-top:.800rem}
 .news{background:var(--k);color:#fff;font-weight:700;font-size:var(--t15)}.news p{width:120rem;max-width:94%;margin:auto;padding:.900rem 0;display:flex;gap:1.400rem;align-items:center;line-height:1.5}.news b{background:var(--y);color:var(--k);border-radius:9rem;font-size:var(--t13);padding:.100rem 1.200rem;white-space:nowrap}
 .hd{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 .100rem 0 var(--ln)}.hi{max-width:144rem;margin:auto;padding:0 0 0 4rem;height:10.400rem;display:flex;align-items:stretch;gap:2.800rem;transition:height .3s}.hd.sl .hi{height:7.600rem}.lg{align-self:center;text-align:center;flex:none}.lg small{display:block;font-size:1.250rem;font-weight:700;line-height:1.500;letter-spacing:.04em}.lg img{width:22.400rem;height:auto}.hr{margin-left:auto;display:flex;flex-direction:column;justify-content:center;gap:.300rem}.h1p{display:flex;justify-content:flex-end;align-items:center;gap:1.600rem;font-size:1.300rem;font-weight:700;line-height:1.500}.h1p>a:hover{text-decoration:underline}.hd.sl .h1p{display:none!important}.h1p [data-now]{display:flex;align-items:center;gap:.600rem}.h1p [data-now] i{width:.900rem;height:.900rem;border-radius:50%;background:#B9B4A8}.h1p .on i{background:var(--g)}.ht{display:flex;align-items:center;gap:.600rem}.ht b{font-family:var(--hf);font-weight:900;font-size:2.300rem;line-height:1.2}.ht .i{width:2rem;height:2rem;fill:var(--k);stroke:none}.ht small{font-size:1.200rem}
@@ -106,3 +106,18 @@ h2{font-size:3.100rem}.hx{display:block;margin-bottom:2.400rem}.hx p{margin-top:
 
 .dot{display:none}.cl{white-space:normal}.cl i{flex:none}
 @media(max-width:1099px){.hb{display:none!important}.gb{bottom:auto;padding:.600rem 1.600rem .600rem 1.400rem}.ch{top:-5rem}.dot{display:inline}.b2 br{display:none}.cl{display:grid;grid-template-columns:1.200rem auto 1fr;align-items:center;gap:.800rem;white-space:nowrap}.cl img{grid-column:1/3;width:5.600rem}.cl span{white-space:normal}.cv h2{font-size:2.700rem}}
+
+/* 改善1：お店の写真を左いっぱいに、言葉を右に */
+@media(min-width:1100px){.ab1 .in{height:80rem}.at{margin-left:76rem;width:44rem;padding-top:0}.a1{left:calc(60rem - 50vw);width:calc(50vw + 8rem);height:60rem}.a2{left:52rem;bottom:0;width:38rem;height:28.500rem}
+.fw li h3,.nf h3{min-height:0!important}}
+
+/* 改善2：小さい字と、1文字だけの行をなくす */
+p,li,dd,h3,td{text-wrap:pretty}.hx p{text-wrap:wrap}
+@media(max-width:1099px){.mb span,.mb{font-size:1.100rem}}
+
+.hj ol i,.hj ol li i{color:var(--k)!important;position:relative;z-index:0}.hj ol i::before{content:"";position:absolute;z-index:-1;left:-.600rem;top:50%;width:3.600rem;height:3.600rem;margin-top:-1.800rem;border-radius:50%;background:var(--y)}
+@media(min-width:1100px){.hj h3{min-height:0;margin:1.800rem 0 .600rem}.hj ol li{padding-top:2.800rem}.hj ol i{font-size:2.200rem;margin-left:.600rem}.hj ol i::before{left:-1.100rem}}
+@media(max-width:1099px){.lg small{font-size:1.100rem}.gb small{font-size:1.100rem}.hj ol i{font-size:2rem}.hj ol i::before{width:3rem;height:3rem;margin-top:-1.500rem;left:-.900rem}.hj ol li{padding-left:.900rem}}
+
+/* 改善3：スマホで押しやすく */
+@media(max-width:1099px){.tl1{min-height:4.400rem;padding-bottom:0;border-bottom:0!important;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .700rem)/100% .100rem no-repeat}}
