@@ -11,9 +11,9 @@ const FORM_URL=D.body.dataset.form||'';
 
 /* 受付中かどうか（日本時間。日曜と祝日は休み） */
 const HOL='260101 260112 260211 260223 260320 260429 260503 260504 260505 260506 260720 260811 260921 260922 260923 261012 261103 261123 270101 270111 270211 270223 270321 270322 270429 270503 270504 270505 270719 270811 270920 270923 271011 271103 271123 280101 280110 280211 280223 280320 280429 280503 280504 280505 280717 280811 280918 280922 281009 281103 281123 290101 290108 290211 290212 290223 290320 290429 290430 290503 290504 290505 290716 290811 290917 290923 290924 291008 291103 291123 300101 300114 300211 300223 300320 300429 300503 300504 300505 300506 300715 300811 300812 300916 300923 301014 301103 301104 301123'.split(' ');
-let shut=false,ST=null;
+let shut=false;
 const now=()=>{const el=$('#now');if(!el)return;const t=new Date(Date.now()+324e5),h=t.getUTCHours()*60+t.getUTCMinutes(),k=t.toISOString().slice(2,10).replace(/-/g,''),off=!t.getUTCDay()||HOL.includes(k),on=SHOT||(!shut&&!off&&h>=480&&h<1050);
-el.classList.toggle('on',on);el.lastElementChild.textContent=on?(ST&&!SHOT&&Date.now()-ST.at<108e5?'いま、'+ST.t:'ただいま電話受付中'):shut?'本日は臨時休業です。フォームをご利用ください':off?'本日は定休日です。フォームからどうぞ':'受付時間外です。フォームからどうぞ';E.classList.toggle('closed',!on)};
+el.classList.toggle('on',on);el.lastElementChild.textContent=on?'ただいま電話受付中':shut?'本日は臨時休業です。フォームをご利用ください':off?'本日は定休日です。フォームからどうぞ':'受付時間外です。フォームからどうぞ';E.classList.toggle('closed',!on)};
 now();setInterval(now,6e4);
 
 /* 文字の大きさ */
@@ -90,8 +90,8 @@ const base={catch:$('[data-e=catch]').innerHTML,sub:$('[data-e=sub]').innerHTML,
 const FEED=(window.NURIKEN_DATA||{}).feed||[];let now_d={};
 const apply=(d,live)=>{d=d||{};now_d=d;const T=d.text||{},H=$('[data-e=catch]');H.classList.toggle('still',!!live);H.style.fontSize='';
 $('[data-e=catch]').innerHTML=T.catch?T.catch.split('\n').filter(Boolean).slice(0,2).map(x=>`<span>${esc(x)}</span>`).join(''):base.catch;$('[data-e=sub]').innerHTML=T.sub?esc(T.sub).replace(/\n/g,'<br>'):base.sub;
-if(T.catch){H.classList.add('fitc');const W=H.clientWidth,w=Math.max(...$$('span',H).map(x=>x.offsetWidth));H.classList.remove('fitc');if(getComputedStyle(H).writingMode==='vertical-rl'){const m=Math.max(...$$('span',H).map(x=>x.scrollHeight||x.offsetHeight)),M=H.clientHeight;if(m>M)H.style.fontSize=parseFloat(getComputedStyle(H).fontSize)*M/m*.98+'px'}else if(w>W)H.style.fontSize=parseFloat(getComputedStyle(H).fontSize)*W/w*.99+'px'}
-const nw=$('#news');nw.hidden=!d.news;$('span',nw).textContent=d.news||'';shut=!!d.shut;ST=d.st&&d.st.t?d.st:null;now();
+if(T.catch){H.classList.add('fitc');const W=H.clientWidth,w=Math.max(...$$('span',H).map(x=>x.offsetWidth));H.classList.remove('fitc');if(w>W)H.style.fontSize=parseFloat(getComputedStyle(H).fontSize)*W/w*.99+'px'}
+const nw=$('#news');nw.hidden=!d.news;$('span',nw).textContent=d.news||'';shut=!!d.shut;now();
 jc.innerHTML=(d.cases||[]).map((c,i)=>`<li class="new" data-i="${i}" data-a="${AR[c.area]||'ng'}" data-w="${esc(c.work.replace('・',' '))}"><a href="#jirei"><figure><img src="${esc(c.img)}" alt=""></figure><div><h3><span>${esc(c.area==='諫早市・大村市ほか'?'':c.area)}</span> ${esc(c.name)}</h3><p>${esc(c.work)}塗装${c.memo?'　'+esc(c.memo):''}</p></div></a></li>`).join('')+base.jc;
 $('#bc').innerHTML=[...(d.posts||[]).map((p,i)=>({...p,i})),...FEED].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).map(p=>`<li${p.url?'':` class="np" data-i="${p.i}"`}><a href="${p.url?esc(p.url):'#blog'}"><img src="${esc(p.img)}" alt=""><time>${esc(p.date)}</time><h3>${esc(p.title)}</h3></a></li>`).join('')+(FEED.length?'':base.bc);$$('#bc>li').forEach((l,i)=>{l.hidden=i>2;l.classList.remove('rv')});
 if(d.cases&&d.cases[0]){st.a=AR[d.cases[0].area]||'ng';st.w='';$$('button[data-a]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.a===st.a)));$$('button[data-w]').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.w)))}show()};
