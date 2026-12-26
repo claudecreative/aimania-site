@@ -12,8 +12,8 @@ const FORM_URL=D.body.dataset.form||'';
 /* 受付中かどうか（日本時間。日曜と祝日は休み） */
 const HOL='260101 260112 260211 260223 260320 260429 260503 260504 260505 260506 260720 260811 260921 260922 260923 261012 261103 261123 270101 270111 270211 270223 270321 270322 270429 270503 270504 270505 270719 270811 270920 270923 271011 271103 271123 280101 280110 280211 280223 280320 280429 280503 280504 280505 280717 280811 280918 280922 281009 281103 281123 290101 290108 290211 290212 290223 290320 290429 290430 290503 290504 290505 290716 290811 290917 290923 290924 291008 291103 291123 300101 300114 300211 300223 300320 300429 300503 300504 300505 300506 300715 300811 300812 300916 300923 301014 301103 301104 301123'.split(' ');
 let shut=false;
-const now=()=>{const el=$('#now');if(!el)return;const t=new Date(Date.now()+324e5),h=t.getUTCHours()*60+t.getUTCMinutes(),k=t.toISOString().slice(2,10).replace(/-/g,''),off=!t.getUTCDay()||HOL.includes(k),on=SHOT||(!shut&&!off&&h>=480&&h<1050);
-el.classList.toggle('on',on);el.lastElementChild.textContent=on?'ただいま電話受付中':shut?'本日は臨時休業です。フォームをご利用ください':off?'本日は定休日です。フォームからどうぞ':'受付時間外です。フォームからどうぞ';E.classList.toggle('closed',!on)};
+const now=()=>{const el=$('#now');if(!el)return;const t=new Date(Date.now()+324e5),h=t.getUTCHours()*60+t.getUTCMinutes(),k=t.toISOString().slice(2,10).replace(/-/g,''),off=!t.getUTCDay()||HOL.includes(k)||/(1231|010[123])$/.test(k),on=SHOT||(!shut&&!off&&h>=480&&h<1050);
+el.classList.toggle('on',on);el.lastElementChild.textContent=on?'ただいま電話受付中':shut?innerWidth<700?'臨時休業・フォームへ':'本日は臨時休業です。フォームをご利用ください':off?innerWidth<700?'定休日・フォームへ':'本日は定休日です。フォームからどうぞ':innerWidth<700?'受付時間外・フォームへ':'受付時間外です。フォームからどうぞ';E.classList.toggle('closed',!on);let nx='',nw='',nn=0;if(!on)for(let i=0;i<14;i++){const d=new Date(t.getTime()+i*864e5),q=d.toISOString().slice(2,10).replace(/-/g,'');if(/(1231|010[123])$/.test(q))nn=1;if(!d.getUTCDay()||HOL.includes(q)||/(1231|010[123])$/.test(q)||(!i&&(shut||h>=1050)))continue;if(nn){nx=nw='休み明け';break}nx=(i?i===1?'明日':`${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日月火水木金土'[d.getUTCDay()]}）`:'今日')+'8:00';nw=(i?i===1?'明日':i<7?'日月火水木金土'[d.getUTCDay()]+'曜':`${d.getUTCMonth()+1}/${d.getUTCDate()} `:'')+'8:00';break}E.dataset.nx=nx;E.dataset.nw=nw;document.dispatchEvent(new CustomEvent('nk:now'))};
 now();setInterval(now,6e4);
 
 /* 文字の大きさ */
@@ -34,17 +34,17 @@ $$('.rv').forEach(e=>SHOT?e.classList.add('on'):io.observe(e));
 $$('.rg').forEach((e,i)=>setTimeout(()=>e.classList.add('on'),SHOT?0:1500+i*420));
 
 /* 最初の写真：丸印を押すと、診断で見るところが分かる */
-const RG={yane:['屋根','色あせ、コケ、瓦のずれ。ふだん見えない屋根の上は、動画に撮ってお見せします。','屋根'],kabe:['外壁','さわると粉がつく、細いひびがある。どちらも、塗り替えを考える合図です。','外壁'],mado:['窓まわり','窓や外壁のつなぎ目がやせて切れると、そこが雨水の入り口になります。','ひび・目地'],toi:['雨どい','外れや割れがあると、外壁に雨がかかり続けます。塗り替えと一緒に直せます。','外壁']};
+const RG={yane:['屋根','色あせ、コケ、瓦のずれ。\nふだん見えない屋根の上は、\n動画に撮ってお見せします。','屋根'],kabe:['外壁','さわると粉がつく。\n細いひびがある。\nどちらも、塗り替えの合図です。','外壁'],mado:['窓まわり','窓や外壁のつなぎ目が\u200bやせて切れると、\u200bそこが\u200b雨水の\u2060入り口になります。','ひび・目地'],toi:['雨どい','外れや割れがあると、\n外壁に雨がかかり続けます。\n塗り替えと一緒に直せます。','外壁']};
 const pp=$('#pp'),vi=$('.vi'),shutpp=()=>{pp.hidden=true;$$('.rg').forEach(x=>x.setAttribute('aria-expanded','false'))};
 $$('.rg').forEach(b=>{b.setAttribute('aria-expanded','false');b.onclick=e=>{e.stopPropagation();const was=b.getAttribute('aria-expanded')==='true';shutpp();if(was)return;const [t,x,w]=RG[b.dataset.r];$('h2',pp).textContent=t;$('p',pp).textContent=x;$('.btn span',pp).textContent=t+'を診てもらう';pp.dataset.w=w;pp.dataset.t=t;pp.hidden=false;b.setAttribute('aria-expanded','true');
-const V=vi.getBoundingClientRect(),r=b.getBoundingClientRect(),W=pp.offsetWidth,H=pp.offsetHeight,m=innerWidth<1100?12:20;let x0=r.left-V.left+r.width/2-W/2,y0=r.bottom-V.top+r.height*.16;if(y0+H>V.height-m)y0=r.top-V.top-H-m;y0=Math.max(m,y0);pp.style.left=Math.min(Math.max(m,x0),V.width-W-m)+'px';pp.style.top=y0+'px'}});
+const V=vi.getBoundingClientRect(),r=b.getBoundingClientRect(),W=pp.offsetWidth,H=pp.offsetHeight,m=innerWidth<1100?12:20;let x0=r.left-V.left+r.width/2-W/2,y0=r.bottom-V.top+r.height*.16;if(y0+H>Math.min(V.height,innerHeight-V.top)-m)y0=r.top-V.top-H-m;y0=Math.max(m,y0);pp.style.left=Math.min(Math.max(m,x0),V.width-W-m)+'px';pp.style.top=y0+'px'}});
 $('.x',pp).onclick=shutpp;D.addEventListener('click',e=>{if(!e.target.closest('#pp'))shutpp()});D.addEventListener('keydown',e=>{if(e.key==='Escape'){shutpp();menu(false)}});
 
 /* うちは診てもらったほうがいい？ */
 const cr=$('#cr'),MAP={'色あせ':'外壁','粉がつく':'外壁','ひび':'ひび・目地','コケ・カビ':'外壁','目地のすき間':'ひび・目地','天井のしみ':'雨もり'};
 const check=()=>{const s=$$('.cs [aria-pressed=true]').map(b=>b.dataset.c),n=s.length;$('.cn b',cr).textContent=n;cr.classList.toggle('on',n>0);const w=s.includes('天井のしみ');
-$('.t',cr).textContent=!n?'ひとつでも当てはまれば、診てもらう合図です。':w?'天井のしみは、早めにご連絡ください。':n<3?'そろそろ、いちど診ておきませんか。':'早めの診断をおすすめします。';
-$('.s',cr).textContent=!n?'写真に近いものを押すと、ここに目安が出ます。':w?'雨水が中に入っているかもしれません。お急ぎなら、お電話がいちばん早いです。':n<3?'選んだところを中心に診て、いま塗るか、まだ待てるかをお話しします。':'傷みが重なっています。どこから直すとよいか、順番もお話しします。';
+$('.t',cr).textContent=!n?'ひとつでも\u200b当てはまれば、診てもらう\u200b合図です。':w?'天井のしみは、早めに\u200bご連絡ください。':n<3?'そろそろ、いちど\u200b診て\u200bおきませんか。':'早めの診断を\u200bおすすめします。';
+$('.s',cr).textContent=!n?'写真に近いものを押すと、ここに目安が出ます。':w?'雨水が中に入っているかもしれません。お急ぎなら、お電話がいちばん早いです。':n<3?'選んだところを\u200b中心に診て、いま塗るか、まだ待てるかを\u200bお話しします。':'傷みが重なっています。どこから直すとよいか、順番もお話しします。';
 $('.btn span',cr).textContent=n?'この内容で無料診断を依頼する':'無料診断を依頼する'};
 $$('.cs button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));check()});
 if(SHOT)$$('.cs button').forEach((b,i)=>{if(i===2||i===3)b.setAttribute('aria-pressed','true')});check();
@@ -78,7 +78,7 @@ if(!ok){er.textContent='うまく送れませんでした。お手数ですが�
 const dl=$('dl',dn);dl.textContent='';[['気になるところ',v.where],['お住まい',v.area],['お名前',v.name],['電話番号',v.tel],['時間',v.when],['ひとこと',v.memo],['写真',fm.ph&&fm.ph.length?fm.ph.length+'枚':'']].forEach(([a,b])=>{if(!b)return;const t=D.createElement('dt'),d=D.createElement('dd');t.textContent=a;d.textContent=b;dl.append(t,d)});
 FS.forEach(x=>x.classList.remove('on'));bar.style.width='100%';$('.ft',fm).hidden=true;dn.hidden=false;$('.t',dn).textContent=FORM_URL?'ご依頼を受け付けました':'この内容が、会社にメールで届きます';$('.t',dn).nextElementSibling.textContent=FORM_URL?'営業時間内に、お電話でご連絡します。':'いまはお試し用のページなので、送信はしていません。'});
 /* 依頼ボタン：押した場所に合わせて、気になるところを先に選んでおく */
-const pick=w=>$$('[name=where]',fm).forEach(x=>{if(w.includes(x.value))x.checked=true;else if(x.value==='まだ分からない')x.checked=false});
+window.NKM={fm,MAP};const pick=w=>$$('[name=where]',fm).forEach(x=>{if(w.includes(x.value))x.checked=true;else if(x.value==='まだ分からない')x.checked=false});
 D.addEventListener('click',e=>{const a=e.target.closest('a[href="#irai"]');if(!a)return;e.preventDefault();if(a.dataset.pick)pick(a.dataset.pick.split(','));if(a.dataset.memo)fm.elements.memo.value=a.dataset.memo;if(a.closest('#pp')){pick([pp.dataset.w]);if(pp.dataset.t==='雨どい'||pp.dataset.t==='窓まわり')fm.elements.memo.value=pp.dataset.t+'が気になります'}
 if(a.closest('#cr')){const s=$$('.cs [aria-pressed=true]').map(b=>b.dataset.c);if(s.length){pick([...new Set(s.map(x=>MAP[x]))]);fm.elements.memo.value='気になる様子：'+s.join('、')}}
 shutpp();const n=$$('[name=where]:checked',fm).length?1:0;go(n);fm.scrollIntoView({behavior:SHOT?'auto':'smooth',block:innerWidth<1100?'start':'center'});setTimeout(()=>{const i=$('input',FS[n]);i&&i.focus({preventScroll:true})},700)});
