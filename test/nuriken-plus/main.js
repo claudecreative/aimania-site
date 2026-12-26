@@ -22,7 +22,7 @@ $$('[data-fs]').forEach(b=>b.onclick=()=>{big(b.dataset.fs==='2');store.set('nk-
 
 /* ヘッダーと、スマホのメニュー */
 const hd=$('.hd'),sm=$('#sm'),mb=$('.mb'),fx=$('#fx');
-sm.innerHTML='<ul>'+$$('.gn>ul>li').map(li=>{const a=li.firstElementChild,m=$('.mg',li);return m?`<li><details><summary>${a.innerHTML}</summary><div><a class="tp" href="${a.getAttribute('href')}">このページで見る</a>${m.innerHTML}</div></details></li>`:`<li><a href="${a.getAttribute('href')}">${a.innerHTML}</a></li>`}).join('')+'</ul><a class="tel" href="tel:0120644448">'+ic('tel')+'<span><b>0120-644-448</b><small>8:00〜17:30（日・祝定休）</small></span></a><a class="btn" href="#irai">'+ic('form')+'<span>無料で診断・見積りを依頼する</span></a>';
+sm.innerHTML='<ul>'+$$('.gn>ul>li').map(li=>{const a=li.firstElementChild,m=$('.mg',li);return m?`<li><details><summary>${a.innerHTML}</summary><div><a class="tp" href="${a.getAttribute('href')}">このページで見る</a>${m.innerHTML}</div></details></li>`:`<li><a href="${a.getAttribute('href')}">${a.innerHTML}</a></li>`}).join('')+'</ul><a class="tel" href="tel:0120644448">'+ic('tel')+'<span><b>0120-644-448</b><small>8:00〜17:30（日・祝定休）</small></span></a><a class="btn" href="#irai">'+ic('form')+'<span>無料で診断・見積りを依頼する</span></a><button type="button" class="lnb cxl smnk" data-line>'+ic('chat')+'<span>LINEで相談</span></button>';
 const menu=o=>{sm.hidden=!o;mb.setAttribute('aria-expanded',String(o));E.classList.toggle('mo',o)};mb.onclick=()=>menu(sm.hidden);sm.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 const cta=$('#soudan'),scr=()=>{const y=scrollY;hd.classList.toggle('sl',y>90);const r=cta.getBoundingClientRect();fx.classList.toggle('on',y>innerHeight*.8&&!(r.top<innerHeight*.75&&r.bottom>innerHeight*.2)&&!E.classList.contains('mo'))};
 addEventListener('scroll',scr,{passive:true});scr();
@@ -73,13 +73,13 @@ $('[name=where][value=まだ分からない]',fm).onchange=e=>{if(e.target.check
 $$('[name=where]:not([value=まだ分からない])',fm).forEach(x=>x.addEventListener('change',()=>{if(x.checked)$('[name=where][value=まだ分からない]',fm).checked=false}));
 const val=()=>({where:$$('[name=where]:checked',fm).map(x=>x.value).join('、')||'選択なし',area:($('[name=area]:checked',fm)||{}).value||'選択なし',name:fm.elements.name.value.trim(),tel:fm.elements.tel.value.trim(),when:fm.elements.when.value,memo:fm.elements.memo.value.trim()});
 fm.addEventListener('submit',async e=>{e.preventDefault();if(step<2)return go(step+1,true);const v=val(),bad=!v.name?['name','お名前を入れてください。']:!/^[0-9０-９\-ー－() ]{9,16}$/.test(v.tel)?['tel','電話番号をもう一度ご確認ください。']:null;if(bad){er.textContent=bad[1];er.hidden=false;fm.elements[bad[0]].focus();return}
-let ok=true;if(FORM_URL){const b=$('[type=submit]',fm);b.disabled=true;ok=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).then(r=>r.ok).catch(()=>false);b.disabled=false}
+let ok=true;if(FORM_URL){const b=$('[type=submit]',fm);b.disabled=true;ok=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...v,photos:fm.ph||[]})}).then(r=>r.ok).catch(()=>false);b.disabled=false}
 if(!ok){er.textContent='うまく送れませんでした。お手数ですが、お電話（0120-644-448）でご連絡ください。';er.hidden=false;return}
-const dl=$('dl',dn);dl.textContent='';[['気になるところ',v.where],['お住まい',v.area],['お名前',v.name],['電話番号',v.tel],['時間',v.when],['ひとこと',v.memo]].forEach(([a,b])=>{if(!b)return;const t=D.createElement('dt'),d=D.createElement('dd');t.textContent=a;d.textContent=b;dl.append(t,d)});
+const dl=$('dl',dn);dl.textContent='';[['気になるところ',v.where],['お住まい',v.area],['お名前',v.name],['電話番号',v.tel],['時間',v.when],['ひとこと',v.memo],['写真',fm.ph&&fm.ph.length?fm.ph.length+'枚':'']].forEach(([a,b])=>{if(!b)return;const t=D.createElement('dt'),d=D.createElement('dd');t.textContent=a;d.textContent=b;dl.append(t,d)});
 FS.forEach(x=>x.classList.remove('on'));bar.style.width='100%';$('.ft',fm).hidden=true;dn.hidden=false;$('.t',dn).textContent=FORM_URL?'ご依頼を受け付けました':'この内容が、会社にメールで届きます';$('.t',dn).nextElementSibling.textContent=FORM_URL?'営業時間内に、お電話でご連絡します。':'いまはお試し用のページなので、送信はしていません。'});
 /* 依頼ボタン：押した場所に合わせて、気になるところを先に選んでおく */
 const pick=w=>$$('[name=where]',fm).forEach(x=>{if(w.includes(x.value))x.checked=true;else if(x.value==='まだ分からない')x.checked=false});
-D.addEventListener('click',e=>{const a=e.target.closest('a[href="#irai"]');if(!a)return;e.preventDefault();if(a.closest('#pp')){pick([pp.dataset.w]);if(pp.dataset.t==='雨どい'||pp.dataset.t==='窓まわり')fm.elements.memo.value=pp.dataset.t+'が気になります'}
+D.addEventListener('click',e=>{const a=e.target.closest('a[href="#irai"]');if(!a)return;e.preventDefault();if(a.dataset.pick)pick(a.dataset.pick.split(','));if(a.dataset.memo)fm.elements.memo.value=a.dataset.memo;if(a.closest('#pp')){pick([pp.dataset.w]);if(pp.dataset.t==='雨どい'||pp.dataset.t==='窓まわり')fm.elements.memo.value=pp.dataset.t+'が気になります'}
 if(a.closest('#cr')){const s=$$('.cs [aria-pressed=true]').map(b=>b.dataset.c);if(s.length){pick([...new Set(s.map(x=>MAP[x]))]);fm.elements.memo.value='気になる様子：'+s.join('、')}}
 shutpp();const n=$$('[name=where]:checked',fm).length?1:0;go(n);fm.scrollIntoView({behavior:SHOT?'auto':'smooth',block:innerWidth<1100?'start':'center'});setTimeout(()=>{const i=$('input',FS[n]);i&&i.focus({preventScroll:true})},700)});
 go(0);
@@ -89,7 +89,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const base={catch:$('[data-e=catch]').innerHTML,sub:$('[data-e=sub]').innerHTML,jc:jc.innerHTML,bc:$('#bc').innerHTML};
 const FEED=(window.NURIKEN_DATA||{}).feed||[];let now_d={};
 const apply=(d,live)=>{d=d||{};now_d=d;const T=d.text||{},H=$('[data-e=catch]');H.classList.toggle('still',!!live);H.style.fontSize='';
-$('[data-e=catch]').innerHTML=T.catch?T.catch.split('\n').filter(Boolean).slice(0,2).map(x=>`<span>${esc(x)}</span>`).join(''):base.catch;$('[data-e=sub]').innerHTML=T.sub?esc(T.sub).replace(/\n/g,'<br>'):base.sub;
+const nh=T.catch?T.catch.split('\n').filter(Boolean).slice(0,2).map(x=>`<span>${esc(x)}</span>`).join(''):base.catch;/* 変わったときだけ書きかえる */if((H.now||base.catch)!==nh)H.innerHTML=nh;H.now=nh;$('[data-e=sub]').innerHTML=T.sub?esc(T.sub).replace(/\n/g,'<br>'):base.sub;
 if(T.catch){H.classList.add('fitc');const W=H.clientWidth,w=Math.max(...$$('span',H).map(x=>x.offsetWidth));H.classList.remove('fitc');if(w>W)H.style.fontSize=parseFloat(getComputedStyle(H).fontSize)*W/w*.99+'px'}
 const nw=$('#news');nw.hidden=!d.news;$('span',nw).textContent=d.news||'';shut=!!d.shut;now();
 jc.innerHTML=(d.cases||[]).map((c,i)=>`<li class="new" data-i="${i}" data-a="${AR[c.area]||'ng'}" data-w="${esc(c.work.replace('・',' '))}"><a href="#jirei"><figure><img src="${esc(c.img)}" alt=""></figure><div><h3><span>${esc(c.area==='諫早市・大村市ほか'?'':c.area)}</span> ${esc(c.name)}</h3><p>${esc(c.work)}塗装${c.memo?'　'+esc(c.memo):''}</p></div></a></li>`).join('')+base.jc;

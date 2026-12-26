@@ -1,7 +1,4 @@
-@font-face{font-family:BF;src:url(fonts/dk500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:BF;src:url(fonts/dk700.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:BF;src:url(fonts/dk900.woff2) format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:BF;src:url(fonts/dk500x.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+6590,U+6775,U+83F1,U+8AEB}
-@font-face{font-family:BF;src:url(fonts/dk700x.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+6590,U+6775,U+83F1,U+8AEB}
-@font-face{font-family:BF;src:url(fonts/dk900x.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+6590,U+6775,U+83F1,U+8AEB}
+@font-face{font-family:BF;src:url(fonts/dk500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:BF;src:url(fonts/dk700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--mc:#0B4FA8;--ink:#0B2E5A;--tc:#E8F4FA}
 /* 更新画面 */
 :root{--o:var(--mc);--k:var(--ink);--c:var(--tc);--k7:rgba(42,42,42,.74);--ln:rgba(42,42,42,.16)}
