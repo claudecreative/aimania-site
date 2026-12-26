@@ -200,3 +200,5 @@ h1,h2,h3{letter-spacing:-.030em}
 @media(max-width:1099px){.hj h3{margin:0}}
 /* スマホの合計の帯：1行に収める */
 @media(max-width:699px){.bar{white-space:nowrap;gap:.700rem;padding:.700rem .700rem .700rem 1.600rem}.bar span{font-size:1.150rem}.bar b{font-size:1.250rem}.bar b i{font-size:2.200rem;letter-spacing:-.040em}.bar em{padding:.600rem 1.100rem;font-size:1.250rem;gap:.400rem}}
+/* スマホの電話番号とメモの空のとき */
+@media(max-width:699px){.cx .big1{font-size:3.600rem;gap:.800rem}}

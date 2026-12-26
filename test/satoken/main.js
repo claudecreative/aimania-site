@@ -86,7 +86,7 @@ return{D,E,B,$,$$,day,HOL,H,now,SHOT,RM,PV,store,ic,esc,seen,tab,tpl,state,pick,
 (()=>{const{$,$$,D,E,SHOT,RM,PV,ic,esc,seen,tpl,day}=NK;
 /* やりたいことメモ：押したものを貼って、参考価格を足す */
 const me=$('#me'),B=$$('[data-m]'),L=[],num=s=>parseFloat(String(s).replace(/[^\d.]/g,''))||0,val=b=>b.dataset.v?+b.dataset.v:num($('i',b).textContent),f1=v=>(Math.round(v*10)/10).toLocaleString('ja-JP');
-let pv=0,id=0;const memo=()=>{$('#mel').innerHTML=L.length?L.map((b,i)=>`<li class="${b.nw?'nw':''}" style="--r:${[-2.2,1.6,-1.2,2.4,-1.8,1.2,-.8,1.4][i%8]}deg">${b.dataset.m}<button type="button" data-x="${i}" aria-label="${b.dataset.m}をはがす">${ic('x')}</button></li>`).join(''):'<li class="em">左の写真を押すと、ここに貼られます</li>';L.forEach(b=>b.nw=0);
+let pv=0,id=0;const memo=()=>{$('#mel').innerHTML=L.length?L.map((b,i)=>`<li class="${b.nw?'nw':''}" style="--r:${[-2.2,1.6,-1.2,2.4,-1.8,1.2,-.8,1.4][i%8]}deg">${b.dataset.m}<button type="button" data-x="${i}" aria-label="${b.dataset.m}をはがす">${ic('x')}</button></li>`).join(''):'<li class="em">写真を押すと、ここに貼られます</li>';L.forEach(b=>b.nw=0);
 const s=L.reduce((a,b)=>a+val(b),0),el=$('#mes'),t0=performance.now(),n=++id,from=pv;pv=s;const f=x=>{if(n!==id)return;const p=RM?1:Math.min(1,(x-t0)/450);el.textContent=f1(from+(s-from)*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);if(RM)el.textContent=f1(s);
 B.forEach(b=>b.setAttribute('aria-pressed',String(L.includes(b))));me.classList.toggle('has',!!L.length);const a=$('#meb');a.dataset.pick=[...new Set(L.map(b=>b.dataset.w))].join(',');a.dataset.memo=L.length?L.map(b=>b.dataset.m).join('、')+`（参考価格 約${f1(s)}万円〜）`:''};
 const tog=b=>{const i=L.indexOf(b);if(i<0){b.nw=1;L.push(b)}else L.splice(i,1);memo()};B.forEach(b=>b.onclick=()=>tog(b));$('#mel').onclick=e=>{const x=e.target.closest('[data-x]');if(x){L.splice(+x.dataset.x,1);memo()}};if(SHOT)L.push(B[0],B[1],B[2]);memo();
@@ -145,7 +145,7 @@ last=b;box.style.animation='none';void box.offsetWidth;box.style.animation='';if
 function close(){if(!box||box.hidden)return;box.hidden=cv.hidden=true;E.style.overflow='';D.removeEventListener('keydown',key);last&&last.focus&&last.focus({preventScroll:true})}
 D.addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(!b)return;e.preventDefault();if(E.classList.contains('mo')){const m=$('.mb');m&&m.getAttribute('aria-expanded')==='true'&&m.click()}box&&!box.hidden&&!b.dataset.from?close():show(b)});
 /* 少し読んだころに、LINEで相談できることを一度だけ知らせる */
-const hb=$('#rlb');let ht;function hint(v){if(hb){hb.hidden=!v;clearTimeout(ht);if(v)ht=setTimeout(()=>hint(0),9e3)}}
+const hb=$('#rlb');let ht;function hint(v){if(hb){hb.hidden=!v;clearTimeout(ht);if(v)ht=setTimeout(()=>hint(0),6e3)}}
 if(hb&&!SHOT&&!PV){$('.rlx',hb).onclick=()=>hint(0);const vis=()=>{const r=fm0&&fm0.getBoundingClientRect();return r&&r.top<innerHeight&&r.bottom>0},fm0=$('#irai');if(fm0)fm0.addEventListener('focusin',()=>hint(0));/* 入力のじゃまをしない */
 const f=()=>{if(hb&&!hb.hidden&&vis())hint(0);if(scrollY<innerHeight*.9||vis())return;if(!ses.get('sd-hint')&&!(box&&!box.hidden)){ses.set('sd-hint');hint(1)}};addEventListener('scroll',f,{passive:true})}
 /* 写真を添える：小さくしてから、フォームと一緒に送る */

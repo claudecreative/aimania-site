@@ -113,7 +113,7 @@ cx2($('.drops'),(S,g)=>{const N=innerWidth<1100?26:64,P=[...Array(N)].map(()=>({
 $$('.bub').forEach(c=>cx2(c,(S,g)=>{const N=innerWidth<1100?16:38,B=[...Array(N)].map(()=>({x:Math.random(),y:Math.random(),r:2+Math.random()**2.5*18,v:.25+Math.random()*.7,p:Math.random()*7}));return t=>{const[w,h]=S();for(const b of B){b.y-=b.v*(.6+b.r*.05)/h*1.6;if(b.y<-.05)b.y=1.05;const x=b.x*w+Math.sin(t*.0009+b.p)*(6+b.r),y=b.y*h;g.globalAlpha=.75;g.lineWidth=1.5;g.strokeStyle='rgba(255,255,255,.7)';g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.arc(x,y,b.r,0,7);g.fill();g.stroke();g.beginPath();g.strokeStyle='#fff';g.arc(x,y,b.r*.66,3.6,4.6);g.stroke()}}}));
 }
 /* 巻物は、画面に入ったら左右にひらく */
-const mk=$('.maki');if(SHOT||RM)mk.classList.add('open');else new IntersectionObserver(([e],o)=>{if(e.isIntersecting){mk.classList.add('open');o.disconnect()}},{threshold:.25}).observe(mk);
+const mk=$('.maki');if(SHOT||RM)mk.classList.add('open');else new IntersectionObserver(([e],o)=>{if(e.isIntersecting){mk.classList.add('open');o.disconnect()}},{rootMargin:'0px 0px -38% 0px'}).observe(mk.parentElement);
 /* 流れ：水が管をすすむ */
 const ng=$('.ng ol');if(SHOT||RM)ng.style.setProperty('--w','100%');else{const f=()=>{const r=ng.getBoundingClientRect(),v=innerHeight;ng.style.setProperty('--w',Math.max(0,Math.min(100,(v*.86-r.top)/(v*.62)*100))+'%')};addEventListener('scroll',f,{passive:true});f()}
 })();
@@ -157,7 +157,7 @@ last=b;box.style.animation='none';void box.offsetWidth;box.style.animation='';if
 function close(){if(!box||box.hidden)return;box.hidden=cv.hidden=true;E.style.overflow='';D.removeEventListener('keydown',key);last&&last.focus&&last.focus({preventScroll:true})}
 D.addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(!b)return;e.preventDefault();if(E.classList.contains('mo')){const m=$('.mb');m&&m.getAttribute('aria-expanded')==='true'&&m.click()}box&&!box.hidden&&!b.dataset.from?close():show(b)});
 /* 少し読んだころに、LINEで相談できることを一度だけ知らせる */
-const hb=$('#rlb');let ht;function hint(v){if(hb){hb.hidden=!v;clearTimeout(ht);if(v)ht=setTimeout(()=>hint(0),9e3)}}
+const hb=$('#rlb');let ht;function hint(v){if(hb){hb.hidden=!v;clearTimeout(ht);if(v)ht=setTimeout(()=>hint(0),6e3)}}
 if(hb&&!SHOT&&!PV){$('.rlx',hb).onclick=()=>hint(0);const vis=()=>{const r=fm0&&fm0.getBoundingClientRect();return r&&r.top<innerHeight&&r.bottom>0},fm0=$('#irai');if(fm0)fm0.addEventListener('focusin',()=>hint(0));/* 入力のじゃまをしない */
 const f=()=>{if(hb&&!hb.hidden&&vis())hint(0);if(scrollY<innerHeight*.9||vis())return;if(!ses.get('sd-hint')&&!(box&&!box.hidden)){ses.set('sd-hint');hint(1)}};addEventListener('scroll',f,{passive:true})}
 /* 写真を添える：小さくしてから、フォームと一緒に送る */
