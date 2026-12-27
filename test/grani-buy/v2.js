@@ -23,9 +23,11 @@ var css=''+
 '.g2 .q-pr{display:flex;align-items:baseline;gap:8px;font-family:var(--en);font-weight:300;font-size:36px;line-height:1.1;letter-spacing:0}.g2 .q-pr small{font-family:var(--gt);font-size:12px;font-weight:400;letter-spacing:.04em}.g2 .q-pr s{font-size:15px;color:var(--sub);margin-left:4px}'+
 '.g2 .q-sale{margin-top:10px;font-size:14px;line-height:1.7;color:var(--pk)}'+
 /* 最初の画面 */
-'.g2-hd{position:absolute;left:0;right:0;top:0;z-index:3;padding:22px 26px}.g2-hd a{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:20px;line-height:1;letter-spacing:.02em;color:#fff}'+
-'.g2-hero{position:relative;height:100svh;min-height:540px;max-height:940px;overflow:hidden;background:#9b999e}.g2-hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 16%}.g2-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,22,28,.18) 0,rgba(24,22,28,0) 22%,rgba(24,22,28,0) 46%,rgba(24,22,28,.62) 100%)}'+
-'.g2-hero .q-tx{position:absolute;left:26px;right:26px;bottom:calc(80px + 34px + env(safe-area-inset-bottom));z-index:2;color:#fff}.g2-hero .q-ey{color:#fff}.g2-hero h1{font-size:min(11.6vw,54px);line-height:1.36}.g2-hero .q-sb{margin-top:14px;font-size:14px;letter-spacing:.08em}.g2-hero .q-nt{margin-top:12px;color:rgba(255,255,255,.82)}'+
+'.g2-hd{position:fixed;left:0;right:0;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 12px 0 20px;background:#F7F5F2;border-bottom:1px solid rgba(42,39,48,.1)}.g2 .g2-hd a{color:var(--ink)}.g2-hd .q-lg{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:21px;line-height:1;letter-spacing:.02em}.g2-hd .q-ct{display:flex;align-items:center;justify-content:center;width:44px;height:44px}.g2-hd svg{width:23px;height:23px;display:block}'+
+'.g2-hero{position:relative;margin-top:60px;height:calc(100svh - 60px);min-height:500px;max-height:880px;overflow:hidden;background:#8d8b90}.g2-hero .q-sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.g2-hero .q-sl.on{opacity:1}.g2-hero .q-sl img{width:100%;height:100%;object-fit:cover}.g2-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(24,22,28,0) 44%,rgba(24,22,28,.62) 100%)}.g2-hero .q-dt{position:absolute;right:12px;top:42%;z-index:2;display:grid;gap:7px}.g2-hero .q-dt i{width:2px;height:20px;background:rgba(255,255,255,.5);transition:background .4s,height .4s}.g2-hero .q-dt i.on{height:34px;background:#fff}'+
+'.g2-hero .q-tx{position:absolute;left:26px;right:26px;bottom:calc(80px + 28px + env(safe-area-inset-bottom));z-index:2;color:#fff}.g2-hero h1{font-size:min(11.6vw,54px);line-height:1.36}.g2-hero .q-sb{margin-top:12px;font-size:14px;letter-spacing:.08em}.g2-hero .q-nt{margin-top:10px;color:rgba(255,255,255,.82)}'+
+/* ビフォーアフター */
+'.g2-ba{padding:84px 26px 78px}.g2-ba .q-ba{position:relative;margin:28px -26px 14px;aspect-ratio:4/5;overflow:hidden;background:#cfcac4;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}.g2-ba .q-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}.g2-ba .q-af{-webkit-clip-path:inset(0 0 0 var(--x));clip-path:inset(0 0 0 var(--x))}.g2-ba .q-hl{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:#fff}.g2-ba .q-hl:after{content:"";position:absolute;left:50%;top:56%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 46 46%27 fill=%27none%27 stroke=%27%232A2730%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M18 17l-6 6 6 6M28 17l6 6-6 6%27/%3E%3C/svg%3E") center/46px}.g2-ba .q-lb{position:absolute;left:18px;top:16px;font-size:13px;line-height:1.6;color:var(--ink)}.g2-ba .q-lb b{display:block;font-family:var(--en);font-weight:400;font-size:11px;letter-spacing:.24em}.g2-ba .q-lb.q-r{left:auto;right:18px;text-align:right}.g2-ba .q-lb.q-r b{margin-right:-.24em}'+
 /* なぜ、熱で？ */
 '.g2-why{background:#0B0A0E;color:#fff;padding:84px 26px 78px}.g2-why .q-ey{color:rgba(255,255,255,.7)}.g2-why .q-ld{margin-top:16px;font-size:15px;color:rgba(255,255,255,.86)}.g2-why figure{position:relative;margin:26px -14px 22px}.g2-why figure:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 8px 4px #0B0A0E;pointer-events:none}.g2-why video{aspect-ratio:1/1;background:#0B0A0E}'+
 '.g2-why dl>div{padding:20px 0;border-top:1px solid rgba(255,255,255,.18)}.g2-why dt{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;line-height:1.4}.g2-why dt i{flex:none;width:22px;height:22px;border:1px solid #E8559C;border-radius:50%;font:500 11px/20px var(--en);text-align:center;letter-spacing:0}.g2-why dl>div+div dt i{border-color:#FF9A3D}.g2-why dd{margin-top:8px;padding-left:34px;font-size:14px;line-height:1.85;color:rgba(255,255,255,.8)}.g2-why dd span,.g2 .q-nb{display:inline-block}.g2-why .q-nt{color:rgba(255,255,255,.58);margin-top:4px}'+
@@ -43,7 +45,7 @@ var css=''+
 /* 下のバー */
 '.g2b{position:fixed;left:0;right:0;bottom:0;z-index:95;background:#FAF8F5;border-top:1px solid rgba(42,39,48,.12);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.g2b.on{transform:none}.g2b .q-in{display:flex;align-items:center;gap:16px;max-width:1080px;margin:0 auto;padding:11px 12px calc(11px + env(safe-area-inset-bottom)) 20px}.g2b .q-t{flex:1;min-width:0;text-align:left;color:var(--ink);font-family:var(--gt)}.g2b .q-t b{display:block;font-family:var(--en);font-weight:600;font-size:27px;line-height:1.05;letter-spacing:-.01em}.g2b .q-t b small{font-family:var(--gt);font-size:11px;margin-left:5px}.g2b .q-t span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.3;letter-spacing:0;color:var(--cta);white-space:nowrap}.g2b .q-bt{flex:none;width:min(47vw,260px);height:58px;font-size:18px}'+
 /* 広い画面 */
-'@media (min-width:900px){.g2 h2{font-size:40px}.g2-hd{padding:34px 5vw}.g2-hero>img{object-position:50% 22%}.g2-hero .q-tx{left:8vw;bottom:150px}.g2-hero h1{font-size:72px}.g2-hero .q-sb{font-size:16px}'+
+'@media (min-width:900px){.g2 h2{font-size:40px}.g2-hd{height:68px;padding:0 4vw}.g2-hero{margin-top:68px;height:calc(100svh - 68px);background:var(--iv)}.g2-hero:after{display:none}.g2-hero .q-ph{position:absolute;left:50%;right:0;top:0;bottom:0;overflow:hidden}.g2-hero .q-tx{left:6.6vw;right:auto;bottom:auto;top:50%;transform:translateY(-58%);color:var(--ink)}.g2-hero h1{font-size:min(5.6vw,88px)}.g2-hero .q-sb{font-size:16px}.g2-hero .q-nt{color:var(--sub)}.g2-ba{padding:130px 0}.g2-ba .q-w{width:min(1080px,86vw);margin:0 auto;display:grid;grid-template-columns:1fr 520px;column-gap:90px;align-content:center}.g2-ba .q-hd{align-self:center}.g2-ba .q-ba{grid-column:2;grid-row:1/span 2;margin:0}.g2-ba .q-nt{align-self:end}'+
 '.g2-why,.g2-vo,.g2-or,.g2-qa{padding:130px 0}.g2-why .q-w,.g2-vo .q-w,.g2-or .q-w,.g2-qa .q-w{width:min(1080px,86vw);margin:0 auto}.g2-why .q-w{display:grid;grid-template-columns:1fr 480px;grid-template-rows:auto auto 1fr;column-gap:90px}.g2-why .q-hd{grid-column:1;grid-row:1}.g2-why figure{grid-column:2;grid-row:1/span 3;margin:0}.g2-why dl{grid-column:1;grid-row:2;margin-top:36px}.g2-why .q-nt{grid-column:1;grid-row:3}'+
 '.g2-item,.g2-how{display:grid;grid-template-columns:1fr 1fr;align-items:center}.g2-item>img,.g2-how>img{height:min(92vh,860px);object-fit:cover}.g2-item .q-in,.g2-how .q-in{width:min(420px,38vw);margin:0 auto;padding:60px 0}.g2-item h2{font-size:34px}.g2-how>img{order:2}'+
 '.g2-vo .q-bq{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}.g2-or .q-ops{display:grid;grid-template-columns:1fr 1fr;gap:64px}.g2-or .q-op:first-of-type{margin-top:0}.g2-or .q-ops{margin-top:40px}.g2b .q-in{padding:14px 24px}}';
@@ -86,6 +88,25 @@ var ITEMS='<section class="g2-item"><img src="'+B+'item.jpg" width="1068" height
 function ORDER(u){return '<section class="g2-or" id="g2-order"><div class="q-w"><p class="q-ey">ORDER</p><h2>ご購入</h2><div class="q-ops"><div class="q-op q-mn"><p class="q-nm">1回だけ</p><p class="q-pr">\u00a5'+PR+'<small>税込</small>'+(SALE?'<s>\u00a53,960</s>':'')+'</p>'+(SALE?'<p class="q-ds">30%OFF　1/12（火）23:59まで</p>':'<p class="q-ds">まずは1本、試したい方に</p>')+'<p class="q-fr">'+FREE+'</p><button type="button" class="q-bt" data-g2="order">購入する</button></div>'+
   '<div class="q-op"><p class="q-nm">定期便</p><p class="q-pr">\u00a53,000<small>税込／回</small></p><p class="q-ds">自動でお届け。毎回24%OFF・送料無料</p><a class="q-bt q-ln" href="'+u+'" data-g2sub>定期便を見る</a></div></div>'+
   '<p class="q-ml">ほかのお店でも買えます<br><a href="https://item.rakuten.co.jp/grani-beauty/grani-hm-001/" target="_blank" rel="noopener">楽天市場</a><span>|</span><a href="https://www.amazon.co.jp/dp/B0HCKTNK8C" target="_blank" rel="noopener">Amazon</a><span>|</span><a href="https://www.qoo10.jp/g/1207680147" target="_blank" rel="noopener">Qoo10</a></p></div></section>';}
+var BAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1 12H6z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>';
+var BA='<section class="g2-ba"><div class="q-w"><div class="q-hd"><p class="q-ey">BEFORE / AFTER</p><h2>パサつきから、<br>まとまる髪へ。</h2></div><figure class="q-ba" style="--x:50%"><img src="'+B+'ba1.jpg" alt="ドライヤー前：パサついて広がった髪のイメージ（後ろ姿）" loading="lazy" draggable="false"><img class="q-af" src="'+B+'ba2.jpg" alt="ドライヤー後：まとまったツヤのある髪のイメージ（後ろ姿）" loading="lazy" draggable="false"><span class="q-lb"><b>BEFORE</b>ドライヤー前</span><span class="q-lb q-r"><b>AFTER</b>ドライヤー後</span><span class="q-hl"></span></figure><p class="q-nt">写真はイメージです（生成画像）。<span class="q-nb">仕上がりには個人差があります。</span></p></div></section>';
+function wipe(){ /* ビフォーアフター：指で動かせる。見えたら一度だけ、ゆっくり動いて見せる */
+ var f=$('.q-ba');if(!f)return;var on=false,hand=false,set=function(v){f.style.setProperty('--x',Math.max(0,Math.min(100,v)).toFixed(2)+'%');},at=function(e){var r=f.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);};
+ f.addEventListener('pointerdown',function(e){hand=on=true;at(e);try{f.setPointerCapture(e.pointerId);}catch(x){}});
+ f.addEventListener('pointermove',function(e){if(on)at(e);});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){f.addEventListener(n,function(){on=false;});});
+ if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+ var K=[[0,50],[1100,90],[3300,10],[4600,50]],io=new IntersectionObserver(function(es){if(es[es.length-1].intersectionRatio<.6)return;io.disconnect();var t0=0;
+  requestAnimationFrame(function go(t){if(hand)return;if(!t0)t0=t;var d=t-t0,i=1;while(i<K.length-1&&d>K[i][0])i++;var p=Math.min(1,(d-K[i-1][0])/(K[i][0]-K[i-1][0]));p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;set(K[i-1][1]+(K[i][1]-K[i-1][1])*p);if(d<K[K.length-1][0])requestAnimationFrame(go);});},{threshold:[.6]});
+ io.observe(f);
+}
+function slides(h){ /* 最初の写真が出てから、残りを読む。5秒ごとに、ゆっくり入れかわる */
+ var sl=$$('.q-sl',h),dt=$$('.q-dt i',h),n=0,vis=true,first=$('img',sl[0]);
+ var go=function(){if(go.d)return;go.d=1;setTimeout(function(){sl.slice(1).forEach(function(x){var i=$('img',x);i.src=i.getAttribute('data-s');});
+  setInterval(function(){if(D.hidden||!vis)return;var k=(n+1)%sl.length,i=$('img',sl[k]);if(!i.complete||!i.naturalWidth)return;sl[n].classList.remove('on');dt[n].className='';n=k;sl[n].classList.add('on');dt[n].className='on';},5000);},1200);};
+ if(first.complete)go();else{first.addEventListener('load',go);setTimeout(go,5000);}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[es.length-1].isIntersecting;}).observe(h);
+}
 function clip(after){ /* 動画：近づいたら読み、半分見えたら流す */
  var v=$('.g2-why video');if(!v)return;v.muted=true;
  var load=function(){if(!v.src){v.poster=B+'why2.webp';v.preload='auto';v.src=B+'why2.mp4';}};
@@ -104,14 +125,16 @@ function bar(btns,html){ /* 下のバー：同じボタンが画面に出てい�
 function lp(){
  var old=$('main[data-view="top"]'),base=($('.buy2 a.b2[data-shop="sub"]')||$('.buy2 a.b2')||{}).href||ITEM;
  var sub=base+(base.indexOf('?')<0?'?':'&')+'gp=sub';
- $$('img,video',old).forEach(function(m){m.removeAttribute('autoplay');if(m.getAttribute('src')&&!/h1093/.test(m.src))m.removeAttribute('src');});
+ $$('img,video',old).forEach(function(m){m.removeAttribute('autoplay');if(m.getAttribute('src')&&!/h0664/.test(m.src))m.removeAttribute('src');});
  fonts();style(css+'body{background:#F4F1ED!important}#hd,#lpbar,.rail,.prog,#ld,main[data-view]:not(.g2){display:none!important}main.g2{display:block!important}.lpft{background:#2A2730!important;padding:64px 26px 130px!important}.lpft .lgo{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff;font-weight:800!important;font-size:20px!important;margin:0!important}.lpft nav{display:flex;flex-direction:column;align-items:flex-start;gap:12px!important;margin:30px 0!important}.lpft nav button{border:0!important;background:none!important;padding:0!important;font-size:13px!important;font-weight:400!important;color:rgba(255,255,255,.78)!important;border-radius:0!important}.lpft address{font-size:12px!important;line-height:1.9;letter-spacing:.02em}.lpft .lgo,.lpft nav,.lpft address,.lpft .cp{padding-left:0!important}');
  var m=D.createElement('main');m.className='g2';
  m.innerHTML=
- '<section class="g2-hero"><header class="g2-hd"><a href="https://grani-beauty.com/">GRANI</a></header><img src="'+P+'h1093.jpg" alt="風になびく髪のモデル" fetchpriority="high">'+
-  '<div class="q-tx"><p class="q-ey">HEAT &times; CARE</p><h1>熱で、<br>髪を補修<sup>※</sup>。</h1><p class="q-sb">乾かす時間が、ケアになる。</p><p class="q-nt">'+NOTE+'</p></div></section>'+
- WHY+
+ '<header class="g2-hd"><a class="q-lg" href="https://grani-beauty.com/">GRANI</a><a class="q-ct" href="'+CART+'" aria-label="カート">'+BAG+'</a></header>'+
+ '<section class="g2-hero"><div class="q-ph">'+[['h0664','68% 20%','長い黒髪を広げたモデル'],['h1093','50% 25%',''],['h1316','50% 30%',''],['h1035','62% 25%','']].map(function(x,i){return '<div class="q-sl'+(i?'':' on')+'"><img '+(i?'data-s':'fetchpriority="high" src')+'="'+P+x[0]+'.jpg" alt="'+x[2]+'" style="object-position:'+x[1]+'"></div>';}).join('')+'<div class="q-dt" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>'+
+  '<div class="q-tx"><h1>熱で、<br>髪を補修<sup>※</sup>。</h1><p class="q-sb">乾かす時間が、ケアになる。</p><p class="q-nt">'+NOTE+'</p></div></section>'+
  ITEMS+
+ BA+
+ WHY+
  HOW+
  ORDER(sub)+
  '<section class="g2-qa"><div class="q-w"><p class="q-ey">Q&amp;A</p><h2>よくある質問</h2><details><summary>ベタつきませんか？</summary><p>軽いミルクなので、手も髪もベタつきにくい使用感です。つけすぎた場合は量を減らしてください。</p></details><details><summary>香りは強いですか？</summary><p>ほのかに香るピュアリネンです。香水とぶつかりにくい控えめな香りです。</p></details><details><summary>アイロンを使う日も使えますか？</summary><p>使えます。乾いた髪に少量をなじませてから、ドライヤーやアイロンで仕上げてください。</p></details></div></section>';
@@ -119,7 +142,7 @@ function lp(){
  bar($$('.g2 .q-bt[data-g2]'),'<p class="q-t"><b>\u00a5'+PR+'<small>税込</small></b><span>'+(SALE?'30%OFF　1/12（火）まで':'GRANI ヘアミルク 200ml')+'</span></p><button type="button" class="q-bt" data-g2="bar">購入する</button>');
  $$('[data-g2]').forEach(function(b){b.addEventListener('click',function(){ev('LPClickToShop',{plan:b.getAttribute('data-g2')});toCart(b);});});
  $$('[data-g2sub]').forEach(function(a){a.addEventListener('click',function(){ev('LPClickToShop',{plan:'sub'});});});
- clip($('.g2-hero>img'));
+ slides($('.g2-hero'));wipe();clip($('.g2-hero img'));
  $$('.lpft .cp span').forEach(function(s){s.textContent=s.textContent.replace('?? 2026','\u00a9 2026');});
 }
 
@@ -214,7 +237,7 @@ function top(){
  if(SALE)$$('main[data-view="hair-milk"] b,main[data-view="hair-milk"] .pr,main[data-view="hair-milk"] p').forEach(function(e){if(e.children.length||!/^\s*[\u00a5\uffe5]3,960\s*$/.test(e.textContent))return;e.textContent='\u00a52,772';var o=D.createElement('s');o.className='g2-was';o.textContent='\u00a53,960';e.parentNode.insertBefore(o,e.nextSibling);});
  var li=$('.hx-l img',hx);if(li&&!matchMedia('(max-width:899px)').matches)li.removeAttribute('src');
  /* カートへの入口 */
- var nv=$('#hd nav');if(nv){var ct=D.createElement('a');ct.className='g2-ct';ct.href=CART;ct.setAttribute('aria-label','カート');ct.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1 12H6z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>';nv.appendChild(ct);}
+ var nv=$('#hd nav');if(nv){var ct=D.createElement('a');ct.className='g2-ct';ct.href=CART;ct.setAttribute('aria-label','カート');ct.innerHTML=BAG;nv.appendChild(ct);}
  var lg=$('#lang');if(lg)lg.addEventListener('click',function(){setTimeout(function(){location.reload();},60);}); /* 英語は今までのページで見せる */
  var u=ITEM+(location.search?location.search+'&':'?')+'gp=sub',d=D.createElement('div');d.className='g2';
  d.innerHTML=ITEMS+WHY.replace('（模式図）です。</p>','（模式図）です。<a class="q-mo" href="#heat-couture">ヒートクチュールとは</a></p>')+HOW.replace('個人の感想です。</span></p>','個人の感想です。</span><a class="q-mo" href="#voice">クチコミをもっと見る</a></p>')+ORDER(u);
