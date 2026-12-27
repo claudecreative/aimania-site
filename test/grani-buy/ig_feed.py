@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """公式サイトの「INSTAGRAM」に並べる投稿を作り直す。
    test/grani-creative/ig-src/ig-log.json の新しい順に12件 → test/grani-buy/ig/（小さい画像）と ig.json
-   リールなど画像がないものは ig/cover_<投稿ID>.jpg があれば使い、なければ飛ばす。
+   写真の投稿だけを並べる（漫画と動画は入れない）。
    使い方： python3 test/grani-buy/ig_feed.py   （投稿を記録したあとに実行して、一緒に commit する）"""
 import json, os, re
 from PIL import Image
@@ -15,6 +15,7 @@ for p in posts:
     m = re.search(r'/(p|reel)/([\w-]+)', p.get('url') or '')
     if not m or m.group(2) in SKIP: continue
     i, f = m.group(2), p.get('file') or ''
+    if p.get('type') in ('video', 'illustration', 'manga', 'model_manga'): continue   # ブランドの見た目をそろえるため、写真の投稿だけ
     cov = os.path.join(O, 'cover_' + i + '.jpg'); src = cov if os.path.exists(cov) else os.path.join(S, f)
     if not (src.lower().endswith(('.jpg', '.jpeg', '.png')) and os.path.exists(src)): continue
     t = os.path.join(O, i + '.jpg')

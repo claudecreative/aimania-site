@@ -5,8 +5,9 @@ var D=document;
 /* ブラウザの「黒くする」拡張機能（Dark Reader）に、このサイトの色は変えないでと伝える（志田さん 12/27） */
 try{var lk=D.createElement('meta');lk.name='darkreader-lock';D.head.appendChild(lk);}catch(e){}
 /* 12/27：新しい見た目（志田さんOK）。LP・商品ページ・カートは全員に。公式サイトは、いまは ?v=2 の人だけ。
-   ?v=1 を付けて開くと、そのタブだけ前の見た目に戻る。 */
-var GV='';try{var gq=/[?&]v=([12])\b/.exec(location.search);if(gq)sessionStorage.gv=gq[1];GV=sessionStorage.gv||'';}catch(e){}
+   ?v=1 を付けて開くと、そのタブだけ前の見た目に戻る。
+   公式サイトは、?v=3 で「細かいところだけ直した版」（tone）、?v=2 で全面リニューアル案（提案用・公開しない）。 */
+var GV='';try{var gq=/[?&]v=([123])\b/.exec(location.search);if(gq)sessionStorage.gv=gq[1];GV=sessionStorage.gv||'';}catch(e){}
 var TOP=!!D.querySelector('main[data-view="top"]')&&!D.getElementById('order');
 /* 公式サイト：GIFT を消す（志田さん 12/27） */
 if(TOP){var gs=D.createElement('style');gs.textContent='#hd .gift,.dg-cta a.btn.ln:nth-of-type(3){display:none!important}';D.head.appendChild(gs);}
@@ -293,6 +294,93 @@ if(/\/view\/cart/.test(location.pathname)){
  })();
 }
 
+if(TOP&&GV==='3'){try{tone();}catch(e){}}
+
+/* ==================== 公式サイト：細かいところだけを直す ====================
+   志田さん 12/27 14:08「クライアントの許可をまだ取っていないので、完全リニューアルではなく、見やすさ・カラーなどのディテールの修正にとどめる」
+   構成・内容・写真・動きは変えない。色・書体・文字の大きさ・重なりだけ。30〜40代の、美容意識の高い女性に向けた落ち着いた見た目に。 */
+function tone(){
+var B='https://aimania.tech/test/grani-buy/',$=function(s,r){return (r||D).querySelector(s);},$$=function(s,r){return [].slice.call((r||D).querySelectorAll(s));};
+var EN=D.documentElement.lang==='en',MJ='"Hiragino Mincho ProN","Noto Serif JP","Yu Mincho",serif',GT='"Hiragino Sans","Noto Sans JP",sans-serif',IN='Inter,"Helvetica Neue",Arial,sans-serif';
+var GR='linear-gradient(95deg,#F0561C,#E43B4E 48%,#CF2C74)',GL='linear-gradient(95deg,#FF8038,#FF4F60 50%,#FF4A9E)';
+D.body.classList.add('tn');
+var l=D.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600'+(/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'':'&family=Noto+Serif+JP:wght@500')+'&display=swap';D.head.appendChild(l);
+var clip='-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;',plain='background:none!important;-webkit-text-fill-color:currentColor!important;';
+var c=''+
+/* 色：蛍光の黄色 → アイボリー、ピンク → 深いローズ、グラデ → 少し深い赤オレンジ */
+'body.tn{--yel:#E9E5DD;--pink:#CF2C74;--grad:'+GR+';--bg:#F2EFEB;--ink:#1B191E;background:#F2EFEB}'+
+/* 書体：大きな見出しは明朝、大きな英字と数字は細く */
+'.tn main h2,.tn main .h2,.tn .gs-h,.tn .hs-t,.tn .lnb-h,.tn .gm-h,.tn .hx2-h,.tn .tips,.tn .dg-q,.tn .dg-tn,.tn .hz-card h3{font-family:'+MJ+'!important;font-weight:500!important;letter-spacing:.04em!important;line-height:1.5!important;font-feature-settings:"palt" 1}'+
+'.tn .stack,.tn .hs-hc,.tn .hc,.tn .bigw,.tn .ig .at,.tn .hz-c,.tn .hz-card .n,.tn .rvw-big b,.tn .rvw-big span,.tn .hwu-n,.tn .hwu-st li>b,.tn .hwu-st b,.tn main .n,.tn .tm,.tn .cf h3{font-family:'+IN+'!important;font-weight:200!important;letter-spacing:-.01em!important}'+
+'.tn .k{font-family:'+IN+'!important;font-weight:400!important;font-size:11px!important;letter-spacing:.24em!important}.tn main .k:before{height:1px!important;width:24px!important}.tn main .k:not(.matou):after{display:none!important}'+
+'.tn .btn{border-radius:4px!important;font-weight:500!important;font-size:15px!important}.tn .btn.ln{box-shadow:inset 0 0 0 1px currentColor!important}'+
+'.tn .lead,.tn .intro-l,.tn .hs-l{font-size:15px!important;line-height:2!important;font-weight:400!important;letter-spacing:.02em!important}'+
+/* 上の帯 */
+'.tn #hd{background:rgba(247,245,242,.96)!important;border-bottom:1px solid rgba(27,25,30,.1)}.tn #hd nav a:not(.buy){font-family:'+GT+'!important;font-weight:500!important;font-size:14px!important;letter-spacing:.04em!important}.tn #hd .buy{border-radius:4px!important;font-weight:600!important;background:var(--pink)!important;color:#fff!important}.tn .lang{border-radius:4px!important}.tn .lang span.on{color:var(--ink)!important}'+
+/* 最初の画面 */
+'.tn .hx-r:after,.tn .hx-l:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,rgba(20,18,23,.72) 0,rgba(20,18,23,.38) 38%,rgba(20,18,23,0) 72%)}.tn .hx-dots{z-index:4}'+
+'.tn h1.hx-big{font-family:'+MJ+'!important;font-weight:500!important;letter-spacing:.03em!important;line-height:1.36!important;text-align:left!important;color:#fff!important}.tn h1.hx-big span{'+plain+'color:#fff!important;-webkit-text-fill-color:#fff!important;animation:none!important;padding:0!important;left:0!important;margin:0!important;filter:none!important;text-shadow:0 1px 24px rgba(20,18,23,.35)}.tn h1.hx-big em{font-style:normal;background-image:'+GL+'!important;'+clip+'text-shadow:none}'+
+'.tn .hx-mark{background:rgba(20,18,23,.28)!important;border:1px solid rgba(255,255,255,.5);box-shadow:none!important;border-radius:4px!important;padding:7px 18px 7px 9px!important}.tn .hx-mark .hcm{width:32px!important;height:32px!important}.tn .hcw b{font-family:'+GT+'!important;font-weight:600!important;font-size:15px!important;letter-spacing:.06em!important}.tn .hcw small{font-weight:400!important;font-size:11px!important;letter-spacing:.06em!important;color:rgba(255,255,255,.86)!important}'+
+'.tn .hx-sub span{background:none!important;padding:0!important;font-weight:500!important;font-size:14px!important;letter-spacing:.06em}'+
+'.tn .tick{background:#1B191E!important}.tn .tick b{background:none!important;color:#fff!important;font-weight:400!important;letter-spacing:.08em}.tn .tick span{font-family:'+IN+'!important;font-weight:400!important;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.5)}'+
+'.tn .seal{background:rgba(27,25,30,.92)!important;box-shadow:none!important}.tn .seal b{font-family:'+IN+'!important;font-weight:400!important;background:'+GL+'!important;'+clip+'}'+
+/* 30%OFFの帯。Amazon Payの大きな案内は出さない（購入のところには残す） */
+'.tn .gap{display:none!important}.tn .gcp{background:#1B191E!important}.tn .gcp-k{color:rgba(255,255,255,.72)!important;font-family:'+IN+'!important;font-weight:400!important;letter-spacing:.2em}.tn .gcp-o{font-family:'+IN+'!important;font-weight:500!important;letter-spacing:-.02em;background:'+GL+'!important;'+clip+'}.tn .gcp-t{font-weight:600!important}.tn .gcp-t small{color:rgba(255,255,255,.8)!important}.tn .gcp-p{font-family:'+IN+'!important;font-weight:500!important}.tn .gcp a{border-radius:4px!important;font-weight:600!important;font-size:15px!important}'+
+/* 熱を、まとう。 */
+'.tn .intro .stk{background:#E7E3DA!important}.tn .stack{color:#1B191E!important;opacity:calc(1 - var(--p,0)*.93)!important;line-height:.98!important}.tn .intro .bx span,.tn .ba-head .bx span{background:none!important;padding:0!important}.tn .bx.tag span{color:var(--pink)!important;font-weight:500!important;letter-spacing:.2em}.tn .bx.big2 span{color:var(--ink)!important;font-family:'+MJ+'!important;font-weight:500!important;letter-spacing:.04em;line-height:1.5}.tn .intro-l{background:none!important}.tn .intro-ph.iv video{-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 14%)!important;mask-image:linear-gradient(transparent,#000 6%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 14%)!important}'+
+/* ビフォーアフター */
+'.tn .ba-head .bx.q span{color:#fff!important;font-family:'+IN+'!important;font-weight:400!important;font-size:11px!important;letter-spacing:.24em}.tn .ba-head .bx.big span{color:#fff!important;font-family:'+MJ+'!important;font-weight:500!important;letter-spacing:.04em;line-height:1.5}.tn .ba-head .bx span{color:#fff!important;font-weight:400!important}'+
+'.tn .bas2 .lab b{background:none!important;padding:0!important;font-family:'+IN+'!important;font-weight:400!important;font-size:14px!important;letter-spacing:.22em!important}.tn .bas2 .lab small{background:none!important;padding:0!important;font-weight:500!important;font-size:13px!important}.tn .sweep .tg.r{font-family:'+IN+'!important;font-weight:500!important;letter-spacing:.14em!important;opacity:calc(1 - var(--z,0)*3)}.tn .ba-nt{font-size:11px!important;color:rgba(255,255,255,.86)!important}'+
+/* 声 */
+'.tn .rvw{background:linear-gradient(118deg,#DD4D1C 0,#CD3049 52%,#AE2469 100%)!important}.tn .rvw:before{display:none!important}.tn .rvw-k{font-family:'+IN+'!important;font-weight:400!important}.tn .rvw-big b{letter-spacing:-.04em!important}.tn .rvw-lab{font-weight:500!important;font-size:15px!important}.tn .rvw-meter{height:2px!important}.tn .rvw-s{font-size:12px!important;opacity:.92!important}.tn .rvw-tr blockquote{font-family:'+MJ+'!important;font-weight:500!important;font-size:17px!important;line-height:1.9!important}.tn .rvw-tr blockquote:before{font-family:'+MJ+'!important;font-weight:500!important}.tn .rvw-tr figcaption{font-size:13px!important}.tn .rvw-cta small{font-size:12px!important;opacity:.92!important}'+
+/* 購入 */
+'.tn .gsp{background:rgba(255,255,255,.34)!important;border-radius:6px!important}.tn .gsp-in{border-radius:5px!important}.tn .gs-card{border-radius:6px!important}.tn .gs .gs-k{font-family:'+IN+'!important;font-weight:400!important;letter-spacing:.24em!important}.tn .gs a[class*=gm],.tn .gm-l a{border-radius:4px!important}'+
+/* 診断 */
+'.tn #shindan h2 .g,.tn main h2 .g,.tn main .h2 .g{background:'+GL+'!important;'+clip+'}.tn .dg-box{border-radius:6px!important}.tn .dg-o button{border-radius:4px!important;font-weight:500!important}'+
+/* 使い方 */
+'.tn .hwu-sc article{border-radius:6px!important}.tn .hwu-sc article p{font-size:15px!important;line-height:1.95!important}.tn .hwu-n,.tn .hwu-st b{color:#fff!important}'+
+/* 熱で、美しくなる。 */
+'.tn .hs-hc{letter-spacing:.01em!important}.tn .hs-m{font-family:'+IN+'!important;font-weight:400!important}.tn .hs-m i{height:2px!important}'+
+/* 4つの強み */
+'.tn .hz-card{border-radius:4px!important}.tn .hz-card .n{color:#fff!important}.tn .hz-card p:last-child{opacity:1!important}.tn .hz-c b{font-weight:200!important}'+
+/* 成分 */
+'.tn .sci .lead{color:rgba(255,255,255,.92)!important}.tn .sci .nt{color:rgba(255,255,255,.76)!important;font-size:12px!important}'+
+/* 商品 */
+'.tn .pkbg,.tn .pkbg .im{background:#EDE6E1!important}'+
+/* Instagram */
+'.tn .ig{text-align:left!important}.tn .ig .btns{justify-content:flex-start!important}.tn .ig-row{gap:4px!important;grid-template-columns:repeat(6,1fr)!important}.tn .ig-row a{display:block;aspect-ratio:3/4;overflow:hidden;background:#ddd8d1}.tn .ig-row a img{transition:opacity .3s}.tn .ig-row a:hover img{opacity:.8}'+
+/* LINE・プロの方へ・フッター */
+'.tn .lnb-k{font-family:'+IN+'!important;font-weight:400!important}.tn .lnb-o{font-family:'+IN+'!important;font-weight:500!important;background:'+GL+'!important;'+clip+'}.tn .lnb-b{border-radius:4px!important;font-weight:600!important}'+
+'.tn .salon h2 em{background:none!important;color:inherit!important;padding:0!important}.tn .salon .k{color:rgba(255,255,255,.72)!important}.tn .salon .lead{color:rgba(255,255,255,.88)!important}.tn .salon .tmp{color:rgba(255,255,255,.8)!important;font-size:14px!important;line-height:1.9!important;border:0!important;padding:0!important;opacity:1!important}.tn .salon .tmp a{color:#fff!important;text-decoration:underline;text-underline-offset:3px}.tn .salon .bigw{letter-spacing:-.02em!important}.tn .cf{border-image:none!important;border-top:1px solid rgba(255,255,255,.3)!important}.tn .cf .btn{background:none!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important}.tn .cf .cs,.tn .cf .note,.tn .cf .note a{color:rgba(255,255,255,.8)!important;font-size:13px!important}'+
+'.tn footer .fl{color:#fff!important;font-size:34px!important;letter-spacing:.01em!important;line-height:1.2!important}.tn footer .fc a,.tn footer .fa,.tn footer .fa a,.tn footer .fb span{color:rgba(255,255,255,.82)!important}'+
+/* 下のバー：右のボタンが切れていたのを直す */
+'.tn .gbar.cp{background:#FAF8F5!important;border:1px solid rgba(27,25,30,.12);border-radius:6px!important;box-shadow:0 8px 30px rgba(20,18,23,.16)!important;gap:18px!important;padding:10px 10px 10px 20px!important}.tn .gbar.cp .gb-o,.tn .gbar.cp .gb-ap{display:none!important}.tn .gbar.cp p{display:flex;flex-direction:column-reverse;min-width:0;color:var(--ink)!important}.tn .gbar.cp p b{font-family:'+IN+'!important;font-weight:600!important;color:var(--ink)!important;font-size:25px!important;letter-spacing:-.01em!important;line-height:1.1!important}.tn .gbar.cp p b s{color:#8b8691!important;font-weight:400!important}.tn .gbar.cp p b small{display:none!important}.tn .gb-lim{background:none!important;color:var(--pink)!important;padding:0!important;font-size:12.5px!important;font-weight:700!important;line-height:1.5!important;white-space:nowrap}.tn .gbar.cp a{flex:none;background:var(--pink)!important;border-radius:4px!important;font-weight:700!important;letter-spacing:.08em}'+
+/* スマホ */
+'@media (max-width:899px){.tn main h2,.tn main .h2,.tn .gs-h{font-size:min(7.8vw,34px)!important;text-align:left!important}.tn .lead,.tn .intro-l,.tn .hs-l,.tn .hwu-sc article,.tn .hwu-sc article p,.tn .salon .lead,.tn .salon .tmp,.tn .perk li,.tn .cf p,.tn .cf h3,.tn .cf .cs,.tn .dg-lead,.tn .ig .at,.tn .hs-t,.tn .sci-co p,.tn .split .co p,.tn .hwu-nt,.tn main .nt{text-align:left!important}.tn .btns{justify-content:flex-start!important}'+
+ '.tn h1.hx-big{left:22px!important;right:16px!important;top:auto!important;bottom:calc(58px + 3vh + 122px)!important;transform:none!important;font-size:min(11.4vw,52px)!important}.tn .hx-main{left:22px!important}.tn .hx-fl{top:auto!important;bottom:120px!important;right:5vw!important;width:19vw!important}'+
+ '.tn .bx.big2 span{font-size:min(8.4vw,38px)!important}.tn .intro-co{padding-left:26px!important;padding-right:26px!important}.tn .stack{font-size:19vw!important}.tn .ba-head{left:20px!important}.tn .ba-head .bx.big span{font-size:min(8vw,36px)!important}.tn .hs-t{font-size:min(9.4vw,42px)!important}'+
+ '.tn .rvw-big b{font-size:22vw!important}.tn .hz-head .h2{font-size:min(6.6vw,28px)!important}.tn .ig .at{font-size:min(9.4vw,38px)!important}.tn .ig-row{grid-template-columns:repeat(3,1fr)!important;margin-left:-20px;margin-right:-20px;gap:3px!important}'+
+ '.tn .sci:after{background:linear-gradient(0deg,rgba(11,10,13,.97) 34%,rgba(11,10,13,.5) 62%,rgba(11,10,13,.1) 88%)!important}'+
+ '.tn .gbar.cp{left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;border-width:1px 0 0!important;border-radius:0!important;box-shadow:none!important;padding:11px 12px calc(11px + env(safe-area-inset-bottom)) 20px!important}.tn .gbar.cp p{flex:1}.tn .gbar.cp p b s{font-size:12px!important}.tn .gbar.cp a{width:46vw;height:56px!important;font-size:17px!important}'+
+ '.tn footer{padding-bottom:130px!important}'+
+ '.tn-tab{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:.7fr 1.5fr 1fr;height:42px;background:rgba(247,245,242,.96);border-top:1px solid rgba(27,25,30,.1);border-bottom:1px solid rgba(27,25,30,.1);transition:opacity .25s,visibility .25s}.tn-tab a{position:relative;display:flex;align-items:center;justify-content:center;font:500 13px/1 '+GT+';letter-spacing:.02em;color:rgba(27,25,30,.66)!important;text-decoration:none}.tn-tab a.on{color:var(--ink)!important;font-weight:700}.tn-tab a.on:after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:2px;background:var(--pink)}.tn-tab.off{opacity:0;visibility:hidden}}'+
+/* パソコン */
+'@media (min-width:900px){.tn-tab{display:none}.tn main h2,.tn main .h2{font-size:clamp(32px,3.2vw,48px)!important}.tn .hz-head .h2{font-size:clamp(30px,3vw,44px)!important}.tn .hs-t{font-size:clamp(40px,4.6vw,76px)!important}.tn .bx.big2 span{font-size:clamp(32px,3.4vw,54px)!important}.tn .ba-head .bx.big span{font-size:clamp(30px,3vw,46px)!important}.tn h1.hx-big{left:4vw!important;right:auto!important;top:auto!important;bottom:calc(70px + 5vh + 128px)!important;transform:none!important;font-size:min(5.8vw,96px)!important}.tn .hx-main{left:4vw!important}.tn .rvw-big b{font-size:clamp(100px,13vw,200px)!important}.tn .ig .at{font-size:56px!important}.tn .gbar.cp a{height:54px!important;padding:0 34px!important}.tn .gbar.cp p b{font-size:26px!important}}';
+var s=D.createElement('style');s.textContent=c;D.head.appendChild(s);
+/* 見出しの「熱」だけ、赤オレンジのグラデ */
+if(!EN)$$('h1.hx-big span').forEach(function(e){if(e.innerHTML.indexOf('<em')<0)e.innerHTML=e.innerHTML.replace('熱','<em>熱</em>');});
+/* メニューを日本語に。スマホは、いちばん上にいるときだけ3つの切り替えを出す */
+if(!EN){var N={'top':'トップ','heat-couture':'ヒートクチュールとは','hair-milk':'商品・使い方'};$$('#hd nav a[data-nav]').forEach(function(a){if(N[a.getAttribute('data-nav')])a.textContent=N[a.getAttribute('data-nav')];});
+ var hd=$('#hd'),t=D.createElement('div');t.className='tn-tab';t.innerHTML=['top','heat-couture','hair-milk'].map(function(k){return '<a href="#'+k+'" data-k="'+k+'">'+N[k]+'</a>';}).join('');if(hd){hd.appendChild(t);var cur=function(){var v=$('main.on[data-view]');v=v?v.getAttribute('data-view'):'top';$$('a',t).forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===v);});t.classList.toggle('off',scrollY>60);};addEventListener('scroll',function(){t.classList.toggle('off',scrollY>60);},{passive:true});addEventListener('hashchange',function(){setTimeout(cur,60);});cur();}}
+/* 蛍光の黄色が焼きこまれた動画を、同じ場面のアイボリー版に */
+var v=$('.intro-ph.iv video');if(v){v.removeAttribute('poster');v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.src=B+'wind2.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+/* クチコミの注記など、暗い背景に沈んでいた文字の色は上のスタイルで直す。Instagramは本物の最新の投稿に */
+var ig=$('main[data-view="top"] .ig')||$('.ig'),row=ig&&$('.ig-row',ig);
+if(row){var at=$('.at',ig);if(at)at.textContent='@grani.beauty';
+ var go=function(){if(go.d)return;go.d=1;fetch(B+'ig.json?'+Math.floor(Date.now()/600000)).then(function(r){return r.json();}).then(function(j){if(!j||!j.length)return;row.innerHTML=j.slice(0,6).map(function(x){return '<a href="'+x.u+'" target="_blank" rel="noopener"><img src="'+B+'ig/'+x.i+'" width="480" height="640" alt="'+String(x.t||'Instagramの投稿').replace(/[<>"&]/g,'')+'" loading="lazy"></a>';}).join('');}).catch(function(){});};
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e,o){if(e.some(function(z){return z.isIntersecting;})){o.disconnect();go();}},{rootMargin:'900px 0px'}).observe(row);else go();}
+}
+
 /* ==================== 新しい見た目 ==================== */
 function g2(){
 if(window.__g2)return;window.__g2=1;
@@ -450,8 +538,8 @@ function lp(){
 /* ---------- 商品ページ ---------- */
 function item(){
  var g=$('#gxs'),buy=$('.buy',g),row=$('.ms-row',buy),pt=$('.pt',buy),one=$('a.atb.ms-one',row)||$('a.atb',row),sb=$('a.atb.ms-sub',row);
- fonts();D.body.classList.add('g2i');
- style(css+
+ fonts();D.body.classList.add('g2i');shopHead();
+ style(css+SHD+
  '.gx-ft{background:#2A2730!important}.gx-ft .gx-fl{color:#fff!important;font-weight:800!important;font-size:20px!important;text-align:left!important;letter-spacing:.02em!important}body.g2i{background:#F4F1ED!important}.g2i .gx-hd{background:#F7F5F2!important;border-bottom-color:rgba(42,39,48,.1)!important}.g2i .gx-logo{color:#2A2730!important;font-weight:800!important;font-size:20px!important}.g2i .gx-hd .gx-buy,.g2i .lfx{display:none!important}'+
  '#gxs{background:#F4F1ED!important;color:var(--ink)!important}#gxs .hw,#gxs .ki,#gxs .rv,#gxs .dt,#gxs .lnb{display:none!important}#gxs .buy>*:not(.g2-top):not(.pt):not(.pt-n):not(.ms-row):not(.g2-un){display:none!important}#gxs .gal figcaption{display:none}#gxs .buy{padding:34px 0 64px!important}'+
  '#gxs .g2-top h1{font-family:var(--mj);font-weight:500;font-size:28px;line-height:1.5;letter-spacing:.05em;font-feature-settings:"palt" 1}#gxs .g2-top .q-vl{margin-top:8px;font-size:13px;line-height:1.8;color:var(--sub)}#gxs .g2-top .q-cl{margin-top:22px;font-family:var(--gt);font-size:15px;line-height:1.95;letter-spacing:.03em}#gxs .g2-top .q-cl sup{font-size:.6em;line-height:0;vertical-align:super}#gxs .g2-top .q-nt{margin-top:4px;font-size:11px;color:var(--sub)}'+
@@ -486,20 +574,63 @@ function item(){
  bt.addEventListener('click',function(){(isSub()&&sb?sb:one).click();});
 }
 
-/* ---------- カート：合計と支払いが、1画面で見えるように ---------- */
+/* ショップ共通の上の帯：LP・公式と同じ、細い日本語のメニューにそろえる（商品ページ・カート） */
+var SHD='.gx-hd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#F7F5F2!important;border-bottom:1px solid rgba(42,39,48,.1)!important;box-shadow:none!important}.gx-hd .gx-logo{color:#2A2730!important;font-family:Montserrat,Arial,sans-serif!important;font-weight:800!important;font-size:21px!important;letter-spacing:.02em!important}.gx-hd .gx-buy{display:none!important}'+
+ '.gx-nav .gx-t{font-family:"Hiragino Sans","Noto Sans JP",sans-serif!important;font-weight:400!important;font-size:14px!important;letter-spacing:.04em!important;line-height:1.4!important;color:#2A2730!important;opacity:1!important}.gx-nav .gx-t:hover{color:#C9256F!important}.gx-ic svg{width:23px!important;height:23px!important;stroke-width:1.3!important}.gx-ic a{color:#2A2730!important}.gx-bgr i{height:1px!important;background:#2A2730!important}'+
+ '.gx-dr{background:#F7F5F2!important;padding:10px 0 60px!important;overflow:auto}.gx-hd .gx-dr a{text-align:left!important;padding:20px 24px!important;line-height:1.4!important;border-color:rgba(42,39,48,.1)!important;font-family:"Hiragino Sans","Noto Sans JP",sans-serif!important;font-weight:400!important;font-size:16px!important;letter-spacing:.04em!important;color:#2A2730!important}.gx-dr a small{display:none!important}'+
+ '@media (min-width:900px){.gx-hd .gx-logo{font-size:23px!important}}';
+function shopHead(){var N={'/':'トップ','/#heat-couture':'ヒートクチュールとは','/view/item/000000000001':'ヘアミルク','/view/news/list':'お知らせ','/view/member/mypage':'マイページ','/view/cart':'カート'};
+ $$('.gx-nav .gx-t,.gx-dr a,.gx-ft .gx-fc:first-of-type a').forEach(function(a){var h=a.getAttribute('href')||'',n=N[h]||(/email/.test(h)?'お問い合わせ':'');if(n)a.textContent=n;});}
+
+/* ---------- カート ---------- */
 function cart(){
  fonts();D.body.classList.add('g2c');
- style(css+'.gx-ft{background:#2A2730!important}.gx-ft .gx-fl{color:#fff!important;font-weight:800!important;font-size:20px!important;text-align:left!important;letter-spacing:.02em!important}body.g2c{background:#F4F1ED!important}.g2c .gx-hd{background:#F7F5F2!important;border-bottom-color:rgba(42,39,48,.1)!important}.g2c .gx-logo{color:#2A2730!important;font-weight:800!important;font-size:20px!important}.g2c .gx-hd .gx-buy,#makeshop-amazon-button-floating-widget{display:none!important}'+
- '.g2c .cart-title{display:block!important;width:auto!important;margin:28px 0 14px!important;padding:0 4px!important;text-align:left!important;border:0!important}.g2c .cart-title:before,.g2c .cart-title:after,.g2c .section-title-deco:before,.g2c .section-title-deco:after{content:none!important;display:none!important}.g2c .section-title-deco{display:block!important;margin:0!important;padding:0!important;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif!important;font-weight:500!important;font-size:26px!important;line-height:1.5!important;letter-spacing:.05em!important;color:#2A2730!important;text-align:left!important}.g2c .main-contents{padding-top:0!important}'+
- '.g2c .cart-total-price,.g2c .cart-list-price{font-family:Inter,"Helvetica Neue",Arial,sans-serif!important;font-weight:400!important;letter-spacing:0!important}.g2c .cart-list-price *{font-family:inherit!important;font-weight:400!important}.g2c .cart-list-foot{border:0!important;background:none!important;box-shadow:none!important;margin:0!important;padding:18px 4px 22px!important}.g2c .cart-total{margin:0!important;padding:0!important;border:0!important;background:none!important}.g2c .checkout-btn-wrap{margin-top:0!important;padding-top:0!important}.g2c .checkout-btn{height:58px!important;line-height:56px!important;padding:0!important;border-radius:2px!important;font-size:15px!important;font-weight:500!important;letter-spacing:.08em!important}'+
- '.g2c-w{margin:10px 0 18px!important;font-size:12.5px!important;line-height:1.7!important;text-align:center;color:#6A6570}');
- if(!$('.cart-list-item')){try{sessionStorage.removeItem('g2cart');}catch(e){}}
- var n=0;(function mv(){var ap=$('.checkout-btn-wrap [id^="amazonpay-button"]'),go=$('a.checkout-btn');if(!ap||!go){if(++n<30)setTimeout(mv,300);return;}
+ style(css+SHD+'.gx-ft{background:#2A2730!important}.gx-ft .gx-fl{color:#fff!important;font-weight:800!important;font-size:20px!important;text-align:left!important;letter-spacing:.02em!important}body.g2c{background:#F4F1ED!important;--ink:#2A2730;--sub:#6A6570;--cta:#E0247D;--ln:rgba(42,39,48,.16);--gt:"Hiragino Sans","Noto Sans JP",sans-serif;--en:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}#makeshop-amazon-button-floating-widget{display:none!important}'+
+ '.g2c .main-contents{width:auto!important;max-width:1120px!important;margin:0 auto!important;padding:0 20px 70px!important;font-family:var(--gt)!important}.g2c .main-contents *{box-sizing:border-box}'+
+ '.g2c .cart-title{display:block!important;width:auto!important;margin:30px 0 18px!important;padding:0!important;text-align:left!important;border:0!important}.g2c .cart-title:before,.g2c .cart-title:after,.g2c .section-title-deco:before,.g2c .section-title-deco:after{content:none!important;display:none!important}.g2c .section-title-deco{display:block!important;margin:0!important;padding:0!important;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif!important;font-weight:500!important;font-size:27px!important;line-height:1.5!important;letter-spacing:.05em!important;color:var(--ink)!important;text-align:left!important}'+
+ '.g2c .cart-inner-list{display:block;margin:0!important;padding:0!important;border:0!important}.g2c .cart-list-head{display:none!important}.g2c .cart-list{list-style:none;margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--ln)!important}'+
+ /* 商品の行：写真｜名前・数量｜金額 */
+ '.g2c .cart-list-item{display:grid!important;grid-template-columns:104px minmax(0,1fr) auto;grid-template-areas:"im nm nm" "im qt pr" "im dl dl";gap:6px 18px;align-items:center;width:auto!important;margin:0!important;padding:22px 0 18px!important;border:0!important;border-bottom:1px solid var(--ln)!important;background:none!important}.g2c .cart-list-info,.g2c .cart-list-wrap,.g2c .cart-list-unit-wrap{display:contents!important}'+
+ '.g2c .cart-list-image{grid-area:im;align-self:start;width:104px!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:#ECE8E2}.g2c .cart-list-image img{display:block!important;width:104px!important;height:130px!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border:0!important}'+
+ '.g2c .cart-list-detail{grid-area:nm;width:auto!important;margin:0!important;padding:0!important}.g2c .cart-list-name,.g2c .cart-list-name a{margin:0!important;font-family:var(--gt)!important;font-weight:500!important;font-size:15.5px!important;line-height:1.6!important;letter-spacing:.02em!important;color:var(--ink)!important;text-decoration:none!important}.g2c-u{margin:4px 0 0!important;font-size:13px!important;line-height:1.6!important;color:var(--sub)!important}.g2c-u s{margin-left:.6em;opacity:.8}'+
+ '.g2c .cart-list-quantity{grid-area:qt;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;margin:8px 0 0!important;padding:0!important}.g2c-q{display:flex;height:44px;border:1px solid rgba(42,39,48,.34);border-radius:3px;background:#fff;overflow:hidden}.g2c-q button{width:42px;border:0;background:none;font:300 21px/1 var(--en);color:var(--ink);cursor:pointer}.g2c-q button:disabled{color:rgba(42,39,48,.28);cursor:default}.g2c-q label{display:block!important;width:38px!important;margin:0!important;padding:0!important}.g2c-q input{display:block!important;width:38px!important;height:42px!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;font:500 17px/42px var(--en)!important;text-align:center!important;color:var(--ink)!important}.g2c .cart-quantity-btn{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;padding:0!important;border:0!important}.g2c-b{opacity:.45;pointer-events:none}'+
+ '.g2c .cart-list-price{grid-area:pr;width:auto!important;margin:8px 0 0!important;padding:0!important;text-align:right!important}.g2c .cart-list-total-price{margin:0!important;font-family:var(--en)!important;font-weight:500!important;font-size:21px!important;line-height:1.3!important;letter-spacing:-.01em!important;color:var(--ink)!important}.g2c .cart-list-unit-price{display:none!important}'+
+ '.g2c .cart-list-delete{grid-area:dl;position:static!important;width:auto!important;margin:6px 0 0!important;padding:0!important;text-align:left!important}.g2c .cart-delete-btn{position:static!important;display:inline-block!important;width:auto!important;height:auto!important;margin:0!important;padding:4px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:400 13px/1.5 var(--gt)!important;letter-spacing:.04em!important;color:var(--sub)!important;text-decoration:underline!important;text-underline-offset:3px}'+
+ /* 合計とお支払い */
+ '.g2c .cart-list-foot{display:block!important;width:auto!important;margin:22px 0 0!important;padding:22px 20px 0!important;border:0!important;border-radius:4px 4px 0 0;background:#fff!important;box-shadow:none!important}.g2c-dl{margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--ln)}.g2c-dl div{display:flex;justify-content:space-between;gap:16px;padding:4px 0;font-size:14px;line-height:1.7}.g2c-dl dt,.g2c-dl dd{margin:0}.g2c-dl dd{text-align:right;font-family:var(--en)}.g2c-dl .q-of{color:var(--cta);font-weight:700}.g2c-dl small{display:block;font-size:11.5px;color:var(--sub);line-height:1.6}'+
+ '.g2c .cart-total{display:flex!important;align-items:baseline!important;justify-content:space-between!important;float:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}.g2c .cart-total label{flex:none!important;width:auto!important;text-align:left!important;margin:0!important;font-family:var(--gt)!important;font-weight:500!important;font-size:15px!important;letter-spacing:.04em!important;color:var(--ink)!important}.g2c .cart-total label small{font-size:12px;font-weight:400;margin-left:6px;color:var(--sub)}.g2c .cart-total-price{margin:0!important;font-family:var(--en)!important;font-weight:500!important;font-size:31px!important;line-height:1.2!important;letter-spacing:-.02em!important;color:var(--ink)!important}'+
+ '.g2c .checkout-btn-wrap{display:block!important;width:auto!important;margin:0!important;padding:20px 20px 22px!important;border:0!important;border-radius:0 0 4px 4px;background:#fff!important;text-align:center}.g2c .checkout-btn{display:block!important;height:58px!important;margin:18px 0 0!important;padding:0!important;border-radius:3px!important;font-family:var(--gt)!important;font-size:15px!important;font-weight:500!important;line-height:56px!important;letter-spacing:.06em!important}.g2c-w{margin:12px 0 0!important;font-size:12.5px!important;line-height:1.7!important;text-align:center;color:var(--sub)}.g2c .cart-continue{margin:20px 0 0!important;padding:0!important}.g2c .cart-continue a{font-size:13.5px!important;color:var(--ink)!important;text-underline-offset:4px}'+
+ '.g2c-t{list-style:none;margin:26px 0 0;padding:0;font-size:13px;line-height:2;color:var(--sub)}.g2c-t b{font-weight:500;color:var(--ink);margin-right:.8em}.g2c .incart-total-item{padding:60px 0 24px!important;text-align:center!important;font-size:16px!important}.g2c .noitem-btn-wrap{text-align:center!important}'+
+ '@media (min-width:900px){.g2c .main-contents{padding:0 40px 110px!important}.g2c .cart-title{margin:56px 0 26px!important}.g2c .section-title-deco{font-size:34px!important}.g2c .cart-inner-list.g2c-on{display:grid!important;grid-template-columns:minmax(0,1fr) 384px;grid-template-rows:auto auto 1fr;gap:0 72px;align-items:start}.g2c-on .g2c-l{grid-column:1;grid-row:1/span 3}.g2c-on .cart-list-foot{grid-column:2;grid-row:1;margin:0!important;padding:28px 30px 0!important}.g2c-on .checkout-btn-wrap{grid-column:2;grid-row:2;padding:22px 30px 30px!important}'+
+  '.g2c .cart-list-item{grid-template-columns:148px minmax(0,1fr) auto;grid-template-areas:"im nm pr" "im qt pr" "im dl pr";grid-template-rows:auto auto 1fr;gap:4px 32px;padding:32px 0!important}.g2c .cart-list-image{width:148px!important}.g2c .cart-list-image img{width:148px!important;height:185px!important}.g2c .cart-list-name,.g2c .cart-list-name a{font-size:18px!important}.g2c-u{font-size:14px!important}.g2c .cart-list-price{align-self:start;margin:0!important}.g2c .cart-list-total-price{font-size:24px!important}.g2c .cart-list-quantity{margin:16px 0 0!important}.g2c .cart-list-delete{align-self:start;margin:12px 0 0!important}}');
+ shopHead();
+ var rows=$$('.cart-list-item'),yen=function(t){return parseInt(String(t||'').replace(/[^\d]/g,''),10)||0;},fmt=function(n){return '\u00a5'+String(n).replace(/\B(?=(\d{3})+$)/g,',');};
+ if(!rows.length){try{sessionStorage.removeItem('g2cart');}catch(e){}return;}
+ var box=$('.cart-inner-list');box.classList.add('g2c-on');var norm=0,off=0,sub=false;
+ rows.forEach(function(r){
+  var im=$('.cart-list-image img',r),nm=$('.cart-list-name a',r),up=yen(($('.cart-list-unit-price',r)||{}).textContent),q=$('.cart-list-quantity',r),inp=$('input',q),go=$('.cart-quantity-btn',q),del=$('.cart-delete-btn',r),isS=/定期/.test(r.textContent);
+  if(isS)sub=true;if(im&&/000000000001/.test((im.parentElement||{}).href||''))im.src=B+'cart_item.jpg';
+  if(nm)nm.innerHTML='GRANI <span style="display:inline-block">シルキーモイスト</span> <span style="display:inline-block">ヘアミルク</span>';
+  var hit=SALE&&up===2772,u=D.createElement('p');u.className='g2c-u';u.innerHTML='200ml　'+fmt(up)+(isS?'／回':'')+(hit?'<s>\u00a53,960</s>':'');var dt=$('.cart-list-detail',r);if(dt&&up)dt.insertBefore(u,$('.cart-list-name',dt).nextSibling);
+  if(del)del.textContent='削除';
+  if(!inp||!go)return;var n=yen(inp.value)||1;norm+=(hit?3960:up)*n;if(hit)off+=1188*n;
+  /* 数量：−と＋。変えたら、ショップの「変更」を代わりに押す */
+  var w=D.createElement('div');w.className='g2c-q';w.setAttribute('role','group');w.setAttribute('aria-label','数量');var a=D.createElement('button'),b=D.createElement('button');a.type=b.type='button';a.textContent='\u2212';b.textContent='+';a.setAttribute('aria-label','1つ減らす');b.setAttribute('aria-label','1つ増やす');
+  var lb=inp.closest('label')||inp;q.insertBefore(w,q.firstChild);w.appendChild(a);w.appendChild(lb);w.appendChild(b);a.disabled=n<2;inp.setAttribute('inputmode','numeric');
+  var tm=0,send=function(){clearTimeout(tm);tm=setTimeout(function(){var v=Math.max(1,yen(inp.value));inp.value=v;if(v===n)return;box.classList.add('g2c-b');go.click();setTimeout(function(){box.classList.remove('g2c-b');},8000);},650);},st=function(d){inp.value=Math.max(1,(yen(inp.value)||1)+d);a.disabled=+inp.value<2;send();};
+  a.addEventListener('click',function(){st(-1);});b.addEventListener('click',function(){st(1);});inp.addEventListener('change',send);
+ });
+ /* 合計の内訳。計算が合うときだけ出す */
+ var tp=$('.cart-total-price'),tot=yen((tp||{}).textContent),ft=$('.cart-list-foot'),lab=$('.cart-total label');if(lab)lab.innerHTML='合計<small>税込</small>';if(tp)tp.textContent=fmt(tot);$$('.cart-list-total-price').forEach(function(e){e.textContent=fmt(yen(e.textContent));});
+ if(ft){var dl=D.createElement('dl');dl.className='g2c-dl';dl.innerHTML=(off&&norm-off===tot?'<div><dt>通常価格</dt><dd>'+fmt(norm)+'</dd></div><div class="q-of"><dt>30%OFF</dt><dd>\u2212'+fmt(off)+'</dd></div>':'')+'<div><dt>送料</dt><dd>無料'+(sub?'':'<small>北海道は1,200円、沖縄は2,200円</small>')+'</dd></div>';ft.insertBefore(dl,ft.firstChild);}
+ var lw=D.createElement('div'),cl=$('.cart-list',box);lw.className='g2c-l';cl.parentNode.insertBefore(lw,cl);lw.appendChild(cl);var ul=D.createElement('ul');ul.className='g2c-t';ul.innerHTML='<li><b>会員登録</b>なしで購入できます</li><li><b>お支払い</b>Amazon Pay・カード・PayPay・後払い</li><li><b>お問い合わせ</b><a href="tel:0367210015" style="color:inherit">03-6721-0015</a></li>';(innerWidth<900?box:lw).appendChild(ul);
+ /* お支払い：Amazon Payを上、そのほかを下に */
+ var k=0;(function mv(){var ap=$('.checkout-btn-wrap [id^="amazonpay-button"]'),go=$('a.checkout-btn');if(!go)return;if(!ap){if(++k<30)setTimeout(mv,300);return;}
   var w=ap.parentElement;if(w.contains(go))w=ap;go.parentNode.insertBefore(w,go);
-  [['width','100%'],['display','flex'],['flex-direction','column'],['align-items','center']].forEach(function(k){w.style.setProperty(k[0],k[1],'important');});
-  [['width','100%'],['max-width','560px'],['height','56px']].forEach(function(k){ap.style.setProperty(k[0],k[1],'important');});
-  var t=D.createElement('p');t.className='g2c-w';t.textContent='住所もカード番号も入力なしで買えます。';w.parentNode.insertBefore(t,go);
-  go.textContent='そのほかのお支払い方法で進む';[['background','#fff'],['color','#2A2730'],['border','1px solid #2A2730'],['max-width','560px'],['margin-left','auto'],['margin-right','auto']].forEach(function(k){go.style.setProperty(k[0],k[1],'important');});
+  [['width','100%'],['display','flex'],['flex-direction','column'],['align-items','center'],['margin','0']].forEach(function(x){w.style.setProperty(x[0],x[1],'important');});
+  [['width','100%'],['max-width','none'],['height','56px']].forEach(function(x){ap.style.setProperty(x[0],x[1],'important');});
+  var t=D.createElement('p');t.className='g2c-w';t.textContent='住所もカード番号も入力なしで買えます';w.parentNode.insertBefore(t,go);
+  go.textContent='そのほかのお支払い方法で進む';[['background','#fff'],['color','#2A2730'],['border','1px solid #2A2730'],['max-width','none'],['width','100%']].forEach(function(x){go.style.setProperty(x[0],x[1],'important');});
  })();
 }
 
