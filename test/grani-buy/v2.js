@@ -62,7 +62,7 @@ var LPC='.g2-hero h1 em{font-style:normal;background:linear-gradient(95deg,#FF7A
 '.g2-ba,.g2-qa{background:#F1F0F4}.g2-why .q-ey{color:#E8FF2E}.g2-why dt i{border-color:#FF2D8F}.g2-why dl>div+div dt i{border-color:#FF7A00}'+
 '.g2-vo{background:#E8FF2E;--ln:rgba(23,22,26,.22);--sub:#3A3740}.g2-vo .q-ey{color:#17161A}'+
 '.g2-how li b{color:#FF2D8F}.g2-hero .q-rv b{font-weight:400}.g2-vo .q-sc,.g2-how li b{font-family:"Bodoni Moda","Bodoni 72",Didot,serif;font-weight:400;font-variation-settings:"opsz" 32}.g2-vo .q-sc small{font-family:var(--en);font-weight:400}'+
-'.g2-or .q-op.q-mn .q-ds,.g2b .q-t span,.g2-hd .q-bu span{color:#EA1279}';
+'.g2-or .q-op.q-mn .q-ds,.g2b .q-t span,.g2-hd .q-bu span{color:#EA1279}@media (max-width:340px){.g2b .q-t span{font-size:11px;letter-spacing:-.02em}}';
 function fonts(all){ /* 使う文字だけを読む（iPhoneは最初から入っている明朝を使う） */
  var a=D.createElement('link');a.rel='stylesheet';a.href='https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap&text='+encodeURIComponent((all?'JZabcdefghijklmnopqrstuvwxyz@':'')+'ABCDEFGHIKLMNOPQRSTUVWXY0123456789¥,.%/ ×&');D.head.appendChild(a);
  if(!/iPhone|iPad|Macintosh/.test(navigator.userAgent)){var b=D.createElement('link');b.rel='stylesheet';b.href='https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&display=swap';D.head.appendChild(b);}
