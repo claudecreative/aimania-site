@@ -37,10 +37,11 @@ if(k==='case'){const c=f.dataset;if(!c.img)return need(f,'写真を1枚選んで
 d.cases=[{img:c.img,a:c.a||'',w:c.w||'',name:c.name||'',memo:q('memo'),date:today()},...(d.cases||[])].slice(0,API?12:4);done(`「${KO.word.case}」のいちばん前に入りました。`,{to:KO.look.case[0],hit:'#jc .new a',gap:KO.look.case[1]},f)}
 if(k==='post'){if(!f.dataset.img)return need(f,'写真を1枚選んでください。');if(!q('title'))return need(f,'見出しを入れてください。');d.posts=[{img:f.dataset.img,title:q('title'),body:q('body'),date:today()},...(d.posts||[])].slice(0,API?12:3);done(`「${KO.word.post}」のいちばん前に入りました。`,{to:KO.look.post[0],hit:'#bc .np a',gap:KO.look.post[1]},f)}
 if(k==='news'){if(!q('news'))return need(f,'お知らせの文を入れてください。');d.news=q('news').replace(/\n/g,' ');done('トップページのいちばん上に出ました。',{to:'#top',hit:'#news',gap:200},f)}
-if(k==='nums'){d.nums={};$$('[data-num]',f).forEach(i=>{const v=i.value.trim();if(v&&v!==i.dataset.base)d.nums[i.dataset.num]=v});done('トップページの数字を入れかえました。',{to:KO.look.nums[0],hit:KO.look.nums[2],gap:KO.look.nums[1]})}
+if(k==='nums'){const o=d.nums||{},LN=KO.lookn||{};d.nums={};let c=[];$$('[data-num]',f).forEach(i=>{const v=i.value.trim(),n=i.dataset.num;if(v&&v!==i.dataset.base)d.nums[n]=v;if((o[n]||'')!==(d.nums[n]||''))c.push(n)});c.filter(n=>LN[n]).forEach(()=>{const t=new Date;d.nd=t.getMonth()+1+'月'+t.getDate()+'日'});const L=c.length&&c.every(n=>LN[n])?LN[c[0]]:KO.look.nums;done('トップページの数字を入れかえました。',{to:L[0],hit:L[2],gap:L[1]})}
 if(k==='text'){d.text={catch:q('catch')||KO.base.catch,sub:q('sub')||KO.base.sub};if(d.text.catch===KO.base.catch&&d.text.sub===KO.base.sub)delete d.text;done('トップページの文字を入れかえました。',{to:'#top',gap:160})}});
 /* 書いているそばから映す */
 $$('[data-p=text] textarea').forEach(t=>t.oninput=()=>send({live:1,data:{...d,text:{catch:$('[name=catch]').value||KO.base.catch,sub:$('[name=sub]').value||KO.base.sub}}}));
+$$('[data-num]').forEach(t=>t.onfocus=()=>{const L=(KO.lookn||{})[t.dataset.num]||KO.look.nums;if(!at||at.to!==L[0])send({to:L[0],gap:L[1]})});
 $$('[data-num]').forEach(t=>t.oninput=()=>{const n={};$$('[data-num]').forEach(i=>{if(i.value.trim())n[i.dataset.num]=i.value.trim()});send({live:1,data:{...d,nums:n}})});
 $$('[data-pre]').forEach(b=>b.onclick=()=>{const p=KO.pre[+b.dataset.pre];$('[name=catch]').value=p[1];$('[name=sub]').value=p[2];$('[name=catch]').oninput()});
 $('#td').onclick=async()=>{delete d.text;await save();send({data:d});go('text')};$('#nd').onclick=async()=>{delete d.news;await save();send({data:d});go('home')};
