@@ -155,7 +155,7 @@ function lp(){
 /* ---------- 商品ページ ---------- */
 function item(){
  var g=$('#gxs'),buy=$('.buy',g),row=$('.ms-row',buy),pt=$('.pt',buy),one=$('a.atb.ms-one',row)||$('a.atb',row),sb=$('a.atb.ms-sub',row);
- fonts();D.body.classList.add('g2i');shopHead();
+ fonts();D.body.classList.add('g2i');shopHead(2);
  style(css+SHD+
  '.gx-ft{background:#2A2730!important}.gx-ft .gx-fl{color:#fff!important;font-weight:800!important;font-size:20px!important;text-align:left!important;letter-spacing:.02em!important}body.g2i{background:#F4F1ED!important}.g2i .gx-hd{background:#F7F5F2!important;border-bottom-color:rgba(42,39,48,.1)!important}.g2i .gx-logo{color:#2A2730!important;font-weight:800!important;font-size:20px!important}.g2i .gx-hd .gx-buy,.g2i .lfx{display:none!important}'+
  '#gxs{background:#F4F1ED!important;color:var(--ink)!important}#gxs .hw,#gxs .ki,#gxs .rv,#gxs .dt,#gxs .lnb{display:none!important}#gxs .buy>*:not(.g2-top):not(.pt):not(.pt-n):not(.ms-row):not(.g2-un){display:none!important}#gxs .gal figcaption{display:none}#gxs .buy{padding:34px 0 64px!important}'+
@@ -192,17 +192,27 @@ function item(){
 }
 
 /* ショップ共通の上の帯：LP・公式と同じ、細い日本語のメニューにそろえる（商品ページ・カート） */
-var SHD='.gx-hd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#F7F5F2!important;border-bottom:1px solid rgba(42,39,48,.1)!important;box-shadow:none!important}.gx-hd .gx-logo{color:#2A2730!important;font-family:Montserrat,Arial,sans-serif!important;font-weight:800!important;font-size:21px!important;letter-spacing:.02em!important}.gx-hd .gx-buy{display:none!important}'+
- '.gx-nav .gx-t{font-family:"Hiragino Sans","Noto Sans JP",sans-serif!important;font-weight:400!important;font-size:14px!important;letter-spacing:.04em!important;line-height:1.4!important;color:#2A2730!important;opacity:1!important}.gx-nav .gx-t:hover{color:#C9256F!important}.gx-ic svg{width:23px!important;height:23px!important;stroke-width:1.3!important}.gx-ic a{color:#2A2730!important}.gx-bgr i{height:1px!important;background:#2A2730!important}'+
- '.gx-dr{background:#F7F5F2!important;padding:10px 0 60px!important;overflow:auto}.gx-hd .gx-dr a{text-align:left!important;padding:20px 24px!important;line-height:1.4!important;border-color:rgba(42,39,48,.1)!important;font-family:"Hiragino Sans","Noto Sans JP",sans-serif!important;font-weight:400!important;font-size:16px!important;letter-spacing:.04em!important;color:#2A2730!important}.gx-dr a small{display:none!important}'+
- '@media (min-width:900px){.gx-hd .gx-logo{font-size:23px!important}}';
-function shopHead(){var N={'/':'トップ','/#heat-couture':'ヒートクチュールとは','/view/item/000000000001':'ヘアミルク','/view/news/list':'お知らせ','/view/member/mypage':'マイページ','/view/cart':'カート'};
- $$('.gx-nav .gx-t,.gx-dr a,.gx-ft .gx-fc:first-of-type a').forEach(function(a){var h=a.getAttribute('href')||'',n=N[h]||(/email/.test(h)?'お問い合わせ':'');if(n)a.textContent=n;});}
+var SHD='.gx-hd{box-sizing:border-box;height:69px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#F7F5F2!important;border-bottom:1px solid rgba(27,25,30,.1)!important;box-shadow:none!important}.gx-hd>.gx-in,.gx-hd>.gx-dr{display:none!important}'+
+ '.gh{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 10px 0 16px}.gh a,.gh-t a{text-decoration:none!important}.gh-lg{font:900 24px/1.9 Montserrat,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.01em!important;color:#CF2C74!important}.gh-r,.gh-i{display:flex;align-items:center}.gh-n{display:none}'+
+ '.gh-i a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#1B191E!important}.gh-i a:hover{color:#CF2C74!important}.gh-i svg{display:block;width:23px;height:23px;stroke-width:1.4}'+
+ '.gh-t{position:absolute;left:0;right:0;top:68px;display:grid;grid-template-columns:.7fr 1.5fr 1fr;height:42px;background:#F7F5F2;border-top:1px solid rgba(27,25,30,.1);border-bottom:1px solid rgba(27,25,30,.1);transition:opacity .25s,visibility .25s}.gh-t.off{opacity:0;visibility:hidden}.gh-t a{position:relative;display:flex;align-items:center;justify-content:center;font:500 13px/1 "Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.02em;color:rgba(27,25,30,.66)!important}.gh-t a.on{color:#1B191E!important;font-weight:700}.gh-t a.on:after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:2px;background:#CF2C74}'+
+ '.gx-ft{background:#1B191E!important}.gx-ft .gx-fl{color:#fff!important;font-weight:900!important;font-size:34px!important;line-height:1.2!important;letter-spacing:.01em!important;text-align:left!important}'+
+ '@media (max-width:899px){body.g2i,body.g2c{padding-top:51px!important}}'+
+ '@media (min-width:900px){.gh{padding:0 52px 0 64px}.gh-t{display:none}.gh-r{gap:28px}.gh-n{display:flex;align-items:center;gap:clamp(18px,2.6vw,36px)}.gh-n a{position:relative;padding:4px 0;font:500 14px/1.9 "Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;color:#1B191E!important}.gh-n a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#CF2C74;transform:scaleX(0);transform-origin:left;transition:transform .3s}.gh-n a.on:after,.gh-n a:hover:after{transform:none}}';
+/* お店のページ（商品・カート）のヘッダーを、公式サイトのいまのヘッダーと同じ形にそろえる（志田さん 12/27 14:33） */
+function shopHead(on){var N={'/':'トップ','/#heat-couture':'ヒートクチュールとは','/view/item/000000000001':'ヘアミルク','/view/news/list':'お知らせ','/view/member/mypage':'マイページ','/view/cart':'カート'},h=$('.gx-hd');
+ $$('.gx-ft .gx-fc:first-of-type a').forEach(function(a){var u=a.getAttribute('href')||'',n=N[u]||(/email/.test(u)?'お問い合わせ':'');if(n)a.textContent=n;});
+ if(!h||$('.gh',h))return;
+ var L=[['/','トップ'],['/#heat-couture','ヒートクチュールとは'],['/#hair-milk','商品・使い方']].map(function(x,i){return '<a href="'+x[0]+'"'+(on===i?' class="on"':'')+'>'+x[1]+'</a>';}).join(''),d=D.createElement('div'),t=D.createElement('nav');
+ d.className='gh';d.innerHTML='<a class="gh-lg" href="/">GRANI</a><div class="gh-r"><nav class="gh-n" aria-label="メニュー">'+L+'</nav><div class="gh-i"></div></div>';
+ t.className='gh-t';t.setAttribute('aria-label','メニュー');t.innerHTML=L;h.appendChild(d);h.appendChild(t);
+ $$('.gx-ic a[aria-label]',h).forEach(function(a){$('.gh-i',d).appendChild(a);});
+ var f=function(){t.classList.toggle('off',scrollY>60);};addEventListener('scroll',f,{passive:true});f();}
 
 /* ---------- カート ---------- */
 function cart(){
  fonts();D.body.classList.add('g2c');
- style(css+SHD+'.gx-ft{background:#2A2730!important}.gx-ft .gx-fl{color:#fff!important;font-weight:800!important;font-size:20px!important;text-align:left!important;letter-spacing:.02em!important}body.g2c{background:#F4F1ED!important;--ink:#2A2730;--sub:#6A6570;--cta:#E0247D;--ln:rgba(42,39,48,.16);--gt:"Hiragino Sans","Noto Sans JP",sans-serif;--en:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}#makeshop-amazon-button-floating-widget{display:none!important}'+
+ style(css+SHD+'body.g2c{background:#F4F1ED!important;--ink:#2A2730;--sub:#6A6570;--cta:#E0247D;--ln:rgba(42,39,48,.16);--gt:"Hiragino Sans","Noto Sans JP",sans-serif;--en:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}#makeshop-amazon-button-floating-widget{display:none!important}'+
  '.g2c .main-contents{width:auto!important;max-width:1120px!important;margin:0 auto!important;padding:0 20px 70px!important;font-family:var(--gt)!important}.g2c .main-contents *{box-sizing:border-box}'+
  '.g2c .cart-title{display:block!important;width:auto!important;margin:30px 0 18px!important;padding:0!important;text-align:left!important;border:0!important}.g2c .cart-title:before,.g2c .cart-title:after,.g2c .section-title-deco:before,.g2c .section-title-deco:after{content:none!important;display:none!important}.g2c .section-title-deco{display:block!important;margin:0!important;padding:0!important;font-family:"Hiragino Mincho ProN","Noto Serif JP",serif!important;font-weight:500!important;font-size:27px!important;line-height:1.5!important;letter-spacing:.05em!important;color:var(--ink)!important;text-align:left!important}'+
  '.g2c .cart-inner-list{display:block;margin:0!important;padding:0!important;border:0!important}.g2c .cart-list-head{display:none!important}.g2c .cart-list{list-style:none;margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--ln)!important}'+
