@@ -1,7 +1,7 @@
 @font-face{font-family:BF;src:url(fonts/ayu500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:BF;src:url(fonts/ayu700.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:BF;src:url(fonts/ayu900.woff2) format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:BF;src:url(fonts/ayu500x.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+9FA5,U+FF0D}
-@font-face{font-family:BF;src:url(fonts/ayu700x.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+9FA5,U+FF0D}
-@font-face{font-family:BF;src:url(fonts/ayu900x.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+9FA5,U+FF0D}
+@font-face{font-family:BF;src:url(fonts/ayu500x.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+2192,U+33A5,U+9FA5}
+@font-face{font-family:BF;src:url(fonts/ayu700x.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+2192,U+33A5,U+9FA5}
+@font-face{font-family:BF;src:url(fonts/ayu900x.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+2192,U+33A5,U+9FA5}
 :root{--mc:#0E1114;--ink:#0E1114;--tc:#E3F3FB}
 :root{color-scheme:only light}
 /* 更新画面 */

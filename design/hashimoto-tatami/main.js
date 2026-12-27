@@ -56,7 +56,8 @@ FT.innerHTML=`<b>${esc(m&&(w.replace(/[\u200b\u2060]/g,'').includes(m.replace(/[
 /* 段が変わったら、題が上の帯に隠れない所まで動かす */
 const HH=()=>{const h=$('.hi')||hd;return h?h.offsetHeight:0},upto=(e,g)=>{const t=e.getBoundingClientRect().top,m=HH()+(g||16),h=g?m:Math.max(m,parseFloat(getComputedStyle(e).scrollMarginTop)||0);if(t<m||t>innerHeight*.6)scrollBy({top:t-h,behavior:RM?'auto':'smooth'})};
 const erAt=()=>$('.fb',FS[FS.length-1]).before(er);
-const go=(n,f)=>{step=n;FS.forEach((x,i)=>{x.classList.toggle('on',i===n);x.disabled=i!==n});bar.style.width=(n+1)/FS.length*100+'%';dn.hidden=true;er.hidden=true;$('.ft',fm).hidden=false;if(f){const e=$('input,select',FS[n]);e&&e.focus({preventScroll:true});upto(fm)}sel()};
+const mo=$('.mob',fm),m2=$('.op2',fm),aku=()=>{if(mo){mo.hidden=true;m2.hidden=false}};if(mo)mo.onclick=()=>{aku();const i=$('input',m2);i&&i.focus({preventScroll:true})};
+const go=(n,f)=>{step=n;if(m2&&$('input:checked',m2))aku();FS.forEach((x,i)=>{x.classList.toggle('on',i===n);x.disabled=i!==n});bar.style.width=(n+1)/FS.length*100+'%';dn.hidden=true;er.hidden=true;$('.ft',fm).hidden=false;if(f){const e=$('input,select',FS[n]);e&&e.focus({preventScroll:true});upto(fm)}sel()};
 $$('.nx',fm).forEach(b=>b.onclick=()=>go(step+1,true));$$('.bk',fm).forEach(b=>b.onclick=()=>go(dn.hidden?step-1:0,true));
 $$('input[type=radio]',fm).forEach(r=>r.addEventListener('click',e=>{const i=FS.findIndex(x=>x.contains(r));if(e.detail&&i===step&&i<FS.length-1)setTimeout(()=>step===i&&go(i+1,true),260)}));
 const ALL='まだ分からない',un=$(`[name=where][value="${ALL}"]`,fm);if(un&&un.type==='checkbox'){un.onchange=()=>{if(un.checked)$$('[name=where]',fm).forEach(x=>x.checked=x===un)};$$('[name=where]',fm).forEach(x=>x!==un&&x.addEventListener('change',()=>{if(x.checked)un.checked=false}))}
@@ -117,6 +118,12 @@ if(SHOT||RM){go(U,8,8);go(M,11,11)}else{go(U,0,0);go(M,0,0)}
 const N=$('.nk.shin');seen(U,()=>{if(!SHOT&&!RM)setTimeout(()=>go(U,0,8),250)},.6);seen(M,()=>{if(!SHOT&&!RM)setTimeout(()=>go(M,0,11),450)},.6);seen(N,()=>N.classList.add('on'),.6);
 const rep=(e,f)=>{e.addEventListener('click',f);if(matchMedia('(hover:hover)').matches)e.addEventListener('mouseenter',f)};
 rep(U,()=>{if(U.b)return;U.b=1;go(U,8,16,62,()=>setTimeout(()=>go(U,16,8,62,()=>U.b=0),900))});rep(M,()=>{if(M.b)return;M.b=1;go(M,0,11,70,()=>M.b=0)})}
+/* 畳の下の新聞：畳をめくると、昔の新聞が出てくる */
+{const S=$('#shita'),b=$('#tj'),c=$('.hko',S);let t=0;
+const hokori=()=>{if(RM)return;const x=c.getContext('2d'),r=Math.min(2,devicePixelRatio||1),W=c.width=c.clientWidth*r,H=c.height=c.clientHeight*r,P=Array.from({length:innerWidth<700?90:210},()=>({x:W*(.08+Math.random()*.84),y:H*(.2+Math.random()*.7),u:(Math.random()-.5)*2.2*r,v:(-.6-Math.random()*2.2)*r,s:(.5+Math.random()**3*2.6)*r,a:.25+Math.random()*.6,k:Math.random()*6})),t0=performance.now();const f=t=>{const p=(t-t0)/4200;x.clearRect(0,0,W,H);if(p>=1)return;for(const q of P){q.x+=q.u+Math.sin(q.k+p*9)*.4*r;q.y+=q.v;q.v*=.985;q.v+=.006*r;x.globalAlpha=q.a*Math.min(1,p*14)*(1-p);x.fillStyle='#FFF3D2';x.beginPath();x.arc(q.x,q.y,q.s,0,7);x.fill()}requestAnimationFrame(f)};requestAnimationFrame(f)};
+const go=()=>{clearTimeout(t);if(S.classList.contains('on'))return;S.classList.remove('pk');S.classList.add('on');b.setAttribute('aria-pressed','true');setTimeout(hokori,260)};
+b.onclick=go;if(SHOT||RM)S.classList.add('on');else seen(S,()=>{S.classList.add('pk');t=setTimeout(go,3600)},.5)}
+/* 新聞おわり */
 seen($('#an2'),()=>$('#an2').classList.add('on'),.45);
 /* 料金：部屋を選ぶと、畳が敷かれて、合計が出る */
 {const R=$('#rm'),C=$('.rc'),out=$('#rsn'),tx=$('#rst'),bt=$('#rsb'),s={z:'6',w:'1',k:'a'},NM={a:'国産上級',b:'国産並級',c:'中国産上質'},WK={1:'表替え',2:'新畳'};let now=0;
@@ -142,17 +149,15 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 /* あとから入る文字（会話や料金の答え）も、文節で折る */
 const WB=/(から|まで|より|ので|して|など|ください|った|れた|きた|した|[はがをにでともへや])(?=[一-龥々ァ-ヶA-Za-z0-9「（])/g,wb=n=>{if(n.nodeType===1){if(n.closest('svg,script,style,textarea,select'))return;const w=D.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(wb)}else if(n.nodeType===3&&n.data.length>6&&n.data.indexOf('\u200b')<0){const v=n.data.replace(WB,'$1\u200b');if(v!==n.data)n.data=v}};new MutationObserver(M=>M.forEach(m=>m.addedNodes.forEach(wb))).observe(D.body,{childList:true,subtree:true});wb(D.body);
 /* 文字の大きさ */
-const bg=$$('[data-big]'),bs=()=>{const v=E.classList.contains('big');bg.forEach(b=>{b.setAttribute('aria-pressed',String(v));const s=$('span',b);if(s)s.innerHTML=v?'もとの<br>大きさ':'文字を<br>大きく'});$$('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.fs==='2')===v)))};bg.forEach(b=>b.onclick=()=>{E.classList.toggle('big');ls.set('nk-big',E.classList.contains('big'));bs()});if(ls.get('nk-big'))E.classList.add('big');bs();D.addEventListener('click',e=>{if(e.target.closest('[data-fs]'))setTimeout(bs)});
+const bg=$$('[data-big]'),bs=()=>{const v=E.classList.contains('big');bg.forEach(b=>{b.setAttribute('aria-pressed',String(v));const s=$('span',b);if(s)s.textContent=v?'文字をもどす':'文字を大きく'});$$('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.fs==='2')===v)))};bg.forEach(b=>b.onclick=()=>{E.classList.toggle('big');ls.set('nk-big',E.classList.contains('big'));bs()});if(ls.get('nk-big'))E.classList.add('big');bs();D.addEventListener('click',e=>{if(e.target.closest('[data-fs]'))setTimeout(bs)});
 /* 受付時間の外では、電話のボタンに「いつからか」を出す */
-const tb=$('.rl-t span'),nowt=()=>{if(!tb)return;const x=SHOT?'':E.dataset.nw||'',t=x?x+'から':'電話する';if(tb.textContent!==t)tb.textContent=t;tb.parentElement.classList.toggle('off',!!x)};D.addEventListener('nk:now',nowt);nowt();
+const tb=$('.rl-t span'),nowt=()=>{if(!tb)return;const x=SHOT?'':E.dataset.nw||'',t=x?x+'から':'電話';if(tb.textContent!==t)tb.textContent=t;tb.parentElement.classList.toggle('off',!!x)};D.addEventListener('nk:now',nowt);nowt();
 /* メニューを開いているあいだは「閉じる」 */
 const mbt=$('.mb'),mbs=mbt&&$('span',mbt);if(mbs)new MutationObserver(()=>{const o=mbt.getAttribute('aria-expanded')==='true';mbs.textContent=o?'閉じる':'メニュー';mbt.setAttribute('aria-label',o?'閉じる':'メニュー')}).observe(mbt,{attributes:true,attributeFilter:['aria-expanded']});
 /* いま見ている所を、上のメニューに出す */
 const nv=$$('.gn>ul>li>a[href^="#"]').map(a=>[a,$(a.getAttribute('href'))]).filter(x=>x[1]);let tk=0;const spy=()=>{tk=0;let n=null,b=-1e9;const y=innerHeight*.42;nv.forEach(([a,s])=>{const r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y*.4&&r.top>b){b=r.top;n=a}});nv.forEach(([a])=>a.classList.toggle('now',a===n))};addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(spy))},{passive:true});spy();
-/* 最初の画面には同じボタンがあるので、そこを過ぎてから右のボタンを出す（パソコン） */
-const rl=$('#rl'),h1c=$('.hl1');if(rl){const up=()=>rl.classList.toggle('in-v',h1c?h1c.getBoundingClientRect().bottom<90:scrollY>innerHeight*.55);addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
-/* 右はしの帯：字にかぶる場面（data-rl="0"）のあいだは引っこめる */
-if(rl&&!SHOT&&innerWidth>=1100){const N=$$('[data-rl="0"]');if(N.length){const S=new Set,o=new IntersectionObserver(L=>{L.forEach(e=>e.isIntersecting?S.add(e.target):S.delete(e.target));E.classList.toggle('mkin',S.size>0)},{rootMargin:'-45% 0px 0px 0px'});N.forEach(x=>o.observe(x))}}
+/* 下の帯：最初の画面と、相談の区画には同じボタンがあるので、そのあいだだけ出す */
+const rl=$('#rl');if(rl){const f0=$('#fv'),c0=$('#soudan'),b0=$$('[data-bar="0"]'),up=()=>{const H=innerHeight,a=f0?f0.getBoundingClientRect().bottom:0,z=c0?c0.getBoundingClientRect().top:9e9;rl.classList.toggle('in-v',a<H*.4&&z>H*.72&&!b0.some(e=>{const r=e.getBoundingClientRect();return r.top<H*.8&&r.bottom>H*.7}))};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 /* 会話 */
 let box,bd,qs,cv,A=[],run=0,last;const wait=t=>new Promise(r=>setTimeout(r,RM?0:t));
 const el=(c,h)=>{const e=D.createElement('div');e.className=c;e.innerHTML=h;bd.append(e);bd.scrollTop=bd.scrollHeight;return e},esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
