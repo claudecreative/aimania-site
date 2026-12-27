@@ -2,6 +2,30 @@
 (function(){
 if(window.__gpay)return;window.__gpay=1;
 var D=document;
+/* 12/27：LPを早く見せる。
+   ・黒い読み込み画面を出さない
+   ・最初の写真を先に読み込む。ほかの写真は、近くまでスクロールしたら読み込む
+   ・隠してある部分（<div hidden>）の動画と写真は読み込まない */
+(function(){try{
+ var ld=D.getElementById('ld');if(ld)ld.style.setProperty('display','none','important');
+ if(!D.getElementById('order'))return;
+ var q=function(s,r){return [].slice.call((r||D).querySelectorAll(s));};
+ q('div[hidden] video').forEach(function(v){v.removeAttribute('autoplay');v.preload='none';v.removeAttribute('src');v.removeAttribute('poster');try{v.load();}catch(e){}});
+ if(!('IntersectionObserver' in window))return;
+ var top=D.querySelector('#pin-story .st-ph img'),held=[];
+ q('img').forEach(function(i){if(i===top||i.complete||!i.getAttribute('src'))return;i._s=i.getAttribute('src');i.removeAttribute('src');held.push(i);});
+ var back=function(i){if(i._s){var u=i._s;i._s=null;i.src=u;}};
+ var go=function(){if(go.d)return;go.d=1;
+  q('#pin-story .st-ph img').forEach(back);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){back(e.target);io.unobserve(e.target);}});},{rootMargin:'1200px 0px 1200px 0px'});
+  held.forEach(function(i){if(i._s&&!i.closest('div[hidden]'))io.observe(i);});
+ };
+ if(!top||top.complete)go();else{top.addEventListener('load',go);top.addEventListener('error',go);setTimeout(go,2500);}
+}catch(e){q0();}
+function q0(){[].forEach.call(D.querySelectorAll('img'),function(i){if(i._s){i.src=i._s;i._s=null;}});}
+})();
+var SP=matchMedia('(max-width:899px)').matches;
+var TUBE='https://aimania.tech/test/grani-buy/tube.webp';
 var MALL=[
  {k:'rk',n:'楽天市場',s:'GRANI 楽天市場店',u:'https://item.rakuten.co.jp/grani-beauty/grani-hm-001/'},
  {k:'az',n:'Amazon',s:'GRANI 公式ストア',u:'https://www.amazon.co.jp/dp/B0HCKTNK8C'},
@@ -56,7 +80,35 @@ var css=''+
 '@media (max-width:720px){.gm-l{grid-template-columns:1fr}.gm-l a{min-height:64px}}'+
 '.gp-note{margin:14px 0 0!important;padding:14px 16px!important}.gp-note>span{display:block!important;margin:0!important}.gp-note .tg{padding:3px 8px!important;margin:2px 0 0!important}'+
 '.gm.gmpd{margin:22px 0 6px!important}.gm.gmpd .gm-l{grid-template-columns:1fr!important;gap:8px!important}.gm.gmpd .gm-l a{min-height:58px!important;padding:12px 44px 12px 16px!important;flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:12px}.gm.gmpd .gm-l a span{margin:0!important}.gm.gmpd .gm-h{font-size:17px!important}'+
-'.gm.dk .gm-l a{border-color:transparent}.gs .gm-h,.gs .gm-d,.gs .gm-n{color:#fff}';
+'.gm.dk .gm-l a{border-color:transparent}.gs .gm-h,.gs .gm-d,.gs .gm-n{color:#fff}'+
+/* 12/27：スマホで右にはみ出していた所（30%OFFの枠と、商品ページ全体） */
+'@media (max-width:899px){#gxs{overflow-x:hidden;overflow-x:clip}#gxs .pd{grid-template-columns:minmax(0,1fr)!important}#gxs .ki-g{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;margin-left:0!important;margin-right:0!important;padding:0!important;overflow:visible!important}#gxs .ki-g>div{padding:20px 16px!important;min-width:0}.gsp.sm .gsp-in{grid-template-columns:minmax(0,1fr)!important}.gsp.sm .gsp-d span,.gsp.sm .gsp-t span{white-space:normal!important}.gsp.sm .gsp-off{font-size:58px!important}'+
+/* 12/27：LPの下のバーに、商品を出す */
+'#pin-story .st-prod .ps{display:none!important}#lpbar.gk{padding:0 10px calc(10px + env(safe-area-inset-bottom))}#lpbar.gk .in{position:relative;border-radius:26px!important;padding:10px 10px 10px 72px!important;gap:10px!important;width:100%}'+
+'#lpbar.gk .gk-t{position:absolute;left:16px;bottom:8px;height:104px;width:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45));pointer-events:none;opacity:0;transition:opacity .25s}body.jk-bar #lpbar.gk .gk-t{opacity:1}'+
+'#lpbar.gk .gb-o{display:none!important}#lpbar.gk .p{flex:1;min-width:0;margin:0!important}'+
+'#lpbar.gk .gk-n{display:block;font-family:"Noto Sans JP",sans-serif;font-size:13px;font-weight:700;line-height:1.35;color:#fff;letter-spacing:0;white-space:nowrap}'+
+'#lpbar.gk .gk-p{display:flex;align-items:baseline;gap:6px;margin-top:3px;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:25px;line-height:1;color:#E8FF2E;letter-spacing:-.02em;white-space:nowrap}'+
+'#lpbar.gk .gk-p s{font-size:13px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:0}#lpbar.gk .gk-p small{display:inline;font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:0}'+
+'#lpbar.gk .gk-l{display:block;margin-top:5px;font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:700;line-height:1.3;color:#E8FF2E;letter-spacing:0;white-space:nowrap}'+
+'#lpbar.gk a{flex:none!important;width:112px;height:62px!important;padding:0!important;border-radius:18px!important;font-size:17px!important;letter-spacing:.02em}'+
+'}@media (max-width:384px){#lpbar.gk .in{padding-left:64px!important;gap:8px!important}#lpbar.gk .gk-t{left:12px;height:98px}#lpbar.gk .gk-p{font-size:22px;gap:4px}#lpbar.gk .gk-p s{font-size:11px}#lpbar.gk .gk-p small{font-size:10px}#lpbar.gk a{width:102px;font-size:16px!important}}'+
+/* 12/27：30%OFFの帯に商品を出す（スマホ） */
+'@media (max-width:899px){section.gcp.gk2 .gcp-in{display:grid!important;grid-template-columns:104px minmax(0,1fr);gap:0 18px;align-items:center;padding:26px 20px 24px!important}'+
+'section.gcp.gk2 .gk-t{grid-row:1/span 5;grid-column:1;width:104px;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}'+
+'section.gcp.gk2 .gcp-in>*:not(.gk-t):not(a){grid-column:2}'+
+'section.gcp.gk2 .gcp-k{font-size:11px;letter-spacing:.18em;white-space:nowrap}section.gcp.gk2 .gcp-o{font-size:42px;margin-top:2px}'+
+'section.gcp.gk2 .gk-n{display:block;margin-top:8px;font-size:16px;font-weight:900;line-height:1.45;color:#fff}'+
+'section.gcp.gk2 .gcp-t{display:none}section.gcp.gk2 .gcp-p{margin-top:8px;font-size:32px;line-height:1.1;letter-spacing:-.02em}section.gcp.gk2 .gcp-p s{font-size:15px;letter-spacing:0}section.gcp.gk2 .gcp-p small{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:500;letter-spacing:0;margin-left:4px;color:rgba(255,255,255,.8)}'+
+'section.gcp.gk2 .gk-l{display:block;margin-top:6px;font-size:13px;font-weight:700;line-height:1.5;color:#E8FF2E}'+
+'section.gcp.gk2 a{grid-column:1/-1!important;margin-top:20px;height:58px;border-radius:18px;font-size:17px;background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F)!important;color:#fff!important}'+
+/* 12/27：商品ページの下に「カートに入れる」を固定 */
+'.gkb{position:fixed;left:0;right:0;bottom:0;z-index:90;padding:0 10px calc(10px + env(safe-area-inset-bottom));transform:translateY(130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none;font-family:"Noto Sans JP",sans-serif}'+
+'.gkb.on{transform:none}.gkb .in{pointer-events:auto;display:flex;align-items:center;gap:12px;background:#17161A;border-radius:26px;padding:10px 10px 10px 20px;box-shadow:0 0 0 2px #FF2D8F,0 10px 28px rgba(0,0,0,.25)}'+
+'.gkb .tx{flex:1;min-width:0;color:#fff;text-align:left}.gkb .tx b{display:block;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:25px;line-height:1;color:#E8FF2E;letter-spacing:-.02em;white-space:nowrap}.gkb .tx b s{font-size:13px;font-weight:700;color:rgba(255,255,255,.55);margin-right:6px;letter-spacing:0}.gkb .tx b small{font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:500;color:rgba(255,255,255,.8);margin-left:4px;letter-spacing:0}'+
+'.gkb .tx span{display:block;margin-top:6px;font-size:12px;font-weight:700;line-height:1.3;color:#E8FF2E;white-space:nowrap}'+
+'.gkb button{flex:none;width:164px;height:62px;border:0;border-radius:18px;background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F);color:#fff;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:17px;letter-spacing:.02em;cursor:pointer;-webkit-appearance:none}'+
+'body.gkb-has #gxs .lfx{display:none!important}}@media (max-width:384px){.gkb .in{padding-left:16px;gap:8px}.gkb .tx b{font-size:22px}.gkb .tx b s{font-size:11px;margin-right:4px}.gkb .tx b small{font-size:10px;margin-left:3px}.gkb .tx span{font-size:11.5px}.gkb button{width:148px;font-size:16px}#gxs .pt em{font-size:18px!important}}@media (max-width:440px){#gxs .pt{gap:8px!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}#gxs .pt label>span{padding-left:12px!important;padding-right:8px!important}#gxs .pt em{letter-spacing:-.03em;white-space:nowrap}#gxs .pt em s{font-size:13px!important;margin-right:3px!important}#gxs .pt em small{letter-spacing:0;font-size:10px!important;margin-left:3px!important}}@media (min-width:900px){.gkb{display:none!important}}';
 var st=D.createElement('style');st.id='gpay-css';st.textContent=css;D.head.appendChild(st);
 
 function malls(dark){var d=D.createElement('div');d.className='gm'+(dark?' dk':'');
@@ -70,18 +122,19 @@ function why(){var p=D.createElement('p');p.className='gp-why';p.textContent='Am
 
 
 function apBand(href,pd){var d=D.createElement('section');d.className='gap'+(pd?' in-pd':'');
- d.innerHTML='<div class="gap-in"><b class="pl">amazon pay</b><div><h3>公式ショップは、Amazon Payでかんたんにお買い物。</h3><ul><li>住所の入力いらず</li><li>カード番号の入力いらず</li><li>いつものAmazonアカウントで</li></ul></div>'+(href?'<a href="'+href+'">購入方法を見る \u2192</a>':'')+'</div>';return d;}
+ d.innerHTML='<div class="gap-in"><b class="pl">amazon pay</b><div><h3>公式ショップは、<span style="white-space:nowrap">Amazon Payで</span><span style="white-space:nowrap">かんたんに</span><span style="white-space:nowrap">お買い物。</span></h3><ul><li>住所の入力いらず</li><li>カード番号の入力いらず</li><li>いつものAmazonアカウントで</li></ul></div>'+(href?'<a href="'+href+'">購入方法を見る \u2192</a>':'')+'</div>';return d;}
 function barChip(){[].forEach.call(D.querySelectorAll('#lpbar .p .gb-pp, .gbar p b'),function(b){if(b.querySelector('.gb-ap'))return;var c=D.createElement('span');c.className='gb-ap';c.textContent='amazon pay';b.appendChild(c);});}
 
 
 /* 文字化け修正：トステア?? → トステア® */
-(function(){var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT,null);var n,a=[];while(n=w.nextNode()){if(n.nodeValue.indexOf('トステア??')>=0)a.push(n);}a.forEach(function(t){t.nodeValue=t.nodeValue.split('トステア??').join('トステア\u00ae');});})();
+(function(){var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT,null);var n,a=[];while(n=w.nextNode()){if(n.nodeValue.indexOf('トステア??')>=0||n.nodeValue.indexOf('?? 2026')>=0)a.push(n);}a.forEach(function(t){t.nodeValue=t.nodeValue.split('トステア??').join('トステア\u00ae').replace('?? 2026','\u00a9 2026');});})();
 
 /* LP：下の購入バーを最初の画面から出す（クリスマスの画面と、購入ボタンのある入り口では、そこを過ぎてから。注文欄では消す） */
 function firstBar(hero){
  if(D.querySelector('.gxm'))return;
- var st=D.createElement('style');st.textContent='body.jk-bar #lpbar .in{transform:none!important}@media (max-width:899px){body.jk-bar #pin-story .beat:not(.last){bottom:max(15svh,calc(120px + env(safe-area-inset-bottom)))}body.jk-bar #pin-story .st-dots{opacity:0!important}body.jk-bar #pin-story .st-sc{bottom:calc(112px + env(safe-area-inset-bottom))!important}}';D.head.appendChild(st);
- function bar(){var r=ord.getBoundingClientRect(),inO=r.top<innerHeight*.6&&r.bottom>0,past=!hero||hero.getBoundingClientRect().bottom<innerHeight*.35;D.body.classList.toggle('jk-bar',past&&!inO);}
+ var st=D.createElement('style');st.textContent='body.jk-bar #lpbar .in{transform:none!important}@media (max-width:899px){body.jk-bar #pin-story .beat:not(.last){bottom:max(15svh,calc('+(D.querySelector('#lpbar.gk')?142:120)+'px + env(safe-area-inset-bottom)))}body.jk-bar #pin-story .st-dots{opacity:0!important}body.jk-bar #pin-story .st-sc{bottom:calc(112px + env(safe-area-inset-bottom))!important}}';D.head.appendChild(st);
+ var sb=D.querySelector('section.gcp.gk2 a');
+ function bar(){var r=ord.getBoundingClientRect(),inO=r.top<innerHeight*.6&&r.bottom>0,past=!hero||hero.getBoundingClientRect().bottom<innerHeight*.35,q=sb&&sb.getBoundingClientRect(),inS=q&&q.top>60&&q.bottom<innerHeight-10;D.body.classList.toggle('jk-bar',past&&!inO&&!inS);}
  addEventListener('scroll',bar,{passive:true});bar();
 }
 
@@ -100,8 +153,25 @@ if(ord){
  var nt=ord.querySelector('.b2-nt');if(nt)nt.textContent='どのボタンも、公式オンラインショップ（grani-beauty.com）の商品ページに移動します。カートで「Amazon Pay」を選ぶと、Amazonに登録済みの住所・お支払い方法でそのまま購入できます。';
  var m=malls(true);m.style.marginTop='40px';if(buy&&buy.offsetWidth)m.style.maxWidth=buy.offsetWidth+'px';(nt||buy).parentNode.insertBefore(m,(nt||buy).nextSibling);
  var lb=D.querySelector('#lpbar a');if(lb)lb.textContent='購入する';
- var anc=D.querySelector('main section.gcp')||D.querySelector('section.hx');if(anc)anc.parentNode.insertBefore(apBand('#order'),anc.nextSibling);
- setTimeout(barChip,300);
+ var anc=D.querySelector('main section.gcp')||D.querySelector('section.hx');if(anc){var ab=apBand('#order'),aa=ab.querySelector('a');if(aa&&base){aa.textContent='Amazon Payで購入する \u2192';aa.href=addq(base,'ap');aa.addEventListener('click',function(){try{fbq('trackCustom','LPClickToShop',{plan:'appay'})}catch(e){}});}anc.parentNode.insertBefore(ab,anc.nextSibling);}
+ var sale=D.querySelector('#lpbar.gcpb');
+ if(SP)[].forEach.call(D.querySelectorAll('#pin-story .st-prod img'),function(i){i._s=null;i.src=TUBE;});
+ if(SP&&sale){ /* 30%OFFの期間だけ */
+  var lp=sale.querySelector('.p'),lin=sale.querySelector('.in');
+  if(lp&&lin){sale.className+=' gk';
+   lp.innerHTML='<span class="gk-n">洗い流さないヘアミルク</span><span class="gk-p"><s>\u00a53,960</s>\u00a52,772<small>税込</small></span><span class="gk-l">30%OFF 1/12（火）まで</span>';
+   var tb=D.createElement('img');tb.className='gk-t';tb.src=TUBE;tb.alt='';tb.width=300;tb.height=718;lin.insertBefore(tb,lin.firstChild);
+   if(lb)lb.setAttribute('data-shop','bar');
+  }
+  var strip=D.querySelector('section.gcp'),pin=D.getElementById('pin-story');
+  if(strip&&pin){strip.className+=' gk2';
+   var gi=strip.querySelector('.gcp-in'),t2=D.createElement('img');t2.className='gk-t';t2.src=TUBE;t2.alt='GRANI 洗い流さないヘアミルク';t2.width=300;t2.height=718;gi.insertBefore(t2,gi.firstChild);
+   var gp1=gi.querySelector('.gcp-p');
+   if(gp1){gp1.insertAdjacentHTML('beforeend','<small>税込</small>');gp1.insertAdjacentHTML('beforebegin','<span class="gk-n">洗い流さない<br>ヘアミルク 200ml</span>');gp1.insertAdjacentHTML('afterend','<span class="gk-l">1/12（火）23:59まで<br>公式ショップだけの価格</span>');}
+   var band=D.querySelector('section.gap');
+   pin.parentNode.insertBefore(strip,pin.nextSibling);if(band)strip.parentNode.insertBefore(band,strip.nextSibling);
+  }
+ }else setTimeout(barChip,300);
  if(base){
   firstBar(null);
   [].forEach.call(D.querySelectorAll('section.gcp a[href="#order"],.gxm .cta a[href="#order"]'),function(a){a.href=addq(base,'ap');a.addEventListener('click',function(){try{fbq('trackCustom','LPClickToShop',{plan:'band'})}catch(e){}});});
@@ -118,6 +188,23 @@ if(atb){
  row.parentNode.insertBefore(n,row.nextSibling);
  var mp=malls(false);mp.className+=' gmpd';n.parentNode.insertBefore(mp,n.nextSibling);
  try{if(/[?&]gp=ap/.test(location.search))n.style.boxShadow='0 0 0 2px #F2C200';}catch(e){}
+ if(SP&&'IntersectionObserver' in window){
+  var on30=D.querySelector('.gsp.gip'),kb=D.createElement('div');kb.className='gkb';
+  kb.innerHTML='<div class="in"><div class="tx"><b></b><span></span></div><button type="button">カートに入れる</button></div>';
+  D.body.appendChild(kb);
+  var kbP=kb.querySelector('b'),kbL=kb.querySelector('span'),kbB=kb.querySelector('button');
+  var kbSet=function(){var c=D.querySelector('.pt input:checked'),sub=c&&c.value==='sub';
+   kbP.innerHTML=sub?'\u00a53,000<small>税込／回</small>':(on30?'<s>\u00a53,960</s>\u00a52,772<small>税込</small>':'\u00a53,960<small>税込</small>');
+   kbL.textContent=sub?'定期便 毎回24%OFF':(on30?'30%OFF 1/12（火）まで':'GRANI ヘアミルク 200ml');
+   kbB.textContent=sub?'定期便で申し込む':'カートに入れる';};
+  kbSet();var ptg=D.querySelector('#gxs .pt');if(ptg)ptg.addEventListener('change',kbSet);
+  kbB.addEventListener('click',function(){var t=[].slice.call(row.querySelectorAll('a.atb')).filter(function(a){return a.offsetParent;})[0]||atb;t.click();});
+  D.body.classList.add('gkb-has');
+  var kbShow=function(v){kb.classList.toggle('on',v);};
+  [].forEach.call(D.querySelectorAll('.gx-hd a.gx-buy'),function(a){a.addEventListener('click',function(e){e.preventDefault();kbB.click();});});
+  kbShow(true);
+  new IntersectionObserver(function(es){es.forEach(function(e){kbShow(!e.isIntersecting);});},{rootMargin:'0px 0px -20px 0px'}).observe(row);
+ }
 }
 
 /* トップ（#shop の gs-card） */
@@ -135,6 +222,7 @@ if(shop&&!ord){
 
 /* カート：Amazon Pay を上に大きく、通常の手続きを下に */
 if(/\/view\/cart/.test(location.pathname)){
+ [].forEach.call(D.querySelectorAll('.gx-hd a.gx-buy'),function(x){x.style.setProperty('display','none','important');}); /* 12/27：カートでは、商品ページへ戻るだけの「購入する」を出さない */
  var tries=0;(function mv(){var ap=D.querySelector('[id^="amazonpay-button"]');var go=D.querySelector('a.checkout-btn')||[].slice.call(D.querySelectorAll('a,button,input')).find(function(e){return /お支払いへ進む/.test(e.innerText||e.value||'');});
   if(!ap||!go){if(++tries<25)setTimeout(mv,300);return;}
   var wrap=ap.parentElement;if(wrap.contains(go))wrap=ap;
