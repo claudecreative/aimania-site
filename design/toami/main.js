@@ -161,7 +161,7 @@ n.onclick=()=>{if(n.dataset.x){p.innerHTML=h0;y.hidden=false;n.textContent='い�
 $$('.su b i').forEach(e=>{const v=+e.textContent;if(RM||PV)return;seen(e,()=>{const t=performance.now(),a=v>1000?v-60:0,f=n=>{const p=cl((n-t)/1100);if(!e.isConnected)return;e.textContent=Math.round(a+(v-a)*(1-(1-p)**3));p<1?requestAnimationFrame(f):NK.data.nums&&NK.data.nums[e.dataset.n]&&(e.textContent=NK.data.nums[e.dataset.n])};f(t);requestAnimationFrame(f)},.6)});
 
 /* カテゴリー：見えたら、箱が左から順にひらく。さわると、もういちど飛び出す */
-{const U=$('#cal'),L=$$('.ct',U),ts=()=>U.style.setProperty('--tk',$('.hk',U).getBoundingClientRect().height+'px');ts();addEventListener('resize',ts);
+{const U=$('#cal'),L=$$('.ct',U);
 const chiru=(b,n)=>{const q=SP.matches?.62:1;for(let i=0;i<n;i++){const e=D.createElement('i'),a=-Math.PI/2+(Math.random()-.5)*2.6,r=(60+Math.random()*90)*q;e.className='pp';e.style.cssText=`--c:${C[i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r+20}px;--dr:${Math.random()*500-250}deg`;$('.hk',b).append(e);setTimeout(()=>e.remove(),1000)}};
 const tobu=b=>{b.classList.remove('ug1');b.classList.add('ak1','ug2');chiru(b,14);setTimeout(()=>b.classList.remove('ug2'),940)},ake=b=>{if(b.classList.contains('ak1')||b.dataset.x)return;b.dataset.x=1;b.classList.add('ug1');setTimeout(()=>{tobu(b);delete b.dataset.x},330)},mou=b=>{if(RM||b.classList.contains('ug2')||b.dataset.x)return;b.classList.contains('ak1')?tobu(b):ake(b)};
 if(SHOT||RM||PV){if(Q.get('ca')!=='0')L.forEach(b=>b.classList.add('ak1'))}else seen(U,()=>L.forEach((b,i)=>setTimeout(ake,200+i*170,b)),.3);
