@@ -116,7 +116,17 @@ var css=''+
 '.gkb .tx{flex:1;min-width:0;color:#fff;text-align:left}.gkb .tx b{display:block;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:25px;line-height:1;color:#E8FF2E;letter-spacing:-.02em;white-space:nowrap}.gkb .tx b s{font-size:13px;font-weight:700;color:rgba(255,255,255,.55);margin-right:6px;letter-spacing:0}.gkb .tx b small{font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:500;color:rgba(255,255,255,.8);margin-left:4px;letter-spacing:0}'+
 '.gkb .tx span{display:block;margin-top:6px;font-size:12px;font-weight:700;line-height:1.3;color:#E8FF2E;white-space:nowrap}'+
 '.gkb button{flex:none;width:164px;height:62px;border:0;border-radius:18px;background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F);color:#fff;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:17px;letter-spacing:.02em;cursor:pointer;-webkit-appearance:none}'+
-'body.gkb-has #gxs .lfx{display:none!important}}@media (max-width:384px){.gkb .in{padding-left:16px;gap:8px}.gkb .tx b{font-size:22px}.gkb .tx b s{font-size:11px;margin-right:4px}.gkb .tx b small{font-size:10px;margin-left:3px}.gkb .tx span{font-size:11.5px}.gkb button{width:148px;font-size:16px}#gxs .pt em{font-size:18px!important}}@media (max-width:440px){#gxs .pt{gap:8px!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}#gxs .pt label>span{padding-left:12px!important;padding-right:8px!important}#gxs .pt em{letter-spacing:-.03em;white-space:nowrap}#gxs .pt em s{font-size:13px!important;margin-right:3px!important}#gxs .pt em small{letter-spacing:0;font-size:10px!important;margin-left:3px!important}}@media (min-width:900px){.gkb{display:none!important}}.gk-s sup{font-size:.62em;font-weight:500;vertical-align:.35em;line-height:0;margin:0 .05em}';
+'body.gkb-has #gxs .lfx{display:none!important}}@media (max-width:384px){.gkb .in{padding-left:16px;gap:8px}.gkb .tx b{font-size:22px}.gkb .tx b s{font-size:11px;margin-right:4px}.gkb .tx b small{font-size:10px;margin-left:3px}.gkb .tx span{font-size:11.5px}.gkb button{width:148px;font-size:16px}#gxs .pt em{font-size:18px!important}}@media (max-width:440px){#gxs .pt{gap:8px!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}#gxs .pt label>span{padding-left:12px!important;padding-right:8px!important}#gxs .pt em{letter-spacing:-.03em;white-space:nowrap}#gxs .pt em s{font-size:13px!important;margin-right:3px!important}#gxs .pt em small{letter-spacing:0;font-size:10px!important;margin-left:3px!important}}@media (min-width:900px){.gkb{display:none!important}}.gk-s sup{font-size:.62em;font-weight:500;vertical-align:.35em;line-height:0;margin:0 .05em}'+
+/* 12/27：なぜ、熱で？（成分の説明） */
+'.gwy{background:#0B0A0E;color:#fff;font-family:"Noto Sans JP",sans-serif;text-align:left}.gwy-in{max-width:1080px;margin:0 auto;padding:38px 20px 36px}'+
+'.gwy i{display:block;font-style:normal;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:11px;line-height:1.2;letter-spacing:.3em;color:#FF2D8F}'+
+'.gwy h2{margin:10px 0 0;font-size:min(11.4vw,50px);font-weight:900;line-height:1.15;letter-spacing:-.02em;font-feature-settings:"palt" 1;color:#fff}.gwy h2 em{font-style:normal;background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F);-webkit-background-clip:text;background-clip:text;color:transparent}'+
+'.gwy-l{margin:12px 0 0;font-size:17px;font-weight:700;line-height:1.6;color:#fff}'+
+'.gwy figure{position:relative;margin:10px -6px 8px}.gwy figure:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 8px 4px #0B0A0E;pointer-events:none}.gwy dd span{display:inline-block}.gwy video{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#0B0A0E}'+
+'.gwy dl{margin:0}.gwy dl>div{padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}.gwy dt{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;line-height:1.3;color:#fff}.gwy dt b{flex:none;width:28px;height:28px;border-radius:50%;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:14px;line-height:28px;text-align:center;color:#fff}.gwy .a{background:#FF2D8F}.gwy .b{background:#FF8A1F}'+
+'.gwy dt span{margin-left:auto;font-size:13px;font-weight:700;color:rgba(255,255,255,.72);white-space:nowrap}.gwy dd{margin:8px 0 0;font-size:15px;font-weight:500;line-height:1.75;color:rgba(255,255,255,.88)}'+
+'.gwy-n{margin:4px 0 0;font-size:11px;line-height:1.7;color:rgba(255,255,255,.66)}'+
+'@media (min-width:900px){.gwy-in{display:grid;grid-template-columns:minmax(0,1fr) 460px;grid-template-rows:auto auto 1fr;column-gap:72px;align-items:start;padding:84px 24px}.gwy-h{grid-column:1;grid-row:1}.gwy figure{grid-column:2;grid-row:1/span 3;margin:0}.gwy dl{grid-column:1;grid-row:2;margin-top:28px}.gwy-n{grid-column:1;grid-row:3}}';
 var st=D.createElement('style');st.id='gpay-css';st.textContent=css;D.head.appendChild(st);
 
 function malls(dark){var d=D.createElement('div');d.className='gm'+(dark?' dk':'');
@@ -149,9 +159,26 @@ function firstBar(hero){
 /* 12/27：「洗い流さない」より「熱で、髪を補修」を前に出す（志田さん） */
 var NOTE='※熱でキューティクルを整えること';
 [['#buy p.lead','熱に反応するW成分を配合した、洗い流さないヘアミルク。','熱に反応するW成分で、髪を補修<sup>※</sup>するヘアミルク。'],
- ['p.cpj','熱を味方にする、洗い流さないヘアミルク。毎日のドライヤーを、いちばん贅沢なケアの時間に。','熱を味方に、髪を補修<sup>※</sup>するヘアミルク。毎日のドライヤーを、いちばん贅沢なケアの時間に。']].forEach(function(w){
+ ['p.cpj','熱を味方にする、洗い流さないヘアミルク。毎日のドライヤーを、いちばん贅沢なケアの時間に。','熱に反応する2つの成分で、髪を補修<sup>※</sup>するヘアミルク。毎日のドライヤーを、いちばん贅沢なケアの時間に。']].forEach(function(w){
  var e=D.querySelector(w[0]);if(!e||e.textContent.trim()!==w[1])return;
  e.className+=' gk-s';e.innerHTML=w[2]+'<small style="display:block;margin-top:4px;font-size:11px;line-height:1.5;opacity:.85">'+NOTE+'</small>';});
+
+function whyHeat(){var s=D.createElement('section');s.className='gwy';
+ s.innerHTML='<div class="gwy-in"><div class="gwy-h"><i>HOW IT WORKS</i><h2>なぜ、<em>熱で？</em></h2><p class="gwy-l">ドライヤーの熱が、<br>2つの成分のスイッチだから。</p></div>'+
+ '<figure><video muted loop playsinline preload="none" width="720" height="720" aria-label="髪の断面図。熱をあてると、成分Aが内側のすき間を補修し、成分Bが表面をなめらかにするイメージ"></video></figure>'+
+ '<dl><div><dt><b class="a">A</b>トステア\u00ae<span>髪の内側に</span></dt><dd><span>熱が加わると、</span><span>髪の中で新しい結びつきをつくり、</span><span>うねりや広がりをおさえます。</span></dd></div>'+
+ '<div><dt><b class="b">B</b>γ-ドコサラクトン<span>髪の表面に</span></dt><dd><span>植物由来。</span><span>熱をきっかけに、</span><span>髪の表面をなめらかに整え、</span><span>ツヤを与えます。</span></dd></div></dl>'+
+ '<p class="gwy-n">'+NOTE+'<br>図は、髪の断面のイメージ（模式図）です。</p></div>';
+ var v=s.querySelector('video');v.muted=true;
+ var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* 最初の写真を先に出すため、絵はページが開いてから、動画は近づいてから読む。半分見えたら最初から流す */
+ var pic=TUBE.replace('tube.webp','why.webp'),mov=TUBE.replace('tube.webp','why.mp4'),load=function(){if(!v.poster)v.poster=pic;if(!v.src&&!still){v.preload='auto';v.src=mov;}};
+ var after=function(){setTimeout(function(){v.poster=pic;},300);};if(D.readyState==='complete')after();else addEventListener('load',after);
+ if('IntersectionObserver' in window){
+  var pre=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){pre.disconnect();load();}},{rootMargin:'250px 0px'});pre.observe(v);
+  if(!still)new IntersectionObserver(function(es){if(es[es.length-1].intersectionRatio>=.5){load();var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(v.src&&!v.paused)v.pause();},{threshold:[0,.5]}).observe(v);
+ }
+ return s;}
 
 /* LP（#order） */
 var ord=D.getElementById('order');
@@ -183,7 +210,7 @@ if(ord){
    var gi=strip.querySelector('.gcp-in'),t2=D.createElement('img');t2.className='gk-t';t2.src=TUBE;t2.alt='GRANI シルキーモイスト ヘアミルク';t2.width=300;t2.height=718;gi.insertBefore(t2,gi.firstChild);
    var gp1=gi.querySelector('.gcp-p');
    if(gp1){gp1.insertAdjacentHTML('beforeend','<small>税込</small>');gp1.insertAdjacentHTML('beforebegin','<span class="gk-n">シルキーモイスト<br>ヘアミルク 200ml</span>');gp1.insertAdjacentHTML('afterend','<span class="gk-l">1/12（火）23:59まで<br>公式ショップだけの価格</span>');}
-   gi.insertAdjacentHTML('afterbegin','<div class="gk-h"><i>HEAT COUTURE</i><b><em>熱で、</em>髪を補修<sup>※</sup>。</b><span>毎日のドライヤーの熱を、ケアに変えるヘアミルク。</span></div>');
+   gi.insertAdjacentHTML('afterbegin','<div class="gk-h"><i>HEAT COUTURE</i><b><em>熱で、</em>髪を補修<sup>※</sup>。</b><span>ドライヤーの熱で、2つの補修成分が動きだす。</span></div>');
    gi.insertAdjacentHTML('beforeend','<p class="gk-f">'+NOTE+'</p>');
    var stk=pin.querySelector('.stk');if(stk)stk.insertAdjacentHTML('beforeend','<p class="gk-c">'+NOTE+'</p>');
    var band=D.querySelector('section.gap');
@@ -191,6 +218,7 @@ if(ord){
   }
  }else setTimeout(barChip,300);
  if(base){
+  var wa=(SP&&D.querySelector('section.gcp.gk2'))||D.querySelector('section.hx')||D.getElementById('pin-story');if(wa)wa.parentNode.insertBefore(whyHeat(),wa.nextSibling);
   firstBar(null);
   [].forEach.call(D.querySelectorAll('section.gcp a[href="#order"],.gxm .cta a[href="#order"]'),function(a){a.href=addq(base,'ap');a.addEventListener('click',function(){try{fbq('trackCustom','LPClickToShop',{plan:'band'})}catch(e){}});});
  }
