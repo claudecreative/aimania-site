@@ -95,9 +95,17 @@ var css=''+
 '}@media (max-width:384px){#lpbar.gk .in{padding-left:64px!important;gap:8px!important}#lpbar.gk .gk-t{left:12px;height:98px}#lpbar.gk .gk-p{font-size:22px;gap:4px}#lpbar.gk .gk-p s{font-size:11px}#lpbar.gk .gk-p small{font-size:10px}#lpbar.gk a{width:102px;font-size:16px!important}}'+
 /* 12/27：30%OFFの帯に商品を出す（スマホ） */
 '@media (max-width:899px){section.gcp.gk2 .gcp-in{display:grid!important;grid-template-columns:104px minmax(0,1fr);gap:0 18px;align-items:center;padding:26px 20px 24px!important}'+
-'section.gcp.gk2 .gk-t{grid-row:1/span 5;grid-column:1;width:104px;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}'+
-'section.gcp.gk2 .gcp-in>*:not(.gk-t):not(a){grid-column:2}'+
-'section.gcp.gk2 .gcp-k{font-size:11px;letter-spacing:.18em;white-space:nowrap}section.gcp.gk2 .gcp-o{font-size:42px;margin-top:2px}'+
+'section.gcp.gk2 .gk-t{grid-row:2/span 5;grid-column:1;width:104px;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}'+
+'section.gcp.gk2 .gcp-in>*:not(.gk-t):not(a):not(.gk-h):not(.gk-f){grid-column:2}'+
+/* 12/27：「熱で、髪を補修」を前に出す */
+'section.gcp.gk2 .gk-h{grid-column:1/-1;grid-row:1;margin:0 0 22px}section.gcp.gk2 .gk-h i{display:block;font-style:normal;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:11px;line-height:1.2;letter-spacing:.3em;color:#E8FF2E}'+
+'section.gcp.gk2 .gk-h b{display:block;margin-top:10px;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:min(11.4vw,50px);line-height:1.12;letter-spacing:-.02em;font-feature-settings:"palt" 1;white-space:nowrap;color:#fff}'+
+'section.gcp.gk2 .gk-h em{font-style:normal;background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F);-webkit-background-clip:text;background-clip:text;color:transparent}section.gcp.gk2 .gk-h sup{font-size:.34em;font-weight:500;vertical-align:super;line-height:0;margin:0 0 0 .12em}'+
+'section.gcp.gk2 .gk-h span{display:block;margin-top:10px;font-size:14px;font-weight:700;line-height:1.6;color:rgba(255,255,255,.86)}'+
+'section.gcp.gk2 .gk-f{grid-column:1/-1;margin:12px 0 0;font-size:11px;font-weight:400;line-height:1.5;color:rgba(255,255,255,.72);text-align:center}'+
+'#lpbar.gk .gk-n sup{font-size:.62em;font-weight:500;vertical-align:.35em;line-height:0;margin:0 .05em}'+
+'#pin-story .gk-c{display:none;position:absolute;left:84px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:5;margin:0;font-size:10.5px;line-height:1.3;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55)}body.jk-bar #pin-story .gk-c{display:block}'+
+'section.gcp.gk2 .gcp-k{font-size:11px;letter-spacing:.18em;white-space:nowrap}section.gcp.gk2 .gcp-o{font-size:36px;margin-top:4px}'+
 'section.gcp.gk2 .gk-n{display:block;margin-top:8px;font-size:16px;font-weight:900;line-height:1.45;color:#fff}'+
 'section.gcp.gk2 .gcp-t{display:none}section.gcp.gk2 .gcp-p{margin-top:8px;font-size:32px;line-height:1.1;letter-spacing:-.02em}section.gcp.gk2 .gcp-p s{font-size:15px;letter-spacing:0}section.gcp.gk2 .gcp-p small{font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:500;letter-spacing:0;margin-left:4px;color:rgba(255,255,255,.8)}'+
 'section.gcp.gk2 .gk-l{display:block;margin-top:6px;font-size:13px;font-weight:700;line-height:1.5;color:#E8FF2E}'+
@@ -108,7 +116,7 @@ var css=''+
 '.gkb .tx{flex:1;min-width:0;color:#fff;text-align:left}.gkb .tx b{display:block;font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:25px;line-height:1;color:#E8FF2E;letter-spacing:-.02em;white-space:nowrap}.gkb .tx b s{font-size:13px;font-weight:700;color:rgba(255,255,255,.55);margin-right:6px;letter-spacing:0}.gkb .tx b small{font-family:"Noto Sans JP",sans-serif;font-size:11px;font-weight:500;color:rgba(255,255,255,.8);margin-left:4px;letter-spacing:0}'+
 '.gkb .tx span{display:block;margin-top:6px;font-size:12px;font-weight:700;line-height:1.3;color:#E8FF2E;white-space:nowrap}'+
 '.gkb button{flex:none;width:164px;height:62px;border:0;border-radius:18px;background:linear-gradient(95deg,#FF7A00,#FF3D5A 48%,#FF2D8F);color:#fff;font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:17px;letter-spacing:.02em;cursor:pointer;-webkit-appearance:none}'+
-'body.gkb-has #gxs .lfx{display:none!important}}@media (max-width:384px){.gkb .in{padding-left:16px;gap:8px}.gkb .tx b{font-size:22px}.gkb .tx b s{font-size:11px;margin-right:4px}.gkb .tx b small{font-size:10px;margin-left:3px}.gkb .tx span{font-size:11.5px}.gkb button{width:148px;font-size:16px}#gxs .pt em{font-size:18px!important}}@media (max-width:440px){#gxs .pt{gap:8px!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}#gxs .pt label>span{padding-left:12px!important;padding-right:8px!important}#gxs .pt em{letter-spacing:-.03em;white-space:nowrap}#gxs .pt em s{font-size:13px!important;margin-right:3px!important}#gxs .pt em small{letter-spacing:0;font-size:10px!important;margin-left:3px!important}}@media (min-width:900px){.gkb{display:none!important}}';
+'body.gkb-has #gxs .lfx{display:none!important}}@media (max-width:384px){.gkb .in{padding-left:16px;gap:8px}.gkb .tx b{font-size:22px}.gkb .tx b s{font-size:11px;margin-right:4px}.gkb .tx b small{font-size:10px;margin-left:3px}.gkb .tx span{font-size:11.5px}.gkb button{width:148px;font-size:16px}#gxs .pt em{font-size:18px!important}}@media (max-width:440px){#gxs .pt{gap:8px!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}#gxs .pt label>span{padding-left:12px!important;padding-right:8px!important}#gxs .pt em{letter-spacing:-.03em;white-space:nowrap}#gxs .pt em s{font-size:13px!important;margin-right:3px!important}#gxs .pt em small{letter-spacing:0;font-size:10px!important;margin-left:3px!important}}@media (min-width:900px){.gkb{display:none!important}}.gk-s sup{font-size:.62em;font-weight:500;vertical-align:.35em;line-height:0;margin:0 .05em}';
 var st=D.createElement('style');st.id='gpay-css';st.textContent=css;D.head.appendChild(st);
 
 function malls(dark){var d=D.createElement('div');d.className='gm'+(dark?' dk':'');
@@ -138,6 +146,13 @@ function firstBar(hero){
  addEventListener('scroll',bar,{passive:true});bar();
 }
 
+/* 12/27：「洗い流さない」より「熱で、髪を補修」を前に出す（志田さん） */
+var NOTE='※熱でキューティクルを整えること';
+[['#buy p.lead','熱に反応するW成分を配合した、洗い流さないヘアミルク。','熱に反応するW成分で、髪を補修<sup>※</sup>するヘアミルク。'],
+ ['p.cpj','熱を味方にする、洗い流さないヘアミルク。毎日のドライヤーを、いちばん贅沢なケアの時間に。','熱を味方に、髪を補修<sup>※</sup>するヘアミルク。毎日のドライヤーを、いちばん贅沢なケアの時間に。']].forEach(function(w){
+ var e=D.querySelector(w[0]);if(!e||e.textContent.trim()!==w[1])return;
+ e.className+=' gk-s';e.innerHTML=w[2]+'<small style="display:block;margin-top:4px;font-size:11px;line-height:1.5;opacity:.85">'+NOTE+'</small>';});
+
 /* LP（#order） */
 var ord=D.getElementById('order');
 if(ord){
@@ -159,15 +174,18 @@ if(ord){
  if(SP&&sale){ /* 30%OFFの期間だけ */
   var lp=sale.querySelector('.p'),lin=sale.querySelector('.in');
   if(lp&&lin){sale.className+=' gk';
-   lp.innerHTML='<span class="gk-n">洗い流さないヘアミルク</span><span class="gk-p"><s>\u00a53,960</s>\u00a52,772<small>税込</small></span><span class="gk-l">30%OFF 1/12（火）まで</span>';
+   lp.innerHTML='<span class="gk-n">熱で補修<sup>※</sup>するヘアミルク</span><span class="gk-p"><s>\u00a53,960</s>\u00a52,772<small>税込</small></span><span class="gk-l">30%OFF 1/12（火）まで</span>';
    var tb=D.createElement('img');tb.className='gk-t';tb.src=TUBE;tb.alt='';tb.width=300;tb.height=718;lin.insertBefore(tb,lin.firstChild);
    if(lb)lb.setAttribute('data-shop','bar');
   }
   var strip=D.querySelector('section.gcp'),pin=D.getElementById('pin-story');
   if(strip&&pin){strip.className+=' gk2';
-   var gi=strip.querySelector('.gcp-in'),t2=D.createElement('img');t2.className='gk-t';t2.src=TUBE;t2.alt='GRANI 洗い流さないヘアミルク';t2.width=300;t2.height=718;gi.insertBefore(t2,gi.firstChild);
+   var gi=strip.querySelector('.gcp-in'),t2=D.createElement('img');t2.className='gk-t';t2.src=TUBE;t2.alt='GRANI シルキーモイスト ヘアミルク';t2.width=300;t2.height=718;gi.insertBefore(t2,gi.firstChild);
    var gp1=gi.querySelector('.gcp-p');
-   if(gp1){gp1.insertAdjacentHTML('beforeend','<small>税込</small>');gp1.insertAdjacentHTML('beforebegin','<span class="gk-n">洗い流さない<br>ヘアミルク 200ml</span>');gp1.insertAdjacentHTML('afterend','<span class="gk-l">1/12（火）23:59まで<br>公式ショップだけの価格</span>');}
+   if(gp1){gp1.insertAdjacentHTML('beforeend','<small>税込</small>');gp1.insertAdjacentHTML('beforebegin','<span class="gk-n">シルキーモイスト<br>ヘアミルク 200ml</span>');gp1.insertAdjacentHTML('afterend','<span class="gk-l">1/12（火）23:59まで<br>公式ショップだけの価格</span>');}
+   gi.insertAdjacentHTML('afterbegin','<div class="gk-h"><i>HEAT COUTURE</i><b><em>熱で、</em>髪を補修<sup>※</sup>。</b><span>毎日のドライヤーの熱を、ケアに変えるヘアミルク。</span></div>');
+   gi.insertAdjacentHTML('beforeend','<p class="gk-f">'+NOTE+'</p>');
+   var stk=pin.querySelector('.stk');if(stk)stk.insertAdjacentHTML('beforeend','<p class="gk-c">'+NOTE+'</p>');
    var band=D.querySelector('section.gap');
    pin.parentNode.insertBefore(strip,pin.nextSibling);if(band)strip.parentNode.insertBefore(band,strip.nextSibling);
   }
