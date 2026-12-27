@@ -112,7 +112,7 @@ var bf=$('#pin-ba');if(bf&&!$('.tn-film')){var fs=D.createElement('section'),sp=
  if(!still&&'IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e.some(function(z){return z.isIntersecting;})){o.disconnect();ld();}},{rootMargin:'1200px 0px'}).observe(fs);
   new IntersectionObserver(function(e){e.forEach(function(z){if(z.isIntersecting)pl();else fv.pause();});},{threshold:.15}).observe(fs);}}
 /* 蛍光の黄色が焼きこまれた動画を、同じ場面のアイボリー版に */
-var v=$('.intro-ph.iv video');if(v){v.removeAttribute('poster');v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.src=B+'wind2.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+var v=$('.intro-ph.iv video');if(v){v.removeAttribute('poster');v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.src=B+'wind3.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){});}
 /* クチコミの注記など、暗い背景に沈んでいた文字の色は上のスタイルで直す。Instagramは本物の最新の投稿に */
 var ig=$('main[data-view="top"] .ig')||$('.ig'),row=ig&&$('.ig-row',ig);
 if(row){var at=$('.at',ig);if(at)at.textContent='@grani.beauty';
