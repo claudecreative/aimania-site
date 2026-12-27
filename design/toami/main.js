@@ -123,7 +123,6 @@ let ac=null;const pon=i=>{try{ac=ac||new AudioContext;const t=ac.currentTime,o=a
 
 /* 最初の画面：棚の箱が、ひとつずつポンポンとひらく */
 const fv=$('#fv'),ph=$('#ph'),cv=$('#cv'),cf=$('#cf'),im=$('img',ph),spr=$('#spr'),BS=JSON.parse($('#base').textContent),N=BS.length,IW=2200,IH=1238;
-{let d='';const n=18;for(let i=0;i<n*2;i++){const a=i*Math.PI/n,r=i%2?82:97;d+=(i?'L':'M')+(100+r*Math.cos(a)).toFixed(1)+' '+(100+r*Math.sin(a)).toFixed(1)}$('#sprp').setAttribute('d',d+'Z')}
 /* 写真のどこを見せるか（left,top,幅,高さ。0〜1） */
 const kiri=()=>{const w=ph.clientWidth,h=ph.clientHeight,r=w/h;if(SP.matches){const H=Math.min(1,.86),W=H*IH/IW*r;return W<=1?[cl(.795-W/2,0,1-W),.10,W,H]:[0,.1,1,IW/IH/r]}const R=IW/IH;return r>R?[0,(1-R/r)*.46,1,R/r]:[1-r/R,0,r/R,1]};
 let gl,U={},T0=new Uint8Array(64*2*4),st='close',raf=0,plan=[],t0=0,ok=false,K=[0,0,1,1];
@@ -152,7 +151,7 @@ spr.onclick=()=>{if(st==='open'){clearTimeout(hiraku.t);const r=spr.getBoundingC
 if(!SHOT)kamiSize();addEventListener('resize',()=>{okuru();if(!SHOT)kamiSize()});K=kiri();const jun=hajime().then(()=>{if(SHOT&&Q.get('m')==='1'){BS.forEach((b,i)=>set(i,1,1));kaku()}if(PV)return});
 
 /* 年齢の確認（はじめの1回だけ）。「はい」で、箱がひらく */
-{const ag=$('#ag'),y=$('#agy'),n=$('#agn'),p=$('#agt'),h0=p.innerHTML;const zumi=store.get('toami-18');const mise=()=>{E.classList.add('age');ag.showModal();y.focus({preventScroll:true})};
+{const ag=$('#ag'),y=$('#agy'),n=$('#agn'),p=$('#agt'),h0=p.innerHTML;const zumi=store.get('toami-18');const mise=()=>{E.classList.add('age');ag.tabIndex=-1;ag.showModal();ag.focus({preventScroll:true})};
 if(SHOT?Q.has('age'):!PV&&!zumi)mise();ag.addEventListener('cancel',e=>e.preventDefault());
 y.onclick=()=>{store.set('toami-18',1);ag.classList.add('ak');E.classList.remove('age');setTimeout(()=>{ag.close();ag.classList.remove('ak');jun.then(()=>setTimeout(()=>{if(scrollY<innerHeight*.5&&!RM)hiraku(0,.5,.55)},260))},RM?0:760)};
 n.onclick=()=>{if(n.dataset.x){p.innerHTML=h0;y.hidden=false;n.textContent='いいえ';delete n.dataset.x;return}p.innerHTML='申し訳ありません。<b>18歳未満の方は、<br>ご覧いただけません。</b>';y.hidden=true;n.textContent='もどる';n.dataset.x=1}}
@@ -172,12 +171,12 @@ L.forEach(b=>{b.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&mou(
 if(SHOT||RM||PV){if(Q.get('ok')!=='0')o.classList.add('ak2')}else{k.size();addEventListener('resize',k.size);seen(o,()=>setTimeout(poka,300),.6)}o.onclick=()=>{if(!RM)poka()}}
 
 /* お取引の流れ：トラックが、読むのに合わせて進む */
-{const w=$('#flr'),tk=$('#trk'),L=$$('.fl ol>li'),wh=$$('.wh',tk);let now=-1,to=0,rf=0;const pose=p=>{const c=SP.matches,len=c?w.clientHeight-tk.offsetHeight-10:w.clientWidth-tk.offsetWidth;tk.style.transform=c?`translateY(${p*len}px)`:`translateX(${p*len}px)`;wh.forEach(x=>x.style.transform=`rotate(${p*len*2.6}deg)`);L.forEach((l,i)=>l.classList.toggle('on1',p>=i/4+(c?.02:.05)-.001))};
-const f=()=>{now+=(to-now)*.09;pose(now);if(Math.abs(to-now)>.001)rf=requestAnimationFrame(f);else rf=0},up=()=>{const r=w.getBoundingClientRect(),H=innerHeight;to=cl((H*.80-r.top)/(SP.matches?r.height*.94:H*.46));if(now<0)now=to;if(!rf)rf=requestAnimationFrame(f)};if(SHOT||RM||PV)pose(1);else{addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
+{const w=$('#flr'),tk=$('#trk'),L=$$('.fl ol>li'),wh=$$('.wh',tk);let now=-1,to=0,rf=0;const pose=p=>{const c=SP.matches,len=(c?$('#mch').clientWidth-10:w.clientWidth)-tk.offsetWidth;tk.style.transform=`translateX(${p*len+(c?5:0)}px)`;wh.forEach(x=>x.style.transform=`rotate(${p*len*2.6}deg)`);L.forEach((l,i)=>l.classList.toggle('on1',p>=i/4+(c?.02:.05)-.001))};
+const f=()=>{now+=(to-now)*.09;pose(now);if(Math.abs(to-now)>.001)rf=requestAnimationFrame(f);else rf=0},up=()=>{const r=w.getBoundingClientRect(),H=innerHeight;to=SP.matches?cl((H*.66-r.top-60)/(r.height-110)):cl((H*.80-r.top)/(H*.46));if(now<0)now=to;if(!rf)rf=requestAnimationFrame(f)};if(SHOT||RM||PV)pose(1);else{addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 
 /* 年表：コンベア。見えたら流れてきて、指やマウスで動かせる */
 {const w=$('#hyw'),b=$('#blt');let d=0,sx=0,sl=0,mv=0,v=0;w.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=1;mv=0;sx=e.clientX;sl=w.scrollLeft;v=0});addEventListener('pointermove',e=>{if(!d)return;const x=e.clientX-sx;if(Math.abs(x)>4)w.classList.add('nig');v=w.scrollLeft;w.scrollLeft=sl-x;v=w.scrollLeft-v});addEventListener('pointerup',()=>{if(!d)return;d=0;w.classList.remove('nig');const k=()=>{v*=.94;w.scrollLeft+=v;if(Math.abs(v)>.4)requestAnimationFrame(k)};k()});
-const L=$$('li',w);if(!SHOT&&!RM&&!PV){const o=$('ol',w);L.forEach(l=>l.style.transform='translateX(60vw)');seen(w,()=>{const t=performance.now(),far=innerWidth*.6+300,f=n=>{const p=cl((n-t)/2100),e=1-(1-p)**3;L.forEach((l,i)=>{const q=cl(p*1.0),z=(1-e)*far;l.style.transform=`translateX(${z}px)`});b.style.backgroundPositionX=(1-e)*far+'px';if(p<1)requestAnimationFrame(f);else{L.forEach(l=>l.style.transform='');b.style.backgroundPositionX='';susumu()}};requestAnimationFrame(f)},.3)}
+const L=$$('li',w),dt=$$('#hyd i'),ten=()=>{const m=w.scrollWidth-w.clientWidth,k=m<20?0:Math.round(w.scrollLeft/m*4);dt.forEach((x,i)=>x.classList.toggle('now',i===k))};ten();w.addEventListener('scroll',ten,{passive:true});if(!SHOT&&!RM&&!PV){const o=$('ol',w);L.forEach(l=>l.style.transform='translateX(60vw)');seen(w,()=>{const t=performance.now(),far=innerWidth*.6+300,f=n=>{const p=cl((n-t)/2100),e=1-(1-p)**3;L.forEach((l,i)=>{const q=cl(p*1.0),z=(1-e)*far;l.style.transform=`translateX(${z}px)`});b.style.backgroundPositionX=(1-e)*far+'px';if(p<1)requestAnimationFrame(f);else{L.forEach(l=>l.style.transform='');b.style.backgroundPositionX='';susumu()}};requestAnimationFrame(f)},.3)}
 let te=0;['pointerdown','touchstart','wheel','keydown'].forEach(n=>w.addEventListener(n,()=>te=1,{passive:true}));const susumu=(i=1)=>{if(te||i>=L.length||w.scrollWidth-w.clientWidth<30)return;setTimeout(()=>{if(te)return;const a=w.scrollLeft,z=Math.min(w.scrollWidth-w.clientWidth,L[i].offsetLeft-(w.clientWidth-L[i].offsetWidth)/2),t0=performance.now(),g=n=>{const p=cl((n-t0)/900),e=p<.5?4*p**3:1-(-2*p+2)**3/2;if(te)return;w.scrollLeft=a+(z-a)*e;p<1?requestAnimationFrame(g):susumu(i+1)};requestAnimationFrame(g)},i===1?500:1100)}}
 
 D.addEventListener('nk:data',()=>{$('#shin').hidden=!(NK.data.cases||[]).length});
