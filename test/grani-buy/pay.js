@@ -2,6 +2,9 @@
 (function(){
 if(window.__gpay)return;window.__gpay=1;
 var D=document;
+/* 12/27：新しい見た目を先に見る用。?v=2 を付けて開いた人の、そのタブだけ（?v=1 で元に戻る） */
+var V2=false;try{if(/[?&]v=2\b/.test(location.search))sessionStorage.gv='2';if(/[?&]v=1\b/.test(location.search))sessionStorage.removeItem('gv');V2=sessionStorage.gv==='2';}catch(e){V2=/[?&]v=2\b/.test(location.search);}
+if(V2&&(D.getElementById('order')||D.getElementById('gxs')||/\/view\/cart/.test(location.pathname))){var z=D.createElement('script');z.src='https://aimania.tech/test/grani-buy/v2.js?'+Math.floor(Date.now()/60000);D.head.appendChild(z);return;}
 /* 12/27：LPを早く見せる。
    ・黒い読み込み画面を出さない
    ・最初の写真を先に読み込む。ほかの写真は、近くまでスクロールしたら読み込む
