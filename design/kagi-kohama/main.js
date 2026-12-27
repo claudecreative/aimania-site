@@ -104,7 +104,7 @@ const BX=.09302,SB=.41497,BY=.12927+.0012,AR=1536/2752,TOP=.20785,F=[BX+SB*.5,BY
 const ry=u=>{const x=cl(u)*(RY.length-1),i=Math.min(RY.length-2,x|0);return mix(RY[i],RY[i+1],x-i)};
 let W=0,H=0,CM=null,st=0,c=-.05,m=0,tt=0,sun=0,drag=0,auto=0,te=0,draw=null,ac=null,ns=null,ng=null;
 const lay=()=>{W=fv.clientWidth;H=fv.clientHeight;const f=fv.getBoundingClientRect(),tb=fvi.getBoundingClientRect().bottom-f.top,ct=fvc.getBoundingClientRect().top-f.top,s=SP.matches;let z0,th0,k;
-if(s){z0=W*1.12;th0=-.50;k=[W*.535,tb+(ct-tb)*.53]}else{z0=Math.min(W*.66,(ct-tb+34)/.262);th0=-.035;k=[W*.605,tb+(ct-tb)*.66]}
+if(s){z0=W*1.12;th0=-.50;k=[W*.535,tb+(ct-tb)*.53]}else{th0=-.035;/* 文の右側にあいた所まで、鍵を大きくする */const h1=$('h1',fv).getBoundingClientRect().bottom-f.top,xr=$('.fvs').getBoundingClientRect().right-f.left,kx=W*.615,zA=Math.min(W*.66,(ct-h1+34)/.262,(kx-xr-14)/.49),zB=Math.min(W*.66,(ct-tb+34)/.262);if(zA>zB){z0=zA;k=[kx,h1+(ct-h1)*.62]}else{z0=zB;k=[W*.605,tb+(ct-tb)*.66]}}
 const PW=s?W*2.35:W,ox=s?-PW*.085:0,oy=s?tb+46-.19*PW:Math.max(H-.985*AR*PW,tb+10-.19*PW),z1=PW/SB,rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)],d=rot((F[0]-C[0])*z0,(F[1]-C[1])*z0,th0);
 CM={s0:[k[0]+d[0],k[1]+d[1]],z0,th0,s1:[ox+.5*PW,oy+.27*PW],z1,PW,ox,oy,yr:oy+.19*PW,r:z0*(s?.082:.062),ext:s?1:0};CM.k0=(tb-(s?26:34))/CM.yr;CM.k1=Math.max(1.08,CM.k0+(s?.36:.46));wh.style.setProperty('--w',CM.r*2+'px')};
 const cam=q=>{const e=ez(q);return{S:[mix(CM.s0[0],CM.s1[0],e),mix(CM.s0[1],CM.s1[1],e)],Z:Math.exp(mix(Math.log(CM.z0),Math.log(CM.z1),e)),a:mix(CM.th0,0,e)}};
