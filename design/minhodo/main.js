@@ -129,7 +129,7 @@ const ochiru=(k,o)=>new Promise(r=>{/* k番目（0から）の箱を落とす */
 const agaru=k=>new Promise(r=>{const m=spr(k);show(k);land=k;const H=yt.clientHeight,d=B[k][1]/100*H+B[k][3]/100*H+40;m.animate([{transform:'none',opacity:1},{transform:`translateY(${-d*.5}px) rotate(${(k%2?1:-1)*4}deg)`,opacity:0}],{duration:300,easing:'cubic-bezier(.3,0,.6,1)',fill:'both'}).onfinish=()=>{m.remove();r()}});
 const yama=()=>{yt.classList.remove('yama');void yt.offsetWidth;yt.classList.add('yama')};
 pl.onclick=()=>{token++;if(n>=10)return;n++;num(n);ochiru(n-1,1)};mi.onclick=()=>{token++;if(n<=1)return;n--;num(n);agaru(n)};
-num(10);yt.classList.add('man');if(SHOT){const v=Q.get('n');if(v){n=+v;show(n);num(n)}}else if(!RM&&!PV){const jun=pre();window.YTGO=async()=>{await jun;const t=++token;n=0;show(0);num(0);yn.textContent=1;await wait(250);for(let k=0;k<10;k++){if(t!==token){show(n);return}n=k+1;num(n);ochiru(k);await wait(k<1?620:210)}};if(!store.get('minho-18'))show(0),num(0),yn.textContent=1}else pre()}
+num(10);yt.classList.add('man');if(SHOT&&Q.has('age')){show(0);num(0);yn.textContent=1}else if(SHOT){const v=Q.get('n');if(v){n=+v;show(n);num(n)}}else if(!RM&&!PV){const jun=pre();window.YTGO=async()=>{await jun;const t=++token;n=0;show(0);num(0);yn.textContent=1;await wait(250);for(let k=0;k<10;k++){if(t!==token){show(n);return}n=k+1;num(n);ochiru(k);await wait(k<1?620:210)}};if(!store.get('minho-18'))show(0),num(0),yn.textContent=1}else pre()}
 
 /* 年齢の確認（はじめの1回だけ）。下からせり上がる */
 {const ag=$('#ag'),y=$('#agy'),n=$('#agn'),p=$('#agt'),h0=p.innerHTML,y0=y.textContent;const go=()=>window.YTGO&&setTimeout(window.YTGO,150);if(SHOT?Q.has('age'):!PV&&!store.get('minho-18')){ag.tabIndex=-1;ag.showModal();ag.focus({preventScroll:true})}else if(!SHOT&&!PV)go();ag.addEventListener('cancel',e=>e.preventDefault());
@@ -153,7 +153,7 @@ $('#srj').onclick=()=>{k=0;jn.showModal();go()};jn.addEventListener('close',()=>
 
 tpl.case=(c,i)=>`<li class="new" data-i="${i}" data-w="${esc(c.w)}"><a href="#shin"><figure><img src="${esc(c.img)}" alt=""></figure><small>${esc(c.a)}</small><h3>${esc(c.memo||c.w)}</h3><p class="cd">${esc(c.w)}</p><p class="kk">${ic('jo')}会員価格はログイン後に表示</p></a></li>`;
 
-/* 相談：はじめの1点が、ことんと置かれる */
-{const c=$('#cvx');if(c&&!SHOT&&!RM&&!PV){const go=()=>{if(c.classList.contains('och'))return;c.classList.remove('mada','ton');c.classList.add('och');setTimeout(()=>{c.classList.remove('och');c.classList.add('ton');setTimeout(()=>c.classList.remove('ton'),430)},560)};c.classList.add('mada');seen(c,()=>setTimeout(go,150),.5);c.addEventListener('click',go)}}
+/* 相談：ひらいた箱から、会員カードと封筒が出てくる */
+{const c=$('#cvx');if(c&&!SHOT&&!RM&&!PV){const go=()=>{c.classList.remove('mada','och');void c.offsetWidth;c.classList.add('och')};c.classList.add('mada');seen(c,()=>setTimeout(go,200),.5);c.addEventListener('click',go)}}
 })();
 
