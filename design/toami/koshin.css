@@ -1,5 +1,5 @@
 @font-face{font-family:BF;src:url(fonts/toami500.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:BF;src:url(fonts/toami700.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:BF;src:url(fonts/toami900.woff2) format("woff2");font-weight:900;font-display:swap}@font-face{font-family:NF;src:url(fonts/toamin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--mc:#0A9BE0;--ink:#14202E;--tc:#F3F5F8}
+:root{--mc:#0E3A66;--ink:#14202E;--tc:#F3F5F8}
 :root{color-scheme:only light}
 /* 更新画面 */
 :root{--o:var(--mc);--k:var(--ink);--c:var(--tc);--k7:rgba(42,42,42,.74);--ln:rgba(42,42,42,.16)}
