@@ -6,8 +6,8 @@ var D=document;
 try{var lk=D.createElement('meta');lk.name='darkreader-lock';D.head.appendChild(lk);}catch(e){}
 /* 12/27：新しい見た目（志田さんOK）。LP・商品ページ・カートは全員に。公式サイトは、志田さんのOKが出るまで、下の確認用だけ。
    ?v=1 を付けて開くと、そのタブだけ前の見た目に戻る。
-   公式サイトは、?v=2（?v=3）で「細かいところだけ直した版」（tone）、?v=4 で全面リニューアル案（提案用・公開しない）。?v=5 は、LPの冒頭を動画にした確認用。 */
-var GV='';try{var gq=/[?&]v=([12345])\b/.exec(location.search);if(gq)sessionStorage.gv=gq[1];GV=sessionStorage.gv||'';}catch(e){}
+   公式サイトは、?v=2（?v=3）で「細かいところだけ直した版」（tone）、?v=4 で全面リニューアル案（提案用・公開しない）。 */
+var GV='';try{var gq=/[?&]v=([1234])\b/.exec(location.search);if(gq)sessionStorage.gv=gq[1];GV=sessionStorage.gv||'';}catch(e){}
 var TOP=!!D.querySelector('main[data-view="top"]')&&!D.getElementById('order');
 /* 公式サイト：GIFT を消す（志田さん 12/27） */
 if(TOP){var gs=D.createElement('style');gs.textContent='#hd .gift,.dg-cta a.btn.ln:nth-of-type(3){display:none!important}';D.head.appendChild(gs);}
@@ -569,16 +569,15 @@ function wipe(){ /* ビフォーアフター：指で動かせる。見えたら
   requestAnimationFrame(function go(t){if(hand)return;if(!t0)t0=t;var d=t-t0,i=1;while(i<K.length-1&&d>K[i][0])i++;var p=Math.min(1,(d-K[i-1][0])/(K[i][0]-K[i-1][0]));p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;set(K[i-1][1]+(K[i][1]-K[i-1][1])*p);if(d<K[K.length-1][0])requestAnimationFrame(go);});},{threshold:[.6]});
  io.observe(f);
 }
-/* LPの冒頭の動画（志田さん 12/28「冒頭にムービーを置いて離脱させない」「興味をつなぐ」）。広告の続きの髪から始めて、ことばは画面の切り替わりに合わせる。動画が流れない時は、1枚目の絵と元の見出しのまま */
+/* LPの冒頭の動画（志田さん 12/28「冒頭にムービーを置いて離脱させない」「公式でつかってるのをだして」）。公式サイトと同じブランドCM。暗い出だしを後ろへ回し、顔の場面から始まる。見出しとクチコミは動画のすぐ下 */
 function opening(h){
- var ph=$('.q-ph',h),t=$('h1',h),base=t.innerHTML;h.classList.add('q-op');
- ph.innerHTML='<img src="'+B+'op.jpg" alt="ドライヤー前の、からまった髪" fetchpriority="high"><video muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" src="'+B+'op.mp4"></video>';
- style('.g2-hero.q-op .q-ph img,.g2-hero.q-op video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.g2-hero.q-op video{opacity:0;transition:opacity .3s}.g2-hero.q-op video.on{opacity:1}.g2-hero.q-op:after{background:linear-gradient(180deg,rgba(24,22,28,0) 34%,rgba(24,22,28,.72) 100%)}.g2-hero.q-op h1{min-height:2.72em;display:flex;align-items:flex-end;transition:opacity .22s}.g2-hero.q-op h1.of{opacity:0}.g2-hero.q-op h1 span{display:block}.g2-hero.q-op h1 .s{font-size:.8em;line-height:1.5}@media (min-width:900px){.g2-hero.q-op:after{display:none}}');
- var v=$('video',h),C=[[0,'<span class="s">からまる髪に、<br>ミルクをひと塗り。</span>'],[3.3,'<span class="s">ドライヤーを<br>あてるたび、</span>'],[4.93,'<span>'+base+'</span>']],n=-1;
- v.muted=true;t.setAttribute('aria-label','熱で、髪を補修※。');
- function put(i){if(i===n)return;var f=n<0;n=i;t.classList.add('of');setTimeout(function(){t.innerHTML=C[i][1];t.classList.remove('of');},f?0:190);}
- function tick(){var c=v.currentTime,i=c>=C[2][0]?2:c>=C[1][0]?1:0;if(!v.paused)put(i);requestAnimationFrame(tick);}
- v.addEventListener('playing',function(){if(!v.classList.contains('on')){v.classList.add('on');tick();}});
+ var ph=$('.q-ph',h),tx=$('.q-tx',h),mq=matchMedia('(max-width:899px)'),n=function(){return B+'lpcm_'+(mq.matches?'sp':'pc');};
+ h.classList.add('q-op');var bx=D.createElement('section');bx.className='g2-op';bx.appendChild(tx);h.parentNode.insertBefore(bx,h.nextSibling);
+ ph.innerHTML='<img src="'+n()+'.jpg" alt="GRANI ブランドCM" fetchpriority="high"><video muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" src="'+n()+'.mp4"></video>';
+ style('.g2-hero.q-op{background:#0b090a;height:calc(100svh - 60px - 80px - env(safe-area-inset-bottom));min-height:400px;max-height:800px}.g2-hero.q-op:after{display:none}.g2-hero.q-op .q-ph{position:absolute;inset:0}.g2-hero.q-op .q-ph img,.g2-hero.q-op video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 66%}.g2-hero.q-op video{opacity:0;transition:opacity .3s}.g2-hero.q-op video.on{opacity:1}'+
+ '.g2-op{padding:44px 26px 46px;background:#F1F0F4;color:var(--ink)}.g2-op h1{font-size:min(11.6vw,54px);line-height:1.36}.g2-op h1 em{font-style:normal;background:linear-gradient(95deg,#FF7A00,#FF3D5A 50%,#FF2D8F);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}.g2-op .q-sb{margin-top:12px;font-size:15px;letter-spacing:.06em}.g2-op .q-nt{margin-top:8px;color:var(--sub)}.g2-op .q-rv{display:flex;align-items:baseline;gap:7px;margin:20px 0 0;padding:0;border:0;background:none;color:inherit;font-family:inherit;font-size:13px;line-height:1;white-space:nowrap;cursor:pointer}.g2-op .q-rv b{font-family:var(--en);font-weight:400;font-size:30px;color:#FF2D8F}.g2-op .q-rv i{font-family:var(--en);font-style:normal;margin-right:5px}'+
+ '@media (min-width:900px){.g2-hero.q-op{height:calc(100vh - 72px);max-height:none;aspect-ratio:auto}.g2-hero.q-op .q-ph{left:0}.g2-hero.q-op .q-ph img,.g2-hero.q-op video{object-position:50% 50%}.g2-op{padding:72px 7vw;text-align:center}.g2-op h1 br{display:none}.g2-op h1{font-size:min(5vw,76px)}.g2-op .q-rv{justify-content:center;margin:26px auto 0;font-size:14px}}');
+ var v=$('video',h);v.muted=true;v.addEventListener('playing',function(){v.classList.add('on');});
  function go(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
  go();['touchstart','click','scroll'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});
  if('IntersectionObserver' in window)new IntersectionObserver(function(x){x[0].isIntersecting?go():v.pause();},{threshold:.1}).observe(h);
@@ -626,7 +625,7 @@ function lp(){
  bar($$('.g2 .q-bt[data-g2]'),'<p class="q-t"><b>\u00a5'+PR+'<small>税込</small></b><span>'+(SALE?'30%OFF　1/12（火）まで':'GRANI ヘアミルク 200ml')+'</span></p><button type="button" class="q-bt" data-g2="bar">購入する</button>');
  $$('[data-g2]').forEach(function(b){b.addEventListener('click',function(){ev('LPClickToShop',{plan:b.getAttribute('data-g2')});toCart(b);});});
  $$('[data-g2sub]').forEach(function(a){a.addEventListener('click',function(){ev('LPClickToShop',{plan:'sub'});});});
- if(GV==='5')opening($('.g2-hero'));else slides($('.g2-hero'));wipe();clip($('.g2-hero img'));var rvb=$('.g2-hero .q-rv');if(rvb)rvb.addEventListener('click',function(){var t=$('.g2-vo');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-20,behavior:'smooth'});});
+ opening($('.g2-hero'));wipe();clip($('.g2-hero img'));var rvb=$('.g2 .q-rv');if(rvb)rvb.addEventListener('click',function(){var t=$('.g2-vo');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-20,behavior:'smooth'});});
  $$('.lpft .cp span').forEach(function(s){s.textContent=s.textContent.replace('?? 2026','\u00a9 2026');});
 }
 
