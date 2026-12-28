@@ -38,9 +38,9 @@ $$('.rv').forEach(e=>SHOT||PV?e.classList.add('on'):io.observe(e));
 const seen=(e,f,th=.35)=>e&&(SHOT?f():new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:th}).observe(e));
 
 /* 見くらべ（施工前と施工後） */
-const compare=x=>{const r=$('input',x),l=$('.bl.l',x),q=$('.bl.r',x);let used=false;const set=v=>{x.style.setProperty('--x',v+'%');if(l)l.style.opacity=v<18?0:1;if(q)q.style.opacity=v>82?0:1};
+const compare=x=>{const r=$('input',x),l=$('.bl.l',x),q=$('.bl.r',x);let used=false;const X0=+x.dataset.x||50,set=v=>{x.style.setProperty('--x',v+'%');if(l)l.style.opacity=v<18?0:1;if(q)q.style.opacity=v>82?0:1};
 r.addEventListener('input',()=>{used=true;set(+r.value)});x.addEventListener('pointerdown',e=>{used=true;const m=v=>{const b=x.getBoundingClientRect();r.value=Math.max(0,Math.min(100,(v.clientX-b.left)/b.width*100));set(+r.value)};if(e.pointerType==='mouse'){m(e);const u=()=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u)};addEventListener('pointermove',m);addEventListener('pointerup',u)}});
-const sway=()=>{if(RM)return;used=false;const t0=performance.now(),K=[50,80,24,50],f=t=>{if(used)return;const p=Math.min(1,(t-t0)/2600),q=p*3,i=Math.min(2,q|0),u=q-i;set(K[i]+(K[i+1]-K[i])*u*u*(3-2*u));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};x.sway=()=>{r.value=50;set(50);sway()};set(50);seen(x,()=>setTimeout(sway,300),.5)};
+const sway=()=>{if(RM)return;used=false;const t0=performance.now(),K=[X0,80,24,X0],f=t=>{if(used)return;const p=Math.min(1,(t-t0)/2600),q=p*3,i=Math.min(2,q|0),u=q-i;set(K[i]+(K[i+1]-K[i])*u*u*(3-2*u));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};x.sway=()=>{r.value=X0;set(X0);sway()};r.value=X0;set(X0);seen(x,()=>setTimeout(sway,300),.5)};
 $$('.ba').forEach(compare);
 
 /* 切りかえ：data-tabs="名前" の中の button[data-k] と、[data-pane="名前:キー"] */
@@ -108,33 +108,35 @@ const kiri=(w,h,R,px,py)=>{const r=w/h;return r>R?[0,(1-R/r)*py,1,R/r]:[(1-r/R)*
 
 /* 最初の画面：手を置いた所から、天板と扉の素材が波のように変わる。星は「見て・さわって・決められる」の順に点く */
 {const ph=$('#ph'),cv=$('#cv'),so=$('#so'),bt=$$('button',so),st=$$('#hsr svg');let gl,U,T={},K,cur='a',nx='',raf=0,t0=0,O=[.5,.5],ok=false,user=0,sp=null,tm=[];
-const HAND={pc:[.605,.545],sp:[.36,.53]},LAMP={pc:[.62,.10],sp:[.40,.06]};
+const HAND={pc:[.775,.51],sp:[.61,.50]},LAMP={pc:[.69,.19],sp:[.45,.17]};
 const hosi=n=>st.forEach((s,i)=>s.classList.toggle('on1',i<n));
 const FS='precision highp float;varying vec2 u;uniform sampler2D A,B;uniform float p,R;uniform vec2 O;float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}void main(){vec2 d=(u-O)*vec2(R,1.);d.y*=1.28;float L=length(d),r=L+(n(u*vec2(R,1.)*4.)-.5)*.20+(n(u*vec2(R,1.)*13.)-.5)*.05,e=p*2.35-.06-r,m=smoothstep(0.,.045,e),g=exp(-pow((e-.012)/.05,2.)),g2=exp(-pow((e-.16)/.05,2.))*.45;vec2 q=u-(d/(L+1e-4))/vec2(R,1.)*(g+g2)*.016*(1.-p*.6);vec3 c=mix(texture2D(A,q).rgb,texture2D(B,q).rgb,m);c+=vec3(1.,.90,.62)*(g*.20+g2*.12)*(1.-p*.7);gl_FragColor=vec4(c,1.);}';
-const lay=()=>{const d=Math.min(2,devicePixelRatio||1),c=SP.matches,R=c?1100/987:2000/1125,w=ph.clientWidth,h=ph.clientHeight;K=kiri(w,h,R,.5,c?.5:.6);cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(U('k'),...K);gl.uniform1f(U('R'),R)};
+const lay=()=>{const d=Math.min(2,devicePixelRatio||1),c=SP.matches,R=c?1100/1058:2000/1125,w=ph.clientWidth,h=ph.clientHeight;K=kiri(w,h,R,c?.5:1,c?.40:.72);cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(U('k'),...K);gl.uniform1f(U('R'),R)};
 const bind=(i,k)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,T[k])};
 const kaku=p=>{bind(0,cur);bind(1,nx||cur);gl.uniform1f(U('p'),p);gl.uniform2f(U('O'),...O);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
 const loop=now=>{const x=cl((now-t0)/1500),p=1-(1-x)**2;kaku(p);if(x<1)raf=requestAnimationFrame(loop);else{raf=0;cur=nx;nx='';kaku(0);if(go.q){const q=go.q;go.q=null;go(...q)}}};
-const go=(k,o)=>{if(!ok||k===cur&&!nx)return;if(nx){go.q=[k,o];return}nx=k;O=o||HAND[SP.matches?'sp':'pc'];bt.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));t0=performance.now();if(!raf)raf=requestAnimationFrame(loop)};
+const go=(k,o)=>{if(!ok||k===cur&&!nx)return;if(nx){go.q=[k,o];return}$('#fv').classList.toggle('yoru',k==='d');nx=k;O=o||HAND[SP.matches?'sp':'pc'];bt.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));t0=performance.now();if(!raf)raf=requestAnimationFrame(loop)};
 const naka=async()=>{const c=SP.matches,n=c?'hs':'he';if(sp===n)return;sp=n;const L=await Promise.all([...'abcd'].map(k=>yomu(`img/${n}_${k}.webp`)));[...'abcd'].forEach((k,i)=>{T[k]=tex(gl,0,L[i])})};
 const auto=()=>{hosi(0);const S=(t,f)=>tm.push(setTimeout(()=>user||f(),t));S(500,()=>hosi(1));S(1500,()=>{hosi(2);go('b')});S(3700,()=>go('c'));S(5900,()=>{hosi(3);go('d',LAMP[SP.matches?'sp':'pc'])});S(10800,()=>go('a'))};
 if(SHOT||RM||PV)hosi(3);
 if(!SHOT)(async()=>{gl=GL(cv);if(!gl||!(U=GLP(gl,FS))){hosi(3);return}try{await naka()}catch(e){hosi(3);return}gl.uniform1i(U('A'),0);gl.uniform1i(U('B'),1);ok=true;lay();kaku(0);cv.classList.add('ok1');if(!RM&&!PV&&scrollY<innerHeight*.6)auto();else hosi(3);addEventListener('resize',async()=>{await naka();lay();kaku(0)})})();
-const te=()=>{user=1;tm.forEach(clearTimeout);hosi(3)};
+const te=()=>{user=1;$('#hamon').classList.add('ow');tm.forEach(clearTimeout);hosi(3)};
 bt.forEach(b=>b.onclick=()=>{te();go(b.dataset.k,b.dataset.k==='d'?LAMP[SP.matches?'sp':'pc']:null)});
 /* さわった所から変わる */
 let dn=null;cv.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY]});cv.addEventListener('click',e=>{if(!ok||dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>10)return;te();const r=cv.getBoundingClientRect(),o=[K[0]+(e.clientX-r.left)/r.width*K[2],K[1]+(e.clientY-r.top)/r.height*K[3]],J=['a','b','c'];go(J[(J.indexOf(nx||cur)+1)%3],o)})}
 
 /* 1万の家の明かり：家が1軒ずつ点くのと同じ数だけ、数字が増える */
 {const f=$('#mcp'),cv=$('#mcv'),nm=$('#mcn'),KZ=JSON.parse($('#kazu').textContent);let gl,U,ok=false,done=0,sp=null;const TO=()=>nm.textContent.replace(/[^0-9]/g,'');
-const FS='precision highp float;varying vec2 u;uniform sampler2D A,B,J;uniform float t;void main(){float j=(texture2D(J,u).r*255.-4.)/250.;float m=smoothstep(0.,.02,t*1.04-j);vec3 a=texture2D(A,u).rgb,b=texture2D(B,u).rgb;float g=exp(-pow((t*1.04-j-.02)/.03,2.));gl_FragColor=vec4(mix(a,b,m)+max(b-a,0.)*g*.35*step(t,.999),1.);}';
-const lay=()=>{const d=Math.min(2,devicePixelRatio||1),R=SP.matches?900/1476:2;cv.width=Math.round(f.clientWidth*d);cv.height=Math.round(f.clientHeight*d);gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(U('k'),...kiri(cv.width,cv.height,R,.5,0))};
+const FS='precision highp float;varying vec2 u;uniform sampler2D A,B,J;uniform float t;uniform vec2 Z;void main(){float m=0.,g=0.,w=0.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 o=vec2(float(x),float(y));float q=exp(-dot(o,o)/3.2),j=(texture2D(J,u+o*Z).r*255.-4.)/250.;m+=q*smoothstep(0.,.02,t*1.04-j);g+=q*exp(-pow((t*1.04-j-.02)/.03,2.));w+=q;}m/=w;g/=w;vec3 a=texture2D(A,u).rgb,b=texture2D(B,u).rgb;gl_FragColor=vec4(mix(a,b,m)+max(b-a,0.)*g*.35*step(t,.999),1.);}';
+const lay=()=>{const d=Math.min(2,devicePixelRatio||1),R=SP.matches?900/1896:2000/1073;cv.width=Math.round(f.clientWidth*d);cv.height=Math.round(f.clientHeight*d);gl.viewport(0,0,cv.width,cv.height);gl.uniform4f(U('k'),...kiri(cv.width,cv.height,R,.5,1))};
 const kaku=t=>{gl.uniform1f(U('t'),t);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
-const naka=async()=>{const n=SP.matches?'ns':'np';if(sp===n)return;sp=n;const L=await Promise.all([yomu(`img/${n}_off.webp`),yomu(`img/${n}_on.webp`),yomu(`img/${n}_jun.png`)]);L.forEach((m,i)=>tex(gl,i,m,i===2));['A','B','J'].forEach((k,i)=>gl.uniform1i(U(k),i))};
+const naka=async()=>{const n=SP.matches?'ns':'np';if(sp===n)return;sp=n;const L=await Promise.all([yomu(`img/${n}_off.webp`),yomu(`img/${n}_on.webp`),yomu(`img/${n}_jun.png`)]);L.forEach((m,i)=>tex(gl,i,m,i===2));['A','B','J'].forEach((k,i)=>gl.uniform1i(U(k),i));gl.uniform2f(U('Z'),1/L[2].width,1/L[2].height)};
 const kazu=t=>{const k=KZ[SP.matches?'sp':'pc'],x=cl(t)*64,i=Math.min(63,x|0);return mix(k[i],k[i+1],x-i)};
-const run=()=>{if(done)return;done=1;const goal=TO(),same=goal==='10000',t0=performance.now(),L=nm.textContent;const g=now=>{const x=cl((now-t0)/4200),t=x<.5?2*x*x:1-(-2*x+2)**2/2;kaku(t);nm.textContent=x>=1?L:Math.round(kazu(t)*(same?1:goal/10000)).toLocaleString('en-US');if(x<1)requestAnimationFrame(g)};requestAnimationFrame(g)};
+const run=()=>{if(done)return;done=1;const goal=TO(),same=goal==='10000',t0=performance.now(),L=nm.textContent;const g=now=>{const x=cl((now-t0)/3400),t=x<.55?x**3*3.2:1-(1-x)**2*2.31;kaku(t);nm.textContent=x>=1?L:Math.round(kazu(t)*(same?1:goal/10000)).toLocaleString('en-US');if(x<1)requestAnimationFrame(g);else $('#tugi').classList.add('on1')};requestAnimationFrame(g)};if(SHOT||RM||PV)$('#tugi').classList.add('on1');
 if(!SHOT)new IntersectionObserver(async(x,o)=>{if(!x[0].isIntersecting)return;o.disconnect();gl=GL(cv);if(!gl||!(U=GLP(gl,FS)))return;try{await naka()}catch(e){return}lay();ok=true;const st=!RM&&!PV;kaku(st?0:1);cv.classList.add('ok1');if(st)seen(f,()=>setTimeout(run,250),.45);addEventListener('resize',async()=>{await naka();lay();kaku(done||!st?1:0)})},{rootMargin:'700px'}).observe(f)}
 
+/* 流れ：進むたびに、窓の明かりが1つずつふえる。ショールームの写真も、見えたら明かりが点く */
+{const e=$('.ng ol');if(SHOT||PV||RM)e.classList.add('on1');else seen(e,()=>e.classList.add('on1'),.4);$$('.shl>li').forEach((l,i)=>{if(SHOT||PV||RM)l.classList.add('tk');else seen(l,()=>setTimeout(()=>l.classList.add('tk'),i*260),.25)});$$('.sn1,#kura').forEach(l=>{if(SHOT||PV||RM)l.classList.add('tk');else seen(l,()=>setTimeout(()=>l.classList.add('tk'),200),.5)})}
 /* メニュー：家の部屋に、明かりが順に点く */
 {const e=$('#ie1');if(SHOT||PV||RM)e.classList.add('on1');else seen(e,()=>e.classList.add('on1'),.42)}
 
@@ -143,6 +145,8 @@ if(!SHOT)new IntersectionObserver(async(x,o)=>{if(!x[0].isIntersecting)return;o.
 p.onclick=()=>l.scrollBy({left:-W(),behavior:RM?'auto':'smooth'});n.onclick=()=>l.scrollBy({left:W(),behavior:RM?'auto':'smooth'});l.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);D.addEventListener('nk:data',ten);ten();
 const kae=(li,v)=>{const b=$('.ba',li),r=$('input',b);r.value=v;r.dispatchEvent(new Event('input'));const s=+(b.x??50),t0=performance.now();b.now=v;$$('.jk button',li).forEach(k=>k.setAttribute('aria-pressed',String(+k.dataset.v===v)));const f=t=>{const x=RM?1:ez(cl((t-t0)/620)),y=mix(s,v,x);b.x=y;b.style.setProperty('--x',y+'%');if(x<1&&b.now===v)requestAnimationFrame(f)};requestAnimationFrame(f)};
 l.addEventListener('click',e=>{const k=e.target.closest('.jk button');if(k){kae(k.closest('li'),+k.dataset.v);return}const b=e.target.closest('.ba');if(b&&SP.matches)kae(b.closest('li'),+(b.now??0)>50?0:100)});
+/* 見えたら、部屋に明かりが点いて、施工前から施工後へひとりでに開く */
+if(!SHOT&&!PV&&!RM)$$('li .ba',l).forEach((b,i)=>{const g=+b.dataset.x||50;b.x=97;b.style.setProperty('--x','97%');b.classList.add('kura0');seen(b,()=>setTimeout(()=>{b.classList.add('tk');const t0=performance.now()+750,f=t=>{if(b.now!==undefined||b.sawa)return;const y=mix(97,g,ez(cl((t-t0)/1500)));b.x=y;b.style.setProperty('--x',y+'%');const r=$('input',b);if(r)r.value=y;if(y>g+.05)requestAnimationFrame(f)};requestAnimationFrame(f)},i*220),.4);b.addEventListener('pointerdown',()=>b.sawa=1);b.addEventListener('keydown',()=>b.sawa=1)});
 tpl.case=(c,i)=>`<li class="new" data-i="${i}"><a href="#jirei"><img src="${esc(c.img)}" alt=""></a><div class="jt"><h3>${esc(c.a)}${c.memo?'　'+esc(c.memo):''}</h3><p>${esc(c.w)}</p></div></li>`}
 
 /* ショールーム：小さい写真を押すと、大きく出る */
@@ -151,10 +155,11 @@ $$('.shl>li').forEach(l=>$$('.sb1 button',l).forEach(b=>b.onclick=()=>{$$('.sb1 
 /* さいご：まだ暗い1軒に、三つの星が降りてきて、明かりが点く */
 {const f=$('#ies'),S=$$('.hf',f),B=$$('button',f),on=(n,v)=>{f.classList.toggle('a'+n,v);B[n-1].setAttribute('aria-pressed',String(v))};
 if(SHOT||PV||RM){[1,2,3].forEach(n=>on(n,true));S.forEach(s=>s.classList.add('on1'))}
-else seen(f,()=>{const t0=performance.now(),P=[{i:1,t:.5,n:1},{i:0,t:1.45,n:2},{i:2,t:2.4,n:3}];let run=1;const g=now=>{const t=(now-t0)/1000;P.forEach(p=>{const s=S[p.i],u=t-p.t;if(u<0)return;s.classList.add('on1');const D1=1.05,x=cl(u/D1),H=f.clientHeight;let y,fr;if(x<1){y=-(1-x*x)*H*.62;fr=(1-(1-x)**1.6)*48}else{const b=u-D1;y=-Math.abs(Math.sin(b*7.5))*H*.030*Math.exp(-b*3.2)+Math.sin((t+p.i)*1.5)*H*.004*cl(b/2);if(!p.d){p.d=1;on(p.n,true)}const c=(b+p.i*2.3)%7;fr=b>1.4&&c<1.1?ez(cl(c/1.1))*16:0}s.style.transform=`translate(-50%,-50%) translateY(${y.toFixed(2)}px)`;s.style.backgroundPosition=`${(Math.round(fr)%16)/15*100}% 0`});if(run)requestAnimationFrame(g)};
+else seen(f,()=>{const t0=performance.now(),P=[{i:1,t:.5,n:1},{i:0,t:1.45,n:2},{i:2,t:2.4,n:3}];let run=1;const g=now=>{const t=(now-t0)/1000;P.forEach(p=>{const s=S[p.i],u=t-p.t;if(u<0)return;s.classList.add('on1');const D1=1.05,x=cl(u/D1),H=f.clientHeight;let y,fr;if(x<1){y=-(1-x*x)*H*.62;fr=(1-(1-x)**1.6)*48}else{const b=u-D1;y=-Math.abs(Math.sin(b*7.5))*H*.030*Math.exp(-b*3.2)+Math.sin((t+p.i)*1.5)*H*.004*cl(b/2);if(!p.d){p.d=1;setTimeout(()=>on(p.n,true),480)}const c=(b+p.i*2.3)%7;fr=b>1.4&&c<1.1?ez(cl(c/1.1))*16:0}s.style.transform=`translate(-50%,-50%) translateY(${y.toFixed(2)}px)`;s.style.backgroundPosition=`${(Math.round(fr)%16)/15*100}% 0`});if(run)requestAnimationFrame(g)};
 new IntersectionObserver(x=>{const v=x[0].isIntersecting;if(v&&!run){run=1;requestAnimationFrame(g)}else if(!v)run=0}).observe(f);requestAnimationFrame(g)},.5);
 B.forEach(b=>b.onclick=()=>on(+b.dataset.w,b.getAttribute('aria-pressed')!=='true'))}
 
+{const f=()=>E.style.setProperty('--sb',innerWidth-E.clientWidth+'px');f();addEventListener('resize',f);$$('.kn span').forEach(x=>{if(x.textContent==='ショールーム来店予約')x.innerHTML='ショールーム<wbr>来店予約'})}
 /* いま見ている場所を、上の帯に出す */
 {const L=$$('.gn a[href^="#"]').map(a=>[a,$(a.getAttribute('href'))]);const up=()=>{let c=null;L.forEach(([a,s])=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*.45&&r.bottom>innerHeight*.45)c=a});L.forEach(([a])=>a.classList.toggle('now',a===c))};addEventListener('scroll',up,{passive:true});up()}
 /* スマホの下の帯 */
