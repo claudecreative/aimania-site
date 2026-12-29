@@ -431,12 +431,6 @@
   "own": true
  },
  {
-  "title": "内装会社サイト（ATELIER FIT-OUT 見本）",
-  "path": "/test/naiso/",
-  "date": "12/30",
-  "own": true
- },
- {
   "title": "美容液LPと広告（架空の商品の見本）",
   "path": "/test/serum/",
   "date": "12/30",
@@ -451,6 +445,12 @@
  {
   "title": "みなと会計事務所（bondaiさん）",
   "path": "/test/minato/",
+  "date": "12/30",
+  "own": true
+ },
+ {
+  "title": "内装会社サイト（ATELIER FIT-OUT 見本）",
+  "path": "/test/naiso/",
   "date": "12/30",
   "own": true
  }
