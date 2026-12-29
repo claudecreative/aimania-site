@@ -1,0 +1,25 @@
+/* LUMIÈRE SERUM　アイボリー #FAF7F2・グレージュ #E8E1D7・金 #B8955A・茶 #3A2E28 */
+@font-face{font-family:M;src:url(../font/M.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:M;src:url(../font/M5.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:S;src:url(../font/S4.woff2);font-weight:400 700;font-display:swap}
+@font-face{font-family:C;src:url(../font/C.woff2);font-weight:400 600;font-display:swap}
+:root{--i:#FAF7F2;--g:#E8E1D7;--k:#B8955A;--k2:#80602F;--t:#3A2E28}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{background:var(--g);color:var(--t);font:400 16px/1.8 S,"Hiragino Sans",sans-serif;font-feature-settings:"palt"}
+ul{list-style:none;padding:0}img,svg{display:block}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}i{font-style:normal}:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+h1,h2{font-family:M,"Hiragino Mincho ProN",serif;font-weight:400}h1 span,h2 span{display:block;white-space:nowrap}
+main{position:relative;width:100%;max-width:480px;margin-inline:auto;background:var(--i);overflow:hidden}
+.pc{display:none}
+.fv{position:relative;height:clamp(640px,100svh,860px);display:flex;flex-direction:column;isolation:isolate;background:var(--i)}
+.ki{color:var(--k2);font-weight:500;font-size:16px;letter-spacing:.1em;padding:clamp(26px,4.4svh,40px) 24px 0}
+h1{font-size:clamp(37px,10.700vw,50px);line-height:1.46;letter-spacing:.015em;padding:10px 0 0 22px}
+.ph{position:absolute;z-index:-1;inset:0;overflow:hidden}.ph img{position:absolute;right:-25%;bottom:112px;width:143%;height:auto;-webkit-mask:linear-gradient(0deg,transparent 0,#000 7%,#000 46%,transparent 74%);mask:linear-gradient(0deg,transparent 0,#000 7%,#000 46%,transparent 74%)}
+.ph:before{content:"";position:absolute;right:-30%;top:22%;width:115%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff,rgba(232,225,215,.85) 52%,rgba(232,225,215,0) 70%)}
+.bd{position:absolute;left:22px;bottom:236px;display:grid;gap:12px}.bd li{width:78px;height:78px;border-radius:50%;border:1px solid var(--k);display:grid;place-content:center;grid-auto-flow:column;align-items:baseline;font-weight:500;font-size:15px;line-height:1;background:rgba(250,247,242,.78);letter-spacing:.02em}.bd i{font:500 26px/1 C,serif;font-feature-settings:"lnum"}
+.by{margin-top:auto;padding:0 22px 26px;background:linear-gradient(0deg,var(--i) 72%,rgba(250,247,242,0))}.by .pr{padding-top:44px;text-align:right}
+.pr{font-weight:500;font-size:19px;line-height:1.2}.pr b{font:500 50px/1 C,serif;font-feature-settings:"lnum";letter-spacing:-.01em;margin-right:3px}.pr small{font-size:15px}
+.bt{width:100%;min-height:66px;margin-top:14px;background:var(--t);color:#E3C894;font:500 21px/1 M,serif;letter-spacing:.24em;text-indent:.24em;border-radius:2px;transition:background .25s}@media(hover:hover){.bt:hover{background:#241b17}}
+.ny{padding:76px 24px 70px;background:var(--g)}h2{font-size:clamp(29px,8vw,36px);line-height:1.5;text-align:center;letter-spacing:.03em}.ny ul{margin-top:36px}.ny li{display:grid;grid-template-columns:88px 1fr 26px;gap:16px;align-items:center;padding:18px 0;border-top:1px solid #cdbf9f}.ny li:last-child{border-bottom:1px solid #cdbf9f}.ny li svg{width:88px;fill:none;stroke:#8E6E38;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ny span{font:400 clamp(17.5px,4.7vw,20px)/1.6 M,serif;letter-spacing:.01em;white-space:nowrap}.ny h2 span{font-size:inherit}.ny li .ck{width:26px;stroke-width:1.600}
+.fo{font-size:14px;text-align:center;padding:22px}
+dialog{margin:auto;border:0;padding:36px 30px 26px;background:var(--i);color:var(--t);text-align:center;width:min(360px,100vw - 40px)}dialog::backdrop{background:rgba(58,46,40,.6)}dialog button{margin-top:18px;min-height:48px;padding:0 34px;border:1px solid var(--t)}
+@media(min-width:700px){body{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,480px)}.pc{display:block;position:sticky;top:0;height:100vh;overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}main{margin:0;max-width:none}.fv{height:clamp(680px,100vh,900px)}h1{font-size:clamp(38px,3.6vw,46px)}h2{font-size:33px}
+.ph{inset:0}.ph img{width:min(143%,620px);right:-110px}}
