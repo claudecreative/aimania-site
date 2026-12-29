@@ -53,123 +53,64 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// 工程写真は同じ画角のまま、境界だけを動かす。途中での再操作にも追従。
+// 1つの敷地が、スクロールに合わせて 解体→整地→建築→外構 と変わる。
 {
+  const section = $('.process');
   const stage = $('.stage');
   const frames = $$('picture', stage);
   const steps = $$('.steps button');
   const marker = $('.sweep', stage);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const word = $('.word', stage);
   const last = frames.length - 1;
-  let frame = 0, position = 0, chosen = 0, pointer = null, started = false;
-  const clamp = value => Math.max(0, Math.min(last, value));
+  let chosen = 0, waiting = false;
 
   function draw(value) {
-    position = clamp(value);
+    const position = Math.max(0, Math.min(last, value));
     const whole = Math.floor(position);
     const ratio = position - whole;
     frames.forEach((picture, i) => {
       const amount = Math.min(1, Math.max(0, position - i + 1));
       picture.style.clipPath = amount === 1 ? 'none' : `inset(0 ${(1 - amount) * 100}% 0 0)`;
     });
-    marker.hidden = ratio === 0;
+    marker.hidden = ratio < .02 || ratio > .98;
     marker.style.left = `${ratio * 100}%`;
+    steps.forEach((button, i) => button.style.setProperty('--p', Math.max(0, Math.min(1, position - i + 1))));
     const selected = Math.round(position);
     if (chosen === selected) return;
     chosen = selected;
     steps.forEach((button, i) => button.setAttribute('aria-pressed', String(i === chosen)));
-    stage.setAttribute('aria-label', $('img', frames[chosen]).alt);
+    word.textContent = steps[chosen].textContent;
+    word.classList.remove('change');
+    void word.offsetWidth;
+    word.classList.add('change');
   }
-
-  function cancel() {
-    started = true;
-    cancelAnimationFrame(frame);
+  // 各工程で少し止まり、間だけ画面が切り替わる。
+  const range = () => section.offsetHeight - stage.offsetHeight;
+  function follow() {
+    waiting = false;
+    const travel = Math.max(0, Math.min(1, (header.offsetHeight - section.getBoundingClientRect().top) / range()));
+    const raw = travel * (last + .8) - .3;
+    const base = Math.floor(raw);
+    const part = Math.min(1, Math.max(0, (raw - base - .2) / .6));
+    draw(raw < 0 ? 0 : base + part * part * (3 - 2 * part));
   }
+  const request = () => { if (!waiting) { waiting = true; requestAnimationFrame(follow); } };
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  steps.forEach((button, i) => button.addEventListener('click', () => {
+    const top = section.getBoundingClientRect().top + scrollY - header.offsetHeight;
+    scrollTo({ top: top + range() * (i + .3) / (last + .8), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  steps[0].style.setProperty('--p', 1);
+  follow();
+}
 
-  function move(to) {
-    cancel();
-    const dest = clamp(to);
-    if (reduced.matches || position === dest) return draw(dest);
-    const from = position;
-    const duration = 380 + Math.abs(dest - from) * 210;
-    const start = performance.now();
-    function animate(now) {
-      const t = Math.min(1, Math.max(0, (now - start) / duration));
-      const u = .5 - .5 * Math.cos(t * Math.PI);
-      draw(from + (dest - from) * u);
-      if (t < 1) frame = requestAnimationFrame(animate);
-      else draw(dest);
-    }
-    frame = requestAnimationFrame(animate);
-  }
-
-  steps.forEach((button, i) => {
-    button.addEventListener('click', () => move(i));
-    button.addEventListener('keydown', event => {
-      const target = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: last }[event.key];
-      if (target === undefined) return;
-      event.preventDefault();
-      steps[clamp(target)].focus({ preventScroll: true });
-      move(target);
-    });
-  });
-
-  stage.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.isPrimary) return;
-    cancel();
-    stage.setPointerCapture(event.pointerId);
-    pointer = { id: event.pointerId, x: event.clientX, position, direction: 0 };
-  });
-  stage.addEventListener('pointermove', event => {
-    if (event.pointerId !== pointer?.id || reduced.matches) return;
-    const delta = event.clientX - pointer.x;
-    if (!pointer.direction && Math.abs(delta) < 6) return;
-    // 両端の写真では空いている方向に進む。
-    if (!pointer.direction) {
-      pointer.direction = pointer.position < .1 ? Math.sign(delta) :
-        pointer.position > last - .1 ? -Math.sign(delta) : -1;
-    }
-    draw(pointer.position + pointer.direction * delta / (stage.clientWidth * .52));
-  });
-  function finish(event) {
-    if (event.pointerId !== pointer?.id) return;
-    const delta = pointer.x - event.clientX;
-    const origin = Math.round(pointer.position);
-    let dest = Math.round(position);
-    if (event.type === 'pointerup' && dest === origin && Math.abs(delta) > 30) {
-      dest = origin === 0 ? 1 : origin === last ? last - 1 : origin + Math.sign(delta);
-    }
-    pointer = null;
-    move(dest);
-  }
-  stage.addEventListener('pointerup', finish);
-  stage.addEventListener('pointercancel', finish);
-  reduced.addEventListener('change', () => move(chosen));
-
-  // 一度だけ4工程を通して見せる。スクロールは止めない。
-  if ('IntersectionObserver' in window && !reduced.matches) {
-    const reveal = new IntersectionObserver(async entries => {
-      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .5)) return;
-      reveal.disconnect();
-      try {
-        await Promise.all(frames.map(picture => $('img', picture).decode()));
-      } catch {
-        return;
-      }
-      if (started || reduced.matches || document.hidden) return;
-      started = true;
-      const start = performance.now();
-      function play(now) {
-        const t = Math.max(0, now - start - 380) / 1330;
-        const i = Math.floor(t);
-        const part = Math.min(1, (t - i) / .6);
-        draw(i + (1 - Math.cos(Math.PI * part)) / 2);
-        if (t < last) frame = requestAnimationFrame(play);
-      }
-      frame = requestAnimationFrame(play);
-    }, { threshold: .5 });
-    reveal.observe(stage);
-  }
+// 画面に入った見出しと写真を、いちどだけ動かす。
+if ('IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('seen'); seen.unobserve(entry.target); }
+  }), { threshold: .2 });
+  $$('.departments, .care, .recruit picture, .contact-number').forEach(item => { item.classList.add('watch'); seen.observe(item); });
 }
 
 // ダイアログの外側または閉じるボタンで元の操作位置に戻す。

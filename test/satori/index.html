@@ -9,8 +9,9 @@
   <meta name="description" content="足利で、解体から建築・土木外構まで。小さな工事から大きな工事まで一社でお受けします。佐取建設株式会社　0284-42-1504">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="preload" href="img/fonts/noto-jp-900.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="img/w1.webp" as="image">
+  <link rel="preload" href="img/w1_l.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="impact.css">
   <script src="main.js" defer></script>
 </head>
 <body id="top">
@@ -47,73 +48,47 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="catch">
-      <img class="hero-photo" src="img/w1.webp" width="1478" height="1100" alt="青空の下、長いアームを伸ばして建物を解体する重機" fetchpriority="high">
-      <div class="container hero-inner">
-        <div class="eyebrow" aria-hidden="true">SATORI KENSETSU</div>
-        <h1 id="catch"><span>建物のことは、</span><span>ぜんぶ任せて</span><span>ください。</span></h1>
-        <p class="lede"><span>足利で、解体から建築・土木外構まで。</span><span><span>小さな工事から大きな工事まで</span><wbr><span>一社でお受けします。</span></span></p>
-        <div class="actions hero-actions">
-          <button type="button" class="button yellow" data-form="お見積り" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>お見積り・ご相談</button>
-          <a class="button outline" href="tel:0284421504"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span class="num">0284-42-1504</span></a>
+      <img class="hero-photo" src="img/w1_l.webp" width="2000" height="1488" alt="青空の下、長いアームを伸ばして建物を解体する重機" fetchpriority="high">
+      <i class="wipe" aria-hidden="true"></i>
+      <div class="hero-inner">
+        <h1 id="catch"><span>建物のことは、</span><span>ぜんぶ<wbr>任せて<wbr>ください。</span></h1>
+        <div class="hero-foot">
+          <p class="lede"><span>足利で、解体から建築・土木外構まで。</span><span>小さな工事から大きな工事まで一社でお受けします。</span></p>
+          <div class="actions hero-actions">
+            <button type="button" class="button yellow" data-form="お見積り" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>お見積り・ご相談</button>
+            <a class="button outline" href="tel:0284421504"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span class="num">0284-42-1504</span></a>
+          </div>
         </div>
       </div>
     </section>
 
-    <nav class="division-index" aria-label="各事業部の紹介へ">
-      <div class="container">
-        <a href="#kaitai"><span>解体事業部</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="#kenchiku"><span>建築事業部</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="#gaiko"><span>土木・外構事業部</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </nav>
-
-    <section class="section services container" id="jigyo" aria-labelledby="service-title">
-      <div class="eyebrow" aria-hidden="true">SERVICES</div>
-      <h2 id="service-title"><span>小規模から大規模まで</span><wbr><span>建物の事ならお任せください</span></h2>
+    <section class="services" id="jigyo" aria-labelledby="service-title">
+      <h2 id="service-title"><span>小規模から大規模まで</span><span>建物の事ならお任せください</span></h2>
       <div class="departments">
-        <article id="kaitai">
-          <img src="img/j1.webp" width="960" height="1000" alt="木造の建物を解体する自社の重機" loading="lazy">
-          <h3>解体事業部</h3>
-          <p><span><span>家屋や建物の</span><wbr><span>解体から整地まで、</span></span><wbr><span><span>自社の重機で</span><wbr><span>対応します</span></span></p>
-        </article>
-        <article id="kenchiku">
-          <img src="img/j2.webp" width="960" height="1000" alt="足場の中に木の柱や梁が組み上がった建築現場" loading="lazy">
-          <h3>建築事業部</h3>
-          <p><span><span>新築・増改築・</span><wbr><span>リフォームなど、</span></span><wbr><span><span>建物づくりを</span><wbr><span>お手伝いします</span></span></p>
-        </article>
-        <article id="gaiko">
-          <img src="img/j3.webp" width="960" height="1000" alt="重機で整地した土地" loading="lazy">
-          <h3>土木・外構事業部</h3>
-          <p><span><span>駐車場・塀・</span><wbr><span>造成など、</span></span><wbr><span><span>建物のまわりも</span><wbr><span>整えます</span></span></p>
-        </article>
+        <article id="kaitai"><img src="img/j1.webp" width="960" height="1000" alt="木造の建物を解体する自社の重機" loading="lazy"><b aria-hidden="true">DEMOLITION</b><div><h3>解体事業部</h3><p>家屋や建物の<wbr>解体から整地まで、<wbr>自社の重機で<wbr>対応します</p></div></article>
+        <article id="kenchiku"><img src="img/j2.webp" width="960" height="1000" alt="足場の中に木の柱や梁が組み上がった建築現場" loading="lazy"><b aria-hidden="true">BUILDING</b><div><h3>建築事業部</h3><p>新築・増改築・<wbr>リフォームなど、<wbr>建物づくりを<wbr>お手伝いします</p></div></article>
+        <article id="gaiko"><img src="img/j3.webp" width="960" height="1000" alt="重機で整地した土地" loading="lazy"><b aria-hidden="true">EXTERIOR</b><div><h3>土木・外構事業部</h3><p>駐車場・塀・造成など、<wbr>建物のまわりも<wbr>整えます</p></div></article>
       </div>
     </section>
 
     <section class="process" id="nagare" aria-labelledby="process-title">
-      <div class="process-text">
-        <div class="eyebrow" aria-hidden="true">PROCESS</div>
+      <div class="stage">
+        <picture><source media="(max-width: 600px)" srcset="img/s2.webp"><img src="img/h2_l.webp" width="1800" height="1523" alt="解体のイメージ。重機で木造の家屋を取り壊す" loading="lazy"></picture>
+        <picture><source media="(max-width: 600px)" srcset="img/s3.webp"><img src="img/h3_l.webp" width="1800" height="1523" alt="整地のイメージ。家屋を取り除き、土地を平らにならす" loading="lazy"></picture>
+        <picture><source media="(max-width: 600px)" srcset="img/s4.webp"><img src="img/h4_l.webp" width="1800" height="1523" alt="建築のイメージ。敷地に木造の家の骨組みが立つ" loading="lazy"></picture>
+        <picture><source media="(max-width: 600px)" srcset="img/s5.webp"><img src="img/h5_l.webp" width="1800" height="1523" alt="外構のイメージ。玄関まわりと駐車場が整った家" loading="lazy"></picture>
+        <i class="sweep" aria-hidden="true" hidden></i>
         <h2 id="process-title"><span>窓口が一つだから、</span><span>段取りも早い</span></h2>
-        <p id="process-help"><span>工程を選ぶと、</span><wbr><span>同じ敷地の変化が</span><wbr><span>わかります。</span></p>
-        <div class="steps" role="group" aria-describedby="process-help" aria-label="工事の工程">
-          <button type="button" aria-pressed="true">解体</button><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          <button type="button" aria-pressed="false">整地</button><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          <button type="button" aria-pressed="false">建築</button><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          <button type="button" aria-pressed="false">外構</button>
+        <p class="word" aria-hidden="true">解体</p>
+        <div class="steps" role="group" aria-label="工事の工程">
+          <button type="button" aria-pressed="true"><i></i>解体</button><button type="button" aria-pressed="false"><i></i>整地</button><button type="button" aria-pressed="false"><i></i>建築</button><button type="button" aria-pressed="false"><i></i>外構</button>
         </div>
-      </div>
-      <div class="stage" role="img" aria-label="解体のイメージ。重機で木造の家屋を取り壊す">
-        <picture><source media="(max-width: 600px)" srcset="img/s2.webp"><img src="img/h2.webp" width="1200" height="1015" alt="解体のイメージ。重機で木造の家屋を取り壊す" loading="lazy"></picture>
-        <picture><source media="(max-width: 600px)" srcset="img/s3.webp"><img src="img/h3.webp" width="1200" height="1015" alt="整地のイメージ。家屋を取り除き、土地を平らにならす" loading="lazy"></picture>
-        <picture><source media="(max-width: 600px)" srcset="img/s4.webp"><img src="img/h4.webp" width="1200" height="1015" alt="建築のイメージ。敷地に木造の家の骨組みが立つ" loading="lazy"></picture>
-        <picture><source media="(max-width: 600px)" srcset="img/s5.webp"><img src="img/h5.webp" width="1200" height="1015" alt="外構のイメージ。玄関まわりと駐車場が整った家" loading="lazy"></picture>
-        <div class="sweep" hidden></div>
       </div>
     </section>
 
-    <section class="section works container" id="jirei" aria-labelledby="works-title">
+    <section class="works" id="jirei" aria-labelledby="works-title">
       <div class="section-top">
         <div>
-          <div class="eyebrow" aria-hidden="true">WORKS</div>
           <h2 id="works-title">施工事例</h2>
         </div>
         <div class="filters" role="group" aria-label="工事の種類で絞り込み">
@@ -125,7 +100,7 @@
       </div>
       <ul class="works-grid">
         <li><button type="button" class="work" aria-haspopup="dialog" aria-label="解体の写真を拡大　長い腕の重機が、鉄筋コンクリートの建物を解体している">
-          <img alt="長い腕の重機が、鉄筋コンクリートの建物を解体している" height="1100" loading="lazy" src="img/w1.webp" width="1478">
+          <img alt="長い腕の重機が、鉄筋コンクリートの建物を解体している" height="1100" loading="lazy" src="img/w1_l.webp" width="1478">
           <span>解体<svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
         </button></li>
         <li><button type="button" class="work" aria-haspopup="dialog" aria-label="建築の写真を拡大　クレーン車の横で、木の骨組みを組んでいる">
@@ -157,35 +132,24 @@
         <img src="img/ki_b.webp" width="1500" height="844" loading="lazy" alt="手入れを終えた重機とダンプ">
       </picture>
       <div class="container">
-        <div class="eyebrow" aria-hidden="true">OUR STANDARD</div>
         <h2 id="care-title"><span>現場を、</span><span>きれいに。</span></h2>
         <p><span>ダンプも重機も、</span><wbr><span>自分たちの手で洗います。</span><br><span>道具の手入れを大切にし、</span><wbr><span>安全で丁寧な工事を</span><wbr><span>心がけています。</span></p>
       </div>
     </section>
 
-    <section class="section recruit container" id="saiyo" aria-labelledby="recruit-title">
-      <div class="section-top">
-        <div>
-          <div class="eyebrow" aria-hidden="true">RECRUIT</div>
-          <h2 id="recruit-title"><span>一緒に、足利の街を</span><wbr><span>つくりませんか</span></h2>
-        </div>
+    <section class="recruit" id="saiyo" aria-labelledby="recruit-title">
+      <div class="r-top">
+        <h2 id="recruit-title"><span>一緒に、</span><span>足利の街を</span><span>つくりませんか</span></h2>
         <div class="actions">
-          <a class="button green" href="https://www.satori-k.com/recruit.html">求人情報を見る<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="button dark" href="https://www.satori-k.com/recruit.html">求人情報を見る<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           <a class="button outline" href="https://www.satori-k.com/staff.html">スタッフ紹介<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
       </div>
-      <div class="team">
-        <img src="img/w6.webp" width="1000" height="1000" alt="ヘルメットをかぶって重機のそばで作業するスタッフの後ろ姿" loading="lazy">
-        <picture>
-          <source media="(max-width: 599px)" width="1080" height="667" srcset="img/hito_s.webp">
-          <img src="img/hito.webp" width="1500" height="513" loading="lazy" alt="社屋の前で同じ方向を指さす佐取建設の社員たち">
-        </picture>
-      </div>
+      <picture><source media="(max-width: 700px)" width="1080" height="667" srcset="img/hito_s.webp"><img src="img/hito.webp" width="2400" height="820" loading="lazy" alt="社屋の前で同じ方向を指さす佐取建設の社員たち"></picture>
     </section>
 
     <section class="section updates container" id="oshirase" aria-labelledby="updates-title">
       <div>
-        <div class="eyebrow" aria-hidden="true">NEWS</div>
         <h2 id="updates-title">お知らせ</h2>
       </div>
       <ol>
@@ -196,14 +160,9 @@
     </section>
 
     <section class="contact" id="soudan" aria-labelledby="contact-title">
-      <div class="container">
-        <div>
-          <div class="eyebrow" aria-hidden="true">CONTACT</div>
-          <h2 id="contact-title"><span>ご相談やご質問だけでも、</span><wbr><span>どうぞ。</span></h2>
-          <a class="contact-number" href="tel:0284421504"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span class="num">0284-42-1504</span></a>
-        </div>
-        <button class="button yellow" type="button" data-form="相談・質問だけ" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>お問い合わせフォーム<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
+      <h2 id="contact-title"><span>ご相談やご質問だけでも、</span><span>どうぞ。</span></h2>
+      <a class="contact-number" href="tel:0284421504" aria-label="電話する 0284-42-1504">0284-42-1504</a>
+      <button class="button yellow" type="button" data-form="相談・質問だけ" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>お問い合わせフォーム<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
     </section>
   </main>
 

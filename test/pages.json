@@ -425,12 +425,6 @@
   "own": true
  },
  {
-  "title": "佐取建設様 新しいトップページ",
-  "path": "/test/satori/",
-  "date": "12/30",
-  "own": true
- },
- {
   "title": "イロハナビ（ContentsX 見本）",
   "path": "/test/irohanavi/",
   "date": "12/30",
@@ -439,6 +433,12 @@
  {
   "title": "みなと会計事務所（bondaiさん 見本）",
   "path": "/test/minato/",
+  "date": "12/30",
+  "own": true
+ },
+ {
+  "title": "佐取建設様 新しいトップページ",
+  "path": "/test/satori/",
   "date": "12/30",
   "own": true
  }
