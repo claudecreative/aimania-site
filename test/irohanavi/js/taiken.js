@@ -10,6 +10,9 @@
     saiyo: () => [S('入社までの\n流れ', '応募から入社までの流れを、ご案内します。', 'office'), S('会社説明会', 'はじめに、仕事の内容と職場のようすをお話しします。', 'kaigi', 'n'), S('面談', '面談では、やってみたいことを聞かせてください。', 'kaigi')],
     manual: () => [S('機械の\n始め方', 'きょうは、機械を安全に始める手順を確かめます。', 'kojo'), S('扉を閉めて、ボタンを押す', '扉を閉めてから、始めのボタンを押します。', 'kojo', 'n'), S('はなれて見守る', '動いているあいだは、扉に手をふれないでください。', 'kon', 'l')]
   };
+  /* 収録したナレーション（文がそのままのときに使う）：文 → [ファイル, 秒] */
+  const KO = {"きょうは、個人情報の守り方を学びます。": ["01", 3.0], "お名前やご住所は、人に見せないようにします。": ["02", 3.32], "困ったときは、ひとりで決めずに相談しましょう。": ["03", 3.34], "お手元のPDFを入れるだけで、説明の動画ができます。": ["04", 4.14], "読みあげる声と字幕が、資料に合わせて入ります。": ["05", 3.46], "言葉を書きかえると、動画もすぐに変わります。": ["06", 3.12], "応募から入社までの流れを、ご案内します。": ["07", 2.88], "はじめに、仕事の内容と職場のようすをお話しします。": ["08", 3.8], "面談では、やってみたいことを聞かせてください。": ["09", 2.86], "きょうは、機械を安全に始める手順を確かめます。": ["10", 3.7], "扉を閉めてから、始めのボタンを押します。": ["11", 3.12], "動いているあいだは、扉に手をふれないでください。": ["12", 3.28], "会議室の使い方を説明します。": ["13", 2.36], "予約は、前の日までに入れてください。": ["14", 2.54], "使い終わったら、机といすを元に戻します。": ["15", 3.46], "ここに、読みあげる文を入れます。": ["16", 2.36], "この画面を、ご説明します。": ["17", 1.78]};
+  const rokuon = s => KO[s.c.trim()];
   let L = MI.kenshu(), now = 0, at = 0, play = false, raf = 0, last = 0, back = [], rec = false, spoke = -1, talking = false;
   const IM = {}; [['kaigi', 'img/t_kaigi.webp'], ['office', 'img/t_office.webp'], ['kojo', 'img/t_kojo.webp'], ['ko', 'img/t_koushi.webp']].forEach(([k, u]) => { const i = new Image(); i.onload = () => all(); i.src = u; IM[k] = i; });
   /* 実写の背景と、話す講師の映像。講師の映像は上半分が色、下半分が抜き型。近づいてから読む */
@@ -19,7 +22,7 @@
     if (!GL) { const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight / 2; const g = c.getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true }); if (!g) return IM.ko; const sh = (t, x) => { const o = g.createShader(t); g.shaderSource(o, x); g.compileShader(o); return o; }, P = g.createProgram(); g.attachShader(P, sh(g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}')); g.attachShader(P, sh(g.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float y=clamp(u.y,.002,.998);vec3 c=texture2D(t,vec2(u.x,y*.5)).rgb;float a=smoothstep(.04,.96,texture2D(t,vec2(u.x,y*.5+.5)).r);gl_FragColor=vec4(c*a,a);}')); g.linkProgram(P); g.useProgram(P); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW); const l = g.getAttribLocation(P, 'p'); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0); g.bindTexture(g.TEXTURE_2D, g.createTexture()); [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]].forEach(a => g.texParameteri(g.TEXTURE_2D, ...a)); GL = { c, g }; }
     const { c, g } = GL; g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); return c; } catch (e) { return IM.ko; } };
   const SB = document.createElement('canvas'); SB.width = 256; SB.height = 144; const sb = SB.getContext('2d');
-  const ok = i => i && (i.width > 0) && (i.complete !== false), dur = s => Math.max(3.2, [...s.c].length / 6.6 + 1.3), sum = n => L.slice(0, n).reduce((a, s) => a + dur(s), 0), ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const ok = i => i && (i.width > 0) && (i.complete !== false), dur = s => rokuon(s) ? Math.max(3.2, rokuon(s)[1] + .9) : Math.max(3.2, [...s.c].length / 6.6 + 1.3), sum = n => L.slice(0, n).reduce((a, s) => a + dur(s), 0), ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
   /* 言葉の途中で改行しない */
   const seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
@@ -45,7 +48,7 @@
     }
     c.restore();
     // 字幕：読むはやさに合わせて出る
-    const k = s.c.trim(); if (k) { const [T, q] = fit(c, k, 1120, 2, 40, 28), lh = q * 1.42, bh = T.length * lh + 36; c.fillStyle = 'rgba(22,31,57,.93)'; c.fillRect(0, H - bh, W, bh); c.font = `700 ${q}px ${FN}`; c.textBaseline = 'middle'; c.textAlign = 'left'; let n = still ? 1e4 : Math.max(0, t - .25) * 9; T.forEach((l, i) => { const x = (W - c.measureText(l).width) / 2, y = H - bh + 18 + lh * (i + .5); const m = Math.min(l.length, Math.floor(n)); c.fillStyle = 'rgba(255,255,255,.42)'; c.fillText(l, x, y); c.fillStyle = '#fff'; c.fillText(l.slice(0, m), x, y); n -= l.length; }); }
+    const k = s.c.trim(); if (k) { const [T, q] = fit(c, k, 1120, 2, 40, 28), lh = q * 1.42, bh = T.length * lh + 36; c.fillStyle = 'rgba(22,31,57,.93)'; c.fillRect(0, H - bh, W, bh); c.font = `700 ${q}px ${FN}`; c.textBaseline = 'middle'; c.textAlign = 'left'; let n = still ? 1e4 : Math.max(0, t - .25) * (rokuon(s) ? [...k].length / (rokuon(s)[1] - .3) : 9); T.forEach((l, i) => { const x = (W - c.measureText(l).width) / 2, y = H - bh + 18 + lh * (i + .5); const m = Math.min(l.length, Math.floor(n)); c.fillStyle = 'rgba(255,255,255,.42)'; c.fillText(l, x, y); c.fillStyle = '#fff'; c.fillText(l.slice(0, m), x, y); n -= l.length; }); }
     c.restore();
   }
 
@@ -53,26 +56,29 @@
   const show = still => { draw(cv.getContext('2d'), L[now], at, still); const T = sum(L.length), p = sum(now) + at; $('#sk').value = Math.round(p / T * 1000); $('#tm').textContent = mmss(p) + ' / ' + mmss(T); };
   const thumb = i => { const c = $$('#sc canvas')[i]; if (c) { const q = c.getContext('2d'); q.setTransform(c.width / W, 0, 0, c.height / H, 0, 0); draw(q, L[i], 0, true); } };
   const all = () => { L.forEach((_, i) => thumb(i)); if (!play) show(true); };
-  const form = () => { const s = L[now]; if (document.activeElement !== $('#fh')) $('#fh').value = s.h; if (document.activeElement !== $('#fc')) $('#fc').value = s.c; $('#fh').parentElement.hidden = !!s.pg; $$('#kbg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === s.bg)); $$('#kt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === s.t)); $('#mb').disabled = !now; $('#mn_').disabled = now === L.length - 1; $('#rm').disabled = L.length < 2; $('#un').disabled = !back.length; $('#ad').disabled = L.length >= 10; $$('#sc li').forEach((l, i) => { l.classList.toggle('on', i === now); l.firstChild.setAttribute('aria-pressed', i === now); }); };
+  const form = () => { const s = L[now]; if (document.activeElement !== $('#fh')) $('#fh').value = s.h; if (document.activeElement !== $('#fc')) $('#fc').value = s.c; $('#fh').parentElement.hidden = !!s.pg; $('#kn').hidden = !!rokuon(s) || !s.c.trim(); $$('#kbg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === s.bg)); $$('#kt button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === s.t)); $('#mb').disabled = !now; $('#mn_').disabled = now === L.length - 1; $('#rm').disabled = L.length < 2; $('#un').disabled = !back.length; $('#ad').disabled = L.length >= 10; $$('#sc li').forEach((l, i) => { l.classList.toggle('on', i === now); l.firstChild.setAttribute('aria-pressed', i === now); }); };
   const list = () => { $('#sc').replaceChildren(...L.map((s, i) => { const l = document.createElement('li'); l.innerHTML = `<button type="button" aria-label="${i + 1}番目の場面"><canvas width="316" height="178"></canvas><span><b>${i + 1}</b><i></i></span></button>`; l.querySelector('i').textContent = dur(s).toFixed(1) + '秒'; return l; })); form(); all(); };
   const pick = i => { stop();  now = Math.max(0, Math.min(L.length - 1, i)); at = 0; form(); show(true); const l = $$('#sc li')[now], b = $('.tln'); if (l) b.scrollTo({ left: l.offsetLeft - b.clientWidth / 2 + 80, behavior: 'smooth' }); };
   const keep = () => { back.push({ L: L.map(s => ({ ...s })), now }); if (back.length > 40) back.shift(); };
   const set = n => { stop(); L = n; now = 0; at = 0; list(); };
 
-  /* 声：お使いの端末の読みあげを使う */
+  /* 声：見本の文は収録したナレーション、書きかえた文はお使いの端末の読みあげ */
   const V = window.speechSynthesis; let voice = null; const vs = () => { if (V) voice = V.getVoices().filter(v => /^ja/i.test(v.lang)).sort((a, b) => /kyoko|o-?ren|haruka|nanami|google/i.test(b.name) - /kyoko|o-?ren|haruka|nanami|google/i.test(a.name))[0] || null; }; if (V) { vs(); V.addEventListener && V.addEventListener('voiceschanged', vs); }
-  const on = () => $('#vo').getAttribute('aria-pressed') === 'true', hush = () => { talking = false; if (V) V.cancel(); };
-  const say = s => { hush(); if (!V || !on() || !s.c.trim()) return; const u = new SpeechSynthesisUtterance(s.c); u.lang = 'ja-JP'; if (voice) u.voice = voice; u.rate = 1.05; talking = true; u.onend = u.onerror = () => { if (say.u === u) talking = false; }; say.u = u; V.speak(u); };
+  const AU = new Audio(), kurl = f => `koe/${f}.mp3`; AU.preload = 'auto'; AU.onended = AU.onerror = () => { talking = false; };
+  const on = () => $('#vo').getAttribute('aria-pressed') === 'true', hush = () => { talking = false; AU.pause(); if (V) V.cancel(); };
+  const device = s => { if (!V) return; const u = new SpeechSynthesisUtterance(s.c); u.lang = 'ja-JP'; if (voice) u.voice = voice; u.rate = 1.05; talking = true; u.onend = u.onerror = () => { if (say.u === u) talking = false; }; say.u = u; V.speak(u); };
+  const say = s => { hush(); if (!on() || !s.c.trim()) return; const k = rokuon(s); if (!k) return device(s); talking = true; AU.src = kurl(k[0]); AU.currentTime = 0; const p = AU.play(); p && p.catch(() => { talking = false; }); };
+  const yomu = () => L.forEach(s => { const k = rokuon(s); if (k) fetch(kurl(k[0])).catch(() => {}); });
   function stop() { play = false; cancelAnimationFrame(raf); hush(); still_(); spoke = -1; ED.classList.remove('play'); $('#pl span').textContent = '再生する'; }
   function tick(t) { if (!play) return; at += Math.min(.1, (t - last) / 1000); last = t; const D = dur(L[now]); if (spoke !== now) { spoke = now; say(L[now]); roll(L[now]); } if (at >= D && (!talking || at > D + 7)) { if (now < L.length - 1) { now++; at = 0; form(); } else { stop(); now = 0; at = 0; form(); show(true); return; } } show(false); raf = requestAnimationFrame(tick); }
   const go = () => { if (rec) return; if (play) { stop(); return; } play = true; ED.classList.add('play'); $('#pl span').textContent = '止める'; last = performance.now(); raf = requestAnimationFrame(tick); };
   $('#pl').onclick = $('#bp').onclick = e => { e.stopPropagation(); go(); };
-  $('#vo').onclick = e => { const v = !on(); e.currentTarget.setAttribute('aria-pressed', v); if (!v) hush(); };
+  $('#vo').onclick = e => { const v = !on(); e.currentTarget.setAttribute('aria-pressed', v); if (!v) hush(); else if (play && at < .6) say(L[now]); };
   $('#sk').oninput = e => { stop(); let p = e.target.value / 1000 * sum(L.length), i = 0; while (i < L.length - 1 && p >= dur(L[i])) p -= dur(L[i++]); now = i; at = p; form(); draw(cx, L[now], at, !VD.ko); $('#tm').textContent = mmss(sum(now) + at) + ' / ' + mmss(sum(L.length)); };
   cv.onclick = e => { const r = cv.getBoundingClientRect(), f = (e.clientY - r.top) / r.height > .8 || L[now].pg ? $('#fc') : $('#fh'); stop(); show(true); f.focus({ preventScroll: innerWidth > 1180 }); f.select(); };
 
   /* 直す */
-  let typing = 0; const edit = (k, v) => { if (!typing) keep(); clearTimeout(typing); typing = setTimeout(() => typing = 0, 900); if (play) stop(); L[now][k] = v; at = 0; show(true); thumb(now); const i = $$('#sc i')[now]; if (i) i.textContent = dur(L[now]).toFixed(1) + '秒'; $('#un').disabled = false; };
+  let typing = 0; const edit = (k, v) => { if (!typing) keep(); clearTimeout(typing); typing = setTimeout(() => typing = 0, 900); if (play) stop(); L[now][k] = v; at = 0; $('#kn').hidden = !!rokuon(L[now]) || !L[now].c.trim(); show(true); thumb(now); const i = $$('#sc i')[now]; if (i) i.textContent = dur(L[now]).toFixed(1) + '秒'; $('#un').disabled = false; };
   $('#fh').oninput = e => edit('h', e.target.value); $('#fc').oninput = e => edit('c', e.target.value.replace(/\n/g, ''));
   [['#kbg', 'bg'], ['#kt', 't']].forEach(([q, k]) => $(q).onclick = e => { const b = e.target.closest('button'); if (!b) return; stop(); keep(); L[now][k] = b.dataset.v; at = 0; form(); show(true); thumb(now); });
   const move = (a, b) => { if (b < 0 || b >= L.length || a === b) return; stop(); keep(); L.splice(b, 0, L.splice(a, 1)[0]); now = b; at = 0; list(); };
@@ -113,15 +119,17 @@
   let ov = 0; ED.addEventListener('dragenter', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); ov++; ED.classList.add('over'); } }); ED.addEventListener('dragover', e => e.preventDefault()); ED.addEventListener('dragleave', () => { if (ov && !--ov) ED.classList.remove('over'); }); ED.addEventListener('drop', e => { e.preventDefault(); ov = 0; ED.classList.remove('over'); if (e.dataTransfer.files.length) put(e.dataTransfer.files); });
 
   /* 書き出す */
-  const NT = $('#nt').textContent, ty = window.MediaRecorder ? ['video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) : null;
+  const NT = $('#nt').textContent, ty = window.MediaRecorder ? ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.640028,opus', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) : null;
+  /* 書き出す動画に、収録したナレーションを重ねる（書きかえた文には声が入らない） */
+  const koe = async X => { const AC = window.AudioContext || window.webkitAudioContext; if (!AC || !on() || !X.some(rokuon)) return null; const ctx = new AC(); try { await ctx.resume(); const out = ctx.createMediaStreamDestination(), B = await Promise.all(X.map(async s => { const k = rokuon(s); return k ? ctx.decodeAudioData(await (await fetch(kurl(k[0]))).arrayBuffer()) : null; })), z = ctx.createConstantSource(); z.offset.value = 0; z.connect(out); z.start(); return { ctx, out, go: () => { let t = ctx.currentTime + .15; B.forEach((b, i) => { if (b) { const n = ctx.createBufferSource(); n.buffer = b; n.connect(out); n.start(t); } t += dur(X[i]); }); } }; } catch (e) { ctx.close(); return null; } };
   $('#wr').onclick = async () => {
     if (rec) return; if (!ty || !cv.captureStream) { $('#nt').textContent = 'お使いのブラウザでは書き出せません。ほかのブラウザでお試しください。'; return; }
-    stop(); rec = true; $('.e3_').classList.add('go'); const c = shot(W, H), q = c.getContext('2d'); draw(q, L[0], 0); let p0 = 0; const m = new MediaRecorder(c.captureStream(30), { mimeType: ty, videoBitsPerSecond: 5e6 }), B = []; m.ondataavailable = e => e.data.size && B.push(e.data); const end = new Promise(r => m.onstop = r), T = sum(L.length), X = L.map(s => ({ ...s })); m.start(500); const t0 = performance.now();
+    stop(); rec = true; $('.e3_').classList.add('go'); const c = shot(W, H), q = c.getContext('2d'); draw(q, L[0], 0); let p0 = 0; const st = c.captureStream(30), X = L.map(s => ({ ...s })), kx = await koe(X); if (kx) kx.out.stream.getAudioTracks().forEach(t => st.addTrack(t)); const m = new MediaRecorder(st, { mimeType: ty, videoBitsPerSecond: 5e6 }), B = []; m.ondataavailable = e => e.data.size && B.push(e.data); const end = new Promise(r => m.onstop = r), T = sum(L.length); m.start(500); const t0 = performance.now(); if (kx) kx.go();
     await new Promise(r => { const id = setInterval(() => { let p = (performance.now() - t0) / 1000, i = 0; if (p >= T) { clearInterval(id); r(); return; } $('#nt').textContent = `書き出しています　${Math.floor(p / T * 100)}％`; while (i < X.length - 1 && p >= dur(X[i])) p -= dur(X[i++]); if (now !== i || !p0) { p0 = 1; now = i; roll(X[i]); form(); } draw(q, X[i], p); draw(cx, X[i], p); }, 1000 / 30); });
-    m.stop(); await end; still_(); now = 0; at = 0; form(); show(true); const u = URL.createObjectURL(new Blob(B, { type: ty.split(';')[0] })), a = document.createElement('a'); a.href = u; a.download = 'イロハナビ体験.' + (ty.includes('mp4') ? 'mp4' : 'webm'); a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4);
+    m.stop(); await end; if (kx) kx.ctx.close(); still_(); now = 0; at = 0; form(); show(true); const u = URL.createObjectURL(new Blob(B, { type: ty.split(';')[0] })), a = document.createElement('a'); a.href = u; a.download = 'イロハナビ体験.' + (ty.includes('mp4') ? 'mp4' : 'webm'); a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4);
     rec = false; $('.e3_').classList.remove('go'); $('#nt').textContent = '動画を保存しました。ダウンロードをご確認ください。'; setTimeout(() => $('#nt').textContent = NT, 7000);
   };
   document.addEventListener('visibilitychange', () => document.hidden && play && (stop(), show(true)));
   list(); // 書体は、体験の近くまで来てから読む
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); load(); document.fonts && document.fonts.load(`700 40px RF`, 'あ').then(all).catch(() => {}); } }, { rootMargin: '1200px' }).observe(ED);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); load(); yomu(); document.fonts && document.fonts.load(`700 40px RF`, 'あ').then(all).catch(() => {}); } }, { rootMargin: '1200px' }).observe(ED);
 })();
