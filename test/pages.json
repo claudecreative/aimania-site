@@ -431,12 +431,6 @@
   "own": true
  },
  {
-  "title": "みなと会計事務所（bondaiさん 見本）",
-  "path": "/test/minato/",
-  "date": "12/30",
-  "own": true
- },
- {
   "title": "内装会社サイト（ATELIER FIT-OUT 見本）",
   "path": "/test/naiso/",
   "date": "12/30",
@@ -451,6 +445,12 @@
  {
   "title": "イロハナビ（ContentsX）",
   "path": "/test/irohanavi/",
+  "date": "12/30",
+  "own": true
+ },
+ {
+  "title": "みなと会計事務所（bondaiさん）",
+  "path": "/test/minato/",
   "date": "12/30",
   "own": true
  }
