@@ -459,5 +459,11 @@
   "path": "/test/hada/",
   "date": "12/30",
   "own": true
+ },
+ {
+  "title": "AI mania サイト（ゲーム版）",
+  "path": "/test/mania-world/",
+  "date": "12/30",
+  "own": true
  }
 ]

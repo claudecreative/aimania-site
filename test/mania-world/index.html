@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!--aim-guard--><script>(function(){var ok=false;try{ok=sessionStorage.getItem("aim_mania-world_ok")==="1"}catch(e){}if(!ok){try{ok=/(?:^|; )aim_mania-world_ok=1/.test(document.cookie)}catch(e){}}if(!ok&&/[?&]k=9f86d081/.test(location.search)){ok=true;try{sessionStorage.setItem("aim_mania-world_ok","1")}catch(e){}try{document.cookie="aim_mania-world_ok=1; path=/test/; max-age=28800; SameSite=Lax; Secure"}catch(e){}}if(!ok){location.replace("/test/?next="+encodeURIComponent(location.pathname))}})();</script><meta name="robots" content="noindex,nofollow"><meta name="darkreader-lock"><!--aim-guard-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI mania inc.｜MANIA WORLD — Stay hungry, Stay mania.</title>
+<meta name="description" content="AIに、いちばん夢中な会社でいよう。AI mania inc. の世界を、歩いてまわれる3Dのレトロゲームです。">
+<meta name="theme-color" content="#F6F3EA">
+<link rel="icon" type="image/png" href="https://aimania.tech/favicon-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<div id="tags"></div>
+<div id="joy" aria-hidden="true"><i></i></div>
+
+<header id="hd">
+ <button type="button" id="logo" aria-label="はじまりの広場にもどる"><i class="chr" aria-hidden="true"></i>AI mania inc.</button>
+ <div class="st" aria-hidden="true"><span>SCORE<b id="h-s">00000</b></span><span>WORDS<b id="h-w">0/10</b></span><span class="n" id="h-n">START</span></div>
+ <nav><button type="button" id="snd" aria-pressed="false">♪<span>OFF</span></button><button type="button" id="helpb" aria-label="あそびかた">?</button><button type="button" id="mapb">MAP</button><button type="button" id="cta">相談する</button></nav>
+</header>
+<div id="stg" role="status"></div>
+<div id="toast" aria-live="polite"></div>
+<button type="button" id="act"></button>
+<div id="pg" aria-hidden="true"><i></i></div>
+<div id="pad"><button type="button" id="jmp">ジャンプ</button><button type="button" id="fwd">▲<br>すすむ</button></div>
+<button type="button" id="code" role="switch" aria-checked="false" aria-label="世界をコードに切りかえる"><i class="ld"></i><span>CODE<small>THE WORLD IS CODE</small></span><em><u></u></em><b>OFF</b></button>
+
+<main id="boot">
+ <div class="in">
+  <p class="px">AI mania inc. ／ MANIA WORLD</p>
+  <h1>Stay hungry,<br>Stay mania.</h1>
+  <p class="mc">AIに、いちばん夢中な会社でいよう。</p>
+  <div id="ld"><i></i><b>0%</b></div>
+  <div class="bt"><button type="button" id="go" class="btn y">▶ PRESS START</button><button type="button" id="go2" class="btn lt">音なしではじめる</button></div>
+  <p class="er">この端末では3Dを表示できませんでした。</p>
+  <p class="nm"><a href="https://aimania.tech/">ふつうのサイトで見る</a></p>
+ </div>
+</main>
+<section id="panel" role="dialog" aria-modal="true" aria-label="くわしい内容"></section>
+<div id="wipe" aria-hidden="true"></div>
+
+<template id="t-form"><div class="ct"><h2 class="en">Let’s talk about AI.</h2><p class="mc">まずは、AIの話をしよう。</p>
+<form><div class="r2"><label>お名前<input name="name" type="text" autocomplete="name" required></label><label>会社名（任意）<input name="org" type="text" autocomplete="organization"></label></div>
+<label>メールアドレス<input name="mail" type="email" autocomplete="email" required></label>
+<div class="r2"><label>希望サービス<select name="kind"><option>まだ決めていない</option><option>SNSの自動運用</option><option>コンテンツ生成の仕組み化</option><option>業務の自動化・改善</option><option>AI活用の伴走</option><option>キャンペーン一式</option><option>LPデザイン</option><option>動画作成</option><option>ミニゲーム開発</option><option>アプリ開発</option><option>診断サイト</option><option>展示会ブース一式</option><option>イベント演出・企画</option><option>制作パートナー（代理店・制作会社さま）</option></select></label><label>希望時期<select name="when"><option>2週間以内</option><option>1か月以内</option><option>2〜3か月以内</option><option selected>未定・相談したい</option></select></label></div>
+<label>ご相談内容（任意）<textarea name="msg" rows="3"></textarea></label><input class="hp_" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="ac"><button type="submit" class="btn y">送信する →</button><a class="btn lt" href="mailto:info@aimania.tech">info@aimania.tech</a></p></form><p class="msg" role="status"></p></div></template>
+<script src="world.js" defer></script>
+</body>
+</html>
