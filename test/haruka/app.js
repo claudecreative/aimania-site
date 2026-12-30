@@ -43,7 +43,7 @@ const ob=$('#ob'),st=$('.st');if(ob&&st){
 /* 投げられる丸 */
 const bx=$('.mr2');if(bx){const as=$$('a',bx),B=[];let W,H,Lm;const R=[.072,.080,.064,.074,.084,.090,.060,.068];
  const size=()=>{W=bx.clientWidth;H=bx.clientHeight;const sp=W<820;Lm=sp?0:W*.30;const hb=$('.h2 h1').offsetTop+$('.h2 h1').offsetHeight,cap=Math.max(34,(H-hb-(sp?92:14))*(sp?.235:.262));as.forEach((a,i)=>{const r=Math.min(R[i]*W*(sp?1.8:1),cap*(.86+R[i]*2));B[i]=B[i]||{};B[i].r=r;a.style.width=a.style.height=r*2+'px'})};size();
- B.forEach((o,i)=>{o.x=Lm+(W-Lm)*((i*.37+.12)%1)*.86+o.r;o.y=-o.r-i*H*.24;o.vx=(i%2?1:-1)*60;o.vy=0;o.a=i*40;o.w=0;o.on=false});addEventListener('resize',size);
+ B.forEach((o,i)=>{o.x=Lm+(W-Lm)*((i*.37+.12)%1)*.86+o.r;o.y=-o.r-i*H*.13;o.vx=(i%2?1:-1)*60;o.vy=0;o.a=i*40;o.w=0;o.on=false});addEventListener('resize',size);
  const fl=()=>H-(W<820?92:14);let hd=null,lt=0,live=true,mv=0;
  as.forEach((a,i)=>{a.addEventListener('pointerdown',ev=>{if(ev.button)return;hd=B[i];hd.on=true;mv=0;hd.px=ev.clientX;hd.py=ev.clientY;hd.t=performance.now();if(ev.pointerType=='mouse')a.setPointerCapture(ev.pointerId);as.forEach((q,j)=>q.style.zIndex=j==i?5:1)});
   a.addEventListener('pointermove',ev=>{const o=B[i];if(hd!=o)return;const n=performance.now(),dt=Math.max(8,n-o.t)/1000,dx=ev.clientX-o.px,dy=ev.clientY-o.py;mv+=Math.hypot(dx,dy);if(mv>6){o.x+=dx;o.y+=dy;o.vx=o.vx*.5+dx/dt*.5;o.vy=o.vy*.5+dy/dt*.5}o.px=ev.clientX;o.py=ev.clientY;o.t=n});

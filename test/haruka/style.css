@@ -177,3 +177,4 @@ footer{overflow:hidden;padding-bottom:0}.fbig{font:500 21.500vw/.8 var(--en);let
 .ct{padding-top:230px}
 @media (max-width:820px){.dk h3{font-size:12.300vw}.tr_ h2{font-size:9.800vw}.ct{padding-top:150px}}
 @media (max-width:820px){.yk h2{font-size:13vw}.fw h2{font-size:8.700vw;white-space:nowrap}.tr_ h2{font-size:8.600vw}}
+.h2{-webkit-user-select:none;user-select:none}
