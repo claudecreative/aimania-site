@@ -144,3 +144,4 @@ h1 span + span { animation-delay: .68s; }
 }
 
 .mihon{margin:0;padding:14px 20px 18px;text-align:center;font-size:14px;line-height:1.6;background:#111b1d;color:#dfe5e3}#news{margin:0;padding:12px 20px;text-align:center;font-weight:700;background:#F5B800;color:#1C2B2D;position:relative;z-index:3}.works-grid .new img{object-fit:cover}
+.lede .nb{word-break:keep-all}
