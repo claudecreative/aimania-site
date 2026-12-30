@@ -52,7 +52,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}b
 #joy{position:fixed;left:0;top:0;width:110px;height:110px;border-radius:50%;border:2px solid #fff;background:rgba(29,29,31,.28);z-index:7;opacity:0;pointer-events:none}#joy.on{opacity:1}#joy i{position:absolute;left:33px;top:33px;width:40px;height:40px;border-radius:50%;background:var(--y);border:2px solid var(--ink)}
 /* はじまり */
 #boot{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:flex-start;padding:80px 6vw 40px;background:var(--paper);transition:background .9s}
-#boot.rdy{background:linear-gradient(90deg,rgba(255,250,240,.62),rgba(255,250,240,.36) 28%,rgba(255,250,240,0) 50%)}
+#boot.rdy{background:linear-gradient(90deg,rgba(255,250,240,.84),rgba(255,250,240,.52) 24%,rgba(255,250,240,0) 48%)}
 #boot .px{font-size:14px;color:var(--mute)}#boot h1{font-family:var(--en);font-style:italic;font-weight:500;font-size:clamp(56px,8.3vw,150px);line-height:.94;letter-spacing:-.035em;margin:14px 0 24px}#boot .mc{font-size:clamp(18px,2.1vw,29px);letter-spacing:.16em}
 #boot .rdy .px{color:var(--ink)}
 #boot .bt{display:none;gap:14px;flex-wrap:wrap;margin-top:32px}#boot.rdy .bt{display:flex;animation:pop .5s cubic-bezier(.3,1.7,.5,1)}#boot .btn.y{font-size:20px;padding:16px 34px}#boot.rdy .btn.y{animation:bl 1.6s infinite}@keyframes bl{50%{filter:brightness(1.12);transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}}
