@@ -151,3 +151,4 @@ body:not(.play) #code,body:not(.play) #act{opacity:0;pointer-events:none}
 @media (max-width:760px){.sv3{grid-template-columns:1fr}}
 .tour #tools,.tour #code{opacity:0!important;pointer-events:none!important}
 .sv3 button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+#bar #next.hit{background:var(--r,#FF4B3A);color:#fff;min-width:128px;text-align:center;font-size:19px}
