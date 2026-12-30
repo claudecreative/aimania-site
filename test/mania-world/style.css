@@ -110,3 +110,12 @@ body:not(.play) #code,body:not(.play) #act{opacity:0;pointer-events:none}
 #tools{position:fixed;z-index:10;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;background:rgba(29,29,31,.72);border-radius:12px;padding:7px;opacity:0;pointer-events:none;transition:opacity .4s}.play:not(.ov):not(.pn) #tools{opacity:1;pointer-events:auto}
 #tools button{width:52px;height:52px;border-radius:8px;border:2px solid transparent;color:#fff;font-size:10px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.10);letter-spacing:0}#tools svg{width:26px;height:26px;display:block}#tools button:hover{background:rgba(255,255,255,.24)}#tools .on{border-color:var(--y);background:rgba(255,210,31,.24)}
 @media (max-width:760px),(max-height:640px){#tools{padding:5px;gap:3px;left:10px;top:44%}#tools button{width:40px;height:40px}#tools span{display:none}#tools svg{width:24px;height:24px}}
+
+/* 画面の部品を小さく */
+#logo,#hd .st,#hd nav button{height:38px;border-width:1.5px;border-radius:9px;box-shadow:0 3px 0 var(--ink)}#logo{font-size:17px}#hd nav button{font-size:13px;padding:0 13px}#hd .st b{font-size:15px}
+#boot h1{font-size:clamp(54px,7vw,128px)}#boot .mc{font-size:clamp(17px,1.75vw,25px);letter-spacing:.12em}
+@media (min-width:761px){#rail{height:44px;bottom:20px;border-width:1.5px;border-radius:9px;box-shadow:0 3px 0 var(--ink);right:232px;left:18px}#rail button{padding-top:7px}#rail i:not(.chr){width:13px;height:13px;border-width:1.5px;border-radius:3px}#rail ol::before{top:12px;height:3px}#rail span{font-size:10.5px;margin-top:2px}#rail .chr{font-size:2.2px;top:-18px}
+ #code{height:44px;bottom:20px;border-width:1.5px;border-radius:9px;box-shadow:0 3px 0 var(--ink);padding:0 11px;gap:9px}#code small{display:none}#code em{width:46px;height:24px}#code u{width:19px;height:18px}#code.on u{transform:translateX(21px)}
+ #tools{padding:5px;gap:3px;border-radius:10px}#tools button{width:42px;height:44px;font-size:9px}#tools svg{width:22px;height:22px}}
+.pin{border-width:1.5px;box-shadow:0 3px 0 var(--ink)}.pin.ovp{padding:4px 11px 5px;border-top-width:5px}.pin.ovp span{font-size:14px}.pin.ovp:not(.nr):not(:hover){opacity:0}.pin.ovp.on:not(.nr):not(:hover){opacity:.93}
+#act{font-size:18px;background:var(--y);color:var(--ink);border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}#act kbd,#act b{background:var(--ink);color:#fff}
