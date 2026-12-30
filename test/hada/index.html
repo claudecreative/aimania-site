@@ -15,7 +15,7 @@
 <link rel="preload" as="image" href="img/fv.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Old+Mincho&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Italiana&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -38,83 +38,91 @@
 
 <!-- 01 ファーストビュー -->
 <section>
-  <div class="fv">
-    <img class="cover" src="img/fv.webp" width="1200" height="2134" alt="夜明けの静かな水面に立つ、乳白色の美容液の瓶" fetchpriority="high">
+  <div class="kv fv">
+    <img class="cover" src="img/fv.webp" width="1200" height="2134" alt="冬の日ざしの中、スポイトから瓶に落ちる乳白色の一滴" fetchpriority="high">
     <p class="fv__logo">HADA MOIST</p>
-    <h1 class="midashi fv__copy">暖房の冬に、<br>乳液みたいな<br>美容液。</h1>
+    <h1 class="midashi tate fv__copy">暖房の冬に、<br>乳液みたいな<br>美容液。</h1>
     <p class="rogo" aria-hidden="true">HADA MOIST<br>SERUM</p>
   </div>
   <div class="intro">
     <p class="intro__name">HADA MOIST SERUM</p>
     <p class="intro__sub">ミルキーな美容液　30ml</p>
     <p class="intro__lead">冬になると、肌がカサつく方へ。<br>香りをつけない、乳白色の美容液です。</p>
-    <ul class="intro__list">
-      <li>化粧水のあとに、2〜3滴</li>
-      <li>無香料</li>
-      <li>朝も夜も使えます</li>
-      <li>1本で約1か月分</li>
-    </ul>
-    <a class="annai" href="#otameshi">
-      <span class="annai__txt"><span class="annai__tag">はじめての方へ</span><span class="annai__ttl">初回のお試し</span></span>
-      <img src="img/kabe.webp" width="1200" height="1501" alt="" loading="lazy">
-    </a>
+    <dl class="tokucho">
+      <div><dt>無香料</dt><dd>香料は不使用</dd></div>
+      <div><dt>朝も夜も</dt><dd>化粧水のあとに</dd></div>
+      <div><dt>約1か月分</dt><dd>1回2〜3滴で</dd></div>
+    </dl>
     <a class="btn" href="#riyu">くわしく見る</a>
   </div>
+  <a class="obi" href="#otameshi">
+    <img src="img/obi.webp" width="1400" height="788" alt="" loading="lazy">
+    <span class="obi__tag">はじめての方へ</span>
+    <span class="obi__ttl">初回のお試し</span>
+  </a>
 </section>
 
 <!-- 02 お悩み -->
 <section class="nayami">
-  <div class="nayami__kv">
-    <img class="cover" src="img/yokogao.webp" width="1200" height="1501" alt="暗い背景の前で目を閉じる、40代の女性の横顔" loading="lazy">
-    <h2 class="midashi de">冬、こんなこと<br>ありませんか。</h2>
+  <div class="kv">
+    <img class="cover" src="img/mado.webp" width="1200" height="1501" alt="冬の窓辺で頬に手をあてる、40代の女性" loading="lazy">
+    <h2 class="midashi tate">夕方、笑うと<br>頬がつっぱる。</h2>
   </div>
-  <ol>
-    <li class="de"><span class="num">01</span><p>夕方、笑うと頬がつっぱる</p></li>
-    <li class="de"><span class="num">02</span><p>朝、ファンデが肌の上で浮く</p></li>
-    <li class="de"><span class="num">03</span><p>ふと鏡を見ると、<br>顔がどんよりして見える</p></li>
-  </ol>
+  <ul>
+    <li class="de">朝、ファンデが<br>肌の上で浮く。</li>
+    <li class="de">ふと鏡を見ると、<br>顔がどんよりして見える。</li>
+  </ul>
 </section>
 
 <!-- 03 原因 -->
 <section class="genin">
-  <img class="cover" src="img/heya.webp" width="1200" height="1501" alt="冬の夕方、日ざしがひとすじ入る静かな部屋" loading="lazy">
-  <div class="genin__txt de">
-    <h2 class="midashi">冬の部屋は、<br>思った以上に乾いています。</h2>
-    <p>外の冷たい風と、部屋の暖房。<br>肌の表面のうるおいは、逃げていきがちです。</p>
+  <div class="kv">
+    <img class="cover" src="img/ha.webp" width="1200" height="1501" alt="日ざしの中、麻布の上で乾いて丸まった葉" loading="lazy">
+    <h2 class="midashi">冬の部屋は、<br>思った以上に<br>乾いています。</h2>
   </div>
-  <div class="tama">
-    <img class="cover" src="img/tama.webp" width="1200" height="1200" alt="暗がりに浮かぶ、丸い乳白色の美容液" loading="lazy">
-    <div class="tama__txt de"><p>大切なのは、</p><p class="midashi">うるおいを足して、<br>逃がさないこと。</p></div>
+  <p class="genin__txt">外の冷たい風と、部屋の暖房。<br>肌の表面のうるおいは、逃げていきがちです。</p>
+  <img class="cover cover--ude" src="img/ude.webp" width="1200" height="1501" alt="腕に落とした、とろみのある美容液" loading="lazy">
+  <div class="taisetsu de"><p>大切なのは、</p><p class="midashi">うるおいを足して、<br>逃がさないこと。</p></div>
+</section>
+
+<!-- 04 商品 -->
+<section>
+  <div class="kv shohin">
+    <img class="cover" src="img/kami.webp" width="1200" height="1501" alt="生成りの紙の上に立つ、美容液の瓶" loading="lazy">
+    <p class="shohin__name" aria-hidden="true">HADA MOIST</p>
+    <p class="rogo" aria-hidden="true">HADA MOIST<br>SERUM</p>
+  </div>
+  <h2 class="midashi shohin__h de">乳液のとろみ、<br>美容液の軽さ。</h2>
+  <div class="kv kao">
+    <img class="cover" src="img/kao.webp" width="1200" height="1501" alt="頬に美容液をひと塗りした、40代の女性" loading="lazy">
+    <p class="midashi tate">冬の肌に、<br>ひと塗り。</p>
   </div>
 </section>
 
-<!-- 04 3つの理由 -->
+<!-- 05 3つの理由 -->
 <section class="riyu" id="riyu">
-  <h2 class="koumoku">毎日続けやすい、3つの理由</h2>
+  <h2 class="midashi naka">毎日続けやすい、<br>3つの理由</h2>
   <article>
-    <img class="cover cover--yoko" src="img/nami.webp" width="1200" height="675" alt="暗い石の上にのばした、とろみのある美容液" loading="lazy">
-    <div class="riyu__txt de"><p class="num">01</p><h3>とろっとしているのに、<br>肌になじみがいい</h3></div>
+    <div class="riyu__img"><img class="cover" src="img/nobi.webp" width="1400" height="788" alt="ガラスの上に指でのばした、とろみのある美容液" loading="lazy"><p class="num">1</p></div>
+    <h3 class="de">とろっとしているのに、<br>肌になじみがいい。</h3>
   </article>
   <article>
-    <img class="cover" src="img/macro.webp" width="1200" height="1501" alt="乳白色の美容液が入った瓶の肩と、金の口金" loading="lazy">
-    <div class="riyu__txt de"><p class="num">02</p><h3>べたつきにくいので、<br>メイクの前にも</h3></div>
+    <div class="riyu__img riyu__img--migi"><img class="cover" src="img/futa.webp" width="1200" height="1501" alt="瓶のふたを開ける手" loading="lazy"><p class="num">2</p></div>
+    <h3 class="de">べたつきにくいので、<br>メイクの前にも。</h3>
   </article>
   <article>
-    <div class="riyu__img">
-      <img class="cover cover--kabe" src="img/kabe.webp" width="1200" height="1501" alt="斜めの日ざしの中に置いた美容液の瓶" loading="lazy">
-      <p class="rogo" aria-hidden="true">HADA MOIST<br>SERUM</p>
-    </div>
-    <div class="riyu__txt de"><p class="num">03</p><h3>無香料なので、いつもの<br>お手入れに足しても<br>邪魔しない</h3></div>
+    <div class="riyu__img riyu__img--hidari"><img class="cover" src="img/tana.webp" width="1200" height="1501" alt="洗面台の棚に置いた、美容液の瓶とタオル" loading="lazy"><p class="num">3</p></div>
+    <h3 class="de">無香料なので、<br>いつものお手入れに<br>足しても邪魔しない。</h3>
   </article>
 </section>
 
-<!-- 05 使い方 -->
+<!-- 06 使い方 -->
 <section class="tsukaikata" id="tsukaikata">
-  <h2 class="koumoku">使い方</h2>
+  <h2 class="midashi naka">化粧水のあとに、<br>2〜3滴。</h2>
   <ol class="tejun">
-    <li class="de"><img src="img/te1.webp" width="700" height="700" alt="暗がりの中、両手に受けた化粧水" loading="lazy"><p><span class="num">01</span>洗顔して、<br>いつもの化粧水を<br>つける</p></li>
-    <li class="de"><img src="img/te2.webp" width="700" height="700" alt="指先にのせた3滴の美容液" loading="lazy"><p><span class="num">02</span>指先に<br>2〜3滴とる</p></li>
-    <li class="de"><img src="img/te3.webp" width="700" height="700" alt="両手で頬を包む女性" loading="lazy"><p><span class="num">03</span>顔全体になじませて、<br>手のひらで<br>軽くおさえる</p></li>
+    <li class="de"><img src="img/te1.webp" width="900" height="900" alt="両手で受けた水" loading="lazy"><p><span class="num">1</span>洗顔して、<br>いつもの<br>化粧水をつける</p></li>
+    <li class="de"><img src="img/te2.webp" width="900" height="900" alt="指先にのせた3滴の美容液" loading="lazy"><p><span class="num">2</span>指先に<br>2〜3滴とる</p></li>
+    <li class="de"><img src="img/te3.webp" width="900" height="900" alt="両手で頬を包む女性" loading="lazy"><p><span class="num">3</span>顔全体に<br>なじませて、<br>手のひらで<br>軽くおさえる</p></li>
   </ol>
   <dl class="junban">
     <div><dt>朝</dt><dd><ol><li>洗顔</li><li>化粧水</li><li class="kore">この美容液</li><li>メイク</li></ol></dd></div>
@@ -122,41 +130,37 @@
   </dl>
 </section>
 
-<!-- 06 成分（植物の写真は仮。成分が決まったら差しかえ） -->
+<!-- 07 成分（植物の写真は仮。成分が決まったら差しかえ） -->
 <section class="seibun" id="seibun">
-  <h2 class="koumoku">入っているもの</h2>
-  <p class="seibun__lead de">肌にうるおいを与える、<br>植物由来の保湿成分を<br>入れました。</p>
-  <ul class="de">
-    <li><img src="img/kome.webp" width="700" height="700" alt="暗い背景の稲穂" loading="lazy"></li>
-    <li><img src="img/tsubaki.webp" width="700" height="700" alt="暗い背景の白い椿" loading="lazy"></li>
-    <li><img src="img/yuzu.webp" width="700" height="700" alt="暗い背景の柚子" loading="lazy"></li>
-    <li><img src="img/rose.webp" width="700" height="700" alt="暗い背景のローズマリー" loading="lazy"></li>
+  <h2 class="midashi naka">肌にうるおいを与える、<br>植物由来の保湿成分。</h2>
+  <ul>
+    <li><img src="img/kome.webp" width="900" height="900" alt="紙の上の稲穂" loading="lazy"></li>
+    <li><img src="img/tsubaki.webp" width="900" height="900" alt="白い椿" loading="lazy"></li>
+    <li><img src="img/yuzu.webp" width="900" height="900" alt="柚子" loading="lazy"></li>
+    <li><img src="img/rose.webp" width="900" height="900" alt="ローズマリー" loading="lazy"></li>
   </ul>
   <p class="chu">植物の写真はイメージです。<br>全成分は、商品パッケージの表示をご確認ください。</p>
 </section>
 
-<!-- 07 初回お試し -->
+<!-- 08 初回お試し -->
 <section class="offer" id="otameshi">
-  <div class="offer__kv">
-    <img class="cover" src="img/yoru.webp" width="1200" height="1501" alt="ひとすじの光があたる、暗い石の上の美容液の瓶" loading="lazy">
+  <div class="kv">
+    <img class="cover" src="img/yoru.webp" width="1200" height="1501" alt="夜の枕もとに置いた、美容液の瓶" loading="lazy">
     <h2 class="midashi">まずは初回の<br>お試しから。</h2>
-    <p class="rogo" aria-hidden="true">HADA MOIST<br>SERUM</p>
   </div>
-  <div class="offer__body">
-    <dl>
-      <div><dt>品名</dt><dd>HADA MOIST SERUM</dd></div>
-      <div><dt>容量</dt><dd>30ml（約1か月分）</dd></div>
-      <div><dt>香り</dt><dd>無香料</dd></div>
-      <div><dt>価格・お届け</dt><dd>次のページで確認できます</dd></div>
-    </dl>
-    <a class="btn" href="#otameshi" data-moushikomi>初回お試しを申し込む</a>
-    <p class="chu">定期の条件と解約の手順は、<br>申し込む前に確認できます。</p>
-  </div>
+  <dl>
+    <div><dt>品名</dt><dd>HADA MOIST SERUM</dd></div>
+    <div><dt>容量</dt><dd>30ml（約1か月分）</dd></div>
+    <div><dt>香り</dt><dd>無香料</dd></div>
+    <div><dt>価格・お届け</dt><dd>次のページで確認できます</dd></div>
+  </dl>
+  <a class="btn btn--shiro" href="#otameshi" data-moushikomi>初回お試しを申し込む</a>
+  <p class="chu">定期の条件と解約の手順は、<br>申し込む前に確認できます。</p>
 </section>
 
-<!-- 08 よくあるご質問 -->
+<!-- 09 よくあるご質問 -->
 <section class="faq" id="faq">
-  <h2 class="koumoku">よくあるご質問</h2>
+  <h2 class="midashi naka">よくあるご質問</h2>
   <dl>
     <div><dt>いつ使えばいいですか？</dt><dd>朝と夜、化粧水のあとにどうぞ。</dd></div>
     <div><dt>1本でどのくらい使えますか？</dt><dd>1回2〜3滴で、約1か月が目安です。</dd></div>
@@ -164,20 +168,15 @@
   </dl>
 </section>
 
-<!-- 09 おわりの申し込み -->
-<section>
-  <div class="owari__kv">
-    <img class="cover" src="img/fv2.webp" width="1200" height="1489" alt="夜明けの水面に立つ美容液の瓶" loading="lazy">
-    <p class="rogo" aria-hidden="true">HADA MOIST<br>SERUM</p>
-  </div>
-  <div class="owari__body">
-    <h2 class="midashi de">今年の冬は、<br>乾く前に。</h2>
-    <a class="btn" href="#otameshi" data-moushikomi>初回お試しを申し込む</a>
-    <footer class="foot">
-      <p class="foot__name">HADA MOIST SERUM</p>
-      <p class="chu">架空の商品で作ったデザインの見本です。<br>写真は生成AIで作りました。</p>
-    </footer>
-  </div>
+<!-- 10 おわりの申し込み -->
+<section class="owari">
+  <img class="cover" src="img/shuyaku.webp" width="1200" height="1501" alt="美容液の瓶を持って、ほほえむ女性" loading="lazy">
+  <h2 class="midashi naka de">今年の冬は、<br>乾く前に。</h2>
+  <a class="btn" href="#otameshi" data-moushikomi>初回お試しを申し込む</a>
+  <footer class="foot">
+    <p class="foot__name">HADA MOIST SERUM</p>
+    <p class="chu">架空の商品で作ったデザインの見本です。<br>写真は生成AIで作りました。</p>
+  </footer>
 </section>
 
 </main>
