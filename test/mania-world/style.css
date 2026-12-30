@@ -119,3 +119,4 @@ body:not(.play) #code,body:not(.play) #act{opacity:0;pointer-events:none}
  #tools{padding:5px;gap:3px;border-radius:10px}#tools button{width:42px;height:44px;font-size:9px}#tools svg{width:22px;height:22px}}
 .pin{border-width:1.5px;box-shadow:0 3px 0 var(--ink)}.pin.ovp{padding:4px 11px 5px;border-top-width:5px}.pin.ovp span{font-size:14px}.pin.ovp:not(.nr):not(:hover){opacity:0}.pin.ovp.on:not(.nr):not(:hover){opacity:.93}
 #act{font-size:18px;background:var(--y);color:var(--ink);border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}#act kbd,#act b{background:var(--ink);color:#fff}
+@media (max-width:760px){#act{font-size:14px;padding:10px 12px}#act b{margin-right:8px;padding:1px 7px}#tools button{width:36px;height:36px}#tools svg{width:21px;height:21px}#tools{top:41%}}
