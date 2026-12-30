@@ -152,3 +152,11 @@ body:not(.play) #code,body:not(.play) #act{opacity:0;pointer-events:none}
 .tour #tools,.tour #code{opacity:0!important;pointer-events:none!important}
 .sv3 button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 #bar #next.hit{background:var(--r,#FF4B3A);color:#fff;min-width:128px;text-align:center;font-size:19px}
+
+/* 入口：主役のボタン1つ＋小さなリンク */
+#boot .bt{gap:12px 24px}
+#boot .btn.y{font-size:21px;padding:17px 36px;white-space:nowrap}
+#boot .sub{font-size:14px;font-weight:700;color:var(--ink);text-underline-offset:5px;background:rgba(255,255,255,.88);padding:9px 14px;border-radius:8px}
+#boot .sub:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#boot.rdy .nm{display:none}
+@media(max-width:700px){#boot .btn.y{width:min(300px,84vw);padding:17px 12px;font-size:20px}}
