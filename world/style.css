@@ -160,3 +160,14 @@ body:not(.play) #code,body:not(.play) #act{opacity:0;pointer-events:none}
 #boot .sub:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 #boot.rdy .nm{display:none}
 @media(max-width:700px){#boot .btn.y{width:min(300px,84vw);padding:17px 12px;font-size:20px}}
+
+/* 視点：左下の丸で歩く、なぞって見回す */
+#cv{touch-action:none;cursor:grab}#cv:active{cursor:grabbing}
+#joy{left:18px;top:auto;bottom:calc(224px + env(safe-area-inset-bottom));width:104px;height:104px;transition:opacity .3s;box-shadow:0 0 0 2px rgba(29,29,31,.35)}
+#joy i{left:30px;top:30px}
+#joy::after{content:"あるく";position:absolute;left:0;right:0;bottom:-21px;text-align:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 0 4px #1D1D1F,0 0 2px #1D1D1F}
+@media(hover:none){.play:not(.ov):not(.pn) #joy{opacity:.82}.play #joy.on{opacity:1}}
+@media(hover:none) and (min-width:761px){#joy{left:104px;bottom:132px}}
+#vr{position:fixed;z-index:13;right:18px;bottom:182px;font-size:13px;font-weight:700;background:var(--ink);color:#fff;border-radius:18px;padding:8px 16px;opacity:0;pointer-events:none;transition:opacity .25s}
+.play.vw:not(.ov):not(.pn) #vr{opacity:1;pointer-events:auto}
+@media(max-width:760px){#vr{right:10px;bottom:calc(224px + env(safe-area-inset-bottom));font-size:12px}}
