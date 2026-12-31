@@ -132,5 +132,6 @@ body{font:400 17px/1.9 var(--sans)}h1,h2,h3{font-weight:700;line-height:1.42;let
 @media(min-width:761px){.p-top :is(.hs2,.fe,.lj,.ko,.tm){padding-block:clamp(72px,6.6vw,104px)}.p-top :is(.pw,.pc2){padding-top:clamp(72px,6.6vw,104px)}.p-top .ed{padding-block:clamp(90px,9vw,140px)}}
 /*r8*/
 @media(min-width:1081px){.p-top .tm p,.p-top .ko p{font-size:17px}}
+.hy-z{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}.mo .hy-z{opacity:0}.hy-t small{display:block;margin-top:8px;font-size:12.5px;line-height:1.7;opacity:.82}.fe .more{display:table}.fe-b{margin-top:26px;min-width:280px}
 
 h1,h2,h3,h4,p,li,dd,dt,summary,figcaption,label,button,b,strong,x-w,:has(>wbr){word-break:keep-all;overflow-wrap:break-word}p,li,dd,figcaption{text-wrap:pretty}h1,h2,h3{text-wrap:balance}nobr wbr,.nb wbr,.hy h2 wbr{display:none}.hh-t{container-type:inline-size}
