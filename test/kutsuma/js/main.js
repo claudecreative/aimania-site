@@ -20,7 +20,7 @@ addEventListener('DOMContentLoaded', function () {
   $$('[data-tabs]').forEach(function (g) { var bs = $$('button', g); bs.forEach(function (b, i) { b.addEventListener('click', function () { bs.forEach(function (x, k) { var on = k === i; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; var p = d.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; }); }); b.addEventListener('keydown', function (e) { var n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); n = bs[(i + n + bs.length) % bs.length]; n.focus(); n.click(); } }); }); });
   var fs = $$('[data-f]'); fs.forEach(function (b) { b.addEventListener('click', function () { fs.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $$('[data-k]').forEach(function (x) { x.hidden = b.dataset.f && x.dataset.k.split(' ').indexOf(b.dataset.f) < 0; }); }); });
   if (fs.length) { var h = location.hash.slice(1), hb = fs.filter(function (b) { return b.dataset.f === h; })[0]; if (hb && h) hb.click(); }
-  var f = $('.form'); if (f) { var k = new URLSearchParams(location.search).get('k'); if (k) $$('[name=k]', f).forEach(function (x) { if (x.value === k) x.checked = true; }); f.addEventListener('submit', function (e) { e.preventDefault(); var n = $('.form-note'); n.hidden = false; n.focus(); }); }
+  var f = $('.form'); if (f) { var ps = new URLSearchParams(location.search), k = ps.get('s') || ps.get('k'), pt = ps.get('t'), pi = ps.get('i'); if (pt) { var pb = d.createElement('div'); pb.className = 'pick'; if (pi && /^[\w-]+$/.test(pi)) { var pm = new Image(); pm.src = 'img/' + pi + '.webp'; pm.alt = ''; pb.appendChild(pm); } var px = d.createElement('p'), pn = d.createElement('small'), pw = d.createElement('b'), pc = d.createElement('button'); pn.textContent = 'ご相談の内容'; pw.textContent = pt; px.appendChild(pn); px.appendChild(pw); pb.appendChild(px); pc.type = 'button'; pc.textContent = '取り消す'; pc.addEventListener('click', function () { pb.remove(); }); pb.appendChild(pc); f.insertBefore(pb, f.firstChild); } if (k) $$('[name=k]', f).forEach(function (x) { if (x.value === k) x.checked = true; }); f.addEventListener('submit', function (e) { e.preventDefault(); var n = $('.form-note'); n.hidden = false; n.focus(); }); }
   $$('.rise').forEach(function (x) { seen(x, function () { x.classList.add('is-in'); }, .08); });
 });
 
@@ -36,6 +36,12 @@ addEventListener('DOMContentLoaded', function () {
   }
   /* 家のつくりと、間取り変更のしやすさ */
   var z = $('.kz-p'); if (z) { var zb = $$('.kz .tb button'); zb.forEach(function (b, i) { b.addEventListener('click', function () { zb.forEach(function (x, j) { x.setAttribute('aria-selected', j === i); }); $$('.kz-p > div').forEach(function (x, j) { x.hidden = j !== i; }); }); }); }
+  /* 症状をえらぶと、右の記録がめくられる */
+  var sy = $('.zy'); if (sy) { var li = $$('.zy-l li'), sb = $$('.zy-l button'), sa = $$('.zy-r article'), zr = $('.zy-r'), go = $('.zy-r .btn'), fb = $$('.zy-f button'), sm = matchMedia('(max-width:760px)'), cur = 0;
+    var sh = function (n) { cur = n; sb.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n); }); sa.forEach(function (a, i) { a.hidden = i !== n; }); var a = sa[n]; go.href = 'contact.html?s=' + encodeURIComponent(a.dataset.s) + '&t=' + encodeURIComponent(a.dataset.n) + '&i=' + a.dataset.m; if (sm.matches) li[n].appendChild(zr); else sy.appendChild(zr); };
+    var fl = function (g) { fb.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.g === g); }); var f = -1; li.forEach(function (x, i) { var on = g ? x.dataset.g.split(' ').indexOf(g) >= 0 : x.classList.contains('fq'); x.hidden = !on; if (on && f < 0) f = i; }); if (li[cur].hidden && f >= 0) sh(f); };
+    sb.forEach(function (b, i) { b.addEventListener('click', function () { sh(i); }); }); fb.forEach(function (b) { b.addEventListener('click', function () { fl(b.dataset.g); }); }); sm.addEventListener('change', function () { sh(cur); }); sh(0);
+    $$('.kv-q a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var n = +a.dataset.c; if (li[n].hidden) fl(''); sh(n); (sm.matches ? li[n] : $('#karte')).scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); sb[n].focus({ preventScroll: true }); }); }); }
 });
 
 })();
