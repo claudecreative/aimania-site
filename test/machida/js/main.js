@@ -29,7 +29,7 @@ addEventListener('DOMContentLoaded', function () {
   var room = $('.room');
   if (room && !still) { room.classList.add('wait'); $$('.mat img', room).forEach(function (m, i) { m.style.transitionDelay = (.7 + i * .28) + 's, 0s'; }); var go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { room.classList.remove('wait'); }); }); }; setTimeout(go, 200); }
   /* 3,500棟：屋根1つが1棟 */
-  var c = $('.dots canvas');
+  var c = $('.dots canvas:not(.tw-c)');
   if (c) {
     var N = 3500, num = $('.dots h2 b, .dots b'), draw = function (n) {
       var w = c.clientWidth, h = c.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (c.width !== w * r) { c.width = w * r; c.height = h * r; }
