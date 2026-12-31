@@ -75,7 +75,7 @@ wipe('.r2-s figure', .16); wipe('.bk-1,.bk-2,.ks-g img,.ix-p,.nk-p', .12); rise(
 /* 最初の1棟から、3,500棟の町へ：カメラが引いていく */
 var dt = $('.dots'); if (dt) { var tb = d.createElement('div'), tc = d.createElement('canvas'), tn = $('h2 b', dt), tp = 0, tdraw = null, tbase = (d.currentScript || {}).src || new URL('js/motion.js', location.href).href; tc.className = 'tw-c'; tc.setAttribute('role', 'img'); tc.setAttribute('aria-label', '最初の​赤い​屋根の​家から、​3,500棟の​町へ​広がっていく模型'); $('canvas', dt).remove(); while (dt.firstChild) tb.appendChild(dt.firstChild); tb.insertBefore(tc, tb.firstChild); dt.appendChild(tb); dt.classList.add('stg', 'tw');
   var cnt = function (p) { return Math.max(1, Math.round(3500 * Math.pow(seg(p, .1, .84), 2.6))); };
-  add(dt, 1, function (p) { tp = p; tn.textContent = String(cnt(p)).replace(/\B(?=(\d{3})+$)/g, ','); dt.classList.toggle('full', cnt(p) >= 3500); if (tdraw) tdraw(p, cnt(p)); });
+  add(dt, 1, function (p) { tp = p; tn.textContent = String(cnt(p)).replace(/\B(?=(\d{3})+$)/g, ','); dt.classList.toggle('full', cnt(p) >= 3500); dt.classList.toggle('many', cnt(p) > 150); if (tdraw) tdraw(p, cnt(p)); });
   new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); import(new URL('three.module.min.js', tbase).href).then(function (T) { tdraw = town(T, tc); tdraw(tp, cnt(tp)); }).catch(function () { dt.classList.add('no3'); }); }, { rootMargin: '1600px 0px' }).observe(dt); }
 function town(T, cv) {
   var re = new T.WebGLRenderer({ canvas: cv, antialias: true }); re.shadowMap.enabled = true; re.shadowMap.type = T.PCFSoftShadowMap; re.toneMapping = T.ACESFilmicToneMapping; re.toneMappingExposure = 1.16; re.outputColorSpace = T.SRGBColorSpace;
