@@ -7,6 +7,17 @@
   var by = {}; G.d.forEach(function (x) { by[x.id] = x; });
   var store = { get: function (k, w) { try { return window[w || 'localStorage'].getItem(k); } catch (e) { return null; } }, set: function (k, v, w) { try { window[w || 'localStorage'].setItem(k, v); } catch (e) {} } };
   var pic = function (f, alt) { return '<img src="img/' + f + '.webp" alt="' + (alt || '') + '" loading="lazy" decoding="async">'; };
+  var full = function (x) { return x.n + (x.v ? '　' + x.v : ''); }, yen = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); };
+  var norm = function (s) { return s.normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 96); }).replace(/[\s・]/g, ''); }, keys = {};
+  G.d.forEach(function (x) { keys[x.id] = norm([x.n, x.v, x.t, x.k, x.j, G.c[x.c], x.c === 's' ? 'ソープせっけん' : ''].join('')); });
+  var words = function (v) { return v.trim().split(/[\s　]+/).filter(Boolean).map(norm); }, hit = function (w) { return function (x) { return w.every(function (y) { return keys[x.id].indexOf(y) >= 0; }); }; };
+  /* JANコードの線 */
+  var ean = function (c) {
+    var L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011'], inv = function (x) { return x.replace(/./g, function (y) { return y === '0' ? '1' : '0'; }); }, Q = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL'][+c[0]], b = '101', i, p = '';
+    for (i = 1; i < 7; i++) b += Q[i - 1] === 'L' ? L[+c[i]] : inv(L[+c[i]]).split('').reverse().join(''); b += '01010'; for (i = 7; i < 13; i++) b += inv(L[+c[i]]); b += '101';
+    for (i = 0; i < 95; i++) if (b[i] === '1') p += 'M' + (i + 9) + ' 0h1v34h-1z';
+    return '<svg class="ean" viewBox="0 0 113 44"><rect width="113" height="44" fill="#fff"/><path d="' + p + '"/><text x="56.5" y="43" font-size="8.6" text-anchor="middle" letter-spacing="1.6" font-family="Arial,sans-serif">' + c + '</text></svg>';
+  };
   d.documentElement.classList.add('js');
 
   /* 営業日のきまり（卸サイトのお知らせから）
@@ -79,7 +90,11 @@
     if (belt && !still) {
       var run = $('.run'), rail = $('.rail'), x = 0, vel = 0, hold = false, dn = null, vis = true, L = 0, last = 0, on = false;
       var size = function () { L = $('.set').getBoundingClientRect().width; }; size(); addEventListener('resize', size); addEventListener('load', size);
-      var put = function () { x = ((x % L) + L) % L; run.style.transform = 'translate3d(' + -x + 'px,0,0)'; rail.style.setProperty('--x', -x % 33 + 'px'); };
+      var scan = $('.scan'), gs = $('.gate-s'), pos = [], cur = '', at = 0;
+      var measure = function () { pos = $$('.set:first-child .bi').map(function (b) { return { id: b.dataset.item, a: b.offsetLeft, z: b.offsetLeft + b.offsetWidth }; }); at = gs.offsetLeft + gs.offsetWidth / 2; };
+      var read = function () { var p = (x + at) % L, f = pos.filter(function (q) { return p >= q.a && p <= q.z; })[0]; gs.classList.toggle('on', !!f); if (!f || f.id === cur) return; cur = f.id; var y = by[cur]; $('.sc-n').textContent = full(y); $('.sc-k').textContent = y.k; $('.sc-c').innerHTML = y.j ? ean(y.j) : ''; scan.href = 'item-' + cur + '.html'; };
+      measure(); addEventListener('resize', measure); addEventListener('load', measure);
+      var put = function () { x = ((x % L) + L) % L; if (L) read(); run.style.transform = 'translate3d(' + -x + 'px,0,0)'; rail.style.setProperty('--x', -x % 33 + 'px'); };
       var tick = function (t) { var s = Math.min(50, t - last); last = t; if (!dn) { vel *= 0.94; x += (hold ? 0 : 0.046 * s) + vel; put(); } if (vis) requestAnimationFrame(tick); else on = false; };
       begin.push(function () { size(); on = true; last = performance.now(); requestAnimationFrame(tick); });
       new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !on && last) { on = true; last = performance.now(); requestAnimationFrame(tick); } }).observe(belt);
@@ -93,7 +108,7 @@
     /* 5) 商品の詳細・相談リスト・FAX注文書 ----------------------- */
     var list = {}; try { list = JSON.parse(store.get('precious_list')) || {}; } catch (e) {}
     Object.keys(list).forEach(function (k) { if (!by[k] || !(list[k] > 0)) delete list[k]; });
-    var ks = function () { return G.d.filter(function (x) { return list[x.id]; }); }, full = function (x) { return x.n + (x.v ? '　' + x.v : ''); };
+    var ks = function () { return G.d.filter(function (x) { return list[x.id]; }); };
     var dlg = d.createElement('dialog'), dr = d.createElement('dialog'); dlg.className = 'dlg'; dr.className = 'drawer'; d.body.append(dlg, dr);
     [dlg, dr].forEach(function (x) { x.addEventListener('click', function (e) { if (e.target === x || e.target.closest('.x-b')) x.close(); }); x.addEventListener('close', function () { if (!dlg.open && !dr.open) d.body.classList.remove('is-dlg'); }); });
     var show = function (x) { if (!x.open) x.showModal(); d.body.classList.add('is-dlg'); x.scrollTop = 0; };
@@ -104,16 +119,18 @@
     var row = function (t, v) { return v ? '<div><dt>' + t + '</dt><dd>' + v + '</dd></div>' : ''; };
     var detail = function (id) {
       var x = by[id]; if (!x) return; dlg.setAttribute('aria-label', x.n);
-      dlg.innerHTML = '<button type="button" class="x-b" aria-label="閉じる"></button><div class="d-in"><div class="d-pic">' + pic(id, x.n) + '</div><div class="d-t"><small>' + G.c[x.c] + '</small><h2>' + x.n + '</h2><dl>' + row('内容', x.v) + row('特長', x.t) + row('商品コード', x.k) + row('JANコード', x.j) + row('卸価格', '会員登録のあと、卸サイトで') + '</dl><button type="button" class="btn line" data-add="' + id + '"></button><!-- 本番では、href="#" を この商品の卸サイトのページ に差し替えます --><a class="btn" href="#">卸サイトを見る</a></div></div>'; save(); show(dlg);
+      dlg.innerHTML = '<button type="button" class="x-b" aria-label="閉じる"></button><div class="d-in"><div class="d-pic">' + pic(id, x.n) + '</div><div class="d-t"><small>' + G.c[x.c] + '</small><h2>' + x.n + '</h2><dl>' + row('内容', x.v) + row('特長', x.t) + row('商品コード', x.k) + row('JANコード', x.j) + row('卸価格', '会員登録のあと、卸サイトで') + '</dl><button type="button" class="btn line" data-add="' + id + '"></button><a class="btn" href="item-' + id + '.html">商品のページを見る</a></div></div>'; save(); show(dlg);
     };
     var drawer = function () {
       var a = ks(); dr.setAttribute('aria-label', '相談リスト');
       dr.innerHTML = '<button type="button" class="x-b" aria-label="閉じる"></button><h2>相談リスト</h2>' + (a.length ? '<ul>' + a.map(function (x) { return '<li>' + pic(x.id) + '<span>' + full(x) + '<small>' + x.k + '</small></span><span class="num"><button type="button" data-n="-1" data-k="' + x.id + '" aria-label="' + x.n + 'を1つ減らす">−</button><b>' + list[x.id] + '</b><button type="button" data-n="1" data-k="' + x.id + '" aria-label="' + x.n + 'を1つ増やす">＋</button></span></li>'; }).join('') + '</ul><div class="dr-foot"><a class="btn" href="contact.html">この内容で相談する</a><button type="button" class="btn line" data-fax>FAX注文書を印刷する</button></div>' : '<p class="dr-none">まだ商品が入っていません。<br>商品を開いて「相談リストに入れる」を押すと、ここに並びます。</p><div class="dr-foot"><a class="btn" href="products.html">取扱商品を見る</a></div>'); show(dr);
     };
-    var fax = function () { $('.fax').innerHTML = '<h1>FAX注文書</h1><p class="to"><span>株式会社プレシャス 行</span><b>FAX 04-2936-8880</b></p><table class="in"><tr><th>会社名・店舗名</th><td></td></tr><tr><th>お名前</th><td></td></tr><tr><th>お届け先</th><td></td></tr><tr><th>TEL ／ FAX</th><td></td></tr></table><table><tr><th>商品コード</th><th>商品名</th><th class="q">数</th></tr>' + ks().map(function (x) { return '<tr><td>' + x.k + '</td><td>' + full(x) + '</td><td class="q">' + list[x.id] + '</td></tr>'; }).join('') + '</table><p>休日を除き、14時までのご注文はその日に発送します。お問い合わせ TEL 04-2936-8888</p>'; dr.close(); window.print(); };
+    var fax = function () { $('.fax').innerHTML = '<h1>FAX注文書</h1><p class="to"><span>株式会社プレシャス 行</span><b>FAX 04-2936-8880</b></p><table class="in"><tr><th>会社名・店舗名</th><td></td></tr><tr><th>お名前</th><td></td></tr><tr><th>お届け先</th><td></td></tr><tr><th>TEL ／ FAX</th><td></td></tr></table><table><tr><th>商品コード</th><th>商品名</th><th>JANコード</th><th class="q">数</th></tr>' + ks().map(function (x) { return '<tr><td>' + x.k + '</td><td>' + full(x) + '</td><td class="j">' + (x.j ? ean(x.j) : '—') + '</td><td class="q">' + list[x.id] + '</td></tr>'; }).join('') + '</table><p>休日を除き、14時までのご注文はその日に発送します。お問い合わせ TEL 04-2936-8888</p>'; dr.close(); window.print(); };
     var picked = function () { var p = $('.picked'); if (!p) return; var a = ks(); p.hidden = !a.length; $('ul', p).innerHTML = a.map(function (x) { return '<li><span>' + full(x) + '</span><span>' + list[x.id] + '</span></li>'; }).join(''); };
     d.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-item],[data-add],[data-open-list],[data-n],[data-fax]'); if (!t) return;
+      var t = e.target.closest('[data-item],[data-add],[data-open-list],[data-n][data-k],[data-fax],[data-set],[data-copy]'); if (!t) return;
+      if (t.dataset.set) { t.dataset.set.split(' ').forEach(function (i) { if (!list[i]) list[i] = 1; }); save(true); drawer(); return; }
+      if (t.dataset.copy) { var o = t.textContent; if (navigator.clipboard) navigator.clipboard.writeText(t.dataset.copy).then(function () { t.textContent = 'コピーしました'; setTimeout(function () { t.textContent = 'コピー'; }, 1600); }, function () {}); return; }
       if (t.dataset.item) detail(t.dataset.item); else if (t.dataset.add) { if (list[t.dataset.add]) delete list[t.dataset.add]; else list[t.dataset.add] = 1; save(true); }
       else if (t.dataset.n) { var k = t.dataset.k; list[k] = (list[k] || 0) + +t.dataset.n; if (list[k] < 1) delete list[k]; save(true); drawer(); picked(); }
       else if ('fax' in t.dataset) fax(); else drawer();
@@ -123,17 +140,19 @@
     /* 6) 取扱商品 ------------------------------------------------ */
     var grid = $('#grid');
     if (grid) {
-      var U = new URLSearchParams(location.search), st = { c: G.c[U.get('c')] ? U.get('c') : '', q: '' }, q = $('#q');
-      var norm = function (s) { return s.normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 96); }).replace(/[\s・]/g, ''); }, keys = {};
-      G.d.forEach(function (x) { keys[x.id] = norm([x.n, x.v, x.t, x.k, x.j, G.c[x.c], x.c === 's' ? 'ソープせっけん' : ''].join('')); });
+      var U = new URLSearchParams(location.search), st = { c: G.c[U.get('c')] ? U.get('c') : '', q: U.get('q') || '' }, q = $('#q'), now = []; q.value = st.q;
       var draw = function () {
-        var ws = st.q.trim().split(/[\s　]+/).filter(Boolean).map(norm), r = G.d.filter(function (x) { return (!st.c || x.c === st.c) && ws.every(function (w) { return keys[x.id].indexOf(w) >= 0; }); });
+        var h = hit(words(st.q)), r = G.d.filter(function (x) { return (!st.c || x.c === st.c) && h(x); }); now = r;
         $('.hits').textContent = r.length + '点'; $('.none').hidden = !!r.length;
-        grid.innerHTML = r.map(function (x) { return '<li class="item"><button type="button" data-item="' + x.id + '"><span class="ip">' + pic(x.id, x.n) + (x.v ? '<i>' + x.v + '</i>' : '') + '</span><strong>' + x.n + '</strong><small>' + x.k + '</small></button><button type="button" class="add-s" data-add="' + x.id + '"></button></li>'; }).join('');
+        grid.innerHTML = r.map(function (x) { return '<li class="item"><a href="item-' + x.id + '.html"><span class="ip">' + pic(x.id, x.n) + (x.v ? '<i>' + x.v + '</i>' : '') + '</span><strong>' + x.n + '</strong><small>' + x.k + '</small></a><button type="button" class="add-s" data-add="' + x.id + '"></button></li>'; }).join('');
         $$('.chips button').forEach(function (b) { var y = b.dataset.c === st.c; b.classList.toggle('on', y); b.setAttribute('aria-pressed', y); }); save();
       };
       q.addEventListener('input', function () { st.q = q.value; draw(); }); q.form.addEventListener('submit', function (e) { e.preventDefault(); q.blur(); });
       $$('.chips button').forEach(function (b) { b.addEventListener('click', function () { st.c = b.dataset.c; draw(); }); }); draw();
+      $('[data-csv]').addEventListener('click', function () {
+        var c = function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }, t = '\ufeff' + [['種類', '商品名', '内容', '特長', '商品コード', 'JANコード']].concat(now.map(function (x) { return [G.c[x.c], x.n, x.v, x.t, x.k, x.j]; })).map(function (l) { return l.map(c).join(','); }).join('\r\n');
+        var a = d.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv' })); a.download = 'precious_products.csv'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
     }
 
     /* 7) OEMの流れ ----------------------------------------------- */
@@ -150,6 +169,68 @@
       addEventListener('pointerup', function () { if (!s) return; var m = s.m; s = null; l.classList.remove('is-drag'); if (m > 4) { l.addEventListener('click', stop, true); setTimeout(function () { l.removeEventListener('click', stop, true); }, 0); } });
       function stop(e) { e.stopPropagation(); e.preventDefault(); } l.addEventListener('dragstart', function (e) { e.preventDefault(); });
     });
+    /* 商品ページ：写真・発送日・何日もつか ------------------------ */
+    $$('[data-ship]').forEach(function (e) { var n = jst(); if (key(n) <= LAST) e.textContent = 'いまご注文いただくと、' + name(ship(n)) + 'に発送します'; });
+    $$('.it-th button').forEach(function (b) { b.addEventListener('click', function () { var m = $('.it-m img'); m.src = b.dataset.src; m.classList.toggle('mu', 'mu' in b.dataset); $$('.it-th button').forEach(function (y) { y.classList.toggle('on', y === b); }); }); });
+    var keep = $('.keep');
+    if (keep) {
+      var kq = 1, kv = function (n) { return +$('[data-k="' + n + '"]', keep).value; }, bars = $('.k-b');
+      bars.innerHTML = Array(13).join('<i></i>');
+      var kc = function () {
+        var u = kv('u'), n = kv('n'), all = keep.dataset.ml * keep.dataset.x * kq, dy = Math.floor(all / (u * n));
+        $('[data-o="u"]', keep).textContent = u + 'ml'; $('[data-o="n"]', keep).textContent = n + '回'; $('[data-o="q"]', keep).textContent = kq; $('.k-d b').textContent = yen(dy);
+        var t0 = jst(), end = day(t0, dy), b = day(end, -3), rich = key(end) <= LAST;
+        $('.k-t').textContent = dy > 365 ? '1年以上もちます。' : (end.getUTCFullYear() > t0.getUTCFullYear() ? end.getUTCFullYear() + '年' : '') + (end.getUTCMonth() + 1) + '月' + end.getUTCDate() + '日ごろに、なくなる計算です。';
+        while (rich && !open(b)) b = day(b, -1);
+        $('.k-n').textContent = dy < 5 ? '数を増やすと、注文の回数を減らせます。' : rich ? '次のご注文は、' + name(b) + 'の14時までが目安です。' : '';
+        var step = Math.max(1, Math.ceil(dy / 12)); $$('i', bars).forEach(function (e, i) { var p = Math.max(0, 1 - i * step / Math.max(1, dy)); e.style.setProperty('--p', p); });
+        bars.dataset.a = '今日'; bars.dataset.z = yen(step * 11) + '日後';
+      };
+      $$('input', keep).forEach(function (e) { e.addEventListener('input', kc); }); $$('[data-kq]', keep).forEach(function (e) { e.addEventListener('click', function () { kq = Math.max(1, Math.min(99, kq + +e.dataset.kq)); kc(); }); }); kc();
+    }
+    /* お店の種類から選ぶ */
+    var tabs = $$('.sh-tabs button');
+    tabs.forEach(function (t, i) {
+      var pick = function (n) { tabs.forEach(function (y, k) { var on = k === n; y.setAttribute('aria-selected', on); y.tabIndex = on ? 0 : -1; $('#' + y.getAttribute('aria-controls')).hidden = !on; }); };
+      t.addEventListener('click', function () { pick(i); }); t.addEventListener('keydown', function (e) { var g = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!g) return; e.preventDefault(); var n = (i + g + tabs.length) % tabs.length; pick(n); tabs[n].focus(); });
+    });
+    /* 送料をしらべる */
+    var fee = $('.fee');
+    if (fee) {
+      var far = 0, box = 1, amt = $('#amt'), out = function (k, v) { $('[data-o="' + k + '"]', fee).textContent = v; };
+      var fc = function () {
+        var a = +amt.value, over = a >= 10000; out('a', yen(a) + '円'); out('b', box); $('.fe-g i').style.setProperty('--p', Math.min(1, a / 10000)); $('.fe-r').classList.toggle('ok', over && !far);
+        out('s', far ? yen(1700 + 1400 * (box - 1)) + '円' : over ? '無料' : '実費'); out('c', far ? (over ? 'お問い合わせください' : '別にかかります') : over ? '無料' : '別にかかります');
+        out('t', far ? '1つ目の荷物が1,700円、2つ目からは1つにつき1,400円です。1万円以上の送料無料は、対象外です。' : over ? '送料も、代引手数料もかかりません。' : 'あと' + yen(10000 - a) + '円（税別）で、送料も代引手数料も無料になります。');
+      };
+      amt.addEventListener('input', fc); $$('[data-area]').forEach(function (b) { b.addEventListener('click', function () { far = +b.dataset.area; $$('[data-area]').forEach(function (y) { y.setAttribute('aria-pressed', y === b); }); fc(); }); });
+      $$('[data-box]').forEach(function (b) { b.addEventListener('click', function () { box = Math.max(1, Math.min(20, box + +b.dataset.box)); fc(); }); }); fc();
+      var fq = $('#fq'), fs = function () { var w = words(fq.value), n = 0; $$('.fq-g').forEach(function (g) { var c = 0; $$('details', g).forEach(function (x) { var y = w.every(function (v) { return norm(x.textContent).indexOf(v) >= 0; }); x.hidden = !y; if (y) c++; x.open = !!w.length && y; }); g.hidden = !c; n += c; }); $('.g-faq .none').hidden = !!n; };
+      fq.addEventListener('input', fs); fq.form.addEventListener('submit', function (e) { e.preventDefault(); });
+    }
+    /* OEMの相談シート */
+    var brief = $('.br-in');
+    if (brief) {
+      var qi = 0, ans = [[], [], [], [], []], fs2 = $$('fieldset', brief), dd = $$('.br-s dd'), num = $$('.br-n li');
+      var bd = function () { fs2.forEach(function (f, i) { f.hidden = i !== qi; $$('button', f).forEach(function (b) { b.setAttribute('aria-pressed', ans[i].indexOf(b.dataset.o) >= 0); }); }); dd.forEach(function (x, i) { var v = ans[i].join('、'); if (x.textContent !== v) { x.textContent = v; x.classList.remove('wr'); void x.offsetWidth; x.classList.add('wr'); } }); num.forEach(function (x, i) { x.className = i === qi ? 'on' : ans[i].length ? 'ok' : ''; }); $('[data-back]').disabled = !qi; $('[data-next]').hidden = qi === 4; $('[data-brief]').hidden = !ans.some(function (a) { return a.length; }); };
+      brief.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-o]'); if (b && b.tagName === 'BUTTON') { var a = ans[qi], i = a.indexOf(b.dataset.o); if ('multi' in b.dataset) { if (i < 0) a.push(b.dataset.o); else a.splice(i, 1); } else { ans[qi] = i < 0 ? [b.dataset.o] : []; if (i < 0 && qi < 4) setTimeout(function () { qi++; bd(); }, still ? 0 : 320); } bd(); }
+        if (e.target.closest('[data-next]')) { qi = Math.min(4, qi + 1); bd(); } if (e.target.closest('[data-back]')) { qi = Math.max(0, qi - 1); bd(); }
+        if (e.target.closest('[data-brief]')) store.set('precious_brief', $$('.br-s dl > div').map(function (x) { var v = $('dd', x).textContent; return v ? '・' + $('dt', x).textContent + '：' + v : ''; }).filter(Boolean).join('\n'), 'sessionStorage');
+      }); bd();
+    }
+    if ($('.form')) { var br = store.get('precious_brief', 'sessionStorage'); if (/[?&]k=oem/.test(location.search)) { $$('.form [name=k]')[1].checked = true; if (br) $('.form textarea').value = '【OEMの相談】\n' + br + '\n\n'; } }
+    /* 商品をさがす（「/」キーでも開く） */
+    var fd = d.createElement('dialog'); fd.className = 'find'; fd.setAttribute('aria-label', '商品をさがす'); d.body.append(fd);
+    fd.innerHTML = '<div class="fi"><input type="search" placeholder="商品名・容量・商品コード" aria-label="商品名・容量・商品コード" autocomplete="off"><button type="button" class="x-b" aria-label="閉じる"></button></div><ul></ul><p></p>';
+    var fi = $('input', fd), fl = function () { var w = words(fi.value), a = w.length ? G.d.filter(hit(w)) : ['00008609', '00008275', '00008254', '60033468', '60041383'].map(function (i) { return by[i]; }); $('ul', fd).innerHTML = a.slice(0, 7).map(function (x) { return '<li><a href="item-' + x.id + '.html">' + pic(x.id) + '<span>' + full(x) + '<small>' + G.c[x.c] + '　' + x.k + '</small></span></a></li>'; }).join(''); $('p', fd).innerHTML = !w.length ? '' : a.length ? '<a class="more" href="products.html?q=' + encodeURIComponent(fi.value) + '">' + a.length + '点をすべて見る</a>' : 'あてはまる商品がありません。言葉を短くしてみてください。'; };
+    var fo = function () { if (d.body.classList.contains('is-gate') || $('dialog[open]')) return; fl(); fd.showModal(); d.body.classList.add('is-dlg'); fi.focus(); fi.select(); };
+    fi.addEventListener('input', fl); fi.addEventListener('keydown', function (e) { if (e.isComposing) return; if (e.key === 'Escape') { e.preventDefault(); fd.close(); return; } var a = $$('li a', fd); if (e.key === 'Enter' && a[0] && fi.value.trim()) location.href = a[0].href; if (e.key === 'ArrowDown' && a[0]) { e.preventDefault(); a[0].focus(); } });
+    fd.addEventListener('click', function (e) { if (e.target === fd || e.target.closest('.x-b')) fd.close(); }); fd.addEventListener('close', function () { d.body.classList.remove('is-dlg'); });
+    $$('[data-find]').forEach(function (b) { b.addEventListener('click', fo); }); addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(d.activeElement.tagName)) { e.preventDefault(); fo(); } });
+    /* 取扱商品のメニュー */
+    var mg = $('.mega'), ma = $('.nav a[href="products.html"]'), mt;
+    if (mg && ma) { var mo = function (v) { clearTimeout(mt); mt = setTimeout(function () { d.body.classList.toggle('is-mega', v); }, v ? 90 : 220); }; [ma, mg].forEach(function (x) { x.addEventListener('mouseenter', function () { mo(true); }); x.addEventListener('mouseleave', function () { mo(false); }); }); ma.addEventListener('focus', function () { if (ma.matches(':focus-visible')) mo(true); }); mg.addEventListener('focusin', function () { mo(true); }); mg.addEventListener('focusout', function () { mo(false); }); addEventListener('keydown', function (e) { if (e.key === 'Escape') mo(false); }); }
     /* お問い合わせ（見本。送信はしない） */
     var form = $('.form'); if (form) form.addEventListener('submit', function (e) { e.preventDefault(); var n = $('.form-note'); n.hidden = false; n.focus(); });
 
