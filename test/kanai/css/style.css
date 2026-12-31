@@ -123,4 +123,10 @@ body{font:400 16.5px/2 var(--sans)}h1,h2,h3{font-family:var(--min);font-weight:5
 @media(max-width:760px){.p-top .ts-b em{left:auto!important;margin:14px 0 0!important;width:auto;text-align:left}}
 @media(max-width:760px){.p-top .ts-b em{translate:none!important}}
 
+/*r10*/
+.p-top .ts-b{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:24px;align-items:start;margin:22px 0 10px}.ts-d{width:64px;height:64px;margin-top:-16px;border:1px solid #b79a72;border-radius:50%;background:none;color:#F5F0E5;font:400 32px/1 var(--min);cursor:pointer}.ts-d:hover{background:#F5F0E5;color:#2a1d13}.ts-w{position:relative}.ts-w .rg{width:100%}.ts-k{position:relative;height:66px;margin:16px 14px 0;font-size:15px;color:#d8c8ab}.ts-k span{position:absolute;left:0;top:0;white-space:nowrap}.ts-k .r{left:auto;right:0}.ts-k .m{left:41.33%;translate:-50% 0;text-align:center;color:#F5F0E5;line-height:1.5}.ts-k .m b{display:block;font-size:19px}.ts-k .m::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:28px;background:#E0A65E}
+.kv-tk{display:flex;align-items:baseline;justify-content:center;gap:8px 26px;flex-wrap:wrap;padding:24px 22px;background:#3a291b;color:#F5F0E5}.kv-tk b{font:400 21px/1.5 var(--min);letter-spacing:.04em}.kv-tk span{font-size:15px;border-bottom:1px solid #b79a72}
+@media(max-width:760px){.p-top .ts-b{grid-template-columns:46px minmax(0,1fr) 46px;gap:10px}.ts-d{width:46px;height:46px;margin-top:-8px;font-size:24px}.ts-k{margin-inline:10px;font-size:12px;height:70px}.ts-k span{top:0}.ts-k .m{font-size:12px;top:18px}.ts-k .m b{font-size:15px}.ts-k .m::before{height:42px}.kv-tk{display:block;padding:16px 20px}.kv-tk b{display:block;font-size:17px}.kv-tk span{font-size:13.5px}}
+.ts-d{display:grid;place-items:center;padding:0;text-align:center}
+
 h1,h2,h3,h4,p,li,dd,dt,summary,figcaption,label,button,b,strong,x-w,:has(>wbr){word-break:keep-all;overflow-wrap:break-word}p,li,dd,figcaption{text-wrap:pretty}h1,h2,h3{text-wrap:balance}nobr wbr,.nb wbr,.hy h2 wbr{display:none}.hh-t{container-type:inline-size}
