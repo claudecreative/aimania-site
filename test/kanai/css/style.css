@@ -52,3 +52,4 @@ body{font:400 16.5px/2 var(--sans)}h1,h2,h3{font-family:var(--min);font-weight:5
 .ph{padding:36px 0 28px}.cs article,.cs article:nth-child(even){grid-template-columns:minmax(0,1fr);padding:34px 0}.cs article:nth-child(even)>:first-child{order:0}.st{padding-bottom:66px}.st li{grid-template-columns:44px minmax(0,1fr);gap:10px 12px;padding:24px 0}.st li::before{font-size:36px;align-self:start}.st :is(img,svg){grid-column:2;height:150px}.cho,.tz{padding:66px 0}.cho ul,.tz ol{grid-template-columns:minmax(0,1fr)}.gr{padding-bottom:66px}.acc{padding-bottom:66px}.acc iframe{height:300px}.fm{padding-bottom:66px}.radios{display:grid;grid-template-columns:1fr 1fr}.radios span{padding:4px 8px}.form .btn{width:100%}}
 .ask .btn{max-width:460px}
 .one{overflow:hidden;overflow:clip}
+@media(min-width:768px) and (max-width:1080px){.ko li:nth-child(-n+2){grid-template-columns:minmax(0,1fr) 110px;gap:6px 18px}.ko li:nth-child(-n+2) img{width:110px}}
