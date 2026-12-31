@@ -1,5 +1,5 @@
-(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,CL=['#ff8a3d','#8fe0c6','#ffc2d9','#ffd400','#cfa65a'],sp=()=>innerWidth<=1060;
-const JA={};$$('[data-t]').forEach(e=>JA[e.dataset.t]??=e.innerHTML);let L='ja',biz=0,on=new Set;const T=k=>(L=='ja'?JA:TX[L])[k]??JA[k],LI=()=>({ja:0,en:1,zh:2})[L],V=v=>Array.isArray(v)?v[LI()]:v;
+(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,sp=()=>innerWidth<=1060;
+const JA={};$$('[data-t]').forEach(e=>JA[e.dataset.t]??=e.innerHTML);let L='ja',on=new Set;const T=k=>(L=='ja'?JA:TX[L])[k]??JA[k],LI=()=>({ja:0,en:1,zh:2})[L],V=v=>Array.isArray(v)?v[LI()]:v;
 
 /* 写真 ⇄ 設計図 */
 let zi=0;const zt=s=>s.replace(/\[\[(.*?)\|(.*?)\|(.*?)\]\]/g,(_,a,b,c)=>[a,b,c][LI()]),dw=n=>{const q=Z[n],[l,t,r,b]=q.m;return `<svg class="zs" aria-hidden="true" viewBox="${-l} ${-t} ${q.w+l+r} ${q.h+t+b}" style="left:${-l/q.w*100}%;top:${-t/q.h*100}%;width:${(q.w+l+r)/q.w*100}%;height:${(q.h+t+b)/q.h*100}%">${zt(q.s).replace(/(id="|url\(#)z/g,'$1z'+(++zi)+'_')}</svg>`},
@@ -31,24 +31,22 @@ for(const p of P){p.a+=p.vx*.012;const i=IM[p.k];if(!i.complete||!i.naturalWidth
 const mv=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;m.vx=Math.max(-30,Math.min(30,x-m.x));m.vy=Math.max(-30,Math.min(30,y-m.y));m.x=x;m.y=y};$('.pit').addEventListener('pointermove',mv);$('.pit').addEventListener('pointerdown',e=>{mv(e);P.forEach(p=>{const d=Math.hypot(p.x-m.x,p.y-m.y);if(d<190){p.vy-=9*(1-d/190);p.vx+=(p.x-m.x)/22}})});$('.pit').addEventListener('pointerleave',()=>{m.x=m.y=-999});
 new IntersectionObserver(([e])=>{if(!e.isIntersecting||seen)return;seen=1;if(RM)return;const t=performance.now(),c=$('#cnt');(function u(n){const k=Math.min(1,(n-t)/1900);c.textContent=Math.round(500*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(u)})(t)},{threshold:.35}).observe($('.pit'))}
 
-/* 棚をつくる */
-const by=$('#by'),bay=CL.map((c,i)=>{const b=document.createElement('button');b.style.setProperty('--c',c);b.className='k'+i+(i==1||i==2?' stk':'');b.innerHTML=BAY[i]?BAY[i].map((n,j)=>`<img style="--i:${j}" src="p/${n}.webp" alt="" loading="lazy">`).join(''):(i?[PR[4][0].box]:PR[0].map(p=>p.box)).map((x,j)=>boxSVG(x).replace('class="bxs"',`class="bxs" style="--i:${j}"`)).join('');by.append(b);return b});
-const tr=$('#tray'),bx=CL.map(c=>{const b=document.createElement('button');b.className='bx';b.style.setProperty('--c',c);b.innerHTML='<span></span>';tr.append(b);return b});let CF=[],tn=0,tf=0;
-anim($('#conf'),(x,w,h)=>{x.clearRect(0,0,w,h);CF=CF.filter(p=>p.y<h+20);for(const p of CF){p.vy+=.09;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-6,-4,12,8*Math.abs(Math.cos(p.a*2))+1);x.restore()}});
-const cnt=v=>{cancelAnimationFrame(tf);const f=tn,t=performance.now(),e=$('#tot');if(RM){tn=v;e.textContent=v;return}(function s(n){const k=Math.min(1,Math.max(0,(n-t)/700));tn=Math.round(f+(v-f)*(1-(1-k)**3));e.textContent=tn;if(k<1)tf=requestAnimationFrame(s)})(t)};
-const upd=()=>{for(let i=0;i<5;i++){const v=on.has(i);bay[i].classList.toggle('on',v);bx[i].classList.toggle('in',v);bx[i].setAttribute('aria-pressed',v)}cnt([...on].reduce((a,i)=>a+CT[i],0));$('#rs').textContent=RS[L][biz][on.size];const f=on.size==5,w=$('#full').classList.contains('on');$('#full').classList.toggle('on',f);if(f&&!w){const c=$('#conf');RM||Array.from({length:sp()?90:220},(_,i)=>CF.push({x:i%2?0:c.clientWidth,y:c.clientHeight*.75,vx:(i%2?1:-1)*(2+Math.random()*12*(sp()?.5:1)),vy:-4-Math.random()*8*(sp()?.6:1),a:Math.random()*6,w:(Math.random()-.5)*.3,c:['#e2182c','#ff4fa9','#28b7ee','#ffd400','#fff','#1238c9'][Math.random()*6|0]}))}};
-const tog=(i,v)=>{v??=!on.has(i);v?on.add(i):on.delete(i);upd()};bay.forEach((b,i)=>b.onclick=()=>tog(i));
-bx.forEach((b,i)=>{let d=null;b.onpointerdown=e=>{if(e.button)return;const r=b.getBoundingClientRect();d={x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,w:r.width,h:r.height,m:0};b.setPointerCapture(e.pointerId)};b.onpointermove=e=>{if(!d)return;if(!d.m&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return;if(!d.m){d.m=1;d.g=b.cloneNode(true);d.g.className='bx drag';d.g.style.width=d.w+'px';d.g.style.height=d.h+'px';document.body.append(d.g);b.style.opacity=.25}d.g.style.left=e.clientX-d.ox+'px';d.g.style.top=e.clientY-d.oy+'px';const r=$('.bs').getBoundingClientRect();d.in=e.clientY<r.bottom+30&&e.clientY>r.top-60;bay[i].classList.toggle('hot',d.in)};const fin=()=>{if(!d)return;const q=d;d=null;q.g?.remove();b.style.opacity='';bay[i].classList.remove('hot');if(q.m){q.in&&tog(i,true);b.sup=1;setTimeout(()=>b.sup=0,50)}};b.onpointerup=fin;b.onpointercancel=fin;b.onclick=()=>b.sup||tog(i)});
-$$('.ty button').forEach(b=>b.onclick=()=>{biz=+b.dataset.b;$$('.ty button').forEach(q=>q.setAttribute('aria-checked',q==b));upd()});
+/* 売り場の例：レジ横・平台・壁いっぱい */
+const SH=[[3],[1,2,3],[0,1,2,3,4]],bt=$$('.sh-tb button'),im=$$('.sh-ph img');let sk=0,tn=23,tf=0;
+const cnt=v=>{cancelAnimationFrame(tf);const f=tn,t=performance.now(),e=$('#tot');if(RM||f==v){tn=v;e.textContent=v;return}(function s(n){const k=Math.min(1,Math.max(0,(n-t)/700));tn=Math.round(f+(v-f)*(1-(1-k)**3));e.textContent=tn;if(k<1)tf=requestAnimationFrame(s)})(t)};
+const upd=()=>{on=new Set(SH[sk]);im.forEach((q,i)=>q.classList.toggle('on',i==sk));bt.forEach((q,i)=>q.setAttribute('aria-pressed',i==sk));$('.sh-ln').style.translate=sk*100+'%';cnt(SH[sk].reduce((a,i)=>a+CT[i],0));$('#rs').textContent=RS[L][sk]};
+let tch=0;bt.forEach((b,i)=>b.onclick=()=>{sk=i;tch=1;upd()});
+/* はじめて見えたとき、1回だけ順に広がる */
+if(!RM)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();im.forEach(q=>q.loading='eager');[1,2].forEach(i=>setTimeout(()=>{if(!tch){sk=i;upd()}},i*1900))},{threshold:.55}).observe($('.sh-ph'));
 
 /* 最後の行列 */
 {const m=['zero_0','mirai','super_0','aqua_1','advbox','shibuya_0','wide','blacks_0','att_0','brushless_1','adv','super_1','zero_1','mirai2','aqua_2','att_1'],s=new Set(['mirai','advbox','wide','adv','mirai2','att_0','att_1']);$('.mq div').innerHTML=[...m,...m].map(n=>`<img class="${s.has(n)?'q':''}" src="p/${n}.webp" alt="" loading="lazy">`).join('')}
 
 /* 相談 */
-const dg=$('#dg'),open=l=>{const n=[...on].sort().map(i=>SN[L][i]);$('#pk').textContent=l&&n.length?n.join(L=='en'?', ':'、'):'';$('#sel').selectedIndex=biz;$('#ta').value=l&&n.length?({ja:'「'+n.join('」「')+'」の取り扱いについて相談したいです。',en:'I would like to talk about carrying: '+n.join(', ')+'.',zh:'想咨询经营以下系列：'+n.join('、')+'。'})[L]:'';$('#dn').classList.remove('on');dg.showModal()};
+const dg=$('#dg'),open=l=>{const n=[...on].sort().map(i=>SN[L][i]);$('#pk').textContent=l&&n.length?n.join(L=='en'?', ':'、'):'';$('#ta').value=l&&n.length?({ja:'「'+n.join('」「')+'」の取り扱いについて相談したいです。',en:'I would like to talk about carrying: '+n.join(', ')+'.',zh:'想咨询经营以下系列：'+n.join('、')+'。'})[L]:'';$('#dn').classList.remove('on');dg.showModal()};
 $$('.ask').forEach(b=>b.onclick=()=>open(true));$('#bk').onclick=()=>open(true);$('#sd').onclick=()=>$('#dn').classList.add('on');dg.onclick=e=>e.target==dg&&dg.close();
 const bg=$('.bg'),nv=$('#nv'),mn=v=>{bg.setAttribute('aria-expanded',v);nv.classList.toggle('on',v)};bg.onclick=()=>mn(bg.getAttribute('aria-expanded')!='true');nv.onclick=()=>mn(false);
 
 /* 3か国語 */
-const lang=l=>{L=l;document.documentElement.lang=l=='zh'?'zh-Hans':l;$$('[data-t]').forEach(e=>e.innerHTML=T(e.dataset.t));$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));CM.forEach(o=>$('.hdl',o.c).setAttribute('aria-label',T('ph')+' / '+T('bp')));bx.forEach((b,i)=>{$('span',b).textContent=SN[L][i];bay[i].dataset.n=SN[L][i];bay[i].setAttribute('aria-label',SN[L][i])});SR.forEach(r=>show(r));upd()};
-$$('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang('ja');window.__w={on,tog,lang,CM,dw}})();
+const lang=l=>{L=l;document.documentElement.lang=l=='zh'?'zh-Hans':l;$$('[data-t]').forEach(e=>e.innerHTML=T(e.dataset.t));$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));CM.forEach(o=>$('.hdl',o.c).setAttribute('aria-label',T('ph')+' / '+T('bp')));SR.forEach(r=>show(r));upd()};
+$$('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));lang('ja');window.__w={lang,CM,dw,shop:i=>{sk=i;tch=1;upd()}}})();

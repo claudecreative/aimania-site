@@ -9,13 +9,13 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@200&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?10"><link rel="stylesheet" href="cool.css?10"><link rel="preload" as="image" href="img/stage.webp" media="(min-width:1061px)">
+<link rel="stylesheet" href="style.css?13"><link rel="stylesheet" href="cool.css?13"><link rel="preload" as="image" href="img/stage.webp" media="(min-width:1061px)">
 </head>
 <body>
 <header id="hd">
   <a class="lg" href="#top"><img src="img/logo.png" width="360" height="49" alt="WILD ONE JAPAN"></a>
   <nav id="nv">
-    <a href="#why" data-t="n1">売れる理由</a><a href="#tech" data-t="n6">技術</a><a href="#series" data-t="n2">代表シリーズ</a><a href="#build" data-t="n3">棚をつくる</a><a href="#biz" data-t="n4">お取引先の方へ</a><a href="#co" data-t="n5">会社概要</a>
+    <a href="#why" data-t="n1">売れる理由</a><a href="#tech" data-t="n6">技術</a><a href="#series" data-t="n2">代表シリーズ</a><a href="#shop" data-t="n3">売り場の例</a><a href="#biz" data-t="n4">お取引先の方へ</a><a href="#co" data-t="n5">会社概要</a>
   </nav>
   <div class="lang" role="group" aria-label="Language"><button data-l="ja" aria-pressed="true">日本語</button><button data-l="en">EN</button><button data-l="zh">中文</button></div>
   <div class="tg" role="group" aria-label="View"><button data-m="0" data-t="ph">写真</button><button data-m="100" data-t="bp">設計図</button></div>
@@ -30,7 +30,7 @@
     <div class="ln"><div class="it t"><img data-p="super_0" alt=""></div><div class="it t"><img data-p="zero_1" alt=""></div><div class="it w m"><img data-p="mf" alt=""></div><div class="it t"><img data-p="shibuya_0" alt=""></div><div class="it w a"><img data-p="adv" alt=""></div><div class="it t2"><img data-p="aqua_1" alt=""></div><div class="it t"><img data-p="blacks_1" alt=""></div><div class="it w v"><img data-p="wide" alt=""></div></div></div></div>
   <p class="tip" data-t="tip">線をうごかすと、設計図になります</p>
 </section>
-<div class="intro"><div class="w"><p data-t="hs2">国内外の卸売業者様、小売店様、EC事業者様へ。発想から設計、売り場まで。ワイルドワンジャパンは、売れる商品をつくるメーカーです。</p><div class="hb"><a class="bt bk" href="#build" data-t="hb1">棚をつくってみる</a><button class="bt red ask" data-t="ask">取り扱いのご相談</button></div></div></div>
+<div class="intro"><div class="w"><p data-t="hs2">国内外の卸売業者様、小売店様、EC事業者様へ。発想から設計、売り場まで。ワイルドワンジャパンは、売れる商品をつくるメーカーです。</p><div class="hb"><a class="bt bk" href="#shop" data-t="hb1">売り場の例を見る</a><button class="bt red ask" data-t="ask">取り扱いのご相談</button></div></div></div>
 
 <section class="why" id="why">
   <div class="pit"><canvas id="pit" aria-hidden="true"></canvas>
@@ -81,12 +81,13 @@
   <div class="rr n"><div class="ra"><img src="p/adv.webp" alt="" width="1200" height="1033" loading="lazy"><b data-t="r3a">ニップルドームR アドベンチャー</b></div><i class="pl" aria-hidden="true"></i><div class="ra wx"><img src="p/natt3.webp" alt="" width="1200" height="263" loading="lazy"><b data-t="r3b">ニップルアタッチメント#3</b></div><i class="pl" aria-hidden="true"></i><div class="ra wx"><img src="p/natt4.webp" alt="" width="1200" height="331" loading="lazy"><b data-t="r3c">ニップルアタッチメント#4</b></div></div>
 </div></section>
 
-<section class="build" id="build">
-  <div class="w"><h2 data-t="b0">棚をつくってみる</h2><p class="ld" data-t="b1">シリーズを棚へ運んでください。増やすほど、選べる商品が増えていきます。</p>
-  <div class="ty" role="radiogroup" aria-label="業態"><button role="radio" aria-checked="true" data-b="0" data-t="t0">卸売業者</button><button role="radio" aria-checked="false" data-b="1" data-t="t1">小売店</button><button role="radio" aria-checked="false" data-b="2" data-t="t2">EC事業者</button></div></div>
-  <div class="w"><div class="bs"><div class="by" id="by"></div><div class="full" id="full" aria-hidden="true"><b data-t="fl">満員御礼</b></div><canvas id="conf" aria-hidden="true"></canvas></div></div>
-  <div class="w"><div class="tray" id="tray"></div>
-  <div class="res"><p class="tot"><span data-t="tt">選べる商品</span><b id="tot">0</b><span data-t="tu">点</span></p><p id="rs" aria-live="polite"></p><button class="bt red" id="bk" data-t="bk">この棚で相談する</button></div><p class="nt" data-t="tn">点数は、業者様向けサイトに載っている商品の数です（2026年12月調べ）</p></div>
+<section class="shop" id="shop" aria-labelledby="shop-h">
+  <div class="sh-ph"><img class="on" src="img/shop1.webp" srcset="img/shop1_s.webp 1280w, img/shop1.webp 2560w" sizes="(max-width:1060px) 170vw, 100vw" alt="レジ横に、ピンクデンマシリーズを並べた例" width="2560" height="1440" loading="lazy"><img class="" src="img/shop2.webp" srcset="img/shop2_s.webp 1280w, img/shop2.webp 2560w" sizes="(max-width:1060px) 170vw, 100vw" alt="平台に、3つのシリーズを並べた例" width="2560" height="1440" loading="lazy"><img class="" src="img/shop3.webp" srcset="img/shop3_s.webp 1280w, img/shop3.webp 2560w" sizes="(max-width:1060px) 170vw, 100vw" alt="壁一面の棚に、5つのシリーズを並べた例" width="2560" height="1440" loading="lazy"></div>
+  <div class="sh-hd w"><h2 id="shop-h" data-t="q0">1シリーズから、棚1面まで。</h2><p data-t="q1">取り扱うシリーズを増やすほど、お客様が選べる商品が増え、売り場が広がります。</p></div>
+  <div class="sh-ft w"><div class="sh-tb" role="group" aria-label="売り場の例"><i class="sh-ln"></i>
+    <button data-k="0" aria-pressed="true"><b data-t="q2a">レジ横の1台</b><span data-t="q2b">1シリーズ</span></button><button data-k="1" aria-pressed="false"><b data-t="q3a">平台の1面</b><span data-t="q3b">3シリーズ</span></button><button data-k="2" aria-pressed="false"><b data-t="q4a">壁いっぱいの棚</b><span data-t="q4b">5シリーズ</span></button></div>
+    <div class="sh-ct"><p class="sh-n"><b id="tot">23</b><span data-t="tu">点</span></p><p class="sh-c" id="rs" aria-live="polite"></p><button class="bt" id="bk" data-t="bk">この売り場で相談する</button></div>
+    <p class="nt" data-t="tn">点数は、業者様向けサイトに載っている商品の数です（2026年12月調べ）。売り場は、商品写真を合わせたイメージです。</p></div>
 </section>
 
 <section class="biz" id="biz">
@@ -118,7 +119,7 @@
   <p class="cp">© WILD ONE JAPAN Co., Ltd.</p><p class="ai" data-t="g9">このページは、AI maniaがお作りしたデザインイメージです</p>
 </div></footer>
 
-<div class="fixb"><a class="bt wh" href="#build" data-t="hb1">棚をつくってみる</a><button class="bt red ask" data-t="ask">取り扱いのご相談</button></div>
+<div class="fixb"><a class="bt wh" href="#shop" data-t="hb1">売り場の例を見る</a><button class="bt red ask" data-t="ask">取り扱いのご相談</button></div>
 
 <dialog id="dg" aria-labelledby="dgt"><form method="dialog"><button class="x" aria-label="閉じる">×</button><h2 id="dgt" data-t="ask">取り扱いのご相談</h2>
   <p class="pk" id="pk"></p>
@@ -126,5 +127,5 @@
   <label><span data-t="d4">業態</span><select id="sel"><option data-t="t0">卸売業者</option><option data-t="t1">小売店</option><option data-t="t2">EC事業者</option></select></label>
   <label><span data-t="d5">ご相談内容</span><textarea id="ta" rows="4"></textarea></label>
   <button class="bt red" id="sd" type="button" data-t="d6">この内容で送る</button><p class="dn" id="dn" data-t="d7">いまはデザイン案のページなので、送信はしていません。</p></form></dialog>
-<script src="zumen.js?10"></script><script src="prod.js?10"></script><script src="i18n.js?10"></script><script src="main.js?10"></script><script src="tech.js?10"></script>
+<script src="zumen.js?13"></script><script src="prod.js?13"></script><script src="i18n.js?13"></script><script src="main.js?13"></script><script src="tech.js?13"></script>
 </body></html>
