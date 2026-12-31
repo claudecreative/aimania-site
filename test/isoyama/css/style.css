@@ -128,5 +128,9 @@ body{font:400 17px/1.9 var(--sans)}h1,h2,h3{font-weight:700;line-height:1.42;let
 @media(max-width:760px){.mo .hy{height:270vh}.hy-t{bottom:200px}.hy-m{left:20px;right:20px;width:auto;bottom:88px;font-size:20px}.hy-m small{display:inline;font-size:20px;margin-right:10px}.hy-m b{font-size:56px}}
 .hy-p::after{background:linear-gradient(90deg,rgb(8 22 38/.88),rgb(8 22 38/.4) 38%,transparent 62%),linear-gradient(0deg,rgb(8 22 38/.82),transparent 40%)!important}
 @media(max-width:760px){.kv-n span{font-size:11px;letter-spacing:-.03em}}
+/*r7*/
+@media(min-width:761px){.p-top :is(.hs2,.fe,.lj,.ko,.tm){padding-block:clamp(72px,6.6vw,104px)}.p-top :is(.pw,.pc2){padding-top:clamp(72px,6.6vw,104px)}.p-top .ed{padding-block:clamp(90px,9vw,140px)}}
+/*r8*/
+@media(min-width:1081px){.p-top .tm p,.p-top .ko p{font-size:17px}}
 
-h1,h2,h3,h4,p,li,dd,dt,summary,figcaption,label,button,b,strong,x-w,:has(>wbr){word-break:keep-all;overflow-wrap:break-word}p,li,dd,figcaption{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.hh-t{container-type:inline-size}
+h1,h2,h3,h4,p,li,dd,dt,summary,figcaption,label,button,b,strong,x-w,:has(>wbr){word-break:keep-all;overflow-wrap:break-word}p,li,dd,figcaption{text-wrap:pretty}h1,h2,h3{text-wrap:balance}nobr wbr,.nb wbr,.hy h2 wbr{display:none}.hh-t{container-type:inline-size}
