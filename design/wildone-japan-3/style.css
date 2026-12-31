@@ -85,3 +85,4 @@ dialog{width:min(560px,calc(100% - 28px));max-height:92svh;padding:34px 36px 30p
 .two .sheet table{left:auto;right:-1px}
 @media(max-width:1060px){.bxv .sheet table{display:none}}
 .st.two{padding-bottom:64px}@media(max-width:1060px){.st.two{padding-bottom:34px}}
+@media(min-width:1061px) and (max-width:1239px){html:lang(en) .tg{display:none}.cool:lang(en) #hd{gap:8px}}
