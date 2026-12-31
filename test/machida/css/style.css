@@ -144,5 +144,12 @@ body{font:400 16.5px/2 var(--sans)}h1,h2,h3{font-family:var(--min);font-weight:5
 @media(min-width:1081px){.p-top .ix .wrap{width:auto;max-width:none;margin:0;padding-left:clamp(22px,7vw,110px)}.p-top .ix-h{padding-right:clamp(22px,7vw,110px)}.p-top .ix-g{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(40px,5vw,80px)}.p-top .ix-p{aspect-ratio:1.36}.p-top .r2 .wrap{max-width:1320px;width:calc(100% - 120px)}.p-top .r2-s p{font-size:16.5px}}
 @media(max-width:760px){.fs>div::after{background:linear-gradient(0deg,rgb(14 11 8/.96) 18%,rgb(14 11 8/.72) 44%,rgb(14 11 8/.08) 66%,transparent)}.fs-h{bottom:224px}.mo .dots.tw h2 b{display:inline}.mo .dots.tw h2 i:first-child{display:block;line-height:1}.mo .dots.tw .dots-t p{transition:opacity .5s}.mo .dots.tw.many .dots-t p{opacity:0}.mo .dots.tw>div::after{background:linear-gradient(180deg,rgb(26 24 20/.95),rgb(26 24 20/.62) 26%,transparent 46%)}}
 .mo .dots.tw h2{white-space:nowrap}.mo .dots.tw h2 wbr{display:none}@media(max-width:760px){.mo .dots.tw h2 b{font-size:22vw}.p-top .dots.tw h2{font-size:23px}}
+/*r9*/
+.kv-b strong{display:block;margin-bottom:12px;font:400 clamp(25px,2.4vw,38px)/1.5 var(--min);letter-spacing:.04em}.kv-b strong br{display:none}
+@media(max-width:760px){.kv-b strong{font-size:22px;margin-bottom:6px}.kv-b strong br{display:inline}.kv-b p{font-size:14px!important}
+/* ふすまの場面：写真を横長にして全体を見せ、説明は写真の下に */
+.mo .fs>div{background:#12100d}.mo .fs-a,.mo .fs-l,.mo .fs-r{top:var(--head);bottom:auto;height:84vw}.mo .fs>div::after{display:none}.mo .fs-b{top:calc(var(--head) + 14px)}.mo .fs-h{bottom:auto;top:calc(var(--head) + 84vw + 26px)}.p-top .fs-h{font-size:8.6vw}.mo .fs-t{bottom:88px}}
+@media(max-width:760px){.mo .fs-a,.mo .fs-l,.mo .fs-r{top:0;height:96vw}.mo .fs-b{top:14px}.mo .fs-h{top:calc(96vw + 26px)}}
+.kv h1 b{white-space:nowrap;overflow-wrap:normal}
 
 h1,h2,h3,h4,p,li,dd,dt,summary,figcaption,label,button,b,strong,x-w,:has(>wbr){word-break:keep-all;overflow-wrap:break-word}p,li,dd,figcaption{text-wrap:pretty}h1,h2,h3{text-wrap:balance}nobr wbr,.nb wbr,.hy h2 wbr{display:none}.hh-t{container-type:inline-size}
