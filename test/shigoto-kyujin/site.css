@@ -1,0 +1,4 @@
+/*
+Theme Name: Office (test)
+*/
+body{margin:0;font-family:"Noto Sans JP",sans-serif;color:#2b2b2b}.site-h{display:flex;align-items:center;justify-content:space-between;height:90px;padding:0 56px;background:#fff}.site-h .m{display:flex;gap:34px;font-size:13px;letter-spacing:.12em}.site-h a{color:inherit;text-decoration:none}.site-l{display:flex;align-items:center;gap:14px;font:500 17px/1 "Noto Serif JP",serif;letter-spacing:.12em}.site-f{padding:56px;background:#fff;font-size:13px;letter-spacing:.1em;color:#666a66}.site-f a{color:inherit;text-decoration:none}.site-f .m{display:flex;flex-wrap:wrap;gap:12px 34px}.site-b{display:none}@media(max-width:1080px){.site-h .m{display:none}.site-b{display:grid;gap:7px;width:26px}.site-b i{height:1px;background:#2b2b2b}}@media(max-width:767px){.site-h{height:64px;padding:0 20px}.site-l{font-size:15px}.site-f{padding:40px 24px}}

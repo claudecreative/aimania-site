@@ -1,0 +1,103 @@
+/* 求人ページ。クラス名はすべて .recruit- で始まり、このページの外には影響しません。 */
+.recruit-page{--recruit-ink:#2b2b2b;--recruit-sub:#666a66;--recruit-line:#d9dbd7;--recruit-bg:#f5f5f3;--recruit-green:#4f7a64;--recruit-serif:"Noto Serif JP","Hiragino Mincho ProN",serif;--recruit-sans:"Noto Sans JP","Hiragino Sans",sans-serif;
+position:relative;float:none;width:auto;max-width:none;padding:0;margin:0 calc(50% - var(--recruit-vw,100vw)/2);overflow:hidden;overflow:clip;background:#fff;color:var(--recruit-ink);font:400 16px/1.9 var(--recruit-sans);letter-spacing:.03em;text-align:left;line-break:strict;-webkit-font-smoothing:antialiased}
+.recruit-page *,.recruit-page *::before,.recruit-page *::after{box-sizing:border-box}
+.recruit-page :is([class*="recruit-"]){margin-block:0}
+.recruit-page .wp-block-group__inner-container{display:contents}
+.recruit-page :is(p,li,h2,h3,summary,td){word-break:auto-phrase}
+.recruit-page .recruit-section :is(figure,ul,ol,details){position:relative;z-index:1}
+.recruit-page img{display:block;width:100%;height:auto;max-width:none;border-radius:0}
+.recruit-page :is(.recruit-heading,.recruit-catch,.recruit-card-title,.recruit-step-title){padding:0;border:0;background:none;color:inherit;font-family:var(--recruit-serif);font-weight:500;letter-spacing:.06em;font-feature-settings:"palt"}
+.recruit-page .recruit-section{position:relative;width:min(100% - 160px,1160px);margin-inline:auto;padding:150px 0 0}
+
+/* 応募ボタン */
+.recruit-page .recruit-buttons{display:block;margin:0}.recruit-page .recruit-button{display:inline-block;margin:0}
+.recruit-page .recruit-button a{display:inline-flex;align-items:center;justify-content:center;min-width:280px;min-height:62px;padding:10px 36px;border:1px solid var(--recruit-green);border-radius:0;background:var(--recruit-green);color:#fff;font:500 16px/1.5 var(--recruit-sans);letter-spacing:.08em;text-decoration:none;box-shadow:none;transition:background-color .25s,color .25s}
+.recruit-page .recruit-button a:hover{background:#fff;color:var(--recruit-green)}.recruit-page a:focus-visible,.recruit-page summary:focus-visible,.recruit-fixed a:focus-visible{outline:2px solid var(--recruit-green);outline-offset:4px}
+
+/* 1. ファーストビュー */
+.recruit-page .recruit-hero{position:relative;height:calc(100svh - 90px);min-height:640px;max-height:900px}
+.recruit-page .recruit-hero-photo,.recruit-page .recruit-hero-photo img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:0 60%}
+.recruit-page .recruit-hero-copy{position:absolute;z-index:1;left:max(56px,calc(50% - 640px));top:0;bottom:0;display:grid;grid-template:1fr auto/auto auto;align-content:space-between;justify-content:start;column-gap:clamp(16px,2vw,34px);padding:clamp(44px,8svh,84px) 0 clamp(40px,7svh,70px)}
+.recruit-page .recruit-catch{grid-area:1/2;writing-mode:vertical-rl;font-size:clamp(28px,min(4.5svh,2.9vw),44px);line-height:1.9;letter-spacing:.1em;font-weight:400;white-space:nowrap}
+.recruit-page .recruit-sub{grid-area:1/1;writing-mode:vertical-rl;align-self:end;margin-bottom:28px;font-size:15px;line-height:1.6;letter-spacing:.22em}
+.recruit-page .recruit-hero .recruit-buttons{grid-area:2/1/3/3}
+.recruit-page .recruit-arrow{position:absolute;z-index:1;right:64px;bottom:0;margin:0;line-height:1}.recruit-page .recruit-arrow a{position:relative;display:block;width:44px;height:112px;overflow:hidden;text-indent:200%;white-space:nowrap}
+.recruit-page .recruit-arrow a::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:1px;background:var(--recruit-ink);transform-origin:0 0;animation:recruit-arrow 2.6s cubic-bezier(.6,0,.2,1) infinite}.recruit-page .recruit-arrow a::after{content:"";position:absolute;left:17px;bottom:9px;width:11px;height:11px;border:solid var(--recruit-ink);border-width:0 1px 1px 0;rotate:45deg}
+@keyframes recruit-arrow{0%{transform:scaleY(0)}55%,85%{transform:scaleY(1);opacity:1}100%{opacity:0}}
+
+/* 見出しと、うしろの間取り図 */
+.recruit-page .recruit-heading{position:relative;z-index:0;margin-bottom:64px;font-size:36px;line-height:1.6}
+.recruit-plan{position:absolute;z-index:-1;left:-96px;top:50%;width:420px;height:auto;translate:0 -50%;overflow:visible;fill:none;stroke:#dfe2dd;stroke-width:1;pointer-events:none}
+.recruit-plan path{vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.5,0,.2,1)}.recruit-plan.recruit-on path{stroke-dashoffset:0}
+
+/* 2. この会社の仕事 */
+.recruit-page .recruit-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.recruit-page .recruit-card-photo{overflow:hidden;aspect-ratio:4/3}.recruit-page .recruit-card-photo img{width:100%;height:100%;object-fit:cover}
+.recruit-page .recruit-card-title{margin:26px 0 10px;font-size:21px;line-height:1.6}.recruit-page .recruit-card-text{color:#474a47;font-size:15.5px}
+.recruit-page .recruit-lead{margin-top:104px;padding:0;font:400 24px/2.2 var(--recruit-serif);letter-spacing:.06em;text-align:center}
+
+/* 3. こんな人と働きたい */
+.recruit-page .recruit-people{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:0 100px;width:100%;padding-right:max(80px,calc(50% - 580px))}
+.recruit-page .recruit-people-photo{height:640px}.recruit-page .recruit-people-photo img{height:100%;object-fit:cover}
+.recruit-page .recruit-people .recruit-heading{margin-bottom:44px}
+.recruit-page .recruit-list{list-style:none;padding:0}.recruit-page .recruit-list li{margin:0;padding:24px 0 24px 66px;border-top:1px solid var(--recruit-line);background:no-repeat 6px 50%/34px;font-size:17px;line-height:1.8}.recruit-page .recruit-list li:last-child{border-bottom:1px solid var(--recruit-line)}
+.recruit-page .recruit-list li:nth-child(1){background-image:url("images/icon-listen.svg")}.recruit-page .recruit-list li:nth-child(2){background-image:url("images/icon-paw.svg")}.recruit-page .recruit-list li:nth-child(3){background-image:url("images/icon-site.svg")}.recruit-page .recruit-list li:nth-child(n+4){background-image:url("images/icon-team.svg")}
+
+/* 4. 一日の流れ */
+.recruit-page .recruit-day{display:grid;grid-template-columns:1fr 1fr;gap:0 110px;width:100%;margin-top:150px;padding:130px max(80px,calc(50% - 580px));background:var(--recruit-bg)}.recruit-page .recruit-day .recruit-plan{stroke:#d3d6d0}
+.recruit-page .recruit-day-photo{aspect-ratio:1.12}.recruit-page .recruit-day-photo img{height:100%;object-fit:cover}
+.recruit-page .recruit-timeline{position:relative;align-self:start;list-style:none;padding:0;margin-top:8px}.recruit-page .recruit-timeline::before,.recruit-page .recruit-timeline::after{content:"";position:absolute;left:7px;top:20px;bottom:24px;width:1px;background:#c6c9c3}.recruit-page .recruit-timeline::after{background:var(--recruit-green);transform:scaleY(var(--recruit-p,1));transform-origin:0 0}
+.recruit-page .recruit-timeline li{position:relative;display:grid;grid-template-columns:104px 1fr;align-items:baseline;margin:0;padding:0 0 40px 54px;font-size:17px;line-height:1.7}.recruit-page .recruit-timeline li:last-child{padding-bottom:0}.recruit-page .recruit-timeline li::marker{content:""}
+.recruit-page .recruit-timeline li::before{content:"";position:absolute;z-index:1;left:0;top:12px;width:15px;height:15px;border:1px solid var(--recruit-green);border-radius:50%;background:var(--recruit-bg)}
+.recruit-page .recruit-timeline strong{font:400 24px/1.5 var(--recruit-serif);letter-spacing:.02em}
+
+/* 5. 働く人の声 */
+.recruit-page .recruit-voice{display:grid;grid-template-columns:480px 1fr;align-items:center;gap:80px}.recruit-page .recruit-voice+.recruit-voice{margin-top:90px;grid-template-columns:1fr 480px}.recruit-page .recruit-voice+.recruit-voice .recruit-voice-photo{order:2}
+.recruit-page .recruit-voice-photo{aspect-ratio:1.18}.recruit-page .recruit-voice-photo img{height:100%;object-fit:cover}
+.recruit-page .recruit-voice-text{font:400 21px/2.25 var(--recruit-serif);letter-spacing:.05em;text-indent:-.5em;padding-left:.5em}.recruit-page .recruit-voice-meta{margin-top:26px;font-size:14.5px;color:var(--recruit-sub)}
+
+/* 6. 募集要項 */
+.recruit-page .recruit-table{overflow:visible;border:0}.recruit-page .recruit-table table{width:100%;border:0;border-collapse:collapse;table-layout:auto}.recruit-page .recruit-table td{padding:23px 0;border:0;border-top:1px solid var(--recruit-line);background:none;font-size:16px;line-height:1.9;vertical-align:top;text-align:left}.recruit-page .recruit-table td:first-child{width:260px;color:#474a47}.recruit-page .recruit-table tr:last-child td{border-bottom:1px solid var(--recruit-line)}
+.recruit-page .recruit-note{margin-top:18px;font-size:14px;color:var(--recruit-sub)}
+
+/* 7. 応募の流れ */
+.recruit-page .recruit-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}.recruit-page .recruit-steps::before{content:"";position:absolute;left:0;right:calc((100% - 108px)/4 - 8px);top:7px;height:1px;background:var(--recruit-green)}
+.recruit-page .recruit-step{position:relative;padding:112px 0 0;background:no-repeat 0 44px/46px}.recruit-page .recruit-step::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border:1px solid var(--recruit-green);border-radius:50%;background:#fff}
+.recruit-page .recruit-step:nth-child(1){background-image:url("images/icon-form.svg")}.recruit-page .recruit-step:nth-child(2){background-image:url("images/icon-paper.svg")}.recruit-page .recruit-step:nth-child(3){background-image:url("images/icon-talk.svg")}.recruit-page .recruit-step:nth-child(4){background-image:url("images/icon-door.svg")}
+.recruit-page .recruit-step-title{font-size:19px;line-height:1.6;letter-spacing:.03em}.recruit-page .recruit-step-text{margin-top:6px;font-size:15px;color:#474a47}
+
+/* 8. よくある質問 */
+.recruit-page .recruit-faq{padding-bottom:160px}.recruit-page .recruit-question{border-top:1px solid var(--recruit-line);padding:0}.recruit-page .recruit-question:last-child{border-bottom:1px solid var(--recruit-line)}
+.recruit-page .recruit-question summary{position:relative;display:block;padding:27px 60px 27px 0;font-size:17px;line-height:1.8;cursor:pointer;list-style:none}.recruit-page .recruit-question summary::-webkit-details-marker{display:none}.recruit-page .recruit-question summary::before,.recruit-page .recruit-question summary::after{content:"";position:absolute;right:8px;top:50%;width:19px;height:1px;background:var(--recruit-ink);transition:rotate .3s}.recruit-page .recruit-question summary::after{rotate:90deg}.recruit-page .recruit-question[open] summary::after{rotate:0deg}
+.recruit-page .recruit-answer{padding:0 60px 30px 0}
+
+/* 9. 最後の応募エリア */
+.recruit-page .recruit-entry{position:relative;height:min(62vw,900px);min-height:700px}.recruit-page .recruit-entry-photo,.recruit-page .recruit-entry-photo img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 100%}
+.recruit-page .recruit-entry-body{position:relative;z-index:1;padding-top:clamp(44px,3.8vw,62px);text-align:center}.recruit-page .recruit-entry .recruit-heading{margin-bottom:34px;font-size:32px;font-weight:400}.recruit-page .recruit-entry .recruit-heading br{display:none}.recruit-page .recruit-entry .recruit-plan{display:none}
+.recruit-page .recruit-buttons-large .recruit-button a{min-width:340px;min-height:72px;font-size:18px}
+
+/* スマホの下に固定する応募ボタン */
+.recruit-fixed{display:none}
+
+@media (max-width:1080px){
+.recruit-page .recruit-section{width:min(100% - 80px,1160px)}.recruit-page .recruit-people{gap:0 56px;padding-right:40px;width:100%}.recruit-page .recruit-people-photo{height:560px}.recruit-page .recruit-day{gap:0 60px;padding-inline:40px;width:100%}
+.recruit-page .recruit-voice,.recruit-page .recruit-voice+.recruit-voice{grid-template-columns:1fr 1.15fr;gap:48px}.recruit-page .recruit-voice+.recruit-voice{grid-template-columns:1.15fr 1fr}.recruit-page .recruit-voice-text{font-size:18px}.recruit-page .recruit-cards{gap:26px}.recruit-page .recruit-steps{gap:22px}}
+@media (max-width:767px){
+.recruit-page{font-size:15px}.recruit-page .recruit-section{width:auto;margin-inline:24px;padding-top:92px}
+.recruit-page .recruit-hero{height:calc(100svh - 64px - 76px);min-height:540px;max-height:720px}.recruit-page .recruit-hero-photo img{object-position:69% 100%}.recruit-page .recruit-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(#fff 8%,rgb(255 255 255/.86) 30%,rgb(255 255 255/0) 56%)}
+.recruit-page .recruit-hero-copy{left:24px;right:24px;bottom:auto;display:block;padding:34px 0 0}.recruit-page .recruit-catch{writing-mode:horizontal-tb;font-size:min(6.1vw,27px);line-height:1.75;letter-spacing:.03em}.recruit-page .recruit-sub{writing-mode:horizontal-tb;margin:12px 0 20px;font-size:14px;letter-spacing:.16em}.recruit-page .recruit-hero .recruit-button a{min-width:210px;min-height:52px}
+.recruit-page .recruit-arrow{right:16px}.recruit-page .recruit-arrow a{height:84px}
+.recruit-page .recruit-heading{margin-bottom:34px;font-size:26px}.recruit-plan{left:-60px;width:280px}
+.recruit-page .recruit-cards{grid-template-columns:1fr;gap:44px}.recruit-page .recruit-card-photo{aspect-ratio:3/2}.recruit-page .recruit-card-title{margin:18px 0 6px;font-size:19px}.recruit-page .recruit-card-text{font-size:15px}.recruit-page .recruit-lead{margin-top:58px;font-size:18px;line-height:2.15;text-align:left}.recruit-page .recruit-lead br{display:none}
+.recruit-page .recruit-people{display:block;margin-inline:0;padding-inline:0}.recruit-page .recruit-people-photo{height:auto;aspect-ratio:1.25;margin-bottom:54px}.recruit-page .recruit-people-body{padding-inline:24px}.recruit-page .recruit-people .recruit-heading{margin-bottom:26px}.recruit-page .recruit-list li{padding:19px 0 19px 54px;font-size:15px;background-size:30px;background-position:2px 50%}
+.recruit-page .recruit-day{display:block;margin:92px 0 0;padding:76px 24px 80px}.recruit-page .recruit-day-photo{aspect-ratio:1.35;margin-bottom:48px}.recruit-page .recruit-timeline li{grid-template-columns:78px 1fr;padding:0 0 32px 38px;font-size:15px}.recruit-page .recruit-timeline strong{font-size:20px}.recruit-page .recruit-timeline li::before{top:8px}.recruit-page .recruit-timeline::before,.recruit-page .recruit-timeline::after{top:16px;bottom:18px}
+.recruit-page .recruit-voice,.recruit-page .recruit-voice+.recruit-voice{display:block}.recruit-page .recruit-voice+.recruit-voice{margin-top:58px}.recruit-page .recruit-voice-photo{aspect-ratio:1.35;margin-bottom:22px}.recruit-page .recruit-voice-text{font-size:16.5px;line-height:2.1}.recruit-page .recruit-voice-meta{margin-top:14px;font-size:13.5px}
+.recruit-page .recruit-table :is(table,tbody,tr,td){display:block;width:auto}.recruit-page .recruit-table table{min-width:0}.recruit-page .recruit-table td{padding:0 0 16px;font-size:15px}.recruit-page .recruit-table td:first-child{width:auto;padding:16px 0 2px;font-size:13.5px;color:var(--recruit-sub)}.recruit-page .recruit-table td+td,.recruit-page .recruit-table tr:last-child td:first-child{border:0}.recruit-page .recruit-table tr:last-child td:first-child{border-top:1px solid var(--recruit-line)}.recruit-page .recruit-table tr:last-child td:last-child{border-bottom:1px solid var(--recruit-line)}.recruit-page .recruit-note{font-size:13px}
+.recruit-page .recruit-steps{grid-template-columns:1fr;gap:0}.recruit-page .recruit-steps::before{display:none}.recruit-page .recruit-step:not(:last-child)::after{content:"";position:absolute;left:7px;top:22px;bottom:-7px;width:1px;background:var(--recruit-green)}.recruit-page .recruit-step{padding:0 0 38px 88px;background-size:34px;background-position:36px 4px}.recruit-page .recruit-step:last-child{padding-bottom:0}.recruit-page .recruit-step::before{top:7px}.recruit-page .recruit-step-title{font-size:17px}.recruit-page .recruit-step-text{margin-top:2px;font-size:14px}
+.recruit-page .recruit-faq{padding-bottom:92px}.recruit-page .recruit-question summary{padding:20px 38px 20px 0;font-size:15px}.recruit-page .recruit-question :is(summary)::before,.recruit-page .recruit-question summary::after{right:2px}.recruit-page .recruit-answer{padding:0 0 22px}
+.recruit-page .recruit-entry{height:auto;min-height:0;background:var(--recruit-bg)}.recruit-page .recruit-entry-photo{position:relative;height:auto;aspect-ratio:1.3}.recruit-page .recruit-entry-photo img{object-position:60% 100%}.recruit-page .recruit-entry-body{padding:52px 24px 60px}.recruit-page .recruit-entry .recruit-heading{font-size:22px;margin-bottom:26px}.recruit-page .recruit-entry .recruit-heading br{display:inline}.recruit-page .recruit-button{display:block}.recruit-page .recruit-hero .recruit-button{display:inline-block}.recruit-page .recruit-buttons-large .recruit-button a{width:100%;min-width:0;min-height:68px;font-size:17px}
+.recruit-fixed{position:fixed;z-index:90;inset:auto 0 0;display:block;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgb(255 255 255/.94);border-top:1px solid #d9dbd7}.recruit-fixed a{display:grid;place-content:center;height:56px;background:#4f7a64;color:#fff;font:500 16px/1 "Noto Sans JP","Hiragino Sans",sans-serif;letter-spacing:.08em;text-decoration:none}
+body:has(.recruit-page){padding-bottom:76px}}
+@media (prefers-reduced-motion:reduce){.recruit-page *,.recruit-page *::before,.recruit-page *::after{animation:none!important;transition:none!important}.recruit-page .recruit-arrow a::before{transform:none}}
+@media print{.recruit-fixed{display:none}}
