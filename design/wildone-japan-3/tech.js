@@ -1,4 +1,0 @@
-/* 技術：線で描く → 寸法が出る → 実物に変わる */
-(()=>{const t=document.querySelector('.tech');if(!t)return;const v=t.querySelector('.tv'),k=t.querySelector('.tk'),n=[...t.querySelectorAll('.tn div')],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,c=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
-const draw=()=>{v.querySelector('.zs')?.remove();v.insertAdjacentHTML('beforeend',__w.dw('mf'));v.querySelectorAll('.o,.t').forEach(e=>e.setAttribute('pathLength',1))};draw();document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',draw));
-const f=()=>{const r=t.getBoundingClientRect(),p=RM?1:c(0,r.height-innerHeight,-r.top),b=c(.58,.88,p),e=k.style;e.setProperty('--a',c(.02,.34,p)*c(.02,.34,p)*(3-2*c(.02,.34,p)));e.setProperty('--m',c(.34,.46,p));e.setProperty('--b',b);e.setProperty('--s',b>0&&b<1?1:0);n.forEach((q,i)=>q.classList.toggle('on',p>.4+i*.1))};f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f)})();
