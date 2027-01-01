@@ -49,8 +49,8 @@ function painter(cv, src, o) {
   im.onload = function () { ok = 1; draw(last); }; im.src = src; addEventListener('resize', function () { draw(last); }); return draw;
 }
 /* 建て方：スクロールで、土台、柱、梁、屋根の順に組み上がる */
-var hk = $('.hk'); if (hk) { var hp = 0, draw3 = null, li = $$('.hk li', hk), base = (d.currentScript || {}).src || new URL('js/motion.js', location.href).href;
-  add(hk, 1, function (p) { hp = p; var q = seg(p, .03, .88) * 1.05, n = p < .03 ? -1 : q < .2 ? 0 : q < .4 ? 1 : q < .6 ? 2 : q < .705 ? 3 : 4; li.forEach(function (x, i) { x.classList.toggle('on', i <= n); x.classList.toggle('now', i === n && p < .9); }); if (draw3) draw3(p); });
+var hk = $('.hk'); if (hk) { var hp = 0, draw3 = null, li = $$('.hk li', hk), hx = $$('.hk-x p', hk), base = (d.currentScript || {}).src || new URL('js/motion.js', location.href).href;
+  add(hk, 1, function (p) { hp = p; var q = seg(p, .03, .88) * 1.05, n = p < .03 ? -1 : q < .2 ? 0 : q < .4 ? 1 : q < .6 ? 2 : q < .705 ? 3 : 4; li.forEach(function (x, i) { x.classList.toggle('on', i <= n); x.classList.toggle('now', i === n && p < .9); }); var m = p > .9 ? 6 : n + 1; hx.forEach(function (x, i) { x.classList.toggle('on', i === m); }); if (draw3) draw3(p); });
   new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); import(new URL('three.module.min.js', base).href).then(function (T) { draw3 = make(T, $('canvas', hk)); draw3(hp); }).catch(function () { hk.classList.add('no3'); }); }, { rootMargin: '1400px 0px' }).observe(hk); }
 function make(T, cv) {
   var re = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); re.shadowMap.enabled = true; re.shadowMap.type = T.PCFSoftShadowMap; re.toneMapping = T.ACESFilmicToneMapping; re.toneMappingExposure = 1.12; re.outputColorSpace = T.SRGBColorSpace;
