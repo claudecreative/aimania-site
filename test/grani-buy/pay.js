@@ -22,7 +22,7 @@ var text='<div><p class="k">THE SECRET</p><h2>秘密は、<span class="nb">2つ�
 function run(f){ /* f＝映像の枠。文字は映像の時間に合わせて出す */
  if(!D.getElementById('gse-css')){var s=D.createElement('style');s.id='gse-css';s.textContent=css;D.head.appendChild(s);if(!D.querySelector('link[href*="Bodoni+Moda"]')){var l=D.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&display=swap';D.head.appendChild(l);}}
  f.classList.add('gse','gse-v');f.innerHTML=video;
- var sp=matchMedia('(max-width:899px)').matches,i=f.querySelector('img'),v=f.querySelector('video'),c=f.querySelectorAll('.gse-c'),n=B+(sp?'w_sp':'w_pc'),last=-1;
+ var sp=matchMedia('(max-width:899px)').matches,i=f.querySelector('img'),v=f.querySelector('video'),c=f.querySelectorAll('.gse-c'),n=B+(sp?'w2_sp':'w2_pc'),last=-1;
  i.src=n+'.jpg';v.muted=true;v.setAttribute('muted','');v.src=n+'.mp4';v.addEventListener('playing',function(){v.classList.add('on');});
  v.addEventListener('timeupdate',function(){var t=v.currentTime,k=t<4.8?0:t<9.2?1:2;if(k===last)return;last=k;for(var j=0;j<3;j++)c[j].classList.toggle('on',j===k);});
  var go=function(){var p=v.play();if(p&&p.catch)p.catch(function(){});};go();['touchstart','click','scroll'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});
