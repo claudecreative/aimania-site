@@ -1,0 +1,40 @@
+'use strict';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
+const fill=t=>{const m=$('form [name=m]');if(m)m.value=t};
+// 長い場面の進み具合
+const SC=$$('[data-k]');const KF=new Map();let _t=0;function onk(s,f){KF.set($(s),f)}function _run(){_t=0;const H=innerHeight;for(const e of SC){const r=e.getBoundingClientRect();if(r.bottom<-H||r.top>H*2)continue;const k=RM?1:cl(-r.top/Math.max(1,r.height-H));e.style.setProperty('--k',k.toFixed(4));KF.get(e)&&KF.get(e)(k,r)}document.documentElement.classList.toggle('sc',scrollY>60);window.onscr&&onscr()}
+addEventListener('scroll',()=>{if(!_t)_t=requestAnimationFrame(_run)},{passive:true});addEventListener('resize',()=>{if(!_t)_t=requestAnimationFrame(_run)});requestAnimationFrame(_run);
+const _io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');_io.unobserve(x.target)}}),{threshold:.2});$$('[data-in]').forEach(e=>_io.observe(e));
+const seen=(s,f,t=.35)=>{const e=typeof s==='string'?$(s):s;if(e)new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:t}).observe(e)};
+// 診断
+function dx({root,Q,on,result,reset,note}){const R=$(root);let n=0,A=[];const q=f=>{R.dataset.n=n;if(n>=Q.length){const r=result(A);R.innerHTML=`<div class="dr" tabindex="-1"><p class="dl">${r.label}</p><h3>${r.h}</h3><p class="dw">${r.why}</p><ol>${r.list.map(x=>`<li>${x}</li>`).join('')}</ol><p class="df">${r.fit}</p><div class="dg"><a class="btn" href="#contact" data-c>${r.cta||'この結果を持って、相談する'}</a><span><button class="bk" data-b>ひとつ戻る</button><button class="bk" data-r>もう一度</button></span></div></div>`;$('[data-c]',R).onclick=()=>fill(`【診断の結果】\n${r.txt||r.h.replace(/<[^>]+>/g,'')}\n${Q.map((x,i)=>'・'+A[i][0].replace(/<[^>]+>/g,'')).join('\n')}\n\n`);if(f)$('.dr',R).focus({preventScroll:true});R.dispatchEvent(new CustomEvent('done',{detail:r}));return}
+const c=Q[n];R.innerHTML=`<p class="dn"><b>${n+1}</b><small>/ ${Q.length}</small><i style="--p:${n/Q.length*100}%"></i></p><h3 tabindex="-1">${c.q}</h3>${c.s?`<p class="ds">${c.s}</p>`:''}<div class="da n${c.o.length}${c.o[0][2]?' pic':''}">${c.o.map((o,i)=>`<button data-i="${i}">${o[2]?`<img src="${o[2]}" alt="">`:''}<span>${o[0]}</span></button>`).join('')}</div>${n?'<button class="bk" data-b>ひとつ戻る</button>':''}`;if(f)$('h3',R).focus({preventScroll:true});on&&on(n,null,A)};
+R.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('b'in b.dataset){n--;A.length=n;q(1)}else if('r'in b.dataset){n=0;A=[];reset&&reset();q(1)}else{A[n]=Q[n].o[b.dataset.i];b.classList.add('on');on&&on(n,A[n][1],A);setTimeout(()=>{n++;q(1)},RM?0:420)}};q();return{get A(){return A}}}
+// 共通
+const _mb=$('.mb');if(_mb){_mb.onclick=()=>_mb.setAttribute('aria-expanded',document.documentElement.classList.toggle('mo'));$$('header nav a').forEach(a=>a.onclick=()=>document.documentElement.classList.remove('mo'))}
+const _f=$('form');if(_f)_f.onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。送信はされていません。お急ぎのときは、お電話ください。'};
+const _g=$('.gate');if(_g){let ok=0;try{ok=sessionStorage.getItem('age')}catch(e){}if(ok)_g.hidden=true;else document.body.style.overflow='hidden';$('[data-y]',_g).onclick=()=>{_g.hidden=true;document.body.style.overflow='';try{sessionStorage.setItem('age',1)}catch(e){}};$('[data-n]',_g).onclick=()=>{$('.gp',_g).textContent='申し訳ありません。18歳未満の方は、ご覧いただけません。';$$('button',_g).forEach(b=>b.remove())}}
+// 同じ場所の写真を、静かに入れかえる
+class Fade{constructor(el){this.el=typeof el==='string'?$(el):el;this.cur=null;this.c={}}
+pre(s){return this.c[s]||(this.c[s]=new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s}))}
+async set(s,ms=1400,pos){if(this.src===s)return;this.src=s;const i=await this.pre(s);if(!i||this.src!==s)return;const n=document.createElement('img');n.src=s;n.alt='';n.className='fd';if(pos)n.style.objectPosition=pos;n.style.transition=`opacity ${RM?0:ms}ms ease`;n.style.opacity=this.cur?0:1;this.el.append(n);void n.offsetWidth;n.style.opacity=1;const o=this.cur;this.cur=n;setTimeout(()=>{o&&o.remove();[...this.el.querySelectorAll('.fd')].forEach(x=>{if(x!==this.cur&&x.nextSibling)x.remove()})},ms+80)}}
+// 前とあとをくらべる
+function compare(s,a=50){const b=typeof s==='string'?$(s):s,i=$('input',b);const u=()=>b.style.setProperty('--p',i.value+'%');i.oninput=u;i.value=a;u();seen(b,()=>{if(RM)return;const t0=performance.now();const f=n=>{const t=cl((n-t0)/2600);i.value=t<.5?lerp(50,84,ease(t*2)):lerp(84,44,ease(t*2-1));u();if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)},.5)}
+
+(()=>{const p=$$('.gp img'),t=$$('.gt div'),l=$$('.gs li');const go=n=>{p.forEach((e,i)=>e.classList.toggle('on',i<=n));t.forEach((e,i)=>e.classList.toggle('on',i===n));l.forEach((e,i)=>e.classList.toggle('on',i===n))};go(0);onk('.gr',k=>go(Math.min(3,Math.floor(k*4.1))))})();
+(()=>{const o=$('.ob'),st=()=>$('figure',o).offsetWidth+28;$$('.ar button').forEach(b=>b.onclick=()=>o.scrollBy({left:b.dataset.d*st(),behavior:RM?'auto':'smooth'}));let d=0,x,s;o.onpointerdown=e=>{if(e.pointerType==='mouse'){d=1;x=e.clientX;s=o.scrollLeft;o.classList.add('dr')}};addEventListener('pointermove',e=>{if(d)o.scrollLeft=s-(e.clientX-x)});addEventListener('pointerup',()=>{d=0;o.classList.remove('dr')})})();
+(()=>{const f=new Fade('#dv');f.cur=null;f.set('img/empty.jpg',0);const IM=['empty','g1','g2','approach','g3'];
+dx({root:'#dx',Q:[{q:'いまの外まわりは？',o:[['ほとんど、なにもない','none'],['庭はあるが、使っていない','idle'],['坂や階段が、つらくなってきた','slope'],['門や塀が、古くなった','old']]},{q:'外で、なにをしたいですか？',o:[['お茶や食事','tea'],['子どもや犬と遊ぶ','play'],['洗濯物を、安心して干す','dry'],['車と自転車を、すっきり置く','car'],['ながめるだけで、いい','look']]},{q:'気になるのは？',o:[['道や隣からの目','eye'],['海からの風と、塩','salt'],['草むしりと、手入れ','weed'],['夜の暗さ','dark']]},{q:'手入れに使える時間は？',o:[['週末に、しっかり','much'],['気が向いたときだけ','some'],['ほとんど、ない','zero']]},{q:'いつごろ、できていると嬉しい？',o:[['次の季節までに','soon'],['家族の予定に合わせて','event'],['少しずつ、何年かかけて','slow']]}],
+on(n,v){if(v===null)f.set(`img/${IM[n]}.jpg`)},
+result(A){const[a,b,c,d,e]=A.map(x=>x[1]);let h,w,im,F;
+if(a==='slope'){h='上り方から、つくり直す';im='spiral';w='毎日通る所がつらいと、外へ出るのがおっくうになります。段の高さと折り返しを見直すと、同じ坂でも楽になります。';F='階段・アプローチの工事'}
+else if(b==='car'){h='まず、車の置き場から';im='drive';w='車が決まると、残りの場所の形が決まります。勾配と、ドアを開けたときの幅を先に測ります。';F='駐車場、カーポートの工事'}
+else if(b==='dry'){h='ガラスの、もう一部屋';im='sun';w='風と潮をよけて、光だけを入れる場所があると、洗濯の時間が自由になります。';F='サンルームの工事'}
+else if(c==='dark'||b==='look'){h='灯りで、庭をつくる';im='gate';w='大きく工事をしなくても、木の足元や門に灯りを置くと、窓からの景色が変わります。';F='庭の照明、植栽の工事'}
+else if(a==='old'){h='家の顔を、整える';im='approach';w='門や塀は、家でいちばん先に見られる所。古い物を活かしながら、道からの見え方を整えます。';F='門まわり、アプローチの工事'}
+else if(c==='eye'){h='囲って、くつろぐ';im='fence';w='目線の高さだけをさえぎると、風は通り、外からは見えにくい。カーテンを開けられる家になります。';F='フェンス・目隠し、ウッドデッキの工事'}
+else if(b==='play'){h='裸足で出られる庭';im='g1';w='窓から段差なく出られる床があると、外で遊ぶ時間が増えます。水道が近いと、片付けも楽です。';F='ウッドデッキ、立水栓の工事'}
+else{h='外に、もうひとつの居間';im='g3';w='机と椅子が置ける床、やわらかい囲い、小さな灯り。この3つがそろうと、夕方から庭に出たくなります。';F='ウッドデッキ、目隠し、照明の工事'}
+f.set(`img/${im}.jpg`,1600);
+return{label:'あなたの外まわりには',h,why:w,fit:'神奈川建装の仕事：'+F,list:[{none:'窓から庭へ出る所の、段差の高さを測っておく。',idle:'庭を使わない理由を、家族で1つだけ挙げてみる。',slope:'いちばんつらい段で立ち止まって、写真を撮る。',old:'門や塀の、残したい所に印をつけておく。'}[a],{eye:'椅子に座った高さで、外から見える方向を確かめる。',salt:'家の金具で、さびが早い場所を見ておく。',weed:{much:'育てたい草木を、3つまで選んでおく。',some:'草の生えにくい場所と、土を残す場所を分けて考える。',zero:'石や床で覆う場所を、思いきって広めに考える。'}[d],dark:'夜、帰ってきたときに暗い場所を3つ書き出す。'}[c],{soon:'使い始めたい日から逆に、相談の日を決める。',event:'家族の予定を、紙に書いて持っておく。',slow:'最初の年にやることを、1つだけ決める。'}[e]]}}})})();
+(()=>{const T=[['海のすぐそば',[['金具','さびに強い材料と、塗り直しやすい形を選びます。'],['木','潮風に強い種類から選び、風上に丈夫な木を置きます。'],['手入れ','台風のあとは、真水で塩を流しておくと安心です。']],'#1f5a6b'],['坂の途中',[['水の流れ','雨水がどこへ流れるかを先に決めて、勾配をつけます。'],['足元','ぬれてもすべりにくい石や、表面の仕上げを選びます。'],['ながめ','座った高さで海が見える所に、床をつくります。']],'#3d6b52'],['町なか',[['目隠し','全部を囲わず、目線の高さだけをさえぎります。'],['灯り','まぶしさがお隣へ向かないように、下を照らします。'],['置き場','自転車やごみ箱の場所を、先に決めておきます。']],'#5a6268']],i=$('.ur input'),u=$('.ut');const go=()=>{const t=T[i.value];u.innerHTML=`<h3>${t[0]}なら</h3><ul>${t[1].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>`;$('.um').style.background=t[2]};i.oninput=go;go()})();
