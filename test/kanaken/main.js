@@ -12,7 +12,7 @@ const c=Q[n];R.innerHTML=`<p class="dn"><b>${n+1}</b><small>/ ${Q.length}</small
 R.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('b'in b.dataset){n--;A.length=n;q(1)}else if('r'in b.dataset){n=0;A=[];reset&&reset();q(1)}else{A[n]=Q[n].o[b.dataset.i];b.classList.add('on');on&&on(n,A[n][1],A);setTimeout(()=>{n++;q(1)},RM?0:420)}};q();return{get A(){return A}}}
 // 共通
 const _mb=$('.mb');if(_mb){_mb.onclick=()=>_mb.setAttribute('aria-expanded',document.documentElement.classList.toggle('mo'));$$('header nav a').forEach(a=>a.onclick=()=>document.documentElement.classList.remove('mo'))}
-const _f=$('form');if(_f)_f.onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。送信はされていません。お急ぎのときは、お電話ください。'};
+const _f=$('form');if(_f){const m=$('textarea',_f),p0=m.placeholder;_f.querySelectorAll('.ks input').forEach((r,i)=>r.addEventListener('change',()=>{m.placeholder=i?`「${r.value}」について、気になることを、そのままお書きください。`:p0;m.focus({preventScroll:true})}))};if(_f)_f.onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。送信はされていません。お急ぎのときは、お電話ください。'};
 const _g=$('.gate');if(_g){let ok=0;try{ok=sessionStorage.getItem('age')}catch(e){}if(ok)_g.hidden=true;else document.body.style.overflow='hidden';$('[data-y]',_g).onclick=()=>{_g.hidden=true;document.body.style.overflow='';try{sessionStorage.setItem('age',1)}catch(e){}};$('[data-n]',_g).onclick=()=>{$('.gp',_g).textContent='申し訳ありません。18歳未満の方は、ご覧いただけません。';$$('button',_g).forEach(b=>b.remove())}}
 // 同じ場所の写真を、静かに入れかえる
 class Fade{constructor(el){this.el=typeof el==='string'?$(el):el;this.cur=null;this.c={}}
