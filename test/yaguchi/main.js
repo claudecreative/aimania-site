@@ -63,3 +63,7 @@ seen('.fl ol',()=>$('.fl ol').classList.add('in'),.4);
 (()=>{const b=$$('.cb button');b.forEach(x=>x.onclick=()=>b.forEach(y=>y.setAttribute('aria-expanded',y===x)))})();
 // みろ・いい・いろ
 (()=>{const C=['#1d4e89','#d8a23a','#4b7f8f','#b9583a','#7d8f5b','#1d4e89'],i=$$('.miro i');i.forEach((x,j)=>x.style.setProperty('--c',C[j]));seen('.miro',()=>i.forEach((x,j)=>setTimeout(()=>x.classList.add('on'),RM?0:300+j*340)),.6)})();
+
+$$('.mt2').forEach(t=>{const b=$$('button',t),p=$$('[role=tabpanel]',t.parentNode);b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>y.setAttribute('aria-selected',i===j));p.forEach((y,j)=>y.hidden=i!==j)})});
+$$('.Mg').forEach(g=>{const i=$('input',g),d=$$('dl div',g),z=$('.g0',g);i.oninput=()=>{const q=i.value.trim();let n=0;d.forEach(e=>{const h=q&&!e.textContent.includes(q);e.hidden=h;n+=!h});z.hidden=n>0}});
+$$('.Mk').forEach(k=>{const r=$('.kr',k),R=JSON.parse(r.dataset.r),c=$$('input',k);const go=()=>{const on=c.filter(x=>x.checked);$('b',r).textContent=on.length;$('span',r).textContent=R.filter(x=>on.length>=x[0]).pop()[1];$('a',r).onclick=()=>on.length&&fill('【気になる所】\n'+on.map(x=>'・'+x.value).join('\n')+'\n\n')};c.forEach(x=>x.onchange=go);go()});
