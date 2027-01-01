@@ -63,4 +63,7 @@ var fm = $('.film'); if (fm) { var P = $$('.fm-p', fm), Q = $$('.fm-s', fm), hh 
 var kp = $('.kv-p'); if (kp) { var su = d.createElement('i'); su.className = 'sun'; kp.appendChild(su); para('.kv-p img', 2.4); }
 wipe('.sc-r .af,.sc-b figure', 0); wipe('.sh-p', 0); rise('.sc header', 0); rise('.on li,.fw ol li', .09); rise('.qa2 details', .05); para('.ed-p img', 5);
 $$('.on li b').forEach(function (b) { var m = b.textContent.match(/^(\d+)(.*)/); if (m) seen(b, function () { b.classList.add('pop'); }, .6); });
+
+/* 場所のボタン：その場面まで、すぐに進む */
+if (fm) $$('.pm a[data-k]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var c = fm.firstElementChild, t = parseFloat(getComputedStyle(c).top) || 0, p = (+a.dataset.k + .5) / (N - .3); scrollTo({ top: fm.getBoundingClientRect().top + scrollY - t + p * (fm.offsetHeight - c.offsetHeight), behavior: 'smooth' }); }); });
 })();
