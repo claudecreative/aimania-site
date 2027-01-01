@@ -588,6 +588,18 @@
       "url": "https://www.instagram.com/p/DhlyG7zhVjA/",
       "simple": false,
       "note": "志田さん指定（12/30 20:02「明日はそれだけでOK」、20:06「元旦も不要」）。12/31 8:00にフィードとストーリーズを予約済み、AIラベルあり（フィード）。画面の「生成映像」の文字は入れない（20:12 志田さん指定）。12/31・1/1はこのほかの投稿なし、1/2再開"
+    },
+    {
+      "date": "2027-01-02",
+      "slot": 1,
+      "type": "ingredient",
+      "layout": "texture",
+      "theme": "成分A トステア®：うねった髪が熱でまとまる（黒×赤橙）。志田さん 1/1 13:57「インスタでも」15:05「明日から投稿しよう」",
+      "caption_head": "乾かした形を、記憶※する成分。",
+      "file": "queue/20270102_slot1_a.jpg",
+      "url": "https://www.instagram.com/grani.beauty/p/Dhq6qsNTwny/",
+      "simple": true,
+      "note": "志田さん指定。AIラベルあり。切り抜き元の比率"
     }
   ]
 }
