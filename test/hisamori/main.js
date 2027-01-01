@@ -45,3 +45,7 @@ seen(c,()=>{if(RM){dn=1;return dr()}let k=0;const f=()=>{if(k>46){lx=null;return
 const hl=$$('.hx li');onk('.hibi',k=>hl.forEach((l,i)=>l.classList.toggle('on',k>.08+i*.27)));
 // 張る前・張ったあと
 (()=>{const b=$('.ba'),i=$('input',b);const u=()=>b.style.setProperty('--p',i.value+'%');i.oninput=u;seen(b,()=>{if(RM)return;const t0=performance.now();const f=n=>{const t=cl((n-t0)/2600);i.value=t<.5?lerp(50,86,ease(t*2)):lerp(86,42,ease(t*2-1));u();if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)},.5)})();
+
+$$('.mt2').forEach(t=>{const b=$$('button',t),p=$$('[role=tabpanel]',t.parentNode);b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>y.setAttribute('aria-selected',i===j));p.forEach((y,j)=>y.hidden=i!==j)})});
+$$('.Mg').forEach(g=>{const i=$('input',g),d=$$('dl div',g),z=$('.g0',g);i.oninput=()=>{const q=i.value.trim();let n=0;d.forEach(e=>{const h=q&&!e.textContent.includes(q);e.hidden=h;n+=!h});z.hidden=n>0}});
+$$('.Mk').forEach(k=>{const r=$('.kr',k),R=JSON.parse(r.dataset.r),c=$$('input',k);const go=()=>{const on=c.filter(x=>x.checked);$('b',r).textContent=on.length;$('span',r).textContent=R.filter(x=>on.length>=x[0]).pop()[1];$('a',r).onclick=()=>on.length&&fill('【気になる所】\n'+on.map(x=>'・'+x.value).join('\n')+'\n\n')};c.forEach(x=>x.onchange=go);go()});
