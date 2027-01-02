@@ -15,3 +15,4 @@ footer{background:var(--n);color:#fff;border-top:1px solid #ffffff4a;padding:22p
 .yu{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.y1{position:relative}.y1 img{position:absolute;inset:0}.y2 img{width:calc(100% + var(--x) + clamp(26px,4vw,64px));max-width:none;flex:1 1 0}.ng img{object-position:27% 50%}
 @media(max-width:760px){.y2 img{width:calc(100% + 32px);flex:none}}
 .y1 img{object-position:62% 50%}
+@media(max-width:400px){.lg{font-size:19px}.lg small{font-size:10.5px;margin-left:6px}.tl{font-size:16.5px}}@media(max-width:340px){.lg small{display:none}}
