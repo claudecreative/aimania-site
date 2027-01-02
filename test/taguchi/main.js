@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),sl=$('.sl'),th=$('.th'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const H=[['h2','青い空の下の赤いログハウス','50% 50%'],['h1','緑の中の赤いログハウス','50% 60%'],['h3','三角屋根の木の家','50% 55%'],['h4','ベランダのある茶色の木の家','50% 60%'],['h5','芝生の庭の茶色いログハウス','50% 62%'],['h6','もみじの木と赤い家','50% 45%']];
-H.forEach(([f,a,p],i)=>{const m=new Image;m.alt=a;if(i)m.loading='lazy';m.src=`img/${f}.jpg`;m.style.objectPosition=p;sl.append(m);const b=document.createElement('button');b.setAttribute('aria-label',a);b.style.cssText=`background:url(img/${f}.jpg) 50%/cover`;b.onclick=()=>{clearInterval(q);go(i)};th.append(b)});
+H.forEach(([f,a,p],i)=>{const m=new Image;m.alt=a;if(i)m.loading='lazy';m.src=`img/${f}.jpg`;m.style.objectPosition=p;sl.append(m);const b=document.createElement('button');b.setAttribute('aria-label',a);b.style.cssText=`background:url(img/${f.replace('h','t')}.jpg) 50%/cover`;b.onclick=()=>{clearInterval(q);go(i)};th.append(b)});
 let c=0;const go=i=>{c=i;[...sl.children].forEach((m,j)=>m.classList.toggle('on',i==j));[...th.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j))};go(0);const q=rm?0:setInterval(()=>{if(scrollY<300)go((c+1)%H.length)},5000);
 // 黒い壁をなでると、下の明るい木が出る
 const wi=$('.wi'),c1=$('.c1'),c2=$('.c2'),a=c1.getContext('2d'),b=c2.getContext('2d'),rb=$('.wt button'),old=new Image;let W,Hh,ps=[],run=0,auto=0,touched=0;
