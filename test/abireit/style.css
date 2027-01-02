@@ -23,3 +23,6 @@ footer{background:var(--n);color:#fff;border-top:1px solid #ffffff4a;padding:22p
 .wi .wp{margin-top:0}
 
 @media(min-width:761px){.ths{grid-template-rows:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.ths{grid-template-columns:repeat(6,1fr);grid-template-rows:14vw}}
+
+/* 見出しを縦に大きく、写真を主役に */
+@media(min-width:761px){.gr{grid-template-columns:minmax(0,1fr) clamp(190px,18.5vw,330px);grid-template-rows:minmax(0,1fr);gap:0}.bg{grid-row:1}.ti{grid-column:2;grid-row:1;padding:0;justify-content:center;align-items:center}h1{writing-mode:vertical-rl;font-size:min(5.2vw,10.4vh);line-height:1.45;letter-spacing:.08em;white-space:nowrap}.ths{position:absolute;z-index:2;right:calc(clamp(190px,18.5vw,330px) + 22px);bottom:20px;padding:0;grid-column:auto;grid-template-columns:repeat(6,clamp(56px,5.3vw,92px));grid-template-rows:clamp(56px,5.3vw,92px);gap:7px}.ths button{box-shadow:0 3px 14px #0007}.ths [aria-pressed=true]::after{border-width:4px}}
