@@ -22,7 +22,7 @@ const put=q=>{b.style.transform=`translate(${q.x}px,${q.y}px)`};
 const go=(i,mv)=>{at=i;B.forEach((e,j)=>e.classList.toggle('on',i===j));to.value=i;const L=line();cash();cancelAnimationFrame(an);if(RM||!mv){put(p.getPointAtLength(L));return}const t0=performance.now(),D=Math.min(1700,600+L*1.6);const st=t=>{const k=Math.min(1,(t-t0)/D);put(p.getPointAtLength(L*ease(k)));if(k<1)an=requestAnimationFrame(st)};an=requestAnimationFrame(st)};
 B.forEach((e,i)=>e.onclick=()=>go(i,1));to.onchange=()=>go(+to.value,1);r.oninput=cash;go(0,0);seen('.gr',()=>go(39,1),.3);addEventListener('resize',()=>{const L=line();put(p.getPointAtLength(L))})})();
 (()=>{// 見出しを倉庫の床に描く（写真の遠近に合わせて変形する）
-const H=$('.hero'),t=$('.pt'),IW=2720,IH=1530,VX=.504,VY=.541;
+const H=$('.pic'),t=$('.pt'),IW=2720,IH=1530,VX=.504,VY=.541;
 const quad=(w,h,q)=>{const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1,g=(dx3*dy2-dx2*dy3)/D,k=(dx1*dy3-dx3*dy1)/D,a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;return`matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`};
 const go=()=>{const W=H.clientWidth,h=H.clientHeight,s=Math.max(W/IW,h/IH),ox=(W-IW*s)/2,oy=h-IH*s,sp=W<821;t.classList.toggle('sp',sp);
 const P=(x,y)=>[ox+x*IW*s,oy+y*IH*s],hf=sp?.455*W/(IW*s):Math.min(.41,.47*W/(IW*s)),r=sp?.66:.56,R=sp?[['大人向けの雑貨を',.585,.675],['1個から',.69,.815],['卸しています',.83,.965]]:[['大人向けの雑貨を',.69,.79],['1個から卸しています',.805,.97]],y0=R[0][1],y1=R[R.length-1][2],w=1600,hh=900,v=y=>(y-y0)/(y-r*y-y0+y1*r)*hh;
