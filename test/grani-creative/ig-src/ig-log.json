@@ -612,6 +612,18 @@
       "url": "https://www.instagram.com/grani.beauty/reel/DhsJGL2TW4S/",
       "simple": false,
       "note": "志田さん指定。Chromeの拡張機能がログアウトしていて11:47に出せず、19:20ごろ手動で投稿。AIラベルあり。アップロード上限3.8MBのため3.6MBに圧縮した版を使用"
+    },
+    {
+      "date": "2027-01-02",
+      "slot": 3,
+      "type": "ingredient",
+      "layout": "texture",
+      "theme": "成分B γ-ドコサラクトン：パサついた髪が熱でツヤめく（黒×金）。志田さん 1/1 13:57「インスタでも」15:05「明日から投稿しよう」",
+      "caption_head": "熱で、髪とむすびつく成分。",
+      "file": "queue/20270102_slot3_b.jpg",
+      "url": "https://www.instagram.com/grani.beauty/p/DhsNEvPz-9i/",
+      "simple": true,
+      "note": "志田さん指定（AIラベル設定済み）"
     }
   ]
 }
