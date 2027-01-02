@@ -13,3 +13,6 @@ footer{background:var(--g);color:#fff;padding:24px var(--x) 32px;font-size:14px}
 .tl{font-family:var(--d);font-size:21px;text-decoration:none;white-space:nowrap;margin-left:30px;text-shadow:0 1px 8px #000a}
 @media(max-width:760px){.tl{font-size:15px;margin-left:8px}.bt a{font-size:8.9vw}.kg figure:nth-child(3){order:5}.kg figure:nth-child(4){order:3}.kg figure:nth-child(2){order:2}.wi em{top:12px;bottom:auto}}
 @media(max-width:350px){.lg{font-size:20px}.tl{font-size:13.5px}}
+
+.dg figcaption,.ba figcaption,.kg b,.bt h3,.fo button,.lg small,form button{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}.dg figcaption,.ba figcaption{font-size:clamp(15px,1.3vw,20px)}.kg b{font-size:clamp(19px,1.7vw,26px)}.bt a,.tl{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;letter-spacing:-.02em}.bt a{font-size:clamp(40px,5vw,82px)}.tl{font-size:26px}.pt h2{font-size:clamp(24px,2.5vw,40px)}
+@media(max-width:760px){.bt a{font-size:12vw}.tl{font-size:17px}}
