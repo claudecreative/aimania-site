@@ -33,3 +33,4 @@ footer{background:var(--d);color:#fff;padding:40px var(--x) 50px;font-size:14px}
 .hi{padding-left:var(--x);grid-template-columns:1fr 1fr}.up{height:400px;margin:0 var(--x)}.ut{padding-top:50px}.rl span{height:300px}.d3 img{height:280px}.in{padding:0 var(--x);grid-template-columns:1fr 1fr}h2{font-size:36px}}@media(min-width:761px){.door,.hero{display:block}}
 
 @media(min-width:761px){.gk{display:flex;flex-direction:column;padding-top:0}.say{order:0}.pic{order:1;width:auto}.tm{order:2;position:static;margin:0 var(--x);height:74px;padding:0 26px}.pk{position:absolute;top:auto;bottom:calc(74px + 24px);right:calc(var(--x) + 24px)}.pic em{bottom:12px;left:12px;right:auto}}
+@media(min-width:761px){.pk{z-index:3;display:grid;grid-template-columns:repeat(4,64px);gap:8px;bottom:calc(74px + 20px)}.gk{position:relative}}
