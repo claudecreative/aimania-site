@@ -1,0 +1,6 @@
+const $=s=>document.querySelector(s),T=$('.tb'),Y=$('.yen b'),Z=$('.yen span'),N=$('.nt'),I=$('.pp img');
+const D=[['家の鍵を開ける',8800,'1か所の値段。出張費と税をふくみます。','p_open','鍵穴を道具で開ける手'],['車の鍵を開ける',8800,'出張費と税をふくみます。','p_car','開いた車のうしろのドア'],['家の鍵を替える',11000,'出張費と税をふくみます。鍵の種類で変わります。','p_swap','玄関の鍵を付ける人の手'],['金庫を開ける',8800,'鍵の金庫の値段。出張費と税をふくみます。','p_safe','開いた古い金庫'],['金庫の番号が分からない',13200,'ダイヤルの金庫の値段。出張費と税をふくみます。','p_dial','ダイヤルの付いた古い金庫'],['合鍵を作る',500,'店で作るときの値段です。','p_key','手のひらにのせた5本の鍵'],['靴のかかとを直す',1900,'紳士靴の値段です。','p_shoe','靴を直す手']];
+let v=0,r;const go=i=>{const d=D[i];[...T.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));cancelAnimationFrame(r);const a=v,s=performance.now(),f=t=>{const p=Math.min(1,(t-s)/650),e=1-(1-p)**4;v=Math.round(a+(d[1]-a)*e);if(p<1)v-=v%10;Y.textContent=v.toLocaleString();if(p<1)r=requestAnimationFrame(f)};r=requestAnimationFrame(f);Z.textContent='円〜';N.textContent=d[2];I.src=`img/${d[3]}.jpg`;I.alt=d[4]};
+D.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>{clearInterval(q);go(i)};T.append(b);if(i)new Image().src=`img/${d[3]}.jpg`});let c=0;go(0);
+const q=matchMedia('(prefers-reduced-motion:reduce)').matches?0:setInterval(()=>{if(scrollY<200)go(c=(c+1)%D.length)},3600);
+$('form').onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。内容は送られていません。お急ぎの方はお電話ください。'};
