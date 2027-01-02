@@ -82,8 +82,8 @@ figcaption.credit { position:absolute; bottom:1rem; right:1.2rem }
 #header { position:fixed; inset:0 0 auto; height:var(--bar); color:var(--ivory); background:#1d0f0cf7; z-index:40; box-shadow:0 1px 0 #e0a24a42; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px) }
 .header-inside { height:100%; margin:auto; width:min(92%,110rem); display:flex; justify-content:space-between; align-items:center; gap:2.25rem }
 .brand { display:inline-flex; gap:.72rem; align-items:center; flex-shrink:0 }
-.brand img:first-child { width:clamp(2.5rem,3.2vw,3.5rem) }
-.brand img+img { width:clamp(8.4rem,11vw,12rem); aspect-ratio:8.0913 }
+.brand img { width:clamp(9.4rem,12.5vw,13.5rem); aspect-ratio:8.0913 }
+
 #nav { display:flex; align-items:center; gap:clamp(1.35rem,2.7vw,3.8rem) }
 #nav a { position:relative; padding:.72rem 0; font-size:clamp(.875rem,1.03vw,1rem); white-space:nowrap; letter-spacing:.045em; transition:color .2s,background .2s }
 #nav a:not(.nav-contact)::before,.shop-links a::before { content:""; position:absolute; bottom:.35rem; left:0; right:0; height:1px; background:var(--amber); transform:scaleX(0); transition:transform .3s; transform-origin:left }
@@ -373,8 +373,8 @@ dialog::backdrop { background:rgba(15,5,2,.8) }
 }
 @media (max-width:700px) {
   :root { --bar:3.9rem; --dock:calc(3.65rem + env(safe-area-inset-bottom)); --gutter:clamp(1.1rem,6.1vw,2.65rem); --section-gap:4.35rem; scroll-padding-bottom:var(--dock) }
-  .brand img:first-child { width:2.12rem }
-  .brand img+img { width:7.7rem }
+  .brand img { width:9rem }
+  
   .brand { gap:.55rem }
   .header-inside { width:88% }
   .dock { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:35; height:var(--dock); box-shadow:0 -1px 0 #e4bc8266,0 -4px 19px #15090117 }
@@ -524,3 +524,5 @@ dialog::backdrop { background:rgba(15,5,2,.8) }
   .key.black.pressed { transform:translateX(-50%) }
   #glow { display:none }
 }
+
+.reservations .section-heading{text-align:center}.section-heading :is(h2,h3){font-size:clamp(1.9rem,3.5vw,3.5rem)}
