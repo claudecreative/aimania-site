@@ -30,3 +30,8 @@ footer{background:var(--k);color:#fff;padding:26px var(--x) 34px;font-size:14px}
 @media(min-width:1061px){.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:660px;padding-right:0;margin-left:var(--x);padding-left:0}.tb button{text-align:left;padding:13px 16px 14px;font-size:clamp(16px,1.25vw,20px);white-space:nowrap}}
 @media(min-width:721px) and (max-width:1060px){.tb button{padding:12px 16px}}
 .mc{font-size:clamp(17px,1.5vw,23px);font-weight:700;color:#111;line-height:2;max-width:62em}.ma h2{font-size:clamp(30px,4.4vw,70px);color:var(--b)}
+
+/* 太さと黄色をおさえる */
+.yen b{font-weight:500;letter-spacing:-.07em}.yen span{font-weight:500}h1,h2{font-weight:700}h1{letter-spacing:.01em}.tb button{font-weight:500}
+@media(min-width:1061px){.pr{background:#fff}header{background:var(--y)}.tb button{background:#f1f2f4}.tb [aria-pressed=true]{background:var(--y)!important;color:#111}}
+.ct{background:#fff;border-top:10px solid var(--y)}form{background:#f4f5f7}.ct>div a{font-weight:500}.kg b,.ku dd,.ot dd{font-weight:700}.kg li.ot{background:#f4f5f7}
