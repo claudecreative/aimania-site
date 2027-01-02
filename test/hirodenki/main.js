@@ -12,3 +12,7 @@ D.forEach((d,i)=>{const l=document.createElement('div'),[a,b,c,e]=d.w;l.classNam
 let au=1;const go=i=>{const d=D[i];D.forEach(x=>x.q.setAttribute('aria-pressed',x==d));d.l.classList.add('on');const m=cd.querySelector('img');m.src=`img/${d.i}.jpg`;m.alt=d.a;cd.querySelector('h2').textContent=d.n;cd.querySelector('dl').innerHTML=d.t.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');cd.querySelector('p').textContent=d.s};
 go(0);let c=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const t=setInterval(()=>{if(!au||c>=D.length-1)return clearInterval(t);if(scrollY<300)go(++c)},3200)}
 $('form').onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。内容は送られていません。お急ぎの方はお電話ください。'};
+
+// 窓が画面に入ると灯りがつく
+{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.35});document.querySelectorAll('.ws article').forEach(a=>o.observe(a))}
+{const k=document.querySelector('#kt'),s=()=>{const b=document.querySelector('.pn[aria-pressed=true]');if(b)k.value=b.textContent+'のこと'};document.querySelectorAll('.pn').forEach(b=>b.addEventListener('click',s))}
