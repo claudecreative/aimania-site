@@ -1,8 +1,9 @@
-const $=s=>document.querySelector(s),dr=$('.dr'),bt=$('.tx button');
-const set=v=>{dr.classList.toggle('on',v);bt.setAttribute('aria-pressed',v);bt.textContent=v?'1つのときと見くらべる':'2つ目の鍵を付けてみる'};let hand=0;bt.onclick=()=>{hand=1;set(!dr.classList.contains('on'))};setTimeout(()=>{if(!hand)set(true)},2200);
-const A=[['玄関','t_ie',0],['車','t_car',0],['バイク','t_moto',1],['金庫','t_safe',0],['机やロッカー','t_desk',1],['スーツケース','t_case',0]],B=[['開かない','道具を使って開けます。'],['なくした','開けてから、新しい鍵を作ります。'],['回りにくい','直すか、新しい物に替えます。'],['こわれた','直すか、新しい物に替えます。']];
-let i=0,j=0;const kb=$('.kb'),mk=(box,L,f)=>L.forEach((d,n)=>{const b=document.createElement('button');b.textContent=(box=='.r1'?d[0]+'の鍵が':d[0]);b.onclick=()=>f(n);$(box).append(b)});
-A.forEach(([n,f],k)=>{const m=new Image;m.loading=k?'lazy':'eager';m.alt='';m.src=`img/${f}.jpg`;kb.append(m)});
-const up=()=>{[...kb.children].forEach((m,n)=>m.classList.toggle('on',n==i));[...$('.r1').children].forEach((b,n)=>b.setAttribute('aria-pressed',n==i));[...$('.r2').children].forEach((b,n)=>b.setAttribute('aria-pressed',n==j));$('.an').textContent=B[j][1]+'見積りに料金はかかりません。';$('.ko em').textContent=A[i][2]?'イメージ写真':'';$('textarea').value=`${A[i][0]}の鍵が${B[j][0]}。`};
-mk('.r1',A,n=>{i=n;up()});mk('.r2',B,n=>{j=n;up()});up();
+const $=s=>document.querySelector(s),L=$('.lk'),M=$('.ms');let hand=0;
+const turn=v=>{L.classList.toggle('on',v);M.textContent=v?'開きました。押すと、もとにもどります':'鍵穴を押して、回してみてください'};
+L.onclick=()=>{hand=1;turn(!L.classList.contains('on'))};if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>{if(!hand)turn(true)},2600);
+const C=[['c1','玄関','玄関の鍵が開きません'],['c2','車','車の鍵を中に閉じ込めました'],['c3','バイク','バイクの鍵をなくしました'],['c4','金庫','金庫の番号が分かりません'],['c5','スーツケース','スーツケースの鍵が開きません'],['c6','鍵穴だけ替える','鍵穴だけ新しくしたいです']];
+const set=(i)=>{[...$('.cs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$('#yo').value=C[i][2]};
+C.forEach(([f,t],i)=>{const b=document.createElement('button');b.innerHTML=`<img src="img/${f}.jpg" alt="${t}の鍵" loading="lazy"><b>${t}</b>`;b.onclick=()=>set(i);$('.cs').append(b)});set(0);
+const S=$('.dt'),[o,t]=$('.sw').children,w=v=>{S.classList.toggle('two',v);o.setAttribute('aria-pressed',!v);t.setAttribute('aria-pressed',v)};o.onclick=()=>w(false);t.onclick=()=>w(true);w(false);
+new IntersectionObserver((e,x)=>{if(e[0].isIntersecting){x.disconnect();setTimeout(()=>w(true),1400)}},{threshold:.5}).observe(S);
 $('form').onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。内容は送られていません。お急ぎの方はお電話ください。'};
