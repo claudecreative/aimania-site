@@ -19,3 +19,5 @@ footer{background:var(--k);color:#fff;padding:24px var(--x) 32px;font-size:14px}
 @media(max-width:760px){.im{font-size:26px;margin-top:12px}.k2 figure img{height:76vw}.k2{display:flex}.pi>img{height:80vw}.pi>div{position:static;width:auto;padding:26px 16px 40px}.pi em{bottom:auto;top:12px}}
 
 @media(min-width:761px){.k1{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding:0 var(--x) clamp(70px,8vw,130px)}.k1 img{height:auto;aspect-ratio:1}.k1 h2{font-size:clamp(34px,5vw,84px);line-height:1.25}.k1>div{padding-right:0}}
+
+h1,h2{font-weight:700;letter-spacing:0}h2{line-height:1.45}.ka h2,.ba h2,.pi h2,.to h2{font-weight:400}.k1 h2{font-size:clamp(34px,5.4vw,92px)}.r1 button,.r2 button,.an{font-weight:700}.ms h2{font-weight:400;font-size:clamp(30px,5vw,84px)}.bn{font-weight:700}
