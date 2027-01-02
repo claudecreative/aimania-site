@@ -1,14 +1,10 @@
-const $=(s,r=document)=>r.querySelector(s),H=$('header'),B=$('.bt');
-B.onclick=()=>B.setAttribute('aria-expanded',H.classList.toggle('nav'));H.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{H.classList.remove('nav');B.setAttribute('aria-expanded',false)});
-const D=[['door','家の玄関','カギを失くしても、入れるようにします。'],['car','車','中にカギを閉じ込めても開けます。'],['safe','金庫','番号が分からなくても開けます。'],['lock','ロッカー','事務所や学校のロッカーも開けます。'],['moto','バイク','シートの中に閉じ込めても開けます。'],['desk','机の引き出し','古い家具のカギも作れます。']];
-const P=$('.ph'),C=$('.c',P),O=$('.o',P),K=$('.kn'),T=$('.tb'),N=$('.nw');let n=0,tm,ids=[];
-const op=v=>{P.classList.toggle('on',v);$('span',K).textContent=v?'閉める':'開ける'};
-const go=(i,auto)=>{ids.forEach(clearTimeout);ids=[];n=i;const d=D[i];op(false);T.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
- const a=new Image;a.onload=()=>{if(n!=i)return;C.src=a.src;C.alt='閉まった'+d[1];new Image().src=`img/${d[0]}1.jpg`;ids.push(setTimeout(()=>{O.src=`img/${d[0]}1.jpg`;O.alt='開いた'+d[1]},600));if(auto)ids.push(setTimeout(()=>op(true),1500))};a.src=`img/${d[0]}0.jpg`;$('b',N).textContent=d[1];$('span',N).textContent=d[2]};
-D.forEach((d,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="img/t_${d[0]}.jpg" alt=""><span>${['家','車','金庫','ロッカー','バイク','机'][i]}</span>`;b.onclick=()=>{go(i,1)};T.append(b)});T.firstChild.setAttribute('aria-pressed',true);
-K.onclick=()=>{ids.forEach(clearTimeout);ids=[];op(!P.classList.contains('on'))};ids.push(setTimeout(()=>op(true),2200));
-const W=$('.kp'),L=$('.lp'),im=$('img',W),mv=e=>{const r=W.getBoundingClientRect();pt(e.clientX-r.left,e.clientY-r.top)},pt=(x,y)=>{const w=W.clientWidth,h=W.clientHeight,k=Math.max(w/2400,h/1350),z=Math.max(1,k*2.6),ox=(w-2400*k)/2,oy=(h-1350*k)/2,s=L.offsetWidth/2-7;L.style.left=x+'px';L.style.top=y+'px';L.style.backgroundSize=2400*z+'px';L.style.backgroundPosition=`${s-(x-ox)/k*z}px ${s-(y-oy)/k*z}px`};
-W.onpointermove=mv;W.onpointerdown=mv;const ini=()=>pt(W.clientWidth*.68,W.clientHeight*.38);ini();addEventListener('resize',ini);
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('.sf').classList.add('on');o.disconnect()}},{threshold:.55}).observe($('.sg'));
-const tick=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'})),h=d.getHours()+d.getMinutes()/60,t=`いま${d.getHours()}時${d.getMinutes()}分`;$('.br').style.setProperty('--n',h/24);$('.ti h2').textContent=t+'。'+(h>=9&&h<19?'お店も出張も営業中です':h>=7&&h<23?'出張でうかがえます':'出張の相談を受けています')};tick();setInterval(tick,30000);
+const $=s=>document.querySelector(s),T=$('#t'),S=$('.si').style;let live=1;
+const show=v=>{const h=v/60;$('#h').textContent=(live?'いま':'')+Math.floor(h)+'時'+String(v%60).padStart(2,'0')+'分';$('#m').textContent=h>=9&&h<19?'お店も出張も開いています':h>=7&&h<23?'出張でうかがえます':'出張の相談を受けています';
+const k=h<4.5||h>19.5?1:h<7?1-(h-4.5)/2.5:h>16.5?(h-16.5)/3:0;S.setProperty('--k',k.toFixed(3))};
+const now=()=>{if(!live)return;const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));T.value=d.getHours()*60+d.getMinutes();show(+T.value)};now();setInterval(now,20000);T.oninput=()=>{live=0;show(+T.value)};
+const D=[['door','家','失くしても入れます','家のカギを失くしました','家に入れるようにします。カギ穴から新しいカギを作ることもできます。'],['car','車','閉じ込めても開けます','車の中にカギを閉じ込めました','その場所までうかがって、車を開けます。'],['safe','金庫','番号が分からなくても','金庫の番号が分かりません','ダイヤルの番号を調べるか、カギを作ります。'],['moto','バイク','シートの中も','バイクのシートにカギを入れました','その場所までうかがって、シートを開けます。'],['lock','ロッカー','会社や学校も','ロッカーのカギがありません','ロッカーを開けて、カギを作ります。'],['desk','机の引き出し','古い家具も','カギが折れて抜けません','折れたカギを抜いて、直すか取り替えます。']];
+D.forEach(([f,n,t,q,a],i)=>{const b=document.createElement('button');b.innerHTML=`<img src="img/${f}0.jpg" alt="閉まった${n}" loading="lazy"><img src="img/${f}1.jpg" alt="開いた${n}" loading="lazy"><span>${n}<small>${t}</small></span>`;b.setAttribute('aria-pressed',false);b.onclick=()=>{b.setAttribute('aria-pressed',b.classList.toggle('on'));pick(i)};$('.og').append(b);const c=document.createElement('button');c.type='button';c.textContent=q;c.onclick=()=>pick(i);$('.qs').append(c)});
+const pick=i=>{[...$('.qs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$('#ms').textContent=D[i][4]};pick(0);
+// 画面に入ったら、1つずつ順に開いて見せる
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();[0,1,2].forEach((n,j)=>setTimeout(()=>$('.og').children[n].classList.add('on'),700+j*800))},{threshold:.35}).observe($('.og'));
 $('form').onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。内容は送られていません。お急ぎの方はお電話ください。'};
