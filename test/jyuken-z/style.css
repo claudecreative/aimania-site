@@ -27,3 +27,9 @@ footer{background:var(--d);color:#fff;padding:40px var(--x) 50px;font-size:14px}
 @media(max-width:760px){.say{background:#fff;color:inherit;padding:22px 18px 6px}.d3{grid-template-columns:1fr;gap:26px}.d3 img{height:62vw}}
 .say h1{color:#fff}.say{background:var(--d)}.d3 figure{position:relative}.d3 em{position:absolute;right:10px;top:10px;bottom:auto;left:auto}@media(max-width:760px){.say{background:#fff}.say h1{color:inherit}}
 @media(min-width:761px){.in{grid-template-columns:1.5fr 1fr;padding:0 var(--x) 0 0}.in img{width:100%;aspect-ratio:1.45}.rl button:nth-child(1){grid-column:span 1}.rl span{height:clamp(320px,34vw,560px)}}.rl img{filter:saturate(1.04) brightness(1.03)}
+
+/* 1/2 19時 画面いっぱいをやめる */
+@media(min-width:761px){:root{--x:max(36px,calc((100vw - 1120px)/2))}.sl,.top,.st{}.pic{height:440px!important;min-height:0!important;max-height:none!important;margin:0 var(--x)}.say{position:static!important;background:none!important;color:inherit!important;padding:34px var(--x) 22px!important;display:grid;grid-template-columns:auto 1fr;gap:0 44px;align-items:end}.say h1{color:var(--d)!important;font-size:46px}.say p{margin:0 0 6px}.pk{right:calc(var(--x) + 20px);grid-template-columns:repeat(2,76px);transform:none;top:20px}
+.hi{padding-left:var(--x);grid-template-columns:1fr 1fr}.up{height:400px;margin:0 var(--x)}.ut{padding-top:50px}.rl span{height:300px}.d3 img{height:280px}.in{padding:0 var(--x);grid-template-columns:1fr 1fr}h2{font-size:36px}}@media(min-width:761px){.door,.hero{display:block}}
+
+@media(min-width:761px){.gk{display:flex;flex-direction:column;padding-top:0}.say{order:0}.pic{order:1;width:auto}.tm{order:2;position:static;margin:0 var(--x);height:74px;padding:0 26px}.pk{position:absolute;top:auto;bottom:calc(74px + 24px);right:calc(var(--x) + 24px)}.pic em{bottom:12px;left:12px;right:auto}}
