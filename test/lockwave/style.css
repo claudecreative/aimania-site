@@ -35,3 +35,7 @@ footer{background:var(--k);color:#fff;padding:26px var(--x) 34px;font-size:14px}
 .yen b{font-weight:500;letter-spacing:-.07em}.yen span{font-weight:500}h1,h2{font-weight:700}h1{letter-spacing:.01em}.tb button{font-weight:500}
 @media(min-width:1061px){.pr{background:#fff}header{background:var(--y)}.tb button{background:#f1f2f4}.tb [aria-pressed=true]{background:var(--y)!important;color:#111}}
 .ct{background:#fff;border-top:10px solid var(--y)}form{background:#f4f5f7}.ct>div a{font-weight:500}.kg b,.ku dd,.ot dd{font-weight:700}.kg li.ot{background:#f4f5f7}
+
+/* 1/2 19時 画面いっぱいをやめる */
+@media(min-width:1061px){:root{--x:max(40px,calc((100vw - 1160px)/2))}.pr{min-height:0;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto auto auto auto;padding-bottom:0}header{padding:12px var(--x)}h1{padding-top:36px;font-size:38px}.pp{margin:36px var(--x) 0 0;height:400px;grid-row:2/6}.pr{grid-template-columns:minmax(0,1fr) calc(380px + var(--x))}.yen{margin-top:22px}.yen b,.yen.w b{font-size:150px}.yen span,.yen.w span{font-size:48px}.nt{padding-top:10px;padding-bottom:0}.tb{max-width:600px}
+.ms,.kg{padding-top:90px}.mr{padding-right:var(--x)}.mr figure{flex-basis:520px}.mr img{max-height:none}h2{font-size:36px}.sh{margin:0 var(--x)}.sh>img{height:400px}.sh>div{padding:28px 34px}.ku{padding:0 var(--x);margin-top:80px;gap:44px}.ku>div{padding:20px 0}.ku h2{font-size:34px}.ma{padding-top:80px}.ma>img{height:260px;width:calc(100% - 2*var(--x));margin:0 auto}.ma em{top:92px;right:calc(var(--x) + 12px)}.ma h2{font-size:36px}.ct>div a{font-size:52px}}
