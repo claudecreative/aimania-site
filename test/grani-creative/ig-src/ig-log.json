@@ -600,6 +600,18 @@
       "url": "https://www.instagram.com/grani.beauty/p/Dhq6qsNTwny/",
       "simple": true,
       "note": "志田さん指定。AIラベルあり。切り抜き元の比率"
+    },
+    {
+      "date": "2027-01-02",
+      "slot": 2,
+      "type": "video",
+      "layout": "video",
+      "theme": "2つの成分のW効果の動画（30秒・音楽だけ）。志田さん 1/1 13:57「インスタでも」15:05「明日から投稿しよう」",
+      "caption_head": "秘密は、プロも使う2つの成分。",
+      "file": "queue/20270102_slot2_w.mp4",
+      "url": "https://www.instagram.com/grani.beauty/reel/DhsJGL2TW4S/",
+      "simple": false,
+      "note": "志田さん指定。Chromeの拡張機能がログアウトしていて11:47に出せず、19:20ごろ手動で投稿。AIラベルあり。アップロード上限3.8MBのため3.6MBに圧縮した版を使用"
     }
   ]
 }
