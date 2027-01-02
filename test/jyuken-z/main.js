@@ -1,0 +1,11 @@
+const $=s=>document.querySelector(s),T=$('#t'),G=$('.gk'),N=$('#nw'),K=$('#ck'),P=$('.pk');
+const up=v=>{T.value=v;G.style.setProperty('--t',Math.min(1,Math.max(0,(v-12)/76)));const h=9+Math.round(v/100*8);K.textContent=h<12?'朝'+h+'時':h==12?'昼12時':h<16?'昼'+(h-12)+'時':'夕方'+(h-12)+'時'};
+T.oninput=()=>{cancelAnimationFrame(r);up(+T.value)};let r,s;
+const play=()=>{cancelAnimationFrame(r);s=0;const f=t=>{s=s||t;const p=Math.min(1,(t-s)/3600);up(100*(p<.5?2*p*p:1-2*(1-p)**2));if(p<1)r=requestAnimationFrame(f)};r=requestAnimationFrame(f)};
+[['2','明るい木目'],['1','濃い木目と飾りの窓'],['3','黒'],['4','白い洋風']].forEach(([n,t],i)=>{const b=document.createElement('button');b.innerHTML=`<img src="img/t${n}.jpg" alt="${t}のドア">`;b.setAttribute('aria-pressed',!i);b.onclick=()=>{[...P.children].forEach(x=>x.setAttribute('aria-pressed',x==b));const m=new Image;m.onload=()=>{N.src=m.src;if(+T.value<60)play()};m.src=`img/d${n}.jpg`};P.append(b)});
+matchMedia('(prefers-reduced-motion:reduce)').matches?up(100):setTimeout(play,1600);
+document.querySelectorAll('.rl button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+const U=$('.up'),B=$('#ub');B.onclick=()=>{B.textContent=U.classList.toggle('on')?'前の窓にもどす':'窓をもう1枚付ける'};
+let n=3;const [m,p]=document.querySelectorAll('.cl button'),c=d=>{n=Math.min(12,Math.max(1,n+d));$('#nn').textContent=n;$('#kk').textContent=(20000+5000*(n-1)).toLocaleString()+'円'};m.onclick=()=>c(-1);p.onclick=()=>c(1);
+$('form').onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。内容は送られていません。お急ぎの方はお電話ください。'};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>U.classList.contains('on')||B.click(),1800)}},{threshold:.6}).observe(U);
