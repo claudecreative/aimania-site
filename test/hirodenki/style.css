@@ -18,3 +18,4 @@ footer{background:var(--n);color:#fff;border-top:1px solid #ffffff40;padding:22p
 .ag figure{overflow:hidden}.ag figure:nth-child(2){margin-right:0;border-right:10px solid #fff}.ag img{height:100%}
 @media(max-width:760px){.ag figure:nth-child(2){border:0}.pn:nth-of-type(5){margin-top:5vw}.pn:nth-of-type(4){margin:5vw 0 0 4vw}}
 @media(max-width:760px){.pn:nth-of-type(7){margin-left:-3vw}}
+.se img{height:clamp(200px,41.6vw,760px)}.ir{grid-template-columns:.75fr 1fr}.ir figure img{max-height:760px}
