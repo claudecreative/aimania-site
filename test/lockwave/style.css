@@ -27,3 +27,6 @@ footer{background:var(--k);color:#fff;padding:26px var(--x) 34px;font-size:14px}
 .kg>ul,.kg li{border:0}.kg>ul{gap:44px clamp(16px,2vw,34px)}.kg li img{border:0}.kg li>div{padding:16px 0 0;border-top:1px solid #111}.kg i{background:none;padding:0;color:#444}.kg li.ot{background:var(--y)}.kg li.ot>div{border:0;padding:24px 26px}.ot dl div{border-top-width:1px}.ku dl div{border-bottom:1px solid #111}.ct>dl div{border-top-width:1px}form{border:0}input,textarea{border-width:1px}
 @media(max-width:720px){.kg>ul{gap:26px}.kg li img{border:0}.kg li{gap:16px;border-bottom:1px solid #111!important;padding-bottom:0}.kg li>div{border:0;padding:4px 0 12px}.kg li.ot{border:0!important}}
 @media(min-width:1061px){.yen b{font-size:min(16.6vw,38svh)}}@media(min-width:1061px){.yen.w b{font-size:min(13.6vw,38svh)}}
+@media(min-width:1061px){.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:660px;padding-right:0;margin-left:var(--x);padding-left:0}.tb button{text-align:left;padding:13px 16px 14px;font-size:clamp(16px,1.25vw,20px);white-space:nowrap}}
+@media(min-width:721px) and (max-width:1060px){.tb button{padding:12px 16px}}
+.mc{font-size:clamp(17px,1.5vw,23px);font-weight:700;color:#111;line-height:2;max-width:62em}.ma h2{font-size:clamp(30px,4.4vw,70px);color:var(--b)}
