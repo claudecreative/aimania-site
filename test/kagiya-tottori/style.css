@@ -18,3 +18,5 @@ footer{position:relative}footer img{height:clamp(200px,32vw,480px)}footer em{bot
 
 .ent{display:grid;grid-template-columns:1fr 1fr}.ent a{display:flex;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:12px var(--x) 13px;text-decoration:none;color:#fff;font-weight:600;line-height:1.4}.ent b{font-weight:800;font-size:clamp(18px,1.6vw,25px)}.e1{background:var(--r)}.e2{background:var(--s)}.cam{height:max(calc(100svh - 136px),620px)}footer img{height:clamp(130px,16vw,240px);object-position:50% 40%}footer em{top:10px}
 @media(max-width:760px){.ent a{display:block;padding:9px 12px 10px;font-size:14px}.e1{padding-left:16px!important}.ent b{display:block;font-size:16px}.cam{height:auto}.e2{font-size:12px!important}}
+
+.mt h2{font-size:clamp(22px,2vw,32px);line-height:1}.mt h2 b{font-weight:800;font-size:clamp(150px,17vw,300px);line-height:.86;letter-spacing:-.06em;display:block;margin:10px 0 0 -6px}.mt h2{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 10px}.mt h2 b{flex:none}table{max-width:380px;border-spacing:4px}td{height:32px;font-size:15px}.cl h3{font-size:20px}
