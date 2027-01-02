@@ -1,9 +1,9 @@
-const $=s=>document.querySelector(s),gr=$('.gr'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const T=[['a','色のさめた家','塗り替えた家'],['b','白くはげた煙突','塗り替えた煙突'],['d','割れた壁','張り替えた壁'],['c','ひびの入ったへい','直して塗ったへい'],['k','古い玄関の階段','作り直した階段'],['f','つかまる所がない','手すりを付けた']];
-const p1=$('.p1'),p2=$('.p2'),sw=$('.sw'),th=$('.ths'),bg=$('.bg');let cu=0,af=false,tm,hand=0;
-const lab=()=>{sw.innerHTML=`<b>${af?T[cu][2]:T[cu][1]}</b><span>${af?'前を見る':'直したあとを見る'}</span>`;bg.classList.toggle('on',af)};
-const show=(i,done)=>{cu=i;af=false;bg.classList.add('no');lab();p1.src=`img/${T[i][0]}1.jpg`;p1.alt=T[i][1];p2.src=`img/${T[i][0]}2.jpg`;p2.alt=T[i][2];[...th.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));requestAnimationFrame(()=>requestAnimationFrame(()=>bg.classList.remove('no')));clearTimeout(tm);tm=setTimeout(()=>{af=true;lab();if(!hand&&!rm)tm=setTimeout(()=>{if(scrollY<500)show((cu+1)%T.length)},3200)},1500)};
-T.forEach(([f,a],i)=>{const b=document.createElement('button');b.innerHTML=`<img src="img/t_${f}.jpg" alt="${a}">`;b.onclick=()=>{hand=1;show(i)};th.append(b)});sw.onclick=()=>{hand=1;clearTimeout(tm);af=!af;lab()};show(0);clearTimeout(tm);bg.classList.add('no');af=true;lab();if(!rm)tm=setTimeout(()=>{if(scrollY<500&&!hand)show(1)},4200);
-const N=['さびをこすって落とす','水で洗う','ふちを手で塗る','ローラーで広く塗る','できあがり'],P=[...document.querySelectorAll('.yp img')],rg=$('input[type=range]'),sh=()=>{P.forEach((m,i)=>m.classList.toggle('on',i<=rg.value));$('.yt h2').textContent=N[rg.value];rg.setAttribute('aria-valuetext',N[rg.value])};rg.oninput=()=>{clearInterval(w);sh()};sh();let w;
-if(!rm)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();w=setInterval(()=>{if(+rg.value>=4)return clearInterval(w);rg.value=+rg.value+1;sh()},1700)},{threshold:.5}).observe($('.ya'));
+const $=s=>document.querySelector(s),B=$('#big'),M=$('#mi');
+// 屋根の写真20枚。上の10枚は「そろそろ」、下の10枚は「早めに」（いまのホームページの分け方）
+const set=(n,el)=>{const l=n>=103;B.src=M.src=`img/y${n}.jpg`;B.alt=l?'さびや、はがれのある屋根':'色があせてきた屋根';$('.ku').classList.toggle('t2',l);$('#bt').textContent=l?'早めに塗ってください':'そろそろ塗る時期です';$('#bs').textContent=l?'さびや穴が出ていることが多いです':'ガルバリウムの屋根なら15年くらいです';document.querySelectorAll('.ks button').forEach(b=>b.setAttribute('aria-pressed',b==el))};
+for(let n=93;n<113;n++){const b=document.createElement('button');b.innerHTML=`<img src="img/y${n}.jpg" alt="${n<103?'色があせてきた屋根':'さびた屋根'} ${(n-93)%10+1}" loading="lazy">`;b.onclick=()=>set(n,b);$(n<103?'.k1':'.k2').append(b);if(n==112)set(n,b)}
+const S=[['こする','さびを落とす'],['洗う','ほこりも流す'],['ふちを塗る','手で塗る'],['面を塗る','ローラーで'],['もう1回塗る','3回目'],['終わり','光る屋根']];
+S.forEach(([a,c],i)=>{const l=document.createElement('li');l.innerHTML=`<img src="img/z${i+1}.jpg" alt="${a}" loading="lazy"><b>${a}<small>${c}</small></b>`;$('ol').append(l)});
+// 画面に入ったら、左から順に1枚ずつ開く
+const O=[...$('ol').children];if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();let i=0;const q=setInterval(()=>{O.forEach((l,j)=>l.classList.toggle('on',i==j));if(++i>6)clearInterval(q)},900);$('ol').onpointerenter=()=>{clearInterval(q);O.forEach(l=>l.classList.remove('on'))}},{threshold:.5}).observe($('ol'));
 $('form').onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。内容は送られていません。お急ぎの方はお電話ください。'};
