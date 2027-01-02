@@ -1,49 +1,375 @@
-'use strict';
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
-const fill=t=>{const m=$('form [name=m]');if(m)m.value=t};
-// 長い場面の進み具合
-const SC=$$('[data-k]');const KF=new Map();let _t=0;function onk(s,f){KF.set($(s),f)}function _run(){_t=0;const H=innerHeight;for(const e of SC){const r=e.getBoundingClientRect();if(r.bottom<-H||r.top>H*2)continue;const k=RM?1:cl(-r.top/Math.max(1,r.height-H));e.style.setProperty('--k',k.toFixed(4));KF.get(e)&&KF.get(e)(k,r)}document.documentElement.classList.toggle('sc',scrollY>60);window.onscr&&onscr()}
-addEventListener('scroll',()=>{if(!_t)_t=requestAnimationFrame(_run)},{passive:true});addEventListener('resize',()=>{if(!_t)_t=requestAnimationFrame(_run)});requestAnimationFrame(_run);
-const _io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');_io.unobserve(x.target)}}),{threshold:.2});$$('[data-in]').forEach(e=>_io.observe(e));
-const seen=(s,f,t=.35)=>{const e=typeof s==='string'?$(s):s;if(e)new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:t}).observe(e)};
-// 診断
-function dx({root,Q,on,result,reset,note}){const R=$(root);let n=0,A=[];const q=f=>{R.dataset.n=n;if(n>=Q.length){const r=result(A);R.innerHTML=`<div class="dr" tabindex="-1"><p class="dl">${r.label}</p><h3>${r.h}</h3><p class="dw">${r.why}</p><ol>${r.list.map(x=>`<li>${x}</li>`).join('')}</ol><p class="df">${r.fit}</p><div class="dg"><a class="btn" href="#contact" data-c>${r.cta||'この結果を持って、相談する'}</a><span><button class="bk" data-b>ひとつ戻る</button><button class="bk" data-r>もう一度</button></span></div></div>`;$('[data-c]',R).onclick=()=>fill(`【診断の結果】\n${r.txt||r.h.replace(/<[^>]+>/g,'')}\n${Q.map((x,i)=>'・'+A[i][0].replace(/<[^>]+>/g,'')).join('\n')}\n\n`);if(f)$('.dr',R).focus({preventScroll:true});R.dispatchEvent(new CustomEvent('done',{detail:r}));return}
-const c=Q[n];R.innerHTML=`<p class="dn"><b>${n+1}</b><small>/ ${Q.length}</small><i style="--p:${n/Q.length*100}%"></i></p><h3 tabindex="-1">${c.q}</h3>${c.s?`<p class="ds">${c.s}</p>`:''}<div class="da n${c.o.length}${c.o[0][2]?' pic':''}">${c.o.map((o,i)=>`<button data-i="${i}">${o[2]?`<img src="${o[2]}" alt="">`:''}<span>${o[0]}</span></button>`).join('')}</div>${n?'<button class="bk" data-b>ひとつ戻る</button>':''}`;if(f)$('h3',R).focus({preventScroll:true});on&&on(n,null,A)};
-R.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('b'in b.dataset){n--;A.length=n;q(1)}else if('r'in b.dataset){n=0;A=[];reset&&reset();q(1)}else{A[n]=Q[n].o[b.dataset.i];b.classList.add('on');on&&on(n,A[n][1],A);setTimeout(()=>{n++;q(1)},RM?0:420)}};q();return{get A(){return A}}}
-// 共通
-const _mb=$('.mb');if(_mb){_mb.onclick=()=>_mb.setAttribute('aria-expanded',document.documentElement.classList.toggle('mo'));$$('header nav a').forEach(a=>a.onclick=()=>document.documentElement.classList.remove('mo'))}
-const _f=$('form');if(_f){const m=$('textarea',_f),p0=m.placeholder;_f.querySelectorAll('.ks input').forEach((r,i)=>r.addEventListener('change',()=>{m.placeholder=i?`「${r.value}」について、気になることを、そのままお書きください。`:p0;m.focus({preventScroll:true})}))};if(_f)_f.onsubmit=e=>{e.preventDefault();$('.fm').textContent='これはデザインの見本です。送信はされていません。お急ぎのときは、お電話ください。'};
-const _g=$('.gate');if(_g){let ok=0;try{ok=sessionStorage.getItem('age')}catch(e){}if(ok)_g.hidden=true;else document.body.style.overflow='hidden';$('[data-y]',_g).onclick=()=>{_g.hidden=true;document.body.style.overflow='';try{sessionStorage.setItem('age',1)}catch(e){}};$('[data-n]',_g).onclick=()=>{$('.gp',_g).textContent='申し訳ありません。18歳未満の方は、ご覧いただけません。';$$('button',_g).forEach(b=>b.remove())}}
-// 同じ場所の写真を、静かに入れかえる
-class Fade{constructor(el){this.el=typeof el==='string'?$(el):el;this.cur=null;this.c={}}
-pre(s){return this.c[s]||(this.c[s]=new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s}))}
-async set(s,ms=1400,pos){if(this.src===s)return;this.src=s;const i=await this.pre(s);if(!i||this.src!==s)return;const n=document.createElement('img');n.src=s;n.alt='';n.className='fd';if(pos)n.style.objectPosition=pos;n.style.transition=`opacity ${RM?0:ms}ms ease`;n.style.opacity=this.cur?0:1;this.el.append(n);void n.offsetWidth;n.style.opacity=1;const o=this.cur;this.cur=n;setTimeout(()=>{o&&o.remove();[...this.el.querySelectorAll('.fd')].forEach(x=>{if(x!==this.cur&&x.nextSibling)x.remove()})},ms+80)}}
-// 前とあとをくらべる
-function compare(s,a=50){const b=typeof s==='string'?$(s):s,i=$('input',b);const u=()=>b.style.setProperty('--p',i.value+'%');i.oninput=u;i.value=a;u();seen(b,()=>{if(RM)return;const t0=performance.now();const f=n=>{const t=cl((n-t0)/2600);i.value=t<.5?lerp(50,84,ease(t*2)):lerp(84,44,ease(t*2-1));u();if(t<1)requestAnimationFrame(f)};requestAnimationFrame(f)},.5)}
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const byId = id => document.getElementById(id);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-$$('.Sc').forEach(S=>{const p=$$('.gp img',S),t=$$('.gt div',S),l=$$('.gs li',S),N=p.length;const go=n=>{p.forEach((e,i)=>e.classList.toggle('on',i<=n));t.forEach((e,i)=>e.classList.toggle('on',i===n));l.forEach((e,i)=>e.classList.toggle('on',i===n))};go(0);onk('#'+S.id,k=>go(Math.min(N-1,Math.floor(k*(N+.1)))))});
-const YR=[["1988", "昭和63年", "創業"], ["2001", "平成13年", "株式会社PACに"], ["2002", "平成14年", "有限会社Pワークスを設立"], ["2004", "平成16年", "UNICO 創業"], ["2009", "平成21年", "UNICO を、いまの場所へ"], ["2010", "平成22年", "サードプレイスを会員制バーに"], ["2019", "令和元年", "ランチェスタービジネスを設立"]];
-(()=>{const f=new Fade('#hv'),I=['p_lounge','door','golf','banquet'],b=$$('.hs button');let n=0,own=0;const go=i=>{n=i;f.set(`img/${I[i]}.jpg`,1500);b.forEach((x,j)=>x.classList.toggle('on',i===j))};go(0);b.forEach((x,i)=>{x.onclick=()=>{own=1;go(i)};if(matchMedia('(hover:hover)').matches)x.onmouseenter=x.onclick});if(!RM){setInterval(()=>{if(!own&&scrollY<innerHeight)go((n+1)%4)},5200)}})();
-(()=>{const c=$('.cc');let p=-1;const go=n=>{if(n===p)return;p=n;c.classList.add('ch');setTimeout(()=>{$('b',c).textContent=YR[n][0];$('small',c).textContent=YR[n][1];$('p',c).textContent=YR[n][2];c.classList.remove('ch')},RM?0:280)};go(0);onk('.ay',k=>go(Math.min(6,Math.floor(k*7.1))))})();
-// ゴルフ：引いて放すと、光の線を残して飛ぶ
-(()=>{const s=$('.go'),c=$('#gc'),x=c.getContext('2d');let W,H,d=1,drag=0,ax,ay,px,py,fl=[],vis=0;const sz=()=>{d=Math.min(2,devicePixelRatio);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);ax=W*(W<700?.5:.44);ay=H*.8;dr()};const ball=(a,b,r)=>{const g=x.createRadialGradient(a-r*.3,b-r*.4,r*.1,a,b,r);g.addColorStop(0,'#fff');g.addColorStop(.7,'#eee9df');g.addColorStop(1,'#a8a49a');x.fillStyle=g;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
-const dr=()=>{x.clearRect(0,0,W,H);for(const f of fl){x.lineCap='round';for(let i=1;i<f.p.length;i++){const q=f.p[i],o=f.p[i-1];x.strokeStyle=`rgba(255,226,160,${.85*f.a*i/f.p.length})`;x.lineWidth=q[2]*.5;x.beginPath();x.moveTo(o[0],o[1]);x.lineTo(q[0],q[1]);x.stroke()}if(f.t<1){const q=f.p[f.p.length-1];ball(q[0],q[1],q[2])}}
-if(!fl.some(f=>f.t<1)){const bx=drag?px:ax,by=drag?py:ay;if(drag){x.strokeStyle='#fff9';x.setLineDash([3,7]);x.lineWidth=1.5;x.beginPath();x.moveTo(ax,ay);x.lineTo(ax-(px-ax)*1.5,ay-(py-ay)*1.5);x.stroke();x.setLineDash([])}ball(bx,by,W<700?13:16)}};
-const st=()=>{let go=0;for(const f of fl){if(f.t<1){f.t=Math.min(1,f.t+.014);const t=f.t,tx=W*(W<700?.4:.37),ty=H*.38;f.p.push([ax+(tx+f.dx-ax)*t,ay+(ty-ay)*t-Math.sin(t*3.14)*H*.24*f.pw,lerp(W<700?13:16,2.4,Math.sqrt(t))]);go=1}else if(f.a>0){f.a-=.008;go=1}}fl=fl.filter(f=>f.a>0);dr();if(go)requestAnimationFrame(st)};
-const hit=(dx,pw)=>{fl.push({t:0,a:1,dx,pw,p:[[ax,ay,16]]});requestAnimationFrame(st)};const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-c.onpointerdown=e=>{const[a,b]=pos(e);if(Math.hypot(a-ax,b-ay)<90){drag=1;[px,py]=[a,b];c.setPointerCapture(e.pointerId);e.preventDefault()}};c.ontouchstart=e=>{const t=e.touches[0],r=c.getBoundingClientRect();if(Math.hypot(t.clientX-r.left-ax,t.clientY-r.top-ay)<90)e.preventDefault()};c.onpointermove=e=>{if(!drag)return;const[a,b]=pos(e),l=Math.min(1,110/Math.max(1,Math.hypot(a-ax,b-ay)));px=ax+(a-ax)*l;py=ay+(b-ay)*l;dr()};c.onpointerup=()=>{if(!drag)return;drag=0;const l=Math.hypot(px-ax,py-ay);if(l>12)hit(-(px-ax)*1.3,cl(l/110,.4,1));else dr()};sz();addEventListener('resize',sz);seen(s,()=>!RM&&setTimeout(()=>hit(30,.8),700))})();
-(()=>{const f=new Fade('#dv');f.set('img/river.jpg',0);const IM=['river','p_taxi','lounge','bar','glass'];
-dx({root:'#dx',Q:[{q:'だれと、過ごしますか？',o:[['取引先の方と','biz'],['会社の仲間と','team'],['友人と','pal'],['ひとりで','solo']]},{q:'どんな夜に？',o:[['ゆっくり、話したい','talk'],['にぎやかに、囲みたい','fun'],['体を動かしたい','move'],['自分たちだけで、使いたい','own']]},{q:'人数は？',o:[['1人か2人','s'],['3人から6人','m'],['7人より多い','l']]},{q:'広島には？',o:[['出張で来ました','trip'],['地元です','home']]},{q:'好きなのは？',o:[['静かな所','quiet'],['広い所','wide'],['隠れ家のような所','hide']]}],on(n,v){if(v===null)f.set(`img/${IM[n]}.jpg`)},
-result(A){const[a,b,c,d,e]=A.map(x=>x[1]);const k=b==='move'?'golf':b==='own'||(c==='l'&&b!=='talk')?'box':(e==='hide'||(a==='solo')||(e==='quiet'&&c==='s'))?'third':'unico';const R={unico:['UNICO','広い席なら、声を張らずに話せます。禁煙席も、先にお願いしておけます。','p_lounge','クラブ　082-249-0707'],third:['THE THIRD PLACE','会員だけが開けられる扉の中。会員の方とご一緒に、静かな時間を。','door','会員制バー　082-243-5557'],golf:['3rd GOLF','雨でも、夜でも、打てます。ひと汗のあとの一杯が、おいしくなります。','golf','屋内ゴルフ　082-243-5557'],box:['LUXURY BOX','自分たちだけの部屋なら、長い話も、大きな笑い声も、気にせずに。','banquet','貸し切りの部屋　082-243-9669']}[k];f.set(`img/${R[2]}.jpg`,1600);
-return{label:'今夜の一軒は',h:R[0],why:R[1],fit:R[3],cta:'この内容で、問い合わせる',list:[{biz:'相手の方の、お酒とたばこの好みを先に聞いておく。',team:'会計の方法を、始まる前に決めておく。',pal:'集まる時間と、遅れる人の連絡先を1人に。',solo:'混む時間を、電話で聞いておく。'}[a],{trip:'泊まるホテルから歩けるか、地図で確かめる。',home:'帰りの電車の時間を、先に見ておく。'}[d],{unico:'2軒目は、静かなバーへ。',third:'その前に、広い席で食事と乾杯を。',golf:'終わったら、同じビルのバーで一息。',box:'始まる前に、席の並びを伝えておく。'}[k]]}}})})();
+  // 同じタブの間だけ確認を記憶。保存が制限されてもこの画面では入場できる。
+  byId("yes").addEventListener("click", () => {
+    try { sessionStorage.setItem("age", "1"); } catch (_) {}
+    root.classList.add("admitted");
+    const destination = byId(location.hash.slice(1));
+    if (destination && byId("page").contains(destination)) {
+      destination.scrollIntoView({ behavior:"instant" });
+    } else {
+      window.scrollTo({ top:0, behavior:"instant" });
+    }
+    byId("top").focus({ preventScroll:true });
+  });
+  byId("no").addEventListener("click", () => {
+    byId("verify").hidden = true;
+    byId("denied").hidden = false;
+    byId("denied").querySelector("h2").focus();
+  });
+  byId("retry").addEventListener("click", () => {
+    byId("denied").hidden = true;
+    byId("verify").hidden = false;
+    byId("yes").focus();
+  });
 
-const tabs=(t,sel)=>{const b=$$('button',t),p=$$(sel,t.closest('section'));b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>y.setAttribute('aria-selected',i===j));p.forEach((y,j)=>y.hidden=i!==j)})};$$('.mt2').forEach(t=>tabs(t,'[role=tabpanel]'));
-// 名前を選ぶと、写真と一言が入れかわる（見えている間は、ひとりでに進む）
-$$('.swx').forEach(s=>{const b=$$('li button',s),f=$('figure',s),c=$('figcaption',s);let n=0,own=0,vis=0;const go=i=>{n=i;b.forEach((x,j)=>x.classList.toggle('on',i===j));const q=b[i],im=$('img',f);c.textContent=q.dataset.x;if(q.dataset.im&&im.getAttribute('src')!==q.dataset.im){const k=im.cloneNode();k.src=q.dataset.im;k.alt=q.textContent+'のイメージ写真';k.onload=()=>setTimeout(()=>im.remove(),900);im.after(k)}};b.forEach((x,i)=>x.onclick=()=>{own=1;go(i)});new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.5}).observe(s);if(!RM)setInterval(()=>{if(vis&&!own&&!s.hidden)go((n+1)%b.length)},3800)});
-$$('.xw').forEach(w=>{const c=$$('.xc',w),dh=()=>c.forEach(x=>x.style.setProperty('--dh',$('dl',x).offsetHeight+'px'));c.forEach(x=>{const g=()=>{c.forEach(y=>y.classList.toggle('on',x===y));setTimeout(dh,60)};$('button',x).onclick=g;if(matchMedia('(hover:hover)').matches)x.onmouseenter=g});dh();addEventListener('load',dh);addEventListener('resize',dh)});
-$$('.Mn,.Mg').forEach(s=>{const o=$('.sx',s),b=$$('button',s);b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.classList.toggle('on',x===y));o.textContent=x.dataset.x})});
-$$('.fm_').forEach(o=>{let d=0,x,s;o.onpointerdown=e=>{if(e.pointerType==='mouse'){d=1;x=e.clientX;s=o.scrollLeft;o.classList.add('dr')}};addEventListener('pointermove',e=>{if(d)o.scrollLeft=s-(e.clientX-x)});addEventListener('pointerup',()=>{d=0;o.classList.remove('dr')})});
-$$('.Mk').forEach(k=>{const sc=()=>$$('.pn_',k).forEach(p=>p.scrollLeft=(p.scrollWidth-p.clientWidth)*.3);sc();$$('.mt2 button',k).forEach(b=>b.addEventListener('click',sc));const r=$('.kr',k),R=JSON.parse(r.dataset.r),c=$$('input',k);const go=()=>{const on=c.filter(x=>x.checked);$('b',r).textContent=on.length;$('span',r).textContent=on.length?R.filter(x=>on.length>=x[0]).pop()[1]:'写真の上の丸を、押してみてください。';$('a',r).onclick=()=>on.length&&fill('【気になる所】\n'+on.map(x=>'・'+x.value).join('\n')+'\n\n')};c.forEach(x=>x.onchange=go);go()});
-$$('.Mc').forEach(s=>{const b=$$('.mapb button',s),p=$$('.cp',s);b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>y.classList.toggle('on',i===j));p.forEach((y,j)=>y.hidden=i!==j)})});
-$$('.Mp').forEach(s=>{const b=$$('.mp_',s);let n=-1,own=0,vis=0;const go=i=>b.forEach((x,j)=>x.classList.toggle('on',i===j));b.forEach((x,i)=>x.onclick=()=>{own=1;go(i)});new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.3}).observe(s);go(0);if(!RM)setInterval(()=>{if(!vis||own)return;do{n=(n+1)%b.length}while(b[n].classList.contains('off'));go(n)},1700)});
-$$('.Mp').forEach(s=>$$('.lg button',s).forEach(x=>x.onclick=()=>{const v=x.getAttribute('aria-pressed')!=='true';x.setAttribute('aria-pressed',v);$$(`.mp_[data-g="${x.dataset.g}"]`,s).forEach(y=>y.classList.toggle('off',!v))}));
+  const menu = byId("menu");
+  const header = byId("header");
+  function setMenu(open) {
+    root.classList.toggle("menu-open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+  }
+  menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+  header.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("pointerdown", e => {
+    if (!header.contains(e.target) && root.classList.contains("menu-open")) setMenu(false);
+  });
+  document.addEventListener("focusin", e => {
+    if (!header.contains(e.target) && root.classList.contains("menu-open")) setMenu(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && root.classList.contains("menu-open")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  window.matchMedia("(max-width:1080px)").addEventListener("change", () => setMenu(false));
+
+  // 撮影されたままの元写真。生成したイメージ写真と区別する。
+  const originals = {
+    unico: {
+      title:"ウニコ",
+      rooms:[["iv06","ホール"],["iv05","サロン"],["iv03","個室「リズム」"],["iv01","個室「庵」"],["iv04","喫煙室"]]
+    },
+    third: {
+      title:"サードプレイス",
+      rooms:[["3rd01","竹が見える酒棚"],["top01","カウンター"]]
+    }
+  };
+  const photos = byId("photos-dialog");
+  document.querySelectorAll("[data-photos]").forEach(button => {
+    button.addEventListener("click", () => {
+      const group = originals[button.dataset.photos];
+      const name = document.createElement("span");
+      name.textContent = group.title;
+      const subtitle = document.createElement("span");
+      subtitle.textContent = "の店内写真";
+      byId("gallery-heading").replaceChildren(name,subtitle);
+      byId("originals").replaceChildren(...group.rooms.map(([file,name]) => {
+        const figure = document.createElement("figure");
+        const caption = document.createElement("figcaption");
+        const img = new Image();
+        img.alt = name;
+        img.src = "img/" + file + ".webp";
+        caption.textContent = name;
+        figure.append(img, caption);
+        return figure;
+      }));
+      photos.showModal();
+      photos.scrollTop = 0;
+    });
+  });
+  byId("phone").addEventListener("click", () => byId("phone-dialog").showModal());
+  document.querySelectorAll("dialog").forEach(dialog => {
+    dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    });
+  });
+
+  // 入力内容を外部へ送らず、保存もしない。
+  const form = byId("inquiry");
+  const response = byId("response");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const note = document.createElement("span");
+    note.textContent = "これはデザインの見本です。";
+    const status = document.createElement("span");
+    status.textContent = "送信はされていません。";
+    response.replaceChildren(note, status);
+    response.focus({ preventScroll:true });
+    response.scrollIntoView({ block:"nearest", behavior: reduced.matches ? "instant" : "smooth" });
+  });
+  form.addEventListener("input", () => { response.textContent = ""; });
+
+  // ピアノ。短い打弦音と、わずかに調律の異なる弦の部分音を加算する。
+  // 最初の打鍵でのみ AudioContext を開始し、同じ音高の波形は使い回す。
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const board = byId("keyboard");
+  const soundButton = byId("sound");
+  const hint = byId("play-hint");
+  const glow = byId("glow");
+  const waves = new Map();
+  const playing = new Set();
+  let context, master, outlet, muted = false;
+  let light;
+  function setupAudio() {
+    if (!context) {
+      context = new AudioEngine({ latencyHint:"interactive" });
+      const limiter = context.createDynamicsCompressor();
+      limiter.threshold.value = -17;
+      limiter.knee.value = 16;
+      limiter.ratio.value = 4;
+      limiter.attack.value = .003;
+      limiter.release.value = .26;
+      master = context.createGain();
+      master.gain.value = .79;
+      outlet = context.createGain();
+      outlet.connect(limiter);
+      limiter.connect(master);
+      master.connect(context.destination);
+
+      // ホールを模した、左右で異なる短い残響。
+      const length = Math.round(context.sampleRate * 1.38);
+      const impulse = context.createBuffer(2, length, context.sampleRate);
+      for (let channel = 0; channel < 2; channel++) {
+        const data = impulse.getChannelData(channel);
+        let prev = 0;
+        for (let i = Math.round(context.sampleRate * .016); i < length; i++) {
+          prev = .55 * prev + .45 * (Math.random() * 2 - 1);
+          data[i] = prev * Math.pow(1 - i / length, 3.3);
+        }
+      }
+      const room = context.createConvolver();
+      room.buffer = impulse;
+      const wet = context.createGain();
+      wet.gain.value = .235;
+      outlet.connect(room);
+      room.connect(wet);
+      wet.connect(limiter);
+    }
+    if (context.state !== "running") context.resume().catch(unavailable);
+  }
+
+  function pianoWave(note) {
+    if (waves.has(note)) return waves.get(note);
+    const rate = 24000;
+    const f = 440 * Math.pow(2, (note - 69) / 12);
+    const buffer = context.createBuffer(1, Math.round(rate * 5.2), rate);
+    const data = buffer.getChannelData(0);
+    const partials = [1,.57,.29,.16,.23,.11,.074,.05,.029,.022,.018,.009,.008,.004];
+    const stiffness = .000155 * Math.pow(f / 261.63,.57);
+    // 二次の差分式で減衰正弦波を合成する。高次の部分音ほど早く減衰する。
+    partials.forEach((level, index) => {
+      const n = index + 1;
+      const partial = n * f * Math.sqrt((1 + stiffness*n*n) / (1+stiffness));
+      if (partial > rate * .44) return;
+      const duration = 1.2 * Math.pow(261.63 / f,.32) / (1 + .25*index + .054*index*index);
+      const strings = n < 6 ? [[-.85,.40,1.25],[.2,.39,.85],[1.3,.21,.49]] : [[.18,1,1]];
+      strings.forEach(([cents,strength,tail]) => {
+        const omega = 2 * Math.PI * partial * Math.pow(2,cents/1200) / rate;
+        const r = Math.exp(-1 / (rate * duration * tail));
+        const a = 2*r*Math.cos(omega);
+        const b = r*r;
+        const phase = .53*n*n;
+        let previous = Math.sin(phase-omega) * level * strength / r;
+        let current = Math.sin(phase) * level * strength;
+        const limit = Math.min(data.length,Math.ceil(duration*tail*rate*8));
+        for (let i = 0; i < limit; i++) {
+          data[i] += current;
+          const next = a*current - b*previous;
+          previous = current;
+          current = next;
+        }
+      });
+    });
+    let noise = 0;
+    for (let i = 0; i < data.length; i++) {
+      const t = i/rate;
+      if (t < .08) {
+        noise = noise*.69 + .31*(Math.random()*2-1);
+        data[i] += (noise*.32 + .1*Math.sin(2*Math.PI*103*t))*Math.exp(-115*t);
+      }
+      data[i] *= .32 * Math.min(1,t*225) * Math.min(1,(data.length-i)/4500);
+    }
+    waves.set(note,buffer);
+    return buffer;
+  }
+  function strike(note) {
+    if (muted || !AudioEngine) return;
+    try {
+      setupAudio();
+      if (playing.size >= 18) playing.values().next().value.stop();
+      const source = context.createBufferSource();
+      source.buffer = pianoWave(note);
+      const gain = context.createGain();
+      const pan = context.createStereoPanner ? context.createStereoPanner() : null;
+      source.connect(gain);
+      if (pan) {
+        pan.pan.value = (note-60)*.017;
+        gain.connect(pan);
+        pan.connect(outlet);
+      } else gain.connect(outlet);
+      let done = false;
+      const now = context.currentTime;
+      const voice = {
+        release() {
+          if (done) return;
+          const at = Math.max(context.currentTime, now+.35);
+          gain.gain.setTargetAtTime(0,at,.245);
+          source.stop(at + 1.5);
+        },
+        stop() {
+          if (done) return;
+          const at = context.currentTime;
+          gain.gain.cancelScheduledValues(at);
+          gain.gain.setTargetAtTime(0,at,.007);
+          source.stop(at+.06);
+          playing.delete(voice);
+          done = true;
+        }
+      };
+      source.onended = () => {
+        done = true;
+        playing.delete(voice);
+        source.disconnect();
+        gain.disconnect();
+        if (pan) pan.disconnect();
+      };
+      source.start();
+      playing.add(voice);
+      return voice;
+    } catch (_) { unavailable(); }
+  }
+  function illuminate() {
+    if (reduced.matches || typeof glow.animate !== "function") return;
+    const from = Math.min(.7, Number(getComputedStyle(glow).opacity));
+    if (light) light.cancel();
+    light = glow.animate([
+      {opacity:from,offset:0},
+      {opacity:1,offset:.06},
+      {opacity:.53,offset:.32},
+      {opacity:0,offset:1}
+    ],{duration:1250, easing:"linear"});
+  }
+  function updateSound() {
+    soundButton.querySelector("span").textContent = muted ? "音を出す" : "音を消す";
+    soundButton.querySelector("use").setAttribute("href", muted ? "#mute" : "#speaker");
+    hint.textContent = muted ? "ピアノの音はオフです。" : "鍵盤に触れると音が鳴ります。";
+  }
+  function unavailable() {
+    muted = true;
+    soundButton.hidden = true;
+    hint.textContent = "この環境では音を再生できません。";
+  }
+  if (!AudioEngine) unavailable();
+  soundButton.addEventListener("click", () => {
+    muted = !muted;
+    if (muted) playing.forEach(voice => voice.stop());
+    if (context) {
+      master.gain.setTargetAtTime(muted ? 0 : .79,context.currentTime,.008);
+      if (!muted && context.state !== "running") context.resume().catch(unavailable);
+    }
+    updateSound();
+  });
+
+  // 狭い画面では1オクターブ。タッチ、マウス、キーボード操作を共通化する。
+  const touches = new Map();
+  const pitchNames = ["ド","ドのシャープ","レ","レのシャープ","ミ","ファ","ファのシャープ","ソ","ソのシャープ","ラ","ラのシャープ","シ"];
+  function release(id) {
+    const active = touches.get(id);
+    if (!active) return;
+    touches.delete(id);
+    if (active.voice) active.voice.release();
+    if (!Array.from(touches.values()).some(other => other.key === active.key)) active.key.classList.remove("pressed");
+  }
+  function press(key,id) {
+    if (!key || touches.get(id)?.key === key) return;
+    release(id);
+    key.classList.add("pressed");
+    illuminate();
+    touches.set(id, {key, voice:strike(Number(key.dataset.note))});
+  }
+  function releaseAll() { Array.from(touches.keys()).forEach(release); }
+  function arrange() {
+    releaseAll();
+    const narrow = board.clientWidth < 370;
+    const whites = narrow ? 8 : 15;
+    let whiteIndex = 0;
+    board.replaceChildren();
+    board.style.setProperty("--n", whites);
+    for (let note = narrow ? 60 : 48; note <= 72; note++) {
+      const pitch = note % 12;
+      const black = [1,3,6,8,10].includes(pitch);
+      const key = document.createElement("button");
+      key.type = "button";
+      key.className = black ? "key black" : "key white";
+      key.dataset.note = String(note);
+      key.setAttribute("aria-label", pitchNames[pitch] + "（第" + (Math.floor(note/12)-1) + "オクターブ）");
+      if (black) {
+        const offset = ({1:-.09,3:.09,6:-.1,8:0,10:.1})[pitch];
+        key.style.setProperty("--x", (100*(whiteIndex+offset)/whites)+"%");
+      } else whiteIndex++;
+      board.append(key);
+    }
+  }
+  let narrowState;
+  function resizeBoard() {
+    const narrow = board.clientWidth < 370;
+    if (narrow !== narrowState) { narrowState = narrow; arrange(); }
+  }
+  resizeBoard();
+  if (window.ResizeObserver) new ResizeObserver(resizeBoard).observe(board);
+  else {
+    window.addEventListener("resize", resizeBoard);
+    byId("yes").addEventListener("click", resizeBoard);
+  }
+  board.addEventListener("pointerdown", event => {
+    const key = event.target.closest(".key");
+    if (!key || event.button !== 0) return;
+    event.preventDefault();
+    board.setPointerCapture(event.pointerId);
+    press(key,event.pointerId);
+  });
+  board.addEventListener("pointermove", event => {
+    if (!board.hasPointerCapture(event.pointerId)) return;
+    const key = document.elementFromPoint(event.clientX,event.clientY)?.closest(".key");
+    if (key && board.contains(key)) press(key,event.pointerId);
+    else release(event.pointerId);
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(name => {
+    board.addEventListener(name,event => release(event.pointerId));
+  });
+  board.addEventListener("keydown", event => {
+    if (!["Enter"," "].includes(event.key)) return;
+    event.preventDefault();
+    if (!event.repeat) press(event.target.closest(".key"),"keyboard");
+  });
+  board.addEventListener("keyup", event => {
+    if (["Enter"," "].includes(event.key)) {
+      event.preventDefault();
+      release("keyboard");
+    }
+  });
+  board.addEventListener("focusout", () => release("keyboard"));
+  board.addEventListener("click", event => {
+    if (event.detail !== 0) return;
+    press(event.target.closest(".key"),"assistive");
+    window.setTimeout(() => release("assistive"),190);
+  });
+  window.addEventListener("blur",releaseAll);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      releaseAll();
+      playing.forEach(voice => voice.stop());
+    }
+  });
+  reduced.addEventListener("change", () => { if (reduced.matches && light) light.cancel(); });
+})();
